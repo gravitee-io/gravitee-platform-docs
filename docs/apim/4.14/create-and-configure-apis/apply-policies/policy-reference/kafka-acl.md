@@ -63,6 +63,21 @@ The policy has no resource for [delegation tokens](https://docs.confluent.io/pla
 
 The `Transactional ID` resource is used when producers encounter application restarts, and is necessary for exactly once semantics. For more information, see the [Confluent documentation](https://docs.confluent.io/platform/current/security/authorization/acls/overview.html#resources).
 
+## Requests that need a specific operation
+
+The following requests need an operation that their name doesn't suggest, or an operation on more than one resource:
+
+* A `DescribeProducers` request needs **Read** on the topic.
+* A `Metadata` request that allows topic creation needs **Create** on the cluster, or on each topic that it names. From version 4 of the request, when a topic lacks it, the Gateway turns topic creation off for the whole request, so no missing topic is created. Before version 4, each topic without **Create** gets `TOPIC_AUTHORIZATION_FAILED`, even a topic that exists.
+* A consumer that sets `group.protocol=consumer` and subscribes with a regular expression that the broker resolves needs **Describe** on every topic. One ACL grants it: its **Resource Pattern Type** is `ANY`, or its **Resource Pattern** is `*` with a type other than `PREFIXED`. Otherwise, the consumer gets `TOPIC_AUTHORIZATION_FAILED`. A Java client's subscription to a `java.util.regex.Pattern` is resolved by the client and isn't affected.
+* Describing a consumer group that uses `group.protocol=consumer`, a share group, or a streams group needs **Describe** on every topic assigned to its members. Otherwise, the description is replaced by `TOPIC_AUTHORIZATION_FAILED`.
+* A share group consumer needs **Read** on the group and on its topics.
+* A Kafka Streams application that joins its streams group needs **Read** on the group, **Describe** on the topics of its topology, and **Create** on its internal topics or on the cluster.
+* Reading the configuration of a group needs **DescribeConfigs** on the group, and changing it needs **AlterConfigs**.
+* A producer that uses two-phase commit needs **TwoPhaseCommit** on its transactional ID.
+
+A request type that the policy has no rule for is refused with `CLUSTER_AUTHORIZATION_FAILED`, whatever the ACLs. These are requests that only Kafka controllers serve, and requests between brokers that Kafka 4.x brokers no longer serve.
+
 ## In combination with the Kafka Topic Mapping policy
 
 When using the Kafka ACL policy together with the [Kafka Topic Mapping](kafka-topic-mapping.md) policy, order is important. If topic mapping occurs before ACL, the ACL policy must use the broker-side name of the topic mapping. Conversely, if ACL occurs before topic mapping, the ACL policy must use the mapped name, which is the client-side name of the topic mapping.
