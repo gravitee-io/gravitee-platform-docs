@@ -58,6 +58,7 @@ Agent Management adds the following in 4.14:
 * **MCP Proxies and MCP Studios**: JWT plans gain two settings, for the claims of the token and for the `Authorization` header, and OAuth2 plans can require a subscription.
 * **Catalog**: the Catalog imports an MCP server that the control plane can't reach, from the list responses you supply.
 * **Human In the Lead**: approval rules hold the tool calls of MCP Proxies and MCP Studios until a person approves or rejects them, with an inbox, notifications, and a decision history.
+* **Observability**: a dashboard template that ranks your agents by their model calls and tool calls.
 
 #### AWS Lambda and Data Cache for LLM Proxies
 
@@ -141,6 +142,12 @@ Agent Management adds the following in 4.14:
 * Notifications send approval notices by email or webhook, with optional reminders. Their email templates are listed under **Human in the lead** on the **Templates** page of Platform Management.
 * The **History** page lists past decisions and what became of each call, and exports them as CSV or JSON files.
 * See [Human In the Lead](../agent-management/human-in-the-lead/README.md).
+
+#### Agent performance dashboard
+
+* The **Dashboards** page in the **Observability** section of the Agent Management sidebar lists a new template, **Agent — Performance**. It reports the model calls that LLM Proxies served and the tool calls that MCP Proxies served, per agent: how many there are, how many fail, how fast they're answered, and what the model calls cost.
+* The **Agent** and **Proxy** filters narrow every widget to one agent or one proxy, and clicking an agent's row in either agent table picks that agent.
+* See [Monitor agent performance](../agent-management/observe/monitor-agent-performance.md).
 
 ### API Management
 
