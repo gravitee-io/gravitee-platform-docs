@@ -22,7 +22,7 @@ Answers to six questions about traces, metrics, and logs across a SaaS gateway a
 
 A Gravitee gateway emits three kinds of telemetry, each through its own channel. OpenTelemetry covers traces. Metrics are scraped from a Prometheus endpoint. Request logs and analytics go through reporters, and the Elasticsearch reporter also feeds the APIM Console. Since 4.12, an OpenTelemetry reporter also sends request and response logs over OTLP when you turn it on.
 
-<figure><img src="../.gitbook/assets/apim-otel-ingress-to-grafana-01-big-picture.png" alt="The big picture: the gateway's three channels, traces over OpenTelemetry, metrics for Prometheus, and logs through reporters, with a collector, Tempo, Mimir, Loki, and Grafana"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/apim-otel-ingress-to-grafana-01-architecture.png" alt="Architecture: the gateway sends traces over OTLP through a collector or Alloy to Tempo, metrics are scraped from its Prometheus endpoint into Prometheus or Mimir, and reporter logs go through Alloy or straight to Loki, all read by Grafana. The Elasticsearch reporter writes to Elasticsearch, which feeds the APIM Console"><figcaption></figcaption></figure>
 
 This briefing answers six questions:
 
@@ -38,7 +38,7 @@ This briefing answers six questions:
 *“It seems several plugins are available. What are the specifics of each?”*
 
 {% hint style="info" %}
-**Short answer.** Since APIM 4.6, OpenTelemetry is built into the gateway and configured in one place on the gateway. The older tracer plugins (Jaeger, OpenTelemetry) belong to earlier versions. The other plugins you see are reporters, which serve a different purpose.
+Since APIM 4.6, OpenTelemetry is built into the gateway and configured in one place on the gateway. The older tracer plugins (Jaeger, OpenTelemetry) belong to earlier versions. The other plugins you see are reporters, which serve a different purpose.
 {% endhint %}
 
 | Component | What it does | When to use it |
@@ -80,7 +80,7 @@ reporters:
 *“For a standard correlation ID propagation case, how does this work if the traffic goes through two types of gateways (SaaS, then on-prem)?”*
 
 {% hint style="info" %}
-**Short answer.** Two mechanisms work together. The W3C `traceparent` header links both gateways into one trace. The `X-Gravitee-Transaction-Id` header carries a stable business correlation ID across both hops.
+Two mechanisms work together. The W3C `traceparent` header links both gateways into one trace. The `X-Gravitee-Transaction-Id` header carries a stable business correlation ID across both hops.
 {% endhint %}
 
 <figure><img src="../.gitbook/assets/apim-otel-ingress-to-grafana-04-saas-to-on-prem.png" alt="A request from a client passes a SaaS gateway in Gravitee Cloud and then an on-prem gateway before the backend. Both gateways keep the same trace ID and transaction ID, and the on-prem span is a child of the SaaS span"><figcaption></figcaption></figure>
@@ -114,7 +114,7 @@ handlers:
 *“How does tracing behave in the case of callouts?”*
 
 {% hint style="info" %}
-**Short answer.** Once tracing is on, every policy on the request and the response gets its own span, including HTTP Callout. The callout's outgoing request gets a client span and carries `traceparent`, so an instrumented target joins the same trace.
+Once tracing is on, every policy on the request and the response gets its own span, including HTTP Callout. The callout's outgoing request gets a client span and carries `traceparent`, so an instrumented target joins the same trace.
 {% endhint %}
 
 <figure><img src="../.gitbook/assets/apim-otel-ingress-to-grafana-05-callout-spans.png" alt="A span timeline for one request: the gateway request, an API key policy, an HTTP Callout policy with its outgoing HTTP call carrying traceparent, the backend call, and a transform headers policy"><figcaption></figcaption></figure>
@@ -131,7 +131,7 @@ Illustrative timings and labels. Verbose mode adds detailed events to each polic
 *“Is it possible to go a bit further upstream before the entry into Gravitee (for example, traversing the ingress)?”*
 
 {% hint style="info" %}
-**Short answer.** Yes. Instrument the ingress with OpenTelemetry ([Nginx](https://nginx.org/en/docs/ngx_otel_module.html), [Envoy](https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/trace/v3/opentelemetry.proto), and [Traefik](https://doc.traefik.io/traefik/reference/install-configuration/observability/tracing/) all support it). It starts the trace and sends `traceparent`, and the gateway attaches its spans under it.
+Yes. Instrument the ingress with OpenTelemetry ([Nginx](https://nginx.org/en/docs/ngx_otel_module.html), [Envoy](https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/trace/v3/opentelemetry.proto), and [Traefik](https://doc.traefik.io/traefik/reference/install-configuration/observability/tracing/) all support it). It starts the trace and sends `traceparent`, and the gateway attaches its spans under it.
 {% endhint %}
 
 <figure><img src="../.gitbook/assets/apim-otel-ingress-to-grafana-06-ingress.png" alt="One trace with one trace ID: the ingress starts the trace, Gravitee adds child spans, the callout or endpoint calls out as an HTTP client, and the backend joins when it's instrumented"><figcaption></figcaption></figure>
@@ -143,7 +143,7 @@ The same rule extends further: any instrumented component that forwards `tracepa
 *“How does connectivity with Grafana work? What are the different exporter configurations?”*
 
 {% hint style="info" %}
-**Short answer.** Send OTLP from the gateway to an [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) or [Grafana Alloy](https://grafana.com/docs/alloy/latest/), which forwards traces to [Tempo](https://grafana.com/docs/tempo/latest/). Scrape the Prometheus endpoint for metrics, and collect reporter output for logs.
+Send OTLP from the gateway to an [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) or [Grafana Alloy](https://grafana.com/docs/alloy/latest/), which forwards traces to [Tempo](https://grafana.com/docs/tempo/latest/). Scrape the Prometheus endpoint for metrics, and collect reporter output for logs.
 {% endhint %}
 
 <figure><img src="../.gitbook/assets/apim-otel-ingress-to-grafana-07-grafana.png" alt="A suggested layout: two gateways on a plant site send to a local collector, which relays OTLP to a central collector beside a third gateway. The central collector forwards traces to Tempo, metrics to Prometheus or Mimir, and logs to Loki, all read by Grafana"><figcaption></figcaption></figure>
@@ -167,7 +167,7 @@ Suggested layout for one central instance and one plant instance.
 *“Does generating traces, logs, and metrics with the plugin replace or duplicate Gravitee's standard native log stream?”*
 
 {% hint style="info" %}
-**Short answer.** Neither for traces and metrics. OpenTelemetry runs alongside the native reporters and replaces nothing. The data overlaps a little (latency, status code), but each stream answers a different question. Since 4.12, the OpenTelemetry reporter is one more reporter that runs next to the others. When an API has both **OTel Logs** and logging turned on, both streams receive the same log, with all four request and response bodies, even when the API's logging settings select fewer.
+Neither for traces and metrics. OpenTelemetry runs alongside the native reporters and replaces nothing. The data overlaps a little (latency, status code), but each stream answers a different question. Since 4.12, the OpenTelemetry reporter is one more reporter that runs next to the others. When an API has both **OTel Logs** and logging turned on, both streams receive the same log, with all four request and response bodies, even when the API's logging settings select fewer.
 {% endhint %}
 
 |  | Reporters (native stream) | OpenTelemetry |
