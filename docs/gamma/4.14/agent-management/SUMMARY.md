@@ -144,6 +144,7 @@
   * [Dashboards](observe/dashboards/README.md)
     * [Monitor your LLM proxy](observe/monitor-your-llm-proxy.md)
     * [Monitor your MCP servers](observe/monitor-your-mcp-servers.md)
+    * [Monitor agent performance](observe/monitor-agent-performance.md)
     * [Monitor your AI workspaces](observe/monitor-your-ai-workspaces.md)
     * [Monitor AI Gateway usage from employee systems](observe/monitor-ai-gateway-from-devices.md)
     * [Build a custom dashboard](observe/dashboards/build-a-custom-dashboard.md)
