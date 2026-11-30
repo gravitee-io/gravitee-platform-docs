@@ -4,7 +4,7 @@ description: Set an agent's identity from Gravitee Access Management, an externa
 
 # Set an agent's identity
 
-An agent's identity is the OAuth client it uses to prove who it is. Delegated access, authorization policies, and observability rely on that client.
+An agent needs an identity so you can tell which agent is calling, what it is allowed to do, and which activity belongs to it. The identity is an OAuth client, because that is how the agent proves who it is.
 
 Set the client from the agent's **Identity** page, under **Agent**. You can also start from **Set up identity** on the agent's **Overview**. See [Manage a registered agent](manage-a-registered-agent.md).
 
