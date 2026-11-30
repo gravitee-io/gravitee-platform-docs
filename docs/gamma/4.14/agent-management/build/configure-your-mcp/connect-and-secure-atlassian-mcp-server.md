@@ -393,7 +393,7 @@ Step 5 is the result worth keeping. The agent held a valid token, and the upstre
 
 Consider the following refinements once your governed Atlassian MCP server is working:
 
-* **Reference the agent, not only the user.** Create an agent identity so policies can name the agent making the call as a principal, and grant an autonomous agent less than the person who runs it. For more information about creating an agent identity, see [Create an agent identity](../../import/set-an-agents-identity.md "mention").
+* **Reference the agent, not only the user.** Set an agent identity so policies can name the agent making the call as a principal, and grant an autonomous agent less than the person who runs it. For more information about setting an agent identity, see [Set an agent's identity](../../import/set-an-agents-identity.md "mention").
 * **Add conditions to write access.** Constrain `transitionJiraIssue` with a condition, for example a business-hours window or a corporate IP range, so an unexpected transition is denied rather than reviewed after the fact.
 * **Compose per role rather than per upstream.** A triage role governed by a forbid statement on a five-tool server is weaker than a triage role given a four-tool server. Curation removes the tool from `tools/list` as well as from the permitted set.
 * **Add a longer-period allowance.** A per-minute rate limit does not bound a day. Add the Quota policy for allowances measured over longer periods, and Spike Arrest to smooth bursts.
