@@ -4,7 +4,7 @@ description: Group the analytics of a v4 API by path template with path mappings
 
 # Configure path mappings
 
-Path mappings group the analytics of a v4 API by path template. A request whose path matches a path mapping is recorded under that path mapping in the API's analytics data. Requests to `/orders/42` and `/orders/57` are then both recorded under `/orders/:orderId`, instead of only as two different paths.
+Path mappings group the analytics of a v4 API by path template. When a plan accepts a request whose path matches a path mapping, the request is recorded under that path mapping in the API's analytics data. Requests to `/orders/42` and `/orders/57` are then both recorded under `/orders/:orderId`, instead of only as two different paths.
 
 A segment that starts with `:` matches any value in that segment, including an empty one. Path mappings take effect the next time you deploy the API.
 
@@ -89,7 +89,7 @@ Each path mapping is compared with the part of the request path that follows the
 
 A path mapping matches a whole path. `/orders` matches `/orders`, and doesn't match `/orders/42`. Because a segment that starts with `:` also matches an empty value, `/orders/:orderId` matches a request to `/orders` too.
 
-When more than one path mapping matches, the one with the fewest `:` characters is recorded. A request to `/orders/latest` matches both `/orders/latest` and `/orders/:orderId`, and is recorded under `/orders/latest`. Between two path mappings with the same number of `:` characters, the one recorded isn't fixed. A request that matches no path mapping is recorded without one.
+When more than one path mapping matches, the one with the fewest `:` characters is recorded. A request to `/orders/latest` matches both `/orders/latest` and `/orders/:orderId`, and is recorded under `/orders/latest`. Between two path mappings with the same number of `:` characters, the request is recorded under one of them, and you can't choose which. A request that matches no path mapping is recorded without one.
 
 ## Set path mappings from an import or a migration
 
@@ -103,7 +103,7 @@ An OpenAPI import and a migration from v2 also set the path mappings of a v4 API
 To verify path mappings are working as expected on an HTTP proxy or LLM proxy API, follow these steps:
 
 1. Deploy the API.
-2. Send a request whose path matches a path mapping, for example `/orders/42` after the API's context-path for the path mapping `/orders/:orderId`.
+2. Send a request that a plan accepts and whose path matches a path mapping, for example `/orders/42` after the API's context-path for the path mapping `/orders/:orderId`.
 3. Click **API Traffic**.
 4.  In the **Top Paths** table, find `/orders/:orderId` under **Path mapping**. The request is counted in its **Hits**.
 
