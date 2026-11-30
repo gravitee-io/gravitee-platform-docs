@@ -17,7 +17,7 @@ Every widget reads one of two kinds of calls:
 
 A call fails when it ends with a status from 400 to 599, and **Error Rate** is the share of calls that failed. A tool call that ends with a successful status and reports an error in its answer doesn't count as failed.
 
-The dashboard lists agents by application. An agent with an identity calls your proxies through its own application, so each agent appears under that application. Any other application subscribed to the proxies appears beside the agents, and calls through a keyless plan appear as **Unknown**. For more information, see [Give an agent an identity](../import/give-an-agent-an-identity.md).
+The dashboard lists agents by application. An agent with an identity calls your proxies through its own application, so each agent appears under that application. Any other application subscribed to the proxies appears beside the agents, and calls through a keyless plan appear as **Unknown**. For more information, see [Set an agent's identity](../import/set-an-agents-identity.md).
 
 ## Open the dashboard
 

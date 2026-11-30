@@ -9,7 +9,6 @@ description: >-
 
 ## Highlights
 
-* The New Developer Portal lists the AI Workspaces that a user is a member of, with the budget, consumption, endpoint path, API key, and models of each one.
 * Gateway reporters and the Management API authenticate to Elasticsearch with an API key, detect Elastic Cloud Serverless, and read and write analytics as data streams.
 * A Groovy script reads the body of a v4 HTTP proxy API as bytes or as a base64 string, and returns binary content that arrives unchanged.
 * The Data Logging Masking policy masks the logs of LLM Proxy and MCP Proxy APIs, including streamed responses.
@@ -84,13 +83,6 @@ From 4.14.0, a client that sets its request versions in its configuration instea
 ## New Features
 
 APIM 4.14 adds the following features.
-
-#### **AI Workspaces in the New Developer Portal**
-
-* With **Enable AI Workspaces** turned on in the **Portal capabilities** of the Portal Settings, the New Developer Portal shows **My Workspace**, which lists the AI Workspaces that the logged-in user is a member of. The setting is off by default and requires an Enterprise license.
-* The details of an AI Workspace show the allocated budget, the tokens, requests, and spend of the last 30 days, the endpoint path, a request snippet for the selected model and client, the user's API key, and the models with their input and output prices.
-* A user becomes a member when an administrator adds them to an AI Workspace in Agent Management.
-* For more information, see [Show AI Workspaces in the Developer Portal](../../developer-portal/new-developer-portal/show-ai-workspaces-in-the-developer-portal.md).
 
 #### **Binary bodies in the Groovy policy**
 
