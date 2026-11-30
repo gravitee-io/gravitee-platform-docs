@@ -394,6 +394,7 @@
   * [View the lineage of an agent or a proxy](agent-management/govern/view-agent-lineage.md)
   * [Screen prompts and answers with Guardian Agents](agent-management/govern/guard-agent-actions-with-guardian-agents.md)
   * [Agent activity](agent-management/govern/agent-activity-logs.md)
+  * [Guardrails](agent-management/govern/guardrails.md)
 
 ## Authorization Management
 
