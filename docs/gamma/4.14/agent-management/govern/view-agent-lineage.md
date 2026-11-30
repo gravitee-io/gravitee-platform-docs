@@ -6,7 +6,7 @@ description: The Lineage page of an agent or a proxy shows what an agent called 
 
 Lineage shows what an agent actually depended on, reconstructed from the traffic that crossed the AI Gateway over a time range. From an agent, it shows the proxies the agent called and the models, tools, prompts, and resources those proxies reached. From a proxy, it shows the agents, applications, and keyless callers that called it, and what each of them reached through it. It records what happened, not what the agent declares.
 
-Lineage also shows access that was granted and not used. A proxy the agent may call, or a consumer that may call a proxy, but that made no calls in the range, is drawn with a **Not called** badge. A dependency that exists only in an agent's declaration, with no subscription behind it, isn't drawn.
+Lineage also shows access that was granted and not used. A proxy the agent may call, or a consumer that may call a proxy, but that made no calls in the range, is drawn with a **Not called** badge once you turn on **Show unused access**. A dependency that exists only in an agent's declaration, with no subscription behind it, isn't drawn.
 
 Lineage is part of the AIM module and needs the `gamma-aim-module` license feature.
 
@@ -153,7 +153,7 @@ A large lineage stays readable by grouping and collapsing nodes.
 
 ### Show or hide unused access
 
-When the lineage holds nodes with access and no calls, the **Show unused access** switch appears. Turn it off to hide the nodes with the **Not called** badge, together with their edges. The graph, the search, and the folds then work without them.
+When the lineage holds nodes with access and no calls, the **Show unused access** switch appears. It's off when the page opens, so the graph, the search, and the folds work without those nodes. Turn it on to draw the nodes with the **Not called** badge, together with their edges. A link to one of these nodes opens the page with the switch on.
 
 ### Read what governs an access
 
@@ -167,14 +167,14 @@ Each part appears only if you may read it. When a part is left out, the details 
 
 ## Read who called an agent
 
-An agent's lineage also draws who called the agent, when an A2A Proxy fronts it. Select the A2A proxy, and **Called by** lists the agents and applications that called the agent through it, most calls first. The page also reads **Callers** in the **Table** view.
+An agent's lineage also draws who called the agent, when an A2A Proxy fronts it. Select the A2A proxy, and **Called by** lists the agents and applications that called the agent through it, most calls first. Calls that carry no application are listed as **No application**. In the **Table** view, a **Callers** table lists the same callers.
 
 When nobody called the agent through its A2A proxy in the range, the page reads **No agent or application called this agent through its A2A proxy in this range.**
 
 ## What the graph doesn't show
 
 * **Only what the gateway recorded.** A range with no calls reads **No gateway traffic in this range**. The agent or proxy stays on the page, and the page counts the proxies that have access and weren't called.
-* **Only what you may read.** The lineage draws only proxies whose analytics you may read. When some are left out, the page reads **Some proxies are not shown. You do not have permission to read their analytics.** The same applies to the callers of an agent and to the subscriptions of a proxy. A proxy you may not read is never described as unused.
+* **Only what you may read.** The lineage draws only proxies whose analytics you may read. When some are left out, the page reads **Some proxies are not shown. You do not have permission to read their analytics.** The same applies to the callers of an agent. On a proxy's lineage, when you can't read the subscriptions of the proxy, the page reads **Access not used and subscription statuses are not shown. You do not have permission to read the subscriptions of this proxy.** When you can't read the subscriptions of an API Product that holds the proxy, the page reads **Subscriptions through an API Product that holds this proxy, and the access they give, are not shown. You do not have permission to read the subscriptions of that API Product.** A proxy you may not read is never described as unused.
 * **Only the most-called items.** The page shows the 20 most-called models, tools, prompts, or resources of each proxy, the 20 consumers with the most calls on a proxy, and the 20 agents and applications that called an agent the most through each A2A proxy. A note on the page says when it left some out. The proxy still counts every call.
 * **A page that can't read traffic.** When the gateway's traffic can't be read for the range, the page reads **Gateway traffic could not be read**. Click **Retry**.
 

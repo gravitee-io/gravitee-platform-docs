@@ -153,7 +153,7 @@ Agent Management adds the following in 4.14:
 #### Lineage of agents and proxies
 
 * A new **Lineage** page shows what an agent called through the gateway, or who called a proxy, over a time range you choose. It's in the **Operations** group of an agent's sidebar and in the **Observability** group of an LLM Proxy, MCP Proxy, or A2A Proxy.
-* The page reads gateway traffic, not what the agent declares. A proxy that an agent may call, or a consumer that may call a proxy, but that made no calls in the range, is drawn with a **Not called** badge. The **Show unused access** switch hides those nodes.
+* The page reads gateway traffic, not what the agent declares. A proxy that an agent may call, or a consumer that may call a proxy, but that made no calls in the range, is drawn with a **Not called** badge once you turn on the **Show unused access** switch.
 * Select a proxy in an agent's lineage and open **Governed by** to read the subscriptions of the agent's application to it, with their plan and status, the Guardrails of an LLM Proxy, and whether an MCP Proxy holds tool calls for approval.
 * The page draws only the proxies whose analytics you may read, and says when it left some out.
 * You can switch between a **Graph** and a **Table**, search, group and collapse nodes, and read the graph in full screen. **Show lineage from here** moves from a node to its own lineage, and the details of a node open its Catalog entry or the Logs page on its calls.
