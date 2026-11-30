@@ -20,13 +20,13 @@ From 4.14.0, the Gateway reporter and the Management API verify the certificate 
 
 **Only the members of a Cluster bind an API to it**
 
-From 4.14.0, binding a Kafka Service or a Message API to a Cluster, or changing the connection that it uses, is limited to the members of the Cluster, directly or through one of its groups, and to organization administrators. In 4.13, permission to edit a Kafka Service was enough to bind it to a Cluster. A save that binds an API to a Cluster that you're not a member of is refused with a message that names the Cluster, and the Cluster lists of the console offer the Clusters that you're a member of, plus the Cluster that the API already uses. This applies to imports and rollbacks too.
+From 4.14.0, binding a Kafka Service or a Message API to a Cluster, or changing the connection that it uses, is limited to the members of the Cluster, directly or through one of its groups, and to organization administrators. In 4.13, permission to edit a Kafka Service was enough to bind it to a Cluster. A save that binds an API to a Cluster that you're not a member of is refused with HTTP `403` and a message that names the Cluster, and the Cluster lists of the console offer the Clusters that you're a member of, plus the Cluster that the API already uses. This applies to imports and rollbacks too.
 
 An API keeps the bindings that it already has, whoever edits it. Before you upgrade, add the users and the accounts that bind APIs to Clusters as members of those Clusters. See [Bind APIs to a cluster](../event-stream-management/kafka-infrastructure/clusters/manage-cluster-permissions.md#bind-apis-to-a-cluster).
 
 **A Cluster that started APIs use can't be undeployed, deleted, or lose a connection**
 
-From 4.14.0, undeploying a Cluster, and so deleting it, is refused while a started Kafka Service or Message API uses it, including a Kafka Service that reaches it through a deployed Virtual Cluster. A save or a deployment of the Cluster that removes a connection that such an API uses is refused too. Stopped APIs don't block these actions. In 4.13, a Cluster could be undeployed, then deleted, and lose a connection, while Kafka Services used it. Stop the APIs first. See [Manage clusters](../event-stream-management/kafka-infrastructure/clusters/manage-a-cluster.md#undeploy-a-cluster).
+From 4.14.0, undeploying a Cluster, and so deleting it, is refused while a started Kafka Service or Message API uses it, including a Kafka Service that reaches it through a deployed Virtual Cluster. A save or a deployment of the Cluster that removes a connection that such an API uses is refused too. Stopped APIs don't block these actions. The Management API answers HTTP `409` with the technical code `cluster.inUse`, and its message names up to three of the started APIs. In 4.13, a Cluster could be undeployed, then deleted, and lose a connection, while Kafka Services used it. Stop the APIs first. See [Manage clusters](../event-stream-management/kafka-infrastructure/clusters/manage-a-cluster.md#undeploy-a-cluster).
 
 **Starting a Kafka Service or deploying a Virtual Cluster checks its Clusters**
 
