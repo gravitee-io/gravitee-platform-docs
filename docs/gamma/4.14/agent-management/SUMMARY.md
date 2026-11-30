@@ -30,6 +30,7 @@
   * [Add a knowledge source](import/add-knowledge-source.md)
   * [Upload skills](import/upload-skills.md)
   * [Manage a registered agent](import/manage-a-registered-agent.md)
+  * [Set an agent's identity](import/set-an-agents-identity.md)
   * [Give an agent an identity](import/give-an-agent-an-identity.md)
   * [Read an agent's endpoints](import/route-an-agent-through-an-a2a-proxy.md)
   * [Read the models an agent uses](import/subscribe-an-agent-to-an-llm-proxy.md)
