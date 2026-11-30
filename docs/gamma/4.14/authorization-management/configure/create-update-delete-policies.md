@@ -128,7 +128,13 @@ The following table lists each save and deploy action, the status it produces, a
 
 A PDP gateway is strict when its strict mode is on. See [Strict mode](../evaluate/configure-gravitee-gateway-as-runtime.md#strict-mode).
 
-When a policy targets a strict PDP gateway, the editor checks the policy against the schema of that gateway shortly after you stop typing. Problems appear in the **Problems** strip under the editor. The strip shows the number of problems and the affected PDP gateways. Each problem has a plain-language headline, a sentence explaining how to fix it with links to the schema documents, and the message from the engine. A policy that doesn't parse, or that targets a PDP gateway that doesn't exist, is listed first.
+When a policy targets a strict PDP gateway, the editor checks the policy against the schema of that gateway shortly after you stop typing. Problems appear in the **Problems** strip. The strip shows the number of problems and the affected PDP gateways. Each problem has the following parts:
+
+* A plain-language headline.
+* A sentence that explains how to fix it, with links to the schema documents.
+* The message from the engine.
+
+A policy that doesn't parse, or that targets a PDP gateway that doesn't exist, is listed first.
 
 To fix the problems, complete the following steps:
 
@@ -136,9 +142,9 @@ To fix the problems, complete the following steps:
 2. Optional: Click **Check again** to recheck the policy.
 3. Click **Create and Deploy policy** or **Deploy to PDP Runtime**.
 
-While problems remain:
+While problems remain, the following apply:
 
-* Both deploy buttons are disabled, and the reason appears under them.
+* Both deploy buttons are disabled, and the reason appears with them.
 * You can still save the policy as a draft with **Save draft**.
 * For a deployed policy, **Update policy** is disabled, because saving a deployed policy deploys the new text.
 
@@ -146,7 +152,7 @@ The **Problems** strip disappears once the policy matches the schema, and the de
 
 The server can still refuse **Create and Deploy policy** after the editor allowed it, for example when the schema changed after the editor's check. The policy is then kept as a draft and the editor reopens on it. Retrying saves that draft instead of creating a second one.
 
-Users who can't read the schema don't get the live check. For them, problems appear only after the server refuses the save. If the live check fails for another reason, the **Problems** strip doesn't show problems and the server decides whether the deploy succeeds.
+If you can't read the schema, you don't get the live check. Problems appear only after the server refuses the save. If the live check fails for another reason, the **Problems** strip doesn't show problems and the server decides whether the deploy succeeds.
 
 ## Update a policy
 

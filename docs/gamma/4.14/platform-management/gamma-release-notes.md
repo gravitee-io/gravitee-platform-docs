@@ -209,9 +209,9 @@ API Management adds the following in 4.14:
 
 Authorization Management adds the following in 4.14:
 
-* **As code**: PDP gateways, schema documents, entities, and policies are managed through the Automation API, as Kubernetes resources, and with Terraform.
-* **Strict mode**: a strict PDP gateway checks the policies, entities, and synced principals written to it against its schema, and lists the stored ones that don't match.
-* **Schema checks**: the policy editor checks a policy against the schema of its strict PDP gateways before you deploy it, and a refused schema document save names the document it conflicts with.
+* **As code.** PDP gateways, schema documents, entities, and policies are managed through the Automation API, as Kubernetes resources, and with Terraform.
+* **Strict mode.** A strict PDP gateway checks the policies, entities, and synced principals written to it against its schema. It also lists the stored ones that don't match.
+* **Schema checks.** The policy editor checks a policy against the schema of its strict PDP gateways before you deploy it. A refused schema document save names the document it conflicts with.
 
 #### PDP gateways, schema documents, entities, and policies as code
 
@@ -223,19 +223,19 @@ Authorization Management adds the following in 4.14:
 #### Strict mode on PDP gateways
 
 * Select **Strict mode** when you register a PDP gateway, or click **Turn on strict mode** in its **⋮** menu. The setting applies to every PDP gateway with the same Target PDP ID.
-* The **Add Principal** and edit panels build the attributes from the schema and refuse an entity that doesn't match it, and **Import from file** lists the refused entities and doesn't import until you fix them.
-* A SCIM directory sync and an Access Management sync skip the principals that don't match the schema and deactivate the ones an earlier sync stored. The SCIM run report lists them under **Records not written**, and the Principals tab shows **The last Access Management sync skipped N entities**.
-* The **Schema problems** tab of a strict PDP gateway lists the stored entities and deployed policies that don't match the schema, and the **Policies** tab marks the drafts that the PDP gateway would refuse on deploy.
+* The **Add Principal** and edit panels build the attributes from the schema and refuse an entity that doesn't match it. **Import from file** lists the refused entities and doesn't import until you fix them.
+* A SCIM directory sync and an Access Management sync skip the principals that don't match the schema and deactivate the ones an earlier sync stored. The SCIM run report lists them under **Records not written**, and the **Principals** tab shows **The last Access Management sync skipped N entities**.
+* The **Schema problems** tab of a strict PDP gateway lists the stored entities and deployed policies that don't match the schema. The **Policies** tab marks the drafts that the PDP gateway would refuse on deploy.
 * Before you save a schema document, the **Schema** page lists the deployed policies that the change breaks, and asks to confirm the save.
 * See [Strict mode](../authorization-management/evaluate/configure-gravitee-gateway-as-runtime.md#strict-mode).
 
 #### The policy editor checks policies against the schema before you deploy
 
-* When a policy targets a strict PDP gateway, the editor checks the policy against the schema of that gateway shortly after you stop typing, and lists the problems and the affected PDP gateways in a **Problems** strip under the editor.
-* Each problem has a plain-language headline, a sentence that explains how to fix it with links to the schema documents, and the message from the engine. A link opens the schema document in a new tab with a banner that lists the problems, the editor checks the policy again when you return to its tab, and **Check again** rechecks it at any time.
-* While problems remain, **Create and Deploy policy** and **Deploy to PDP Runtime** are disabled with the reason under them, and **Update policy** is disabled for a deployed policy, but you can still save the policy as a draft with **Save draft**.
-* When the server refuses **Create and Deploy policy** after the editor allowed it, the policy is kept as a draft and the editor reopens on it, and retrying saves that draft instead of creating a second one. Users who can't read the schema don't get the live check and see problems only after the server refuses the save.
-* A schema document save is refused when the document declares a type or action differently from a document it meets, and **Could not save the document** names the type or action, the other document, and the gateways where the two meet. Documents in different environments never conflict. See [Fix schema problems before you deploy](../authorization-management/configure/create-update-delete-policies.md#fix-schema-problems-before-you-deploy) and [Validate schema changes](../authorization-management/manage/schemas/validate-schema-changes.md).
+* When a policy targets a strict PDP gateway, the editor checks the policy against the schema of that gateway shortly after you stop typing. It lists the problems and the affected PDP gateways in a **Problems** strip.
+* Each problem has a plain-language headline, a sentence that explains how to fix it with links to the schema documents, and the message from the engine. A link opens the schema document in a new tab with a banner that lists the problems. The editor checks the policy again when you return to its tab, and **Check again** rechecks it at any time.
+* While problems remain, **Create and Deploy policy** and **Deploy to PDP Runtime** are disabled, and the reason appears with them. **Update policy** is disabled for a deployed policy. You can still save the policy as a draft with **Save draft**.
+* When the server refuses **Create and Deploy policy** after the editor allowed it, the policy is kept as a draft and the editor reopens on it. Retrying saves that draft instead of creating a second one. If you can't read the schema, you don't get the live check and see problems only after the server refuses the save.
+* A schema document save is refused when the document declares a type or action differently from a document it meets. **Could not save the document** names the type or action, the other document, and the gateways where the two meet. Documents in different environments never conflict. See [Fix schema problems before you deploy](../authorization-management/configure/create-update-delete-policies.md#fix-schema-problems-before-you-deploy) and [Validate schema changes](../authorization-management/manage/schemas/validate-schema-changes.md).
 
 ### Edge Management
 

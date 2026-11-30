@@ -50,7 +50,7 @@ To edit a schema document, complete the following steps:
 
 ### A change that breaks deployed policies
 
-When the document reaches a [strict PDP gateway](../../evaluate/configure-gravitee-gateway-as-runtime.md#strict-mode), the page checks the deployed policies against the changed text before you save it. **Breaks N deployed policies** appears next to **Save**, and a panel lists each policy with its problems. **Fixes N policies** lists the policies that the change makes match again.
+When the document reaches a [strict PDP gateway](../../evaluate/configure-gravitee-gateway-as-runtime.md#strict-mode), the page checks the deployed policies against the changed text before you save it. **Breaks N deployed policies** appears, and a panel lists each policy with its problems. **Fixes N policies** lists the policies that the change makes match again.
 
 When you click **Save**, a dialog asks to confirm. Click **Save anyway** to save. A broken policy stays deployed and keeps working, but no longer matches the schema, and the **Schema problems** tab of the PDP gateway lists it.
 

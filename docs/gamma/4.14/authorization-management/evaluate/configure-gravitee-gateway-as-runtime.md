@@ -38,7 +38,7 @@ Click **Register PDP gateway**. A dialog opens with the following fields:
 | **Target PDP ID** | No | The engine identifier. Leave blank to use the default engine — scoped to this tag's gateways when a tag is set, or every gateway when it is not |
 | **Sharding tag** | No | Sharding tag for routing. Leave blank to provision on all gateways |
 | **Create AuthZEN endpoint** | No | Creates an initial AuthZEN endpoint alongside the gateway |
-| **Strict mode** | No | Checks the entities and policies written to this PDP gateway against its schema. See [Strict mode](#strict-mode). The setting applies to every PDP gateway with the same Target PDP ID, so when other PDP gateways already use the Target PDP ID, the checkbox takes their setting and can't be changed |
+| **Strict mode** | No | Checks the entities and policies written to this PDP gateway against its schema. See [Strict mode](#strict-mode). The setting applies to every PDP gateway with the same Target PDP ID. When other PDP gateways already use the Target PDP ID, the checkbox takes their setting and can't be changed |
 
 ### 3. Set up an AuthZEN endpoint (optional)
 
@@ -50,21 +50,21 @@ Click **Register**. The PDP gateway appears in the list with the status `PUBLISH
 
 ## PDP gateway details
 
-The details of a PDP gateway show its name, its target (`<Target PDP ID>@<sharding tag>` for a tagged one), its status, a **Strict** badge when strict mode is on, and a **⋮** menu with **Turn on strict mode** or **Turn off strict mode**, and **Delete**. The status is `PUBLISHED` once registered, and doesn't show whether a gateway runs the engine. The details have the following tabs:
+The details of a PDP gateway show its name and its target (`<Target PDP ID>@<sharding tag>` for a tagged one). They also show its status and a **Strict** badge when strict mode is on. A **⋮** menu has **Turn on strict mode** or **Turn off strict mode**, and **Delete**. The status is `PUBLISHED` once registered, and doesn't show whether a gateway runs the engine. The details have the following tabs:
 
 | Tab | Description |
 |-----|-------------|
-| **Policies** | The policies routed to the PDP gateway, with **Create policy** and a button to detach each one. **Attach an existing policy** lists the other policies, and **Entities used by these policies** lists the entities they name, with **Attach all**. On a strict PDP gateway, a draft that the PDP gateway would refuse on deploy is marked **Does not match the schema**, with each problem and a link to the schema document |
+| **Policies** | The policies routed to the PDP gateway, with **Create policy** and a button to detach each one. **Attach an existing policy** lists the other policies, and **Entities used by these policies** lists the entities they name, with **Attach all**. On a strict PDP gateway, a draft that the PDP gateway would refuse on deploy is marked **Does not match the schema**. The mark shows each problem and a link to the schema document |
 | **Entities** | The entities routed to the PDP gateway, with **Create entity**. **Attach an existing entity** lists the other entities |
 | **Endpoints** | The AuthZEN endpoint of the PDP gateway and its routes, or **Add endpoint** when it has none |
 | **Schema problems** | Only on a strict PDP gateway. The stored entities and deployed policies that don't match the schema of the PDP gateway, with what is wrong and the schema document. **Check again** reloads the list |
 
 ## Strict mode
 
-A strict PDP gateway refuses the writes that don't match its schema:
+A strict PDP gateway refuses the writes that don't match its schema in the following areas:
 
 * **Policies**. The policy editor checks a policy before you deploy it. See [Fix schema problems before you deploy](../configure/create-update-delete-policies.md#fix-schema-problems-before-you-deploy).
-* **Entities**. The **Add Principal** and edit panels refuse an entity that doesn't match the schema, and **Import from file** lists the refused entities as **invalid**, with each problem, and doesn't import until you fix them. See [Create a local principal](../manage/principals/create-a-local-principal.md).
+* **Entities**. The **Add Principal** and edit panels refuse an entity that doesn't match the schema. **Import from file** lists the refused entities as **invalid**, with each problem, and doesn't import until you fix them. See [Create a local principal](../manage/principals/create-a-local-principal.md).
 * **Syncs**. A SCIM directory sync and an Access Management sync skip the principals that don't match the schema, and deactivate the ones that an earlier sync stored. See [Review SCIM sync runs](../directories/review-scim-sync-runs.md#fix-the-records-not-written) and [Sync principals from Access Management](../manage/principals/sync-principals-from-access-management.md#entities-a-strict-pdp-gateway-refuses).
 * **Schema documents**. Before you save a schema document, the **Schema** page lists the deployed policies the change breaks. See [Create and edit schema documents](../manage/schemas/edit-your-schema.md#a-change-that-breaks-deployed-policies).
 
