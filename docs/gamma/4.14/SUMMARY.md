@@ -283,6 +283,7 @@
     * [Manage AI workspace budgets](agent-management/build/manage-ai-workspace-budgets.md)
     * [Assign users to an AI workspace](agent-management/build/assign-users-to-an-ai-workspace.md)
     * [Track AI workspace spend](agent-management/build/track-ai-workspace-spend.md)
+  * [Guardrails](agent-management/build/guardrails.md)
   * [LLM Proxies](agent-management/build/llm-proxies/README.md)
     * [Browse the LLM Proxies list](agent-management/build/browse-the-llm-proxies-list.md)
     * [Create an LLM Proxy](agent-management/build/create-an-llm-proxy.md)
