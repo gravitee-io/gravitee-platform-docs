@@ -338,56 +338,6 @@ To read the content of a page of a specific portal, use `GET /portal/{portalId}/
 
 Before you upgrade, review the scripts and integrations that read page content through the environment endpoint, and check that each portal lists the APIs whose documentation they read.
 
-## Edge: Daemon calls to the Edge endpoints are authenticated
-
-The Edge entries in this section apply if you ran Edge daemons against a 4.13 Gateway.
-
-From 4.14.0, the Gateway authenticates every daemon call to its Edge endpoints, `/config`, `/heartbeat`, `/metrics`, and `/shadow-ai`. The Edge API sets the authentication in `daemonAuthentication`. It allows keyless access, mutual TLS (mTLS), or both. With mTLS, the daemon must present a certificate that is enrolled for the environment and within its validity period, or the Gateway answers `401`. An Edge API without `daemonAuthentication` refuses every daemon call with `401`. In 4.13, these endpoints required no authentication.
-
-The Edge metrics now carry the certificate that the daemon authenticated with, in `keyword_edge_certificate`.
-
-Before you upgrade, check that the Edge API of each environment sets the authentication you want. If you use mTLS, enroll the certificates of your daemons first.
-
-## Edge: Each environment serves one Edge API
-
-From 4.14.0, the Gateway serves at most one Edge API for each environment. If you deploy a second Edge API in an environment, the Gateway keeps the first and refuses the second. It also refuses an Edge API that belongs to no environment. In 4.13, the Gateway accepted several Edge APIs and served the last one deployed.
-
-The Edge endpoints are now also available for each environment, at `/environments/{envId}/config`, `/heartbeat`, `/metrics`, and `/shadow-ai`.
-
-If your Gateway serves several Edge APIs, the unscoped paths `/config`, `/heartbeat`, `/metrics`, and `/shadow-ai` no longer serve the last Edge API deployed. They serve the Edge API of the environment set in `edge.server.default_environment`, or of the environment with the ID `DEFAULT` if you don't set it. An empty value disables the unscoped paths. An unscoped call answers `404` if that environment has no Edge API. A Gateway that serves a single Edge API isn't affected.
-
-The reporting endpoints, `POST /heartbeat`, `POST /metrics`, and `POST /shadow-ai`, answer `404` instead of `503` when no Edge API is deployed. A path that isn't in normal form, such as one that contains `..`, answers `400`.
-
-Before you upgrade, undeploy all but one Edge API in each environment. If your Gateway serves several environments and none has the ID `DEFAULT`, set `edge.server.default_environment` to the environment that your daemons use.
-
-## Edge: The Edge listener applies its TLS settings
-
-From 4.14.0, the Edge listener of the Gateway applies `edge.secured` and `edge.ssl.*`. In 4.13, it ignored them and always served plain HTTP.
-
-If you set `edge.ssl.clientAuth` to `required`, the listener refuses every client certificate during the TLS handshake until at least one certificate is enrolled in Edge Management. It trusts an enrolled certificate only within its validity period.
-
-Before you upgrade, review the `edge.secured` and `edge.ssl.*` settings that you added in 4.13. They now take effect.
-
-## Edge: The Gateway fails to start when the Edge listener can't start
-
-From 4.14.0, the Gateway fails to start when the Edge listener can't start, for example because the port is in use or the keystore can't be read. The error is `Unable to start Edge HTTP server on port <port>`. In 4.13, the Gateway logged the error and started without the Edge listener.
-
-Before you upgrade, check that the Edge port is free and that the keystore and truststore of `edge.ssl` are readable. The port is set with `edge.port`, and `edge.server.port` is still accepted but deprecated.
-
-## LLM Proxy plans: An OAuth2 plan that checks scopes needs at least one scope
-
-From 4.14.0, when you turn on `checkRequiredScopes` on an OAuth2 plan of an LLM Proxy, `requiredScopes` must hold at least one scope and no blank entry. Gravitee refuses to save a plan that doesn't meet this, with the message `OAUTH2 plan with checkRequiredScopes=true requires a non-empty 'requiredScopes'.` or `OAUTH2 plan 'requiredScopes' must not contain blank entries.` In 4.13, an LLM Proxy plan accepted an empty list. MCP Proxy and A2A Proxy OAuth2 plans already applied this rule in 4.13.
-
-Before you upgrade, review the OAuth2 plans of your LLM Proxies that turn on `checkRequiredScopes`. Add the scopes, or turn the option off.
-
-## Authorization: PDP gateways need the `AUTHZ_PDP` permission
-
-From 4.14.0, creating, listing, and deleting policy decision point (PDP) gateways and their endpoints needs the `AUTHZ_PDP` permission on the environment, instead of `AUTHORIZATION`. Turning strict mode on or off needs the `UPDATE` action on `AUTHZ_PDP`. In 4.13, `AUTHORIZATION` guarded these actions.
-
-During the upgrade, APIM copies `CREATE`, `READ`, and `DELETE` from `AUTHORIZATION` to `AUTHZ_PDP` on each custom environment role that holds `AUTHORIZATION`. It doesn't copy `UPDATE`, because `UPDATE` on `AUTHZ_PDP` also deploys and disables policies. The ADMIN role and the `GAMMA_AUTHZ_ADMIN` role already have every action.
-
-After you upgrade, grant `UPDATE` on `AUTHZ_PDP` to the custom roles that must turn strict mode on or off.
-
 ## Helm: An unknown `gateway.type` stops the chart from rendering
 
 From 4.14.0, the Helm chart accepts only `Deployment`, `StatefulSet`, or `DaemonSet` for `gateway.type`, and the values are case-sensitive. Any other value stops the render with the error `gateway.type must be Deployment, StatefulSet or DaemonSet, got "<value>"`. When `gateway.type` is `DaemonSet`, the chart renders no PodDisruptionBudget and no HorizontalPodAutoscaler for the Gateway. In 4.13, the chart wrote any value into the kind of the workload without checking it.
@@ -399,12 +349,6 @@ Before you upgrade, check `gateway.type` in your values files, for example for a
 From 4.14.0, when you enable the Edge ingress with `gateway.services.edge.ingress.enabled` and at least one host in `gateway.services.edge.ingress.hosts`, the Helm chart gives the Management API the environment variable `installation.edge.reactorUrl`. The value is built from the ingress scheme, `https` by default, the first host, and the path. This variable overrides an `installation.edge.reactorUrl` that you set in `gravitee.yml`. An entry under `installation.standalone.edge-reactor` for an environment still applies before it. In 4.13, the chart didn't set this variable.
 
 Before you upgrade, if you use a different Edge reactor URL, set `installation.edge.reactorUrl` in `api.env` to keep your value.
-
-## Environment USER role: Read and update access to human-in-the-loop decisions
-
-From 4.14.0, the default environment role `USER` can read and update human-in-the-loop decisions, with the `HITL_DECISIONS` permission. New installations create the role with this permission, and the upgrade adds it to the `USER` role of every organization. Members with this role can see and decide pending approvals. In 4.13, the `USER` role had no permission on these decisions.
-
-Before you upgrade, if you don't want the members of your `USER` role to decide approvals, plan to remove the permission from the role after the upgrade. Custom roles aren't changed.
 
 ## Gateway: `jose4j` ships with the Gateway
 
