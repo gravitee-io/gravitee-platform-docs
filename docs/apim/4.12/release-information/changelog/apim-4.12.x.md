@@ -5,6 +5,30 @@ noIndex: false
 
 # APIM 4.12.x
  
+## Gravitee API Management 4.12.34 - November 30, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Event Stream Management**
+
+*  Pods crash when JWKS is unavailable [#12076](https://github.com/gravitee-io/issues/issues/12076)
+
+**Other**
+
+* Alert template "Automatically create this alert for every new API" is not applied to v4 APIs [#12031](https://github.com/gravitee-io/issues/issues/12031)
+* Redis cache resource rejects "ssl": true from older API definitions [#12043](https://github.com/gravitee-io/issues/issues/12043)
+* Gamma plan form never lists documentation pages as options for general conditions [#12045](https://github.com/gravitee-io/issues/issues/12045)
+* API alert with RATE condition missing comparison is persisted despite a 500 and breaks the API alerts list [#12056](https://github.com/gravitee-io/issues/issues/12056)
+* Federated API ingest does not set environmentId on plans: plan insert fails on JDBC, and plans are saved without an environment on MongoDB [#12090](https://github.com/gravitee-io/issues/issues/12090)
+* Management API v1 OpenAPI spec: wrong 201 schema for POST /applications/{application}/certificates, and Date fields typed as date-time but sent as epoch millis [#12107](https://github.com/gravitee-io/issues/issues/12107)
+* Console SSO login fails when console.authentication.expose.idToken is set to false [#12115](https://github.com/gravitee-io/issues/issues/12115)
+* Policy Studio code editor text matches the background when reduced motion is on [#12119](https://github.com/gravitee-io/issues/issues/12119)
+
+</details>
+
+
+ 
 ## Gravitee API Management 4.12.30 - November 26, 2026
 <details>
 
