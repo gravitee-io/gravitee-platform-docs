@@ -114,7 +114,7 @@ Gravitee assigns each Kafka API endpoint group the default name **Default Broker
   * **SCRAM-SHA-256:** Enter the username and password to connect to the broker.
   * **SCRAM-SHA-512:** Enter the username and password to connect to the broker.
   * **DELEGATE\_TO\_BROKER:** No additional security configuration required.
-* **SSL:** Choose whether to enable host name verification, and then use the drop-down menu to configure a truststore type.
+* **SSL:** Turn **Verify Host** on or off, and then use the drop-down menu to configure a truststore type.
   * **None**
   * **JKS with content:** Enter binary content as base64 and the truststore password.
   * **JKS with path:** Enter the truststore file path and password.
@@ -122,6 +122,8 @@ Gravitee assigns each Kafka API endpoint group the default name **Default Broker
   * **PKCS#12 / PFX with path:** Enter the truststore file path and password.
   * **PEM with content:** Enter binary content as base64. No truststore password is needed: PEM doesn't support one.
   * **PEM with path:** Enter the truststore file path. No truststore password is needed: PEM doesn't support one.
+
+  With **Verify Host** on, the default, the certificate of each broker must name the address that the Gateway reaches it at, through a subject alternative name or a matching wildcard. This covers the bootstrap servers and every broker address that the Kafka cluster advertises. Otherwise, the Gateway refuses the connection and logs `TLS handshake with broker <host>:<port> failed`. **Trust all** skips the check.
 * **SASL\_SSL:** Configure both SASL authentication and SSL encryption, choose a **SASL** mechanism from the options listed under **SASL\_PLAINTEXT**, and then configure **SSL** settings as described in the **SSL** section.
 
 ### Bound the gateway's own metadata requests
