@@ -38,7 +38,164 @@ The 4.14 Management API counts a connection from its opening document and reads 
 
 Before you upgrade, review any dashboard, query, or reporter pipeline that reads message API connections from the v4 metrics or v4 log indices. To count connections, exclude the documents whose `connection-phase` is `end`. To read durations, exclude the documents whose `connection-phase` is `open`. For more information, see [Message API connections](../analyze-and-monitor-apis/reporters/elasticsearch-reporter.md#message-api-connections) and [APIM 4.14 Elasticsearch Index Template Changes](../upgrade-guides/apim-4.14-elasticsearch-index-template-changes.md).
 
+## Path mappings: The Management API refuses a v4 path mapping outside the path mapping rules
+
+From 4.14.0, a path mapping of a v4 API starts with `/`, followed by letters, digits, and the characters `:`, `/`, `.`, `_`, and `-`. The Management API refuses to create, import, or update a v4 API with a path mapping outside these rules. It answers HTTP `400` with a message that names the first such path mapping, for example `Path mappings contain invalid templates: [/users/*]`. The check also covers the path mappings the API already holds, so updating such an API fails until its path mappings are fixed.
+
+In 4.13, the Management API accepted any path mapping that compiled as a regular expression, such as `/`, `/users/*`, or `/users/@me`. A v4 API created or updated through the Management API in 4.13 can hold one, including an API managed with the Gravitee Kubernetes Operator, Terraform, or the Automation API.
+
+Migrating a v2 API to v4 is also blocked when every path mapping of the v2 API is outside these rules, unless its only path mapping is `/`. The migration's message lists those path mappings. In 4.13, the migration dropped every path mapping instead.
+
+Before you upgrade, review the path mappings of your v4 APIs, and replace or remove each one outside the rules. Write a path parameter as `:name`, for example `/users/:userId`. For more information, see [Configure path mappings](../create-and-configure-apis/configure-v4-apis/path-mappings.md).
+
+## WebSocket entrypoint: Set the frame type in Terraform configurations
+
+From 4.14.0, APIM bundles the WebSocket entrypoint 4.0.0. Its subscriber settings add `frameType`, whose default is `BINARY`. When you save an API, APIM writes the defaults of the entrypoint configuration into the stored API definition, so a WebSocket entrypoint that doesn't set `subscriber.frameType` is stored with `"frameType": "BINARY"`. The Gateway behavior doesn't change, and the API keeps sending binary frames.
+
+Terraform provider 1.2.0 and earlier compare the `configuration` of an `apim_apiv4` entrypoint key by key. Once the 4.14 Management API saves an API whose WebSocket entrypoint doesn't set `frameType`, every `terraform plan` shows `frameType = "BINARY"` removed from `subscriber`, and `terraform apply` updates the API without clearing the difference. Later versions of the provider ignore the defaults that APIM adds to the configuration, so their configurations need no change.
+
+With provider 1.2.0 or earlier, after you upgrade the Management API, set `frameType` in the `subscriber` block of each WebSocket entrypoint that your Terraform configurations manage. Don't set it before the upgrade: APIM 4.13 drops the key, and every plan then shows it added. To keep the current behavior, use `BINARY`:
+
+```hcl
+# In listeners[].http of an apim_apiv4 resource
+entrypoints = [
+  {
+    type = "websocket"
+    configuration = jsonencode({
+      publisher = {
+        enabled = true
+      }
+      subscriber = {
+        enabled   = true
+        frameType = "BINARY"
+      }
+    })
+  }
+]
+```
+
+APIM stores the `enabled` keys of `publisher` and `subscriber` the same way, with the default `true`, so set them too. For more information, see [WebSocket](../create-and-configure-apis/configure-v4-apis/entrypoints/websocket.md#text-frames).
+
+## Data Logging Masking policy: A rule with a path masks each event of a stream
+
+From 4.14.0, in a logged request or response with the `text/event-stream` content type, a Data Logging Masking rule that sets a `path` applies to the data of each event. It masks the value that the path selects. In 4.13 and earlier, the policy applied such a rule to the whole body:
+
+* A rule that set only a `path` masked the whole body. From 4.14.0, it masks the values that the path selects in each event, instead of the whole body. It still masks some data as a whole, such as the data of an event that isn't a JSON object or array.
+* A rule that also set a `type` or a `regex` applied that `type` or `regex` to the whole body. From 4.14.0, it masks the value that the path selects as a whole, and no longer applies its `type` or `regex` to the rest of the body. When the body holds no event, such as a JSON error, it masks the whole body.
+
+Before you upgrade, review the rules that set a `path` on APIs whose logged requests or responses are streamed. To keep the `type` or `regex` applied to the whole body, add the same rule without a `path`. For more information, see [Streamed requests and responses](../create-and-configure-apis/apply-policies/policy-reference/data-logging-masking.md#streamed-requests-and-responses).
+
+## Data Logging Masking policy: More bodies are masked as a whole
+
+From 4.14.0, the Data Logging Masking policy masks two kinds of logged bodies differently:
+
+* On a v4 API, a complete JSON body that isn't valid JSON, such as concatenated documents or fields in single quotes, is masked as a whole by the rules that set a `path`. In 4.13 and earlier, the policy read such a body as JSON and masked only the values that the path selected.
+* A body masked as a whole is masked with the `replacer` of the first rule that sets one. In 4.13 and earlier, it was always masked with `*`.
+
+Before you upgrade, review the logs of v4 APIs whose requests or responses carry JSON that isn't valid, and any tool that reads masked bodies as a series of `*`. For more information, see [Configuration](../create-and-configure-apis/apply-policies/policy-reference/data-logging-masking.md#configuration).
+
+## Kafka Gateway: Requests at the oldest Kafka protocol versions are refused
+
+From 4.14.0, the Kafka Gateway embeds the Apache Kafka 4.4 client libraries and follows the Kafka 4.x protocol baseline, which drops the oldest versions of the Kafka protocol APIs. A client request at a dropped version, such as a produce request below version 3 or a fetch request below version 4, is refused whatever the version of the backend Kafka cluster. The Kafka Gateway closes the connection without an answer. In 4.13 and earlier, the Kafka Gateway didn't refuse these requests.
+
+The Kafka Gateway logs a warning that starts with `Client below the protocol floor, closing the connection:`. It names the request, its version, the client ID, and the client software that the client declared, at most once a minute for each API.
+
+Java clients from Kafka 2.1 aren't affected. Before you upgrade, upgrade the clients that send requests at the dropped versions, such as Java clients older than Kafka 2.1. Clients of message APIs connect over HTTP and aren't affected. For the clients that were tested, see [Tested brokers and clients](../kafka-gateway/README.md#tested-brokers-and-clients).
+
+## Kafka ACL policy 4.0.0: More requests need an ACL
+
+From 4.14.0, APIM bundles the Kafka ACL policy 4.0.0. For the same ACLs, the policy refuses requests that it let through in 4.13:
+
+* A request type that the policy has no rule for is refused with `CLUSTER_AUTHORIZATION_FAILED`. In 4.13, such a request wasn't checked. These are requests that only Kafka controllers serve, and requests between brokers that Kafka 4.x brokers no longer serve.
+* A `DescribeProducers` request needs **Read** on the topic. In 4.13, it needed **Describe**.
+* A `Metadata` request that allows topic creation needs **Create** on the cluster, or on each topic that it names. Otherwise, no missing topic is created, and a request earlier than version 4 gets `TOPIC_AUTHORIZATION_FAILED` for each topic without **Create**.
+* A consumer that sets `group.protocol=consumer` and subscribes with a regular expression that the broker resolves needs **Describe** on every topic, from an ACL whose **Resource Pattern Type** is `ANY`, or whose **Resource Pattern** is `*` with a type other than `PREFIXED`. Otherwise, the consumer gets `TOPIC_AUTHORIZATION_FAILED`.
+* The description of a consumer group that uses `group.protocol=consumer`, whose members are assigned a topic that the client can't describe, is replaced by `TOPIC_AUTHORIZATION_FAILED`.
+* A transaction that adds a partition of a topic that the client can't write to is refused as a whole. That partition gets `TOPIC_AUTHORIZATION_FAILED`, and the other partitions get `OPERATION_NOT_ATTEMPTED`. In 4.13, the other partitions were added to the transaction.
+* Reading the configuration of a consumer group needs **DescribeConfigs** on the group, and changing it needs **AlterConfigs**, two operations that the policy adds for the group resource. In 4.13, the configuration of a group wasn't checked.
+
+Before you upgrade, review the ACLs of your Kafka ACL policies against these cases. For more information, see [Requests that need a specific operation](../create-and-configure-apis/apply-policies/policy-reference/kafka-acl.md#requests-that-need-a-specific-operation).
+
+## Kafka Topic Mapping policy 3.0.0: Subscriptions with a regular expression are refused
+
+From 4.14.0, APIM bundles the Kafka Topic Mapping policy 3.0.0. When the policy has a mapping, a consumer that sets `group.protocol=consumer` and subscribes with a regular expression that the broker resolves is refused with `INVALID_REGULAR_EXPRESSION`. A Java client's subscription to a `java.util.regex.Pattern` is resolved by the client and isn't affected. The broker would match the expression against the topic names of the backend Kafka cluster, not against the mapped names. In 4.13, the policy left the regular expression unchanged. Before you upgrade, make these consumers subscribe to a list of topic names, or to a `java.util.regex.Pattern`.
+
+## Kafka Namespace policy 2.0.0: Subscriptions with a regular expression stay in the namespace
+
+From 4.14.0, APIM bundles the Kafka Namespace policy 2.0.0. For a consumer that sets `group.protocol=consumer`, the policy confines a regular expression subscription that the broker resolves to the namespace, so the expression matches only the topics of the namespace. In 4.13, the policy left the regular expression unchanged. Before you upgrade, check that no consumer of a namespaced API relies on a regular expression that matches topics outside its namespace.
+
+## Virtual Clusters: Cluster administration requests are refused
+
+From 4.14.0, a Virtual Cluster doesn't advertise the following requests, and refuses them with `UNSUPPORTED_VERSION`, even with a single backend:
+
+* Cluster and quorum administration: partition reassignments, leader elections, replica log directory changes, the description of the quorum and changes to its voters, feature updates, and the removal of a broker.
+* Delegation tokens, client quotas, and SCRAM credentials.
+* Describing and listing transactions.
+
+In 4.13, a Virtual Cluster forwarded these requests to the backend that the connection was bound to. Before you upgrade, move these requests to each backend Kafka cluster. For more information, see [Virtual Clusters](../kafka-gateway/README.md#virtual-clusters).
+
+## Kafka Gateway: A refused produce from an `acks=0` producer closes the connection
+
+From 4.14.0, when a policy refuses the produce request of a producer set to `acks=0`, the Kafka Gateway closes the connection, as a Kafka broker does. In 4.13, the Kafka Gateway dropped the request and kept the connection open. For more information, see [Troubleshoot Kafka client connections](../kafka-gateway/troubleshoot-kafka-client-connections.md#access-is-refused).
+
+## Kafka Gateway: Probe settings that the Gateway doesn't read stop it from starting
+
+From 4.14.0, with the Kafka Gateway enabled, the Gateway doesn't start when its configuration holds a Kafka probe setting that it doesn't read. The error lists each setting after `Invalid Kafka probe configuration:`. These settings are:
+
+* A setting under `services.kafka-gateway-probes`.
+* `kafka.probe.secured`.
+* A setting under `kafka.probe` other than `kafka.probe.protocol` and `kafka.probe.properties`.
+* A `kafka.probe.protocol` other than `tcp` or `kafka`.
+
+In 4.13, the Gateway logged a warning and started. Before you upgrade, remove these settings from `gravitee.yml` and from the `GRAVITEE_` environment variables. For the TLS setting that the TCP probe follows, see [Set the TLS mode of the port-routing listener](../kafka-gateway/configure-the-kafka-client-and-gateway.md#set-the-tls-mode-of-the-port-routing-listener).
+
+## Native Kafka APIs: Verify Host applies to every backend broker
+
+From 4.14.0, when **Verify Host** is on in the SSL settings of a native Kafka API endpoint, the Kafka Gateway checks the host name in the certificate of every backend broker. The check covers the bootstrap servers and every broker address that the Kafka cluster advertises. **Verify Host** is on by default. The latest APIM 4.13 patches apply the same check.
+
+When a certificate doesn't name the address that the Gateway reaches the broker at, through a subject alternative name or a matching wildcard, the Gateway refuses the connection. It logs a warning that starts with `TLS handshake with broker <host>:<port> failed`.
+
+Before you upgrade, check that the certificates of your brokers name the addresses that the Gateway reaches them at, or turn **Verify Host** off for the endpoints whose certificates don't. **Trust all** still skips the check. For more information, see [Configure native Kafka API endpoints](../kafka-gateway/create-and-configure-kafka-apis/configure-kafka-apis/endpoints.md).
+
+## Kafka Gateway: Requests above the versions it serves are refused
+
+From 4.14.0, the Kafka Gateway closes the connection of a client that sends a request at a version above the versions that the Gateway serves. This affects clients that set their request versions in their configuration instead of negotiating them, such as a `Sarama` client with a fixed `Version`. The Gateway logs a warning that starts with `Client above the served version, closing the connection`. Clients that negotiate their versions, such as the Java client and `librdkafka`, aren't affected.
+
+Before you upgrade, check the version that these clients are set to, and lower it if the Gateway closes their connections. For more information, see [Troubleshoot Kafka client connections](../kafka-gateway/troubleshoot-kafka-client-connections.md#the-client-cant-connect).
+
 # 4.13.0
+
+## Kafka clusters: A cluster that started APIs use can't be undeployed or deleted
+
+From 4.14.0, the Management API refuses to undeploy or delete a Kafka cluster that a started API uses. It also refuses to remove a connection that a started API uses. The started APIs that count are:
+
+* A Kafka Native API that uses the cluster through a Kafka cluster endpoint.
+* A Kafka Native API that uses a deployed Virtual Cluster with a backend on the cluster.
+* A Message API that uses the cluster through its Kafka endpoint in cluster mode.
+
+Stopped APIs never block. The Management API answers `409` with the technical code `cluster.inUse`. The message names up to three of the started APIs, and the response parameters list all of them. In 4.13, the Management API accepted these changes.
+
+Before you upgrade, update any automation, GKO configuration, or script that undeploys or deletes clusters, or removes connections, without stopping the APIs that use them. Stop those APIs first.
+
+## Kafka clusters: Only cluster members can bind an API to a cluster
+
+From 4.14.0, a user can bind an API to a registered Kafka cluster, or change the connection that the API uses, only with the read permission on the definition of the cluster, which cluster members have. When you create or update an API, the Management API checks each binding that the change adds or whose connection it changes. If the user isn't a member, the Management API answers `403` with a message that names the cluster. In 4.13, the Management API didn't check this.
+
+An API keeps the bindings it has, whoever edits it, and removing a binding needs no permission. The check doesn't apply to Virtual Clusters.
+
+Before you upgrade, check that the accounts that your automation, GKO, and scripts use to create or update APIs are members of the clusters that those APIs bind to. To add a member, see [Add members](../kafka-gateway/create-and-configure-kafka-clusters.md#add-members).
+
+## Kafka clusters: Starting or deploying an API is refused when the Gateway can't resolve its cluster
+
+From 4.14.0, the Management API refuses to start or deploy an API that uses a cluster or connection that the Gateway can't resolve. The Gateway can't resolve a use when one of the following applies:
+
+* The cluster is undeployed.
+* The cluster is of the wrong type for the endpoint. For example, an endpoint of a Virtual Cluster names a registered Kafka cluster, or the reverse.
+* The deployed version of the cluster doesn't have the connection. For example, you added the connection to the cluster but didn't deploy the cluster again.
+
+In 4.13, the Management API started or deployed the API when the cluster was deployed or pending, and the Gateway failed later, when a client connected, with `Backend cluster not found` or `Connection not found`.
+
+Before you upgrade, deploy a cluster again after you add a connection to it, and before you start an API that uses the connection.
 
 ## Subscription forms apply only to the APIs they're assigned to
 
