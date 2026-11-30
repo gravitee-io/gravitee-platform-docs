@@ -1,5 +1,5 @@
 ---
-description: The Lineage page of an agent or a proxy shows what an agent called through the gateway, or who called a proxy, over a time range. Follow the steps to open a lineage and read its nodes.
+description: View the lineage of an agent or a proxy in Agent Management to see what an agent called and who called a proxy. Open a lineage and read its nodes.
 ---
 
 # View the lineage of an agent or a proxy
