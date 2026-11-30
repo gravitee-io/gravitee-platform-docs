@@ -12,7 +12,7 @@ description: An Atlassian MCP server token carries every permission its owner ho
 * **Not covered here.**
   * [What the Atlassian MCP server does and which tools it exposes](https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/)
   * [How Gravitee governs MCP servers](govern-mcp-tool-access.md "mention")
-  * [Building the agent that calls these tools](../create-an-agent-identity.md "mention")
+  * [Building the agent that calls these tools](../../import/set-an-agents-identity.md "mention")
 
 Atlassian's MCP server authenticates with an API token, and that token carries every permission its owner holds. An agent handed the token can read any issue the token can read and edit any issue it can edit. Atlassian records the activity as the token's owner rather than as the agent or the person who prompted it. Jira sharpens this, because issue descriptions and comments on a service desk project are text that people outside your organization can write. An agent reading them is reading instructions from strangers. Gravitee closes that exposure without changing the upstream server. The token is held once on the Gateway, and the tool surface is curated before any policy is written. Each call is then authorized, limited, redacted, and logged under the caller's identity.
 
@@ -393,7 +393,7 @@ Step 5 is the result worth keeping. The agent held a valid token, and the upstre
 
 Consider the following refinements once your governed Atlassian MCP server is working:
 
-* **Reference the agent, not only the user.** Create an agent identity so policies can name the agent making the call as a principal, and grant an autonomous agent less than the person who runs it. For more information about creating an agent identity, see [Create an agent identity](../create-an-agent-identity.md "mention").
+* **Reference the agent, not only the user.** Create an agent identity so policies can name the agent making the call as a principal, and grant an autonomous agent less than the person who runs it. For more information about creating an agent identity, see [Create an agent identity](../../import/set-an-agents-identity.md "mention").
 * **Add conditions to write access.** Constrain `transitionJiraIssue` with a condition, for example a business-hours window or a corporate IP range, so an unexpected transition is denied rather than reviewed after the fact.
 * **Compose per role rather than per upstream.** A triage role governed by a forbid statement on a five-tool server is weaker than a triage role given a four-tool server. Curation removes the tool from `tools/list` as well as from the permitted set.
 * **Add a longer-period allowance.** A per-minute rate limit does not bound a day. Add the Quota policy for allowances measured over longer periods, and Spike Arrest to smooth bursts.
