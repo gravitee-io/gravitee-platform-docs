@@ -27,6 +27,8 @@ The Kafka Gateway doesn't pin a fixed protocol version range. When a client conn
 
 Share groups, and the streams groups of Kafka Streams applications, go through the Kafka Gateway when the backend Kafka cluster serves them. The policies that act on consumed records also act on the records that share group consumers receive.
 
+A share group starts at the latest offset, as on a Kafka broker: its consumers receive only the records produced after the group starts. To read the records already in its topics, set the group's `share.auto.offset.reset` configuration to `earliest`, for example with `kafka-configs.sh --alter --entity-type groups`. Behind a Kafka ACL policy, this needs **AlterConfigs** on the group.
+
 For client requirements and setup, see [Configure the Kafka Client & Gateway](configure-the-kafka-client-and-gateway.md).
 
 ### Oldest supported clients
@@ -48,6 +50,14 @@ The Kafka Gateway is tested in front of the following backend Kafka clusters:
 
 A Virtual Cluster backend needs Kafka 2.8 or later. With an older backend, or with Azure Event Hubs, the Kafka Gateway closes the connections of the Virtual Cluster's clients and logs an error that names the backend.
 
+A managed or vendor Kafka service is expected to behave like the Apache Kafka version that it's based on. For example, Confluent Platform 7.9 is based on Kafka 3.9, and Confluent Platform 8.0 on Kafka 4.0. Only the backend Kafka clusters listed above are tested.
+
+Azure Event Hubs works behind a native Kafka API or the Kafka endpoint of a message API. At the time of testing, it had the following limits. For the current limits of each tier, see the [Azure Event Hubs documentation](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-quotas).
+
+* It serves Kafka clients on the Standard and Premium tiers. The Basic tier has no Kafka endpoint, and the Dedicated tier isn't tested.
+* On the Standard tier with OAUTHBEARER, idempotent producers aren't supported. Set `enable.idempotence=false` in the clients of a native Kafka API, and turn off **Enable idempotence** in the Kafka endpoint of a message API.
+* Transactions, Kafka Streams applications, and `gzip` compression need the Premium tier.
+
 The following clients are tested through the Kafka Gateway:
 
 | Client | Version | Result |
@@ -55,13 +65,14 @@ The following clients are tested through the Kafka Gateway:
 | Java client | 0.10.2 | Refused |
 | Java client | 2.1.0, 3.9.2, and 4.4.0 | Tested |
 | Java client, consuming in a share group | 4.4.0 | Tested |
+| Kafka Streams, in a streams group (`group.protocol=streams`) | 4.4.0 | Tested |
 | `librdkafka` | 1.8.2 | Tested |
 | `confluent-kafka-python` | 2.16.2 | Tested |
 | `kafka-python` | 3.0.13 | Tested |
 
 ### Virtual Clusters
 
-A Virtual Cluster serves each Kafka protocol API at the versions that every one of its backends serves. Share groups and streams groups therefore need every backend to serve them.
+A Virtual Cluster serves each Kafka protocol API at the versions that every one of its backends serves. Share groups and streams groups therefore need every backend to serve them. The delivery attempts of a share group's records are counted on each backend separately.
 
 A Virtual Cluster doesn't advertise the following requests, and refuses them with `UNSUPPORTED_VERSION`, even with a single backend:
 
