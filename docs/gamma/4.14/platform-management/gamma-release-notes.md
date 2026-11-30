@@ -16,6 +16,7 @@ For release and end-of-life dates, see [Support Model](https://documentation.gra
 * **Edge Management**: Choose how Edge Daemons authenticate to the Edge Reactor, apply OAuth2 plans to intercepted routes, edit gateway addresses after the guided setup, and install the Edge Daemon on Windows devices.
 * **Event Stream Management**: Use registered Clusters in Message APIs, bound the metadata requests that the gateway sends to its brokers, disable broker hostname verification over SSL, and encrypt the dynamic properties of Kafka Services and Message APIs.
 * **Platform Management**: Encrypt the sensitive values of environment dictionaries, renew the shared API key of an application with a value you choose, and label, describe, and hide the additional and custom metrics of an environment.
+* Lineage is part of the AIM module, licensed through the `gamma-aim-module` Enterprise pack.
 
 ## Breaking changes and deprecations
 
@@ -49,7 +50,7 @@ The 4.14 release adds the following capabilities.
 
 ### Agent Management
 
-Agent Management adds the following in 4.14:
+Agent Management adds the following in 4.14: Lineage is part of the AIM module, licensed through the `gamma-aim-module` Enterprise pack.
 
 * **LLM Proxies**: the **AWS Lambda** and **Data Cache Policy** policies.
 * **MCP Proxies**: alerts, an **API Score** page, and HTTP/2 fields, which Catalog MCP servers also gain.
@@ -148,6 +149,12 @@ Agent Management adds the following in 4.14:
 * The **Dashboards** page in the **Observability** section of the Agent Management sidebar lists a new template, **Agent — Performance**. It reports the model calls that LLM Proxies served and the tool calls that MCP Proxies served, per agent: how many there are, how many fail, how fast they're answered, and what the model calls cost.
 * The **Agent** and **Proxy** filters narrow every widget to one agent or one proxy, and clicking an agent's row in either agent table picks that agent.
 * See [Monitor agent performance](../agent-management/observe/monitor-agent-performance.md).
+
+#### Lineage is licensed through the AIM module
+
+* Lineage is part of the AIM module of Agent Management.
+* The AIM module is licensed through the `gamma-aim-module` Enterprise pack, so access to lineage comes with that pack.
+* See [View agent lineage](../agent-management/govern/view-agent-lineage.md).
 
 ### API Management
 

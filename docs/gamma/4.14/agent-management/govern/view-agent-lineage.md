@@ -8,6 +8,8 @@ Lineage shows what an agent actually depended on, reconstructed from the traffic
 
 Lineage is read from the gateway's analytics, and it keeps the top talkers of each level rather than an exhaustive list. Treat an absence in the graph as something that wasn't observed in the window, never as proof that nothing depends on the node.
 
+Lineage is part of the AIM module, licensed through the `gamma-aim-module` Enterprise pack.
+
 ## Open the Lineage page
 
 1. In the Gamma console, open **Agent Management**.
