@@ -73,6 +73,14 @@ From 4.14.0, when a policy refuses the produce request of a producer set to `ack
 
 From 4.14.0, with the Kafka Gateway enabled, the Gateway doesn't start when its configuration holds a Kafka probe setting that it doesn't read, such as `kafka.probe.secured` or a setting under `services.kafka-gateway-probes`. In 4.13, it logged a warning and started. For more information, see [Breaking Changes and Deprecations](../breaking-changes-and-deprecations.md).
 
+#### **Native Kafka APIs: Verify Host applies to every backend broker**
+
+From 4.14.0, with **Verify Host** on, the default, the Kafka Gateway checks the host name in the certificate of every backend broker. It refuses a broker whose certificate doesn't name the address that the Gateway reaches it at, and logs `TLS handshake with broker <host>:<port> failed`. For more information, see [Breaking Changes and Deprecations](../breaking-changes-and-deprecations.md).
+
+#### **Kafka Gateway: Requests above the versions it serves are refused**
+
+From 4.14.0, a client that sets its request versions in its configuration instead of negotiating them, such as a `Sarama` client with a fixed `Version`, is disconnected when it sends a request at a version that the Kafka Gateway doesn't serve. Clients that negotiate their versions, such as the Java client and `librdkafka`, aren't affected. For more information, see [Breaking Changes and Deprecations](../breaking-changes-and-deprecations.md).
+
 ## New Features
 
 APIM 4.14 adds the following features.

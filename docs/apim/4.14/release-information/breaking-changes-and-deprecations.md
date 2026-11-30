@@ -149,6 +149,20 @@ From 4.14.0, with the Kafka Gateway enabled, the Gateway doesn't start when its 
 
 In 4.13, the Gateway logged a warning and started. Before you upgrade, remove these settings from `gravitee.yml` and from the `GRAVITEE_` environment variables. For the TLS setting that the TCP probe follows, see [Set the TLS mode of the port-routing listener](../kafka-gateway/configure-the-kafka-client-and-gateway.md#set-the-tls-mode-of-the-port-routing-listener).
 
+## Native Kafka APIs: Verify Host applies to every backend broker
+
+From 4.14.0, when **Verify Host** is on in the SSL settings of a native Kafka API endpoint, the Kafka Gateway checks the host name in the certificate of every backend broker. The check covers the bootstrap servers and every broker address that the Kafka cluster advertises. **Verify Host** is on by default. The latest APIM 4.13 patches apply the same check.
+
+When a certificate doesn't name the address that the Gateway reaches the broker at, through a subject alternative name or a matching wildcard, the Gateway refuses the connection. It logs a warning that starts with `TLS handshake with broker <host>:<port> failed`.
+
+Before you upgrade, check that the certificates of your brokers name the addresses that the Gateway reaches them at, or turn **Verify Host** off for the endpoints whose certificates don't. **Trust all** still skips the check. For more information, see [Configure native Kafka API endpoints](../kafka-gateway/create-and-configure-kafka-apis/configure-kafka-apis/endpoints.md).
+
+## Kafka Gateway: Requests above the versions it serves are refused
+
+From 4.14.0, the Kafka Gateway closes the connection of a client that sends a request at a version above the versions that the Gateway serves. This affects clients that set their request versions in their configuration instead of negotiating them, such as a `Sarama` client with a fixed `Version`. The Gateway logs a warning that starts with `Client above the served version, closing the connection`. Clients that negotiate their versions, such as the Java client and `librdkafka`, aren't affected.
+
+Before you upgrade, check the version that these clients are set to, and lower it if the Gateway closes their connections. For more information, see [Troubleshoot Kafka client connections](../kafka-gateway/troubleshoot-kafka-client-connections.md#the-client-cant-connect).
+
 # 4.13.0
 
 ## Subscription forms apply only to the APIs they're assigned to
