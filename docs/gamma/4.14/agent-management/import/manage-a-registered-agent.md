@@ -4,7 +4,7 @@ description: Manage a registered agent in the Gamma Catalog, from its Overview t
 
 # Manage a registered agent
 
-When you register an agent, the Gamma console opens the agent's page in the Catalog. The page is the hub for the agent. Its **Overview** shows who owns it, what still needs setting up, and what the Catalog records about it. The sidebar leads to the pages that give it an identity, endpoints, models, tools, and other agents. The actions on the **Overview** page change its state in the Catalog. Return to it to publish the agent, change its owner, route its calls through the AI Gateway, or remove it.
+When you register an agent, the Gamma console opens the agent's page in the Catalog. The page is the hub for the agent. Its **Overview** shows who owns it, what still needs setting up, and what the Catalog records about it. The sidebar leads to the pages that give it an identity, endpoints, models, tools, other agents, and its lineage. The actions on the **Overview** page change its state in the Catalog. Return to it to publish the agent, change its owner, route its calls through the AI Gateway, or remove it.
 
 ## Open an agent's page
 
@@ -181,7 +181,7 @@ When the agent has an A2A card, a summary of it follows, with its **Name**, **Ve
 
 ## Find your way around the sidebar
 
-The agent's sidebar has two groups. Each entry is a page of its own. The following table lists each entry and what its page does:
+The agent's sidebar has three groups. Each entry is a page of its own. The following table lists each entry and what its page does:
 
 <table>
     <thead>
@@ -222,10 +222,15 @@ The agent's sidebar has two groups. Each entry is a page of its own. The followi
             <td><strong>Agents</strong></td>
             <td>Lists the other agents an A2A Proxy subscription grants. A source does not yet report which agents an agent calls.</td>
         </tr>
+        <tr>
+            <td><strong>Operations</strong></td>
+            <td><strong>Lineage</strong></td>
+            <td>Shows what the agent called through the gateway in the selected range, and who called it through an A2A proxy in front of it. The graph is read from gateway traffic, not from what the agent declares. It opens on the last 24 hours, as a <strong>Graph</strong> or a <strong>Table</strong>. Without a gateway application, the page reads <strong>No gateway application</strong>.</td>
+        </tr>
     </tbody>
 </table>
 
-An agent reaches models, tools, and other agents only through a proxy it subscribes to. An agent whose source declares none of them still lists the **Models**, **Tools**, and **Agents** pages.
+An agent reaches models, tools, and other agents only through a proxy it subscribes to. An agent whose source declares none of them still lists the **Models**, **Tools**, and **Agents** pages. The **Lineage** page is listed for every agent.
 
 ## Edit the name and description
 
