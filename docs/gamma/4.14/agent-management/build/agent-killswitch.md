@@ -1,70 +1,99 @@
 ---
 description: >-
-  Stop an agent in one move from its page in the Catalog, which stops the A2A
-  Proxy in front of it, pauses its gateway subscriptions, and disables it on
-  Azure AI Foundry, or stop a proxy on its own.
+  Stop an agent from its page in the Catalog, which pauses its gateway
+  subscriptions, stops the A2A Proxy in front of it, and disables it at its
+  provider, or stop a proxy on its own.
 ---
 
 # Agent kill switch
 
-Stopping an agent takes it out of service in one move. The **Stop** button on the agent's page stops the A2A Proxy that fronts it, pauses the accepted subscriptions of its gateway application, and, for an agent imported from an Azure AI Foundry project, asks Foundry to disable the agent where it runs. **Start** puts everything back. Stopping is reversible, and the dialog names everything the switch reaches before you confirm.
+The kill switch takes an agent out of service in one move. The **Stop agent** button on the agent's page pulls up to three levers: it pauses the subscriptions the agent holds at the gateway, stops the A2A Proxy that fronts the agent, and, for an agent imported from an agent provider, disables the agent at that provider. **Start agent** releases what the stop pulled. A stop is reversible, and the dialog lists each step before you confirm.
 
 A proxy has a stop of its own on its **Settings** page, which cuts the traffic that proxy carries whoever the consumer is. Both switches are covered here.
 
 ## What the agent switch reaches
 
-The switch pulls up to three levers, and the **Stop this agent?** dialog lists the ones your agent has under **What this stops**, in the order they're pulled:
+The agent switch has three levers. The **Stop agent** dialog lists the ones that apply to your agent, in the order a stop pulls them.
 
-* **The A2A proxy \<name>, which callers use to reach it**. This lever exists when an A2A Proxy fronts the agent and that proxy still exists. The proxy is stopped on the gateway, the same stop as on its own **Settings** page, and a proxy that's already stopped is left as it is.
-* **Its proxy subscriptions, through application \<id>**. Every accepted subscription of the agent's gateway application is paused. A paused subscription reads **Paused** on the **Consumers** page of the proxy it was made on, and it's resumed, not recreated, when you start the agent again.
-* **The agent itself, at its provider**. This lever exists for an agent imported from an Azure AI Foundry integration whose connection declares the project's agents endpoint. Gamma calls Foundry to disable the agent, and to enable it again on start. The line also reports the provider's own word for the agent's state in brackets, as of the last synchronization.
+* **Gateway subscriptions**. Every accepted subscription of the application acting for the agent is paused. The agent's own calls to the LLM, MCP, and A2A proxies it subscribes to are then rejected at the gateway, while its callers can still reach it. The dialog reads, for example, **Pause its access to 2 tools and 1 model.**
+* **A2A proxy**. The API of the A2A Proxy that fronts the agent is stopped on the gateway. Callers that reach the agent through Gravitee are refused at the gateway. Callers that reach the agent directly are not cut.
+* **Agent provider**. For an agent imported from an agent provider, Gravitee asks the provider to disable the agent, and to enable it again on start. Callers are refused whether they come through Gravitee or not.
 
-An agent with no A2A Proxy in front of it, no gateway application, and no controllable platform has nothing the switch can pull. The dialog then reads **Cannot stop this agent**, says that an A2A Proxy or an application is needed to block its calls, and offers **Go to Identity**, where the application is created.
+If no A2A Proxy fronts the agent, the dialog shows no row for that lever. Any other lever that doesn't apply appears as **Skipped**, with the reason. For example:
 
-The A2A Proxy is stopped whoever can see it, so the agent's callers are cut even when the proxy sits outside your own view. To stop a proxy on its own, for every agent and consumer it serves, use its page as described in [Stop a proxy](agent-killswitch.md#stop-a-proxy).
+* **Its application holds no accepted subscription to a proxy.**
+* **No application acts for this agent at the gateway.** The agent gets an application with its identity. On the agent's **Access** section, **Go to Identity** opens the page where you create it.
+* **Not imported from an agent provider.** The provider lever applies only to an agent imported from a provider that can both disable and enable the agent again. A provider that can't enable the agent again is skipped, because a stop couldn't be undone from Gravitee.
+* **The A2A proxy was stopped outside the kill switch.** The switch leaves it alone and doesn't start it on **Start agent**. Start it from the proxy.
+* **The agent is already disabled at its provider outside Gravitee.** Start it there.
+
+The **Stop agent** button appears only when at least one lever can reach the agent: an A2A Proxy fronts it, its application subscribes to a proxy, or it was imported from a provider that can stop and start it. Otherwise the agent's **State** reads **N/A**.
+
+{% hint style="warning" %}
+A stop pauses only the subscriptions of the agent's own application. A tool whose plan doesn't require a subscription stays reachable. The dialog names such a tool and links to its plan, where you can require a subscription.
+{% endhint %}
+
+## Permissions
+
+* To stop or start an agent, you need the update permission on the AI Catalog.
+* Each lever takes the permission of the same action done by hand. Pausing or resuming a subscription takes the subscription update permission on its proxy. Stopping or starting the A2A Proxy takes the update permission on its API definition.
+* A stop is all or nothing. If you lack the permission for one lever, no lever runs, and the lever you can't pull reads **Not permitted**. A start is the same: **Start agent** is disabled, with a tooltip, when you can't start the A2A Proxy or resume a subscription the stop paused.
 
 ## Stop an agent
 
 1. In the Gamma console, open **Agent Management**.
 2. In the **Catalog** section of the sidebar, select **Agents**.
 3. Click the agent's name.
-4. In the bar at the top of the agent's page, click **Stop**.
-5. In the **Stop this agent?** dialog, read the **What this stops** list.
-6. Click **Stop this agent**. The button reads **Stopping…** while the request runs.
+4. On the **Overview** section, click **Stop agent**.
+5. In the **Stop *agent name*?** dialog, read the steps. Each shows **Planned**, **Skipped**, or **Not permitted**.
+6. Click **Stop agent**. The button reads **Stopping…** while the stop runs.
 
-The dialog states the consequence before you confirm: the agent stops right away, and you can start it again later.
-
-<figure><img src="../.gitbook/assets/gamma-aim-stop-agent-dialog.png" alt="The Stop this agent? dialog over an agent&#x27;s page, saying the agent stops right away and can be started again later, with the What this stops list naming the A2A proxy callers use to reach it, and the Cancel and Stop this agent buttons"><figcaption><p>The Stop this agent? dialog lists what the switch stops</p></figcaption></figure>
+**Stop agent** stays disabled until the console has read the state of each lever, which takes up to three seconds. The dialog reads **Checking the A2A proxy…**, or **Checking** followed by the name of the provider source, while it reads. When nothing applies, the dialog reads **Nothing to stop.** If the levers can't be read, it shows **Agent switch not read**.
 
 Three outcomes are possible:
 
-* **Agent stopped**. Every lever answered.
-* **Agent only partly stopped. Check its provider and its subscriptions.** At least one lever failed. The levers are pulled in order, the proxy first, the subscriptions next, and the platform last, and the ones that answered stay pulled: a subscription that couldn't be paused doesn't stop the others from being paused, and a platform that refused the command leaves the proxy stopped and the subscriptions paused. The agent is still recorded as stopped, because the record is your intent, not a summary of what the levers did.
-* **Could not stop the agent**. The request itself failed, and the message says why.
+* **Stopped**. Every lever answered. The notification reads *agent name* **stopped**.
+* **Not fully stopped**. At least one lever failed or has not applied the stop yet. A dialog titled *agent name* **not fully stopped** reads **N of M tasks done.** and gives one row per lever, marked **Done**, **Not applied yet**, or **Failed**. The levers that answered stay pulled, and the agent is recorded as stopped. Click **Try again** to run the stop again, or **Close**.
+* **Not stopped**. Every lever failed, so nothing changed. The dialog reads **Nothing changed.** If the request itself fails, the **Stop *agent name*?** dialog shows the error.
 
-After a stop, the agent's header badge reads **Stopped**, and the **Gateway state** column of the **Agents** list reads **Stopped** too. The **Provider state** column carries the platform's own word, **Enabled** or **Disabled** for a Foundry agent, and can disagree with the gateway state for a while: Foundry applies the change after it acknowledges it, and the column is refreshed from the platform right after a successful command and at each synchronization.
+A stop pulls the levers in this order, so calls through Gravitee are cut before the provider, which takes seconds to answer:
 
-<figure><img src="../.gitbook/assets/gamma-aim-stopped-agent.png" alt="The top of a stopped agent&#x27;s page: the bar at the top offers Edit, Start, and Remove, the header carries the Stopped badge under the agent&#x27;s description, and the Overview below shows the compliance banner and the Governance and Operations cards"><figcaption><p>A stopped agent: the header reads Stopped and the bar offers Start</p></figcaption></figure>
+1. Gateway subscriptions.
+2. A2A proxy.
+3. Agent provider.
 
-The **Stop** button appears for users who can update the Catalog. It's absent from an agent that Edge Management detected, because the traffic of a detected domain bypasses the gateway.
+A lever that fails doesn't keep the others from running.
+
+After a stop, the **State** field on the agent's **Overview** reads **Stopped**, and so does the **State** column of the **Agents** list. While a stop or start runs, the list reads **Stopping** or **Starting**.
+
+The **State** of a stopped agent is read live from each lever. It reads **Partly stopped** when something the stop pulled was undone outside Gravitee, for example when the provider enabled the agent again or someone started the A2A Proxy. The dialog then reads, for example, **Running again in *source*. Stop the agent to disable it again.** Click **Stop agent** again to pull the lever again.
+
+For an agent imported from a provider, the **Provider state** field on the **Overview** shows the state the provider reported. It can disagree with **State** for a while, because a provider applies a change after it acknowledges it.
 
 ## Start an agent
 
-1. In the bar at the top of the agent's page, click **Start**.
-2. In the **Start this agent?** dialog, read the **What this restarts** list.
-3. Click **Start this agent**. The button reads **Starting…** while the request runs.
+1. On the agent's **Overview** section, click **Start agent**.
+2. If the **Start *agent name*?** dialog opens, read it, then click **Start agent**.
 
-The levers are pulled in reverse: the platform is told first, the paused subscriptions are resumed next, including one somebody paused by hand, and the A2A Proxy is started last. An **Agent started** notification confirms the move. **Agent only partly started. Check its provider and its subscriptions.** reports a lever that failed, for example a fronting proxy with no published plan, which can't be started. **Could not start the agent** reports a request that failed. The header badge returns to **Running**.
+The **Start *agent name*?** dialog opens only when a start leaves subscriptions paused. It reads **N subscriptions paused before the stop stay paused.** and lists them. Otherwise the start runs at once.
+
+A start releases the levers in the reverse of the stop order:
+
+1. Agent provider.
+2. A2A proxy.
+3. Gateway subscriptions.
+
+The start resumes only the subscriptions the stop paused, those paused at or after the stop began. A subscription somebody paused before the stop stays paused. A subscription somebody paused by hand while the agent was stopped counts as the stop's and is resumed. A notification reading *agent name* **started** confirms the move. A dialog titled *agent name* **not fully started** or *agent name* **not started** reports a lever that failed, and **Try again** runs the start again. The **State** returns to **Running** once every lever is released.
 
 ## What the agent switch leaves in place
 
-* **The gateway application and its subscriptions**. The subscriptions are paused, not closed, so nothing has to be approved again.
-* **The agent's entry in the Catalog**. A stop isn't a removal. **Remove** in the same bar is the action that deletes the agent.
+* **The gateway application and its subscriptions**. The subscriptions are paused, not closed or recreated, and their keys stay as they are, so nothing has to be approved again.
+* **The agent's entry in the Catalog**. A stop doesn't change the agent's catalog state, and it isn't a removal. **Remove** in the same bar of actions is the action that deletes the agent.
 * **The LLM and MCP Proxies**. The proxies its subscriptions were made on keep running for every other consumer. The A2A Proxy that fronts the agent is the exception: it's stopped with the agent and started with it.
 
-Only an agent published with an endpoint of its own can be disabled on Foundry. For any other agent, Foundry refuses the command, the platform lever fails, and the notification reads **Agent only partly stopped. Check its provider and its subscriptions.**
+## Review an agent stop or start
 
-The agent switch writes no audit entry of its own. Each subscription it pauses or resumes is audited as a subscription event, and the A2A Proxy it stops or starts is audited like any proxy stop, as described in [Review a proxy stop or start](agent-killswitch.md#review-a-proxy-stop-or-start).
+Every agent stop and start is recorded in the audit log as an `AGENT_STOPPED` or `AGENT_STARTED` event. The entry holds the agent, the outcome, and what each lever did, failures included, so the record shows what was really cut.
 
 ## Stop a proxy
 
@@ -103,6 +132,7 @@ While a proxy is started, the delete action in the **Runtime** card is unavailab
 
 ## Review a proxy stop or start
 
+<!-- TODO: verify that a proxy stop or start is audited as API_UPDATED in gravitee-api-management; not found in the AIM module. -->
 Every proxy stop and start is recorded in the audit log of the proxy, under the event `API_UPDATED`. To review it, follow these steps:
 
 1. In the **Monitoring** group of the proxy's sidebar, click **Audit Logs**.
@@ -110,8 +140,13 @@ Every proxy stop and start is recorded in the audit log of the proxy, under the 
 
 The table lists **Date**, **Actor**, **Event**, and **Target** for each entry.
 
+## Verification
+
+1. Stop an agent, and confirm that its **State** on the **Overview** section reads **Stopped**.
+2. Start the agent, and confirm that its **State** reads **Running**.
+
 ## Next steps
 
 * [Manage a registered agent](../import/manage-a-registered-agent.md). Find the actions bar and the rest of the agent's page.
 * [Manage subscriptions](../publish/manage-subscriptions.md). Act on one consumer's subscription instead of stopping the whole proxy.
-* [Connect integrations](../import/connect-integrations.md). Connect the Azure AI Foundry project the platform lever depends on.
+* [Connect integrations](../import/connect-integrations.md). Connect the agent provider the provider lever depends on.

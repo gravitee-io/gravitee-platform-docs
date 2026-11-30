@@ -137,5 +137,5 @@ When you delete a source, its imported agents, its discovered agents, and its sy
 ## Next steps
 
 * [Manage a registered agent](manage-a-registered-agent.md). Open an imported agent's page.
-* [Agent kill switch](../build/agent-killswitch.md). Stop an agent imported from Azure AI Foundry on the platform itself.
+* [Agent kill switch](../build/agent-killswitch.md). Stop an agent imported from an agent provider at the provider itself.
 * [Connect integrations](connect-integrations.md). Connect a model provider or Azure AI Foundry for its models.
