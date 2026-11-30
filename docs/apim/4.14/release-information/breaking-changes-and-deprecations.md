@@ -46,7 +46,9 @@ In 4.13, the Management API accepted any path mapping that compiled as a regular
 
 Migrating a v2 API to v4 is also blocked when every path mapping of the v2 API is outside these rules, unless its only path mapping is `/`. The migration's message lists those path mappings. In 4.13, the migration dropped every path mapping instead.
 
-Before you upgrade, review the path mappings of your v4 APIs, and replace or remove each one outside the rules. Write a path parameter as `:name`, for example `/users/:userId`. For more information, see [Configure path mappings](../create-and-configure-apis/configure-v4-apis/path-mappings.md).
+When at least one path mapping of the v2 API is valid, the migration keeps the valid ones and drops the others without a warning. It drops a path mapping of `/` the same way.
+
+Before you upgrade, review the path mappings of your v4 APIs and of the v2 APIs that you plan to migrate, and replace or remove each one outside the rules. Write a path parameter as `:name`, for example `/users/:userId`. For more information, see [Configure path mappings](../create-and-configure-apis/configure-v4-apis/path-mappings.md).
 
 ## WebSocket entrypoint: Set the frame type in Terraform configurations
 
@@ -163,8 +165,6 @@ From 4.14.0, the Kafka Gateway closes the connection of a client that sends a re
 
 Before you upgrade, check the version that these clients are set to, and lower it if the Gateway closes their connections. For more information, see [Troubleshoot Kafka client connections](../kafka-gateway/troubleshoot-kafka-client-connections.md#the-client-cant-connect).
 
-# 4.13.0
-
 ## Kafka clusters: A cluster that started APIs use can't be undeployed or deleted
 
 From 4.14.0, the Management API refuses to undeploy or delete a Kafka cluster that a started API uses. It also refuses to remove a connection that a started API uses. The started APIs that count are:
@@ -196,6 +196,229 @@ From 4.14.0, the Management API refuses to start or deploy an API that uses a cl
 In 4.13, the Management API started or deployed the API when the cluster was deployed or pending, and the Gateway failed later, when a client connected, with `Backend cluster not found` or `Connection not found`.
 
 Before you upgrade, deploy a cluster again after you add a connection to it, and before you start an API that uses the connection.
+
+## Plugins: Kafka, AI, and Edge plugins move to new major versions
+
+From 4.14.0, APIM bundles new major versions of the plugins in the following table. The Kafka plugins run on Kafka client library 4.4. In 4.13, they run on Kafka client library 3.9. The Native Kafka reactor 9 and the Edge reactor 2 require APIM 4.14 or later.
+
+<table>
+    <thead>
+        <tr>
+            <th width="400">Plugin</th>
+            <th>Major version in APIM 4.13</th>
+            <th>Major version in APIM 4.14</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Kafka endpoint</td>
+            <td>6</td>
+            <td>7</td>
+        </tr>
+        <tr>
+            <td>Native Kafka reactor</td>
+            <td>8</td>
+            <td>9</td>
+        </tr>
+        <tr>
+            <td>Kafka ACL policy</td>
+            <td>3</td>
+            <td>4</td>
+        </tr>
+        <tr>
+            <td>Kafka Namespace policy</td>
+            <td>1</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>Kafka Quota policy</td>
+            <td>1</td>
+            <td>3</td>
+        </tr>
+        <tr>
+            <td>Kafka Rules policy</td>
+            <td>1</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>Kafka Topic Mapping policy</td>
+            <td>2</td>
+            <td>3</td>
+        </tr>
+        <tr>
+            <td>JSON Validation policy</td>
+            <td>3</td>
+            <td>4</td>
+        </tr>
+        <tr>
+            <td>Transform Avro to Protobuf policy</td>
+            <td>2</td>
+            <td>3</td>
+        </tr>
+        <tr>
+            <td>Transform Protobuf to JSON policy</td>
+            <td>2</td>
+            <td>3</td>
+        </tr>
+        <tr>
+            <td>Event Stream Management module</td>
+            <td>1</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>LLM Proxy reactor</td>
+            <td>5</td>
+            <td>6</td>
+        </tr>
+        <tr>
+            <td>MCP Proxy reactor</td>
+            <td>4</td>
+            <td>5</td>
+        </tr>
+        <tr>
+            <td>Edge reactor</td>
+            <td>1</td>
+            <td>2</td>
+        </tr>
+    </tbody>
+</table>
+
+Before you upgrade, if you pin or add any of these plugins yourself, use the major version that matches your APIM version, and upgrade the plugins together with APIM.
+
+## Native Kafka: OAUTHBEARER settings that Kafka client library 4.4 changes
+
+From 4.14.0, the Native Kafka reactor runs on Kafka client library 4.4. The Gateway still gets the OAUTHBEARER token of an `http` or `https` token endpoint without an allow-list of token URLs. Two cases need a change before you upgrade:
+
+* If you set the JVM system property `org.apache.kafka.sasl.oauthbearer.allowed.urls` on the Gateway, even to an empty value, the Gateway applies it to every token endpoint, including the one of the Kafka probe. A token endpoint that the property doesn't list is refused. Add each token endpoint to the property, or remove the property.
+* If you set `kafka.probe.properties.sasl.login.callback.handler.class` to `org.apache.kafka.common.security.oauthbearer.secured.OAuthBearerLoginCallbackHandler`, change it to `org.apache.kafka.common.security.oauthbearer.OAuthBearerLoginCallbackHandler`. Kafka client library 4.4 no longer provides the `secured` package.
+
+## Analytics: Average, minimum, maximum, and percentile measures return `null` when no request carries a value
+
+From 4.14.0, the analytics API returns `null` for the `value` of an average, minimum, maximum, or percentile measure when no request in the period carries the value. The `value` field is now nullable in the v2 analytics OpenAPI specification. Count, sum, and percentage measures still return `0`.
+
+In 4.13, these measures counted a request without the value as `0`, so an empty period returned `0` and the averages and minimums were pulled down. From 4.14.0, they cover only the requests that carry the value. For token and cost metrics, an average is the average per request that carries a token or cost value. A facet ranked by one of these measures lists only the groups that carry the value.
+
+Before you upgrade, update API clients that expect a number in `value` so that they handle `null`. Review your saved dashboards, and use the sum measure where you want a total instead of an average.
+
+## API Products: The Gateway refuses a product whose plan security can't be built or whose plugin isn't licensed
+
+From 4.14.0, the Gateway deploys an API Product only if it can create the security policy of each plan of the product. An API Product that fails this check isn't deployed, and the Gateway logs the reason. The Gateway also checks the license of every plugin that an API Product uses, in plan security, plan flows, product flows, and resources, each time it deploys or updates the product. If an update adds a plugin that your license doesn't allow, the Gateway refuses the update and logs a warning. The previous version keeps serving. A product that already runs isn't stopped when the license changes later.
+
+In 4.13, the Gateway skipped a product plan whose security policy it couldn't create and kept serving the other plans. It checked only that your license includes API Products.
+
+Before you upgrade, check that each API Product uses only plugins that your license includes, and that the security policy and the secret references of each plan resolve on the Gateway.
+
+## Developer Portal: Each environment can have only one portal
+
+From 4.14.0, every environment has a default portal named Developer Portal. On the first start of the 4.14 Management API, an environment with no portal gets one. It is served at the portal URL of the environment followed by `/next`. If the portal URL isn't set, or isn't a valid `http` or `https` URL, the default portal isn't created yet. On Gravitee Cloud, the access point comes from Gravitee Cloud.
+
+If any environment has more than one portal, the Management API doesn't start, and no environment is changed. The log shows a message that begins `No default portal was created and no portal was changed.` and then names each environment, for example `Environment [DEFAULT] has 2 portals`. The Management API fails to start until every environment has no more than one portal.
+
+An environment can hold more than one portal only if you set `automation.portal.allowMultiplePortalPerEnv` to `true`, in Helm `api.automation.portal.allowMultiplePortalPerEnv`, and created several portals with the Automation API. The setting defaults to `false`.
+
+Before you upgrade, count the portals in each environment. In each environment with more than one portal, keep the portal to use and remove the others. For more information, see [Portal automation](../developer-portal/new-developer-portal/customize-the-navigation/portal-automation/README.md).
+
+## Management API: A navigation change needs a portal that the Console manages
+
+From 4.14.0, a write to the navigation of an environment through `/environments/{envId}/portal-navigation-items` applies to the default portal of the environment. You can also name the portal in the path with `/environments/{envId}/portals/{portalId}/navigation-items`. In 4.13, items written without a portal weren't attached to any portal.
+
+The Management API refuses the write with HTTP `400` and the message `Navigation of environment [<environment ID>] cannot be changed from the console`, followed by the reason, in these cases:
+
+* The portal is managed through the Automation API.
+* The environment has several portals and none is the default.
+* The portal URL of the environment isn't set or isn't valid.
+
+Before you upgrade, review the scripts and integrations that create navigation items through the Management API without naming a portal. Name the portal in the path, or manage the navigation through the Automation API.
+
+## Portal API: Page content is returned only for items that the portal lists
+
+From 4.14.0, `GET /portal-navigation-items/{portalNavigationItemId}/content` returns the content of a page only if the page belongs to the default portal of the environment, or if it is a documentation page of an API that this portal lists. In every other case, it answers `404`. In 4.13, it returned the content of any page of the environment that the user was allowed to see.
+
+To read the content of a page of a specific portal, use `GET /portal/{portalId}/portal-navigation-items/{portalNavigationItemId}/content`. To read the documentation of an API, use `GET /apis/{apiId}/pages/{pageId}/content`.
+
+Before you upgrade, review the scripts and integrations that read page content through the environment endpoint, and check that each portal lists the APIs whose documentation they read.
+
+## Edge: Daemon calls to the Edge endpoints are authenticated
+
+The Edge entries in this section apply if you ran Edge daemons against a 4.13 Gateway.
+
+From 4.14.0, the Gateway authenticates every daemon call to its Edge endpoints, `/config`, `/heartbeat`, `/metrics`, and `/shadow-ai`. The Edge API sets the authentication in `daemonAuthentication`. It allows keyless access, mutual TLS (mTLS), or both. With mTLS, the daemon must present a certificate that is enrolled for the environment and within its validity period, or the Gateway answers `401`. An Edge API without `daemonAuthentication` refuses every daemon call with `401`. In 4.13, these endpoints required no authentication.
+
+The Edge metrics now carry the certificate that the daemon authenticated with, in `keyword_edge_certificate`.
+
+Before you upgrade, check that the Edge API of each environment sets the authentication you want. If you use mTLS, enroll the certificates of your daemons first.
+
+## Edge: Each environment serves one Edge API
+
+From 4.14.0, the Gateway serves at most one Edge API for each environment. If you deploy a second Edge API in an environment, the Gateway keeps the first and refuses the second. It also refuses an Edge API that belongs to no environment. In 4.13, the Gateway accepted several Edge APIs and served the last one deployed.
+
+The Edge endpoints are now also available for each environment, at `/environments/{envId}/config`, `/heartbeat`, `/metrics`, and `/shadow-ai`.
+
+If your Gateway serves several Edge APIs, the unscoped paths `/config`, `/heartbeat`, `/metrics`, and `/shadow-ai` no longer serve the last Edge API deployed. They serve the Edge API of the environment set in `edge.server.default_environment`, or of the environment with the ID `DEFAULT` if you don't set it. An empty value disables the unscoped paths. An unscoped call answers `404` if that environment has no Edge API. A Gateway that serves a single Edge API isn't affected.
+
+The reporting endpoints, `POST /heartbeat`, `POST /metrics`, and `POST /shadow-ai`, answer `404` instead of `503` when no Edge API is deployed. A path that isn't in normal form, such as one that contains `..`, answers `400`.
+
+Before you upgrade, undeploy all but one Edge API in each environment. If your Gateway serves several environments and none has the ID `DEFAULT`, set `edge.server.default_environment` to the environment that your daemons use.
+
+## Edge: The Edge listener applies its TLS settings
+
+From 4.14.0, the Edge listener of the Gateway applies `edge.secured` and `edge.ssl.*`. In 4.13, it ignored them and always served plain HTTP.
+
+If you set `edge.ssl.clientAuth` to `required`, the listener refuses every client certificate during the TLS handshake until at least one certificate is enrolled in Edge Management. It trusts an enrolled certificate only within its validity period.
+
+Before you upgrade, review the `edge.secured` and `edge.ssl.*` settings that you added in 4.13. They now take effect.
+
+## Edge: The Gateway fails to start when the Edge listener can't start
+
+From 4.14.0, the Gateway fails to start when the Edge listener can't start, for example because the port is in use or the keystore can't be read. The error is `Unable to start Edge HTTP server on port <port>`. In 4.13, the Gateway logged the error and started without the Edge listener.
+
+Before you upgrade, check that the Edge port is free and that the keystore and truststore of `edge.ssl` are readable. The port is set with `edge.port`, and `edge.server.port` is still accepted but deprecated.
+
+## LLM Proxy plans: An OAuth2 plan that checks scopes needs at least one scope
+
+From 4.14.0, when you turn on `checkRequiredScopes` on an OAuth2 plan of an LLM Proxy, `requiredScopes` must hold at least one scope and no blank entry. Gravitee refuses to save a plan that doesn't meet this, with the message `OAUTH2 plan with checkRequiredScopes=true requires a non-empty 'requiredScopes'.` or `OAUTH2 plan 'requiredScopes' must not contain blank entries.` In 4.13, an LLM Proxy plan accepted an empty list. MCP Proxy and A2A Proxy OAuth2 plans already applied this rule in 4.13.
+
+Before you upgrade, review the OAuth2 plans of your LLM Proxies that turn on `checkRequiredScopes`. Add the scopes, or turn the option off.
+
+## Authorization: PDP gateways need the `AUTHZ_PDP` permission
+
+From 4.14.0, creating, listing, and deleting policy decision point (PDP) gateways and their endpoints needs the `AUTHZ_PDP` permission on the environment, instead of `AUTHORIZATION`. Turning strict mode on or off needs the `UPDATE` action on `AUTHZ_PDP`. In 4.13, `AUTHORIZATION` guarded these actions.
+
+During the upgrade, APIM copies `CREATE`, `READ`, and `DELETE` from `AUTHORIZATION` to `AUTHZ_PDP` on each custom environment role that holds `AUTHORIZATION`. It doesn't copy `UPDATE`, because `UPDATE` on `AUTHZ_PDP` also deploys and disables policies. The ADMIN role and the `GAMMA_AUTHZ_ADMIN` role already have every action.
+
+After you upgrade, grant `UPDATE` on `AUTHZ_PDP` to the custom roles that must turn strict mode on or off.
+
+## Helm: An unknown `gateway.type` stops the chart from rendering
+
+From 4.14.0, the Helm chart accepts only `Deployment`, `StatefulSet`, or `DaemonSet` for `gateway.type`, and the values are case-sensitive. Any other value stops the render with the error `gateway.type must be Deployment, StatefulSet or DaemonSet, got "<value>"`. When `gateway.type` is `DaemonSet`, the chart renders no PodDisruptionBudget and no HorizontalPodAutoscaler for the Gateway. In 4.13, the chart wrote any value into the kind of the workload without checking it.
+
+Before you upgrade, check `gateway.type` in your values files, for example for a value in lowercase.
+
+## Helm: The Edge ingress sets the Edge reactor URL of the Management API
+
+From 4.14.0, when you enable the Edge ingress with `gateway.services.edge.ingress.enabled` and at least one host in `gateway.services.edge.ingress.hosts`, the Helm chart gives the Management API the environment variable `installation.edge.reactorUrl`. The value is built from the ingress scheme, `https` by default, the first host, and the path. This variable overrides an `installation.edge.reactorUrl` that you set in `gravitee.yml`. An entry under `installation.standalone.edge-reactor` for an environment still applies before it. In 4.13, the chart didn't set this variable.
+
+Before you upgrade, if you use a different Edge reactor URL, set `installation.edge.reactorUrl` in `api.env` to keep your value.
+
+## Environment USER role: Read and update access to human-in-the-loop decisions
+
+From 4.14.0, the default environment role `USER` can read and update human-in-the-loop decisions, with the `HITL_DECISIONS` permission. New installations create the role with this permission, and the upgrade adds it to the `USER` role of every organization. Members with this role can see and decide pending approvals. In 4.13, the `USER` role had no permission on these decisions.
+
+Before you upgrade, if you don't want the members of your `USER` role to decide approvals, plan to remove the permission from the role after the upgrade. Custom roles aren't changed.
+
+## Gateway: `jose4j` ships with the Gateway
+
+From 4.14.0, the Gateway distribution includes the `jose4j` library in `lib/ext`, which the OAUTHBEARER login of Kafka needs. In 4.13, the distribution didn't include it.
+
+If you build a custom Gateway image or maintain your own `lib/ext`, remove any separate copy of `jose4j` that you added, and check that the copy that ships with 4.14 is present.
+
+## Plugin configuration: The Management API saves and returns default values
+
+From 4.14.0, when you save a plugin configuration, the Management API fills in the default value of every property of the plugin schema that you omit, including optional properties, and the saved configuration includes them. In 4.13.0 through 4.13.8, it filled in only the defaults of required properties. This behavior also applies from 4.13.9.
+
+Before you upgrade, if you manage APIs with the Gravitee Kubernetes Operator or Terraform and leave out properties that have a default, expect the Management API to return those defaults. Add them to your configuration, or ignore them when you check for drift, to avoid a permanent difference.
+
+# 4.13.0
 
 ## Subscription forms apply only to the APIs they're assigned to
 
@@ -773,11 +996,11 @@ From 4.13.0, the `mongodb` and `elasticsearch` subcharts of the APIM Helm chart 
 
 If you enable either subchart, move your data to a MongoDB or Elasticsearch instance deployed outside the chart before you upgrade to 4.15.0. Point `mongo.*` or `es.*` at the new instance, and then set `mongodb.enabled` or `elasticsearch.enabled` to `false`. For more information, see the installation guide for [Vanilla Kubernetes](../self-hosted-installation-guides/kubernetes/vanilla-kubernetes/README.md), [AWS EKS](../self-hosted-installation-guides/kubernetes/aws-eks.md), [Azure AKS](../self-hosted-installation-guides/kubernetes/azure-aks.md), or [OpenShift](../self-hosted-installation-guides/kubernetes/openshift.md).
 
-## The identity provider tokens returned at login will be hidden by default
+## The identity provider tokens returned at login can be hidden
 
-From 4.13.0, four settings decide whether the Management API returns the access token and the ID token of the identity provider when a user logs in to the Console or the Developer Portal with an identity provider: `console.authentication.expose.accessToken`, `console.authentication.expose.idToken`, `portal.authentication.expose.accessToken`, and `portal.authentication.expose.idToken`. In 4.13, each defaults to `true`, which keeps the behavior of earlier versions. APIM 4.14 changes their default to `false`.
+Four settings decide whether the Management API returns the access token and the ID token of the identity provider when a user logs in to the Console or the Developer Portal with an identity provider: `console.authentication.expose.accessToken`, `console.authentication.expose.idToken`, `portal.authentication.expose.accessToken`, and `portal.authentication.expose.idToken`. In 4.13 and 4.14, each defaults to `true`, which keeps the behavior of earlier versions. When you set one to `false`, the Management API returns an empty string for that token instead of its value.
 
-If an integration reads these tokens from the login response, set the settings it needs to `true` before you upgrade to 4.14.
+For more information, including a known limitation of the Console, see [Identity provider tokens in the browser](../configure-and-manage-the-platform/management-api/README.md#identity-provider-tokens-in-the-browser).
 
 # 4.4.0
 
