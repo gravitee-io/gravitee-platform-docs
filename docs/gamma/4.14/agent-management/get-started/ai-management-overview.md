@@ -61,7 +61,7 @@ Every agent is registered as one of three **personas**, each determining the und
 | **Hosted Agent**               | Web, confidential client                                | An agent that runs on your server, acting per user session |
 | **Workload Agent**             | Service client (`client_credentials` or token exchange) | An unattended service worker with no interactive user      |
 
-Identity standards such as **Client ID Metadata Documents (CIMD)** and **SPIFFE** are available as credential options within the registration wizard. They're orthogonal to the persona choice, not determined by it. See [Create an agent identity](../build/create-an-agent-identity.md) for the full wizard walkthrough.
+Identity standards such as **Client ID Metadata Documents (CIMD)** and **SPIFFE** are available as credential options within the registration wizard. They're orthogonal to the persona choice, not determined by it. See [Set an agent's identity](../import/set-an-agents-identity.md).
 
 ### Edge Management
 

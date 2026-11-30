@@ -200,7 +200,7 @@ The agent's sidebar has three groups. Each entry is a page of its own. The follo
         <tr>
             <td><strong>Agent</strong></td>
             <td><strong>Identity</strong></td>
-            <td>Manages the agent's identity, which it uses to prove who it is, for delegated access, for authorization policies, and for observability. The page shows its <strong>OAuth client ID</strong>, <strong>Agent Identity Provider</strong>, and <strong>Gateway application</strong>.</td>
+            <td>Sets the OAuth client the agent presents. Use Gravitee Access Management, an external identity provider, or the Entra Agent ID found when the agent was imported from Azure AI Foundry. See <a href="set-an-agents-identity.md">Set an agent's identity</a>.</td>
         </tr>
         <tr>
             <td><strong>Agent</strong></td>
