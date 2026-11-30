@@ -41,12 +41,12 @@ Each agent in the Catalog records:
 
 Once an agent is registered in the Catalog, you can:
 
-* **Assign an identity** — Register the agent as an OAuth client with a persona (Desktop Productivity Agent, Hosted Agent, or Workload Agent) and optional CIMD or SPIFFE credentials. See [Create an agent identity](../build/create-an-agent-identity.md).
+* **Assign an identity.** Set the OAuth client the agent uses. See [Set an agent's identity](set-an-agents-identity.md).
 * **Apply authorization policies** — Control which resources and tools this agent can access.
 * **Expose via the A2A Proxy** — Make this agent's skills discoverable and callable by other agents. See [Expose your agent with the A2A Proxy](../build/expose-agent-with-a2a-proxy.md).
 
 ## Next steps
 
-* [Create an agent identity](../build/create-an-agent-identity.md) — Assign a verifiable identity to a registered agent.
+* [Set an agent's identity](set-an-agents-identity.md). Set the OAuth client for a registered agent.
 * [Expose your agent with the A2A Proxy](../build/expose-agent-with-a2a-proxy.md) — Make agent skills available across trust boundaries.
 
