@@ -43,6 +43,7 @@ The following table describes each reason a record appears under **Records not w
 | **Duplicate id** | Another record of the same sync resolved to the same entity ID. | Choose an identifier attribute whose values are unique across the directory. |
 | **Id taken by another type** | The directory already imported an entity with the same ID as another type. For example, a user's entity ID matches the SCIM `id` of a group that an earlier sync imported. | Delete that entity for the directory's next sync to import the record, or choose an identifier attribute whose values don't match it. |
 | **Circular group nesting** | Nested groups form a loop. These groups are imported without their parent groups. | Break the loop in the directory. |
+| **Breaks a strict PDP gateway’s schema** | The record doesn't match the schema of a [strict PDP gateway](../evaluate/configure-gravitee-gateway-as-runtime.md#strict-mode), for example it has no value for a required attribute. A principal that an earlier sync stored is kept but deactivated, and the line reads **Deactivated**. The run reads **Completed with warnings**. | Follow the fix the line gives: set the value in the directory, or change the schema document it links to. The next sync writes the record and activates a deactivated principal again. |
 
 ## Read a sync that didn't complete
 

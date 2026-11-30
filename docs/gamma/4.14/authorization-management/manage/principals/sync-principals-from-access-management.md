@@ -58,6 +58,12 @@ Once complete, the synced principals appear in the Principals table. Each synced
 | **Editability** | Source-managed attributes are re-asserted on the next sync. Target gateways you set are preserved |
 | **Entity type** | Determined by AM (typically `User` or `Group`) |
 
+## Entities a strict PDP gateway refuses
+
+The sync doesn't save an entity that doesn't match the schema of a [strict PDP gateway](../../evaluate/configure-gravitee-gateway-as-runtime.md#strict-mode), and deactivates it when an earlier sync saved it. The toast then reads "Sync finished, synced N entities, skipped N that do not match the schema", and the Principals tab shows **The last Access Management sync skipped N entities**. Click **View skipped entities** to list each one with its problems.
+
+Fix the entity in Access Management or the schema document, and then sync again. The next sync that saves an entity activates it again.
+
 ## Sync behavior
 
 | Aspect | Behavior |

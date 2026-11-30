@@ -12,7 +12,7 @@ For release and end-of-life dates, see [Support Model](https://documentation.gra
 
 * **Agent Management**: Add the **AWS Lambda** and **Data Cache Policy** policies to LLM Proxies, set up alerts for MCP Proxies, import MCP servers that the control plane can't reach, and encrypt the dynamic properties of LLM, MCP, and A2A Proxies. A2A Proxies gain a **CORS** page, and MCP Proxies an **API Score** page. Human In the Lead holds MCP tool calls until a person approves or rejects them.
 * **API Management**: Encrypt the dynamic properties of API proxies, group their analytics with path mappings, design flows on API Products in a Policy Studio, configure the resources of API Products, and secure API Products with OAuth2 plans.
-* **Authorization Management**: Manage PDP gateways, schema documents, entities, and policies as code, through the Automation API, as Kubernetes resources, and with Terraform, and check policies against the schema of strict PDP gateways before you deploy them.
+* **Authorization Management**: Manage PDP gateways, schema documents, entities, and policies as code, through the Automation API, as Kubernetes resources, and with Terraform. Turn on strict mode on a PDP gateway to refuse the policies, entities, and synced principals that don't match its schema.
 * **Edge Management**: Choose how Edge Daemons authenticate to the Edge Reactor, apply OAuth2 plans to intercepted routes, edit gateway addresses after the guided setup, and install the Edge Daemon on Windows devices.
 * **Event Stream Management**: Use registered Clusters in Message APIs, bound the metadata requests that the gateway sends to its brokers, disable broker hostname verification over SSL, and encrypt the dynamic properties of Kafka Services and Message APIs.
 * **Platform Management**: Encrypt the sensitive values of environment dictionaries, renew the shared API key of an application with a value you choose, and label, describe, and hide the additional and custom metrics of an environment.
@@ -210,6 +210,7 @@ API Management adds the following in 4.14:
 Authorization Management adds the following in 4.14:
 
 * **As code**: PDP gateways, schema documents, entities, and policies are managed through the Automation API, as Kubernetes resources, and with Terraform.
+* **Strict mode**: a strict PDP gateway checks the policies, entities, and synced principals written to it against its schema, and lists the stored ones that don't match.
 * **Schema checks**: the policy editor checks a policy against the schema of its strict PDP gateways before you deploy it, and a refused schema document save names the document it conflicts with.
 
 #### PDP gateways, schema documents, entities, and policies as code
@@ -218,6 +219,15 @@ Authorization Management adds the following in 4.14:
 * The Gravitee Kubernetes Operator declares them with `AuthzPdp`, `AuthzSchema`, `AuthzEntity`, and `AuthzPolicy` resources.
 * The Gravitee Terraform provider declares them with `apim_authz_pdp`, `apim_authz_schema`, `apim_authz_entity`, and `apim_authz_policy` resources.
 * See [Custom Resource Definitions](https://documentation.gravitee.io/gravitee-kubernetes-operator-gko/overview/custom-resource-definitions) and [Gravitee Resources](https://documentation.gravitee.io/apim/terraform/example-resource-configurations).
+
+#### Strict mode on PDP gateways
+
+* Select **Strict mode** when you register a PDP gateway, or click **Turn on strict mode** in its **⋮** menu. The setting applies to every PDP gateway with the same Target PDP ID.
+* The **Add Principal** and edit panels build the attributes from the schema and refuse an entity that doesn't match it, and **Import from file** lists the refused entities and doesn't import until you fix them.
+* A SCIM directory sync and an Access Management sync skip the principals that don't match the schema and deactivate the ones an earlier sync stored. The SCIM run report lists them under **Records not written**, and the Principals tab shows **The last Access Management sync skipped N entities**.
+* The **Schema problems** tab of a strict PDP gateway lists the stored entities and deployed policies that don't match the schema, and the **Policies** tab marks the drafts that the PDP gateway would refuse on deploy.
+* Before you save a schema document, the **Schema** page lists the deployed policies that the change breaks, and asks to confirm the save.
+* See [Strict mode](../authorization-management/evaluate/configure-gravitee-gateway-as-runtime.md#strict-mode).
 
 #### The policy editor checks policies against the schema before you deploy
 

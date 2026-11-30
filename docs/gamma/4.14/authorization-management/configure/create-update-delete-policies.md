@@ -126,7 +126,7 @@ The following table lists each save and deploy action, the status it produces, a
 
 #### Fix schema problems before you deploy
 
-A PDP gateway is strict when **Strict mode** is selected while you register it. The setting applies to every PDP gateway with the same **Target PDP ID**. To change it later, open the PDP gateway on the **PDP Gateways** page and click **Turn on strict mode** or **Turn off strict mode** in its actions menu.
+A PDP gateway is strict when its strict mode is on. See [Strict mode](../evaluate/configure-gravitee-gateway-as-runtime.md#strict-mode).
 
 When a policy targets a strict PDP gateway, the editor checks the policy against the schema of that gateway shortly after you stop typing. Problems appear in the **Problems** strip under the editor. The strip shows the number of problems and the affected PDP gateways. Each problem has a plain-language headline, a sentence explaining how to fix it with links to the schema documents, and the message from the engine. A policy that doesn't parse, or that targets a PDP gateway that doesn't exist, is listed first.
 
@@ -219,6 +219,7 @@ The following table lists the permission each policy action requires:
 | Update policy | `ENVIRONMENT_AUTHZ_POLICIES[UPDATE]` |
 | Deploy or undeploy | `ENVIRONMENT_AUTHZ_PDP[UPDATE]` |
 | Delete policy | `ENVIRONMENT_AUTHZ_POLICIES[DELETE]` |
+| Check a policy against the schema while you edit it | `ENVIRONMENT_AUTHZ_SCHEMA[READ]` |
 
 ## Audit trail
 

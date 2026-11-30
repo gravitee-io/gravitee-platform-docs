@@ -48,6 +48,12 @@ To edit a schema document, complete the following steps:
 2. Change its **Name**, its **PDP gateway**, or its **Schema text**.
 3. Click **Save**.
 
+### A change that breaks deployed policies
+
+When the document reaches a [strict PDP gateway](../../evaluate/configure-gravitee-gateway-as-runtime.md#strict-mode), the page checks the deployed policies against the changed text before you save it. **Breaks N deployed policies** appears next to **Save**, and a panel lists each policy with its problems. **Fixes N policies** lists the policies that the change makes match again.
+
+When you click **Save**, a dialog asks to confirm. Click **Save anyway** to save. A broken policy stays deployed and keeps working, but no longer matches the schema, and the **Schema problems** tab of the PDP gateway lists it.
+
 ## What the page shows for a document
 
 Four tiles count what the selected document declares: **Entities**, **Actions**, **Principal kinds**, and **Resource kinds**. The **Outline** lists its entity types, grouped by namespace, and its actions. Click a name to jump to its declaration in **Schema text**.

@@ -76,6 +76,8 @@ Click **Add attribute** to define custom key-value pairs. Each attribute has:
 
 Attributes are referenced in policy conditions. For example, `principal.department == "engineering"`.
 
+When a target gateway has a schema document, the **Attributes** section is built from the schema of the type, and names the document next to **Schema**. **Add optional attribute** adds an attribute that the schema declares, or a **Custom attribute**. On a [strict PDP gateway](../../evaluate/configure-gravitee-gateway-as-runtime.md#strict-mode), each required attribute has its own row, its type is fixed, and the panel doesn't create the principal until every required attribute has a value of the right type. On a PDP gateway that isn't strict, no attribute is required and you can change the type of each one. The same applies when you edit an entity.
+
 ### 8. Create
 
 Click **Create Principal**. The entity appears in the Principals table with source label **Local**.
