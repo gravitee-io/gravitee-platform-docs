@@ -17,7 +17,8 @@ redirects:
  build/a2a-proxies/manage-the-consumers-of-your-a2a-proxy: publish/manage-subscriptions.md
  build/llm-proxies/configure-an-llm-proxy/consumer-access: publish/README.md
  import/integrations/manage-a-registered-agent: import/manage-a-registered-agent.md
- import/integrations/manage-a-registered-agent/give-an-agent-an-identity: import/give-an-agent-an-identity.md
+ import/give-an-agent-an-identity: import/set-an-agents-identity.md
+ import/integrations/manage-a-registered-agent/give-an-agent-an-identity: import/set-an-agents-identity.md
  import/integrations/manage-a-registered-agent/route-an-agent-through-an-a2a-proxy: import/route-an-agent-through-an-a2a-proxy.md
  import/integrations/manage-a-registered-agent/subscribe-an-agent-to-an-llm-proxy: import/subscribe-an-agent-to-an-llm-proxy.md
  import/integrations/manage-a-registered-agent/subscribe-an-agent-to-an-mcp-proxy: import/subscribe-an-agent-to-an-mcp-proxy.md

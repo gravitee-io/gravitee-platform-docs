@@ -268,7 +268,6 @@
   * [Upload skills](agent-management/import/upload-skills.md)
   * [Manage a registered agent](agent-management/import/manage-a-registered-agent.md)
   * [Set an agent's identity](agent-management/import/set-an-agents-identity.md)
-  * [Give an agent an identity](agent-management/import/give-an-agent-an-identity.md)
   * [Read an agent's endpoints](agent-management/import/route-an-agent-through-an-a2a-proxy.md)
   * [Read the models an agent uses](agent-management/import/subscribe-an-agent-to-an-llm-proxy.md)
   * [Read the tools an agent calls](agent-management/import/subscribe-an-agent-to-an-mcp-proxy.md)
