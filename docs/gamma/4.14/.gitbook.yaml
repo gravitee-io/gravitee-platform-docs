@@ -201,3 +201,17 @@ redirects:
  event-stream-management/manage/kafka-explorer/limitations-and-considerations: event-stream-management/kafka-infrastructure/kafka-explorer/limitations-and-considerations.md
  event-stream-management/manage/kafka-explorer/manage-kafka-explorer-connections: event-stream-management/kafka-infrastructure/kafka-explorer/manage-kafka-explorer-connections.md
  event-stream-management/manage/register-your-kafka-clusters: event-stream-management/kafka-infrastructure/clusters/register-your-kafka-clusters.md
+ agent-management/govern/require-human-approval-for-mcp-tool-calls: agent-management/govern/require-human-approval-for-mcp-tool-calls.md
+ agent-management/cost-and-value: agent-management/observe/dashboards/README.md
+ agent-management/cost-and-value/agent-finops: agent-management/observe/dashboards/README.md
+ agent-management/cost-and-value/attribute-business-value-to-agent-runs: agent-management/observe/dashboards/README.md
+ agent-management/cost-and-value/read-what-an-agent-cost: agent-management/observe/dashboards/README.md
+ agent-management/govern/agent-activity-logs: agent-management/observe/logs/README.md
+ agent-management/govern/create-a-custom-compliance-ruleset: agent-management/govern/README.md
+ agent-management/govern/guard-agent-actions-with-guardian-agents: agent-management/govern/README.md
+ agent-management/govern/rate-an-agents-risk-level: agent-management/govern/README.md
+ agent-management/govern/score-agent-compliance-with-the-eu-ai-act: agent-management/govern/README.md
+ agent-management/import/discover-shadow-ai-agents-from-edge-management: agent-management/import/README.md
+ agent-management/observe/performance-targets: agent-management/observe/README.md
+ agent-management/publish/let-consumers-subscribe-to-your-agent: agent-management/publish/manage-subscriptions.md
+ agent-management/publish/publish-your-agent-to-the-developer-portal: agent-management/publish/README.md
