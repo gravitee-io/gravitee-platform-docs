@@ -282,6 +282,7 @@
     * [Manage AI workspace budgets](agent-management/build/manage-ai-workspace-budgets.md)
     * [Assign users to an AI workspace](agent-management/build/assign-users-to-an-ai-workspace.md)
     * [Track AI workspace spend](agent-management/build/track-ai-workspace-spend.md)
+  * [Guardrails](agent-management/build/guardrails.md)
   * [LLM Proxies](agent-management/build/llm-proxies/README.md)
     * [Browse the LLM Proxies list](agent-management/build/browse-the-llm-proxies-list.md)
     * [Create an LLM Proxy](agent-management/build/create-an-llm-proxy.md)
@@ -392,7 +393,7 @@
   * [Review audit logs](agent-management/observe/review-audit-logs.md)
 * [Govern](agent-management/govern/README.md)
   * [View the lineage of an agent or a proxy](agent-management/govern/view-agent-lineage.md)
-  * [Screen prompts and answers with Guardian Agents](agent-management/govern/guard-agent-actions-with-guardian-agents.md)
+  * [Require human approval for MCP tool calls](agent-management/govern/require-human-approval-for-mcp-tool-calls.md)
   * [Agent activity](agent-management/govern/agent-activity-logs.md)
 
 ## Authorization Management
