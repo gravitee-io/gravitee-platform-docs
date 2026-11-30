@@ -16,6 +16,7 @@ For release and end-of-life dates, see [Support Model](https://documentation.gra
 * **Edge Management**: Choose how Edge Daemons authenticate to the Edge Reactor, apply OAuth2 plans to intercepted routes, edit gateway addresses after the guided setup, and install the Edge Daemon on Windows devices.
 * **Event Stream Management**: Use registered Clusters in Message APIs, bound the metadata requests that the gateway sends to its brokers, disable broker hostname verification over SSL, and encrypt the dynamic properties of Kafka Services and Message APIs.
 * **Platform Management**: Encrypt the sensitive values of environment dictionaries, renew the shared API key of an application with a value you choose, and label, describe, and hide the additional and custom metrics of an environment.
+* Check policies against the schema of strict PDP gateways before you deploy them
 
 ## Breaking changes and deprecations
 
@@ -207,7 +208,7 @@ API Management adds the following in 4.14:
 
 ### Authorization Management
 
-Authorization Management adds the following in 4.14:
+Authorization Management adds the following in 4.14: **Schema checks**: the policy editor checks a policy against the schema of its strict PDP gateways before you deploy it, and a refused schema document save names the document it conflicts with.
 
 * **As code**: PDP gateways, schema documents, entities, and policies are managed through the Automation API, as Kubernetes resources, and with Terraform.
 
@@ -217,6 +218,14 @@ Authorization Management adds the following in 4.14:
 * The Gravitee Kubernetes Operator declares them with `AuthzPdp`, `AuthzSchema`, `AuthzEntity`, and `AuthzPolicy` resources.
 * The Gravitee Terraform provider declares them with `apim_authz_pdp`, `apim_authz_schema`, `apim_authz_entity`, and `apim_authz_policy` resources.
 * See [Custom Resource Definitions](https://documentation.gravitee.io/gravitee-kubernetes-operator-gko/overview/custom-resource-definitions) and [Gravitee Resources](https://documentation.gravitee.io/apim/terraform/example-resource-configurations).
+
+#### The policy editor checks policies against the schema before you deploy
+
+* When a policy targets a strict PDP gateway, the editor checks the policy against the schema of that gateway shortly after you stop typing, and lists the problems and the affected PDP gateways in a **Problems** strip under the editor.
+* Each problem has a plain-language headline, a sentence that explains how to fix it with links to the schema documents, and the message from the engine. A link opens the schema document in a new tab with a banner that lists the problems, the editor checks the policy again when you return to its tab, and **Check again** rechecks it at any time.
+* While problems remain, **Create and Deploy policy** and **Deploy to PDP Runtime** are disabled with the reason under them, and **Update policy** is disabled for a deployed policy, but you can still save the policy as a draft.
+* When the server refuses a deploy that the editor allowed, the policy stays a draft and the editor reopens on it, and retrying saves the same draft instead of creating a second one. Users who can't read the schema don't get the live check and see problems only after the server refuses the save.
+* A schema document save is refused when the document declares a type or action differently from a document it meets, and **Could not save the document** names the type or action, the other document, and the gateways where the two meet. Documents in different environments never conflict. See [Fix schema problems before you deploy](../authorization-management/configure/create-update-delete-policies.md#fix-schema-problems-before-you-deploy) and [Validate schema changes](../authorization-management/manage/schemas/validate-schema-changes.md).
 
 ### Edge Management
 
