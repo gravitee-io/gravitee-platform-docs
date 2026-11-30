@@ -273,7 +273,6 @@
   * [Read the tools an agent calls](agent-management/import/subscribe-an-agent-to-an-mcp-proxy.md)
   * [Read the agents an agent calls](agent-management/import/read-the-agents-an-agent-calls.md)
   * [Agent kill switch](agent-management/build/agent-killswitch.md)
-  * [Create an agent identity](agent-management/build/create-an-agent-identity.md)
   * [Re-sync catalog assets](agent-management/import/re-sync-catalog-assets.md)
 * [Secure](agent-management/build/README.md)
   * [AI Workspaces](agent-management/build/ai-workspaces/README.md)

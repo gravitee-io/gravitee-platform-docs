@@ -26,6 +26,5 @@ The **Catalog** group of the Agent Management sidebar holds the **AI Models**, *
 * [**Read the tools an agent calls**](subscribe-an-agent-to-an-mcp-proxy.md). The Tools page lists tools the provider reported and tools an MCP Proxy subscription grants.
 * [**Read the agents an agent calls**](read-the-agents-an-agent-calls.md). The Agents page lists other agents an A2A Proxy subscription grants. A source does not yet report which agents an agent calls.
 * [**Agent kill switch**](../build/agent-killswitch.md). Stop an agent in one move from its page in the Catalog, which stops the A2A Proxy in front of it, pauses its gateway subscriptions, and disables it on Azure AI Foundry, or stop a proxy on its own.
-* [**Create an agent identity**](../build/create-an-agent-identity.md). Register an agent as an OAuth client in Gravitee Access Management with a persona that fits how it runs.
 
 <figure><img src="../.gitbook/assets/gamma-aim-dashboard.png" alt="Agent Management Import catalog showing eight entity type cards"><figcaption><p>The Import section of the Agent Management dashboard. Each card links to a Catalog entity type. The full set of import operations — including integrations, API tools, and Event tools — is listed below.</p></figcaption></figure>

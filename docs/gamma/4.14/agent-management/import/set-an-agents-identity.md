@@ -19,6 +19,12 @@ This is the recommended way. Gravitee creates and manages the OAuth client in Ac
 
 Connect Access Management first if it is not connected yet.
 
+## Register an Agent Identity Provider
+
+An external provider has to be registered before an agent can use a client from it. Open **Agent Identity Providers** in the Catalog and add the provider once. Give it a name and the issuer URL of its OAuth server. That URL is the `iss` value in the tokens the provider issues. You then reuse the provider for every agent whose identity it manages.
+
+Gravitee Access Management is listed there when it is connected. Connect it in Platform. You do not add Access Management as a provider.
+
 ## Use an external identity provider
 
 Use this when the OAuth client already exists at another provider, such as Microsoft Entra or Okta. Choose **Associate OAuth client**, pick the **Identity Provider**, enter the **OAuth client ID**, and associate it.
