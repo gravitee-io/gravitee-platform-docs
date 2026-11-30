@@ -33,10 +33,6 @@ If no identity provider is registered for that issuer, add one and then use the 
 
 You can skip the imported identity and use Access Management or another provider instead.
 
-## Once the identity is set
-
-Open the gateway application in Platform Management, or open the client in Access Management when it lives there. API keys and other credentials from the agent's proxy subscriptions are listed with the identity.
-
 ## Next steps
 
 * [Manage a registered agent](manage-a-registered-agent.md). Return to the agent's **Overview**.
