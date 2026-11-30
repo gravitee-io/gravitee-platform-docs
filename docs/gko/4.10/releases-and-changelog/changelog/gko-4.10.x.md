@@ -4,6 +4,20 @@ description: Every patch release in the Gravitee Kubernetes Operator 4.10 series
 
 # GKO 4.10.x
 
+## Gravitee Kubernetes Operator 4.10.41 - November 30, 2026
+
+There is nothing new in version 4.10.41.
+
+> This version was generated to keep the kubernetes operator in sync with other gravitee products.
+
+
+## Gravitee Kubernetes Operator 4.10.40 - November 30, 2026
+
+There is nothing new in version 4.10.40.
+
+> This version was generated to keep the kubernetes operator in sync with other gravitee products.
+
+
 ## Gravitee Kubernetes Operator 4.10.39 - November 26, 2026
 
 There is nothing new in version 4.10.39.
