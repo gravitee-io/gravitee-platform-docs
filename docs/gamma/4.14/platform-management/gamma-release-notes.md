@@ -21,11 +21,11 @@ For release and end-of-life dates, see [Support Model](https://documentation.gra
 
 #### **Alpine Linux images of the Gateway and the Management API are deprecated**
 
-From 4.14.0, the `graviteeio/apim-gateway` and `graviteeio/apim-management-api` images are also published with `-alpine` tags, which point to the same images as the tags without a suffix. The March 2027 release of APIM moves the tags without a suffix, including `latest`, to the Debian image. The June 2027 release stops publishing Alpine Linux images of these two components. To stay on Alpine Linux until then, switch to the `-alpine` tags. To move to Debian, use the `-debian` tags, and check how the Debian image differs before you switch. For more information, see [Breaking Changes and Deprecations](gamma-breaking-changes.md#alpine-linux-images-of-the-gateway-and-the-management-api-are-deprecated).
+From 4.14.0, the `graviteeio/apim-gateway` and `graviteeio/apim-management-api` images are also published with `-alpine` tags, which point to the same images as the tags without a suffix. The March 2027 release of APIM moves the tags without a suffix, including `latest`, to the Debian image. The June 2027 release stops publishing Alpine Linux images of these two components. To stay on Alpine Linux until then, switch to the `-alpine` tags. To move to Debian, use the `-debian` tags, and check how the Debian image differs before you switch. For more information, see [Breaking Changes and Deprecations](gamma-breaking-changes.md).
 
 #### **The Gateway and the Management API verify the Elasticsearch certificate**
 
-From 4.14.0, the Gateway reporter and the Management API verify the certificate of an Elasticsearch cluster that they reach over `https`. A cluster whose certificate is self-signed or signed by an internal authority needs a truststore in `ssl.truststore`, or `ssl.trustAll: true` to keep the previous behavior. For more information, see [Breaking Changes and Deprecations](gamma-breaking-changes.md#the-gateway-and-the-management-api-verify-the-elasticsearch-certificate).
+From 4.14.0, the Gateway reporter and the Management API verify the certificate of an Elasticsearch cluster that they reach over `https`. A cluster whose certificate is self-signed or signed by an internal authority needs a truststore in `ssl.truststore`, or `ssl.trustAll: true` to keep the previous behavior. For more information, see [Breaking Changes and Deprecations](gamma-breaking-changes.md).
 
 #### **Event Stream Management guards the Clusters that APIs use**
 
@@ -33,15 +33,15 @@ From 4.14.0, only the members of a Cluster bind a Kafka Service or a Message API
 
 #### **COUNT on the LLM token and cost metrics counts requests**
 
-From 4.14.0, **COUNT** on the six token and cost metrics of LLM traffic gives the number of requests that carry the value, and **SUM** gives the total. In 4.13, **COUNT** gave the total. A custom dashboard widget that reads **COUNT** on one of these metrics shows a number of requests after the upgrade, so select **SUM** under **Measure** to keep the total. For more information, see [Breaking Changes and Deprecations](gamma-breaking-changes.md#count-on-the-llm-token-and-cost-metrics-counts-requests).
+From 4.14.0, **COUNT** on the six token and cost metrics of LLM traffic gives the number of requests that carry the value, and **SUM** gives the total. In 4.13, **COUNT** gave the total. A custom dashboard widget that reads **COUNT** on one of these metrics shows a number of requests after the upgrade, so select **SUM** under **Measure** to keep the total. For more information, see [Breaking Changes and Deprecations](gamma-breaking-changes.md).
 
 #### **AVG, MIN, MAX, and the percentiles leave out the requests without a value**
 
-From 4.14.0, **AVG**, **MIN**, **MAX**, and the percentiles of a built-in metric leave out the requests that don't carry its value. In 4.13, they counted those requests as `0`. For more information, see [Breaking Changes and Deprecations](gamma-breaking-changes.md#avg-min-max-and-the-percentiles-leave-out-the-requests-without-a-value).
+From 4.14.0, **AVG**, **MIN**, **MAX**, and the percentiles of a built-in metric leave out the requests that don't carry its value. In 4.13, they counted those requests as `0`. For more information, see [Breaking Changes and Deprecations](gamma-breaking-changes.md).
 
 #### **HTTP Errors and Edge Heartbeat Count now count only their own events**
 
-From 4.14.0, **COUNT** on **HTTP Errors** counts the requests whose status is from 400 to 599, and **COUNT** on **Edge Heartbeat Count** counts heartbeat events only. In 4.13, they counted every request and every Edge Management event. For more information, see [Breaking Changes and Deprecations](gamma-breaking-changes.md#http-errors-and-edge-heartbeat-count-now-count-only-their-own-events).
+From 4.14.0, **COUNT** on **HTTP Errors** counts the requests whose status is from 400 to 599, and **COUNT** on **Edge Heartbeat Count** counts heartbeat events only. In 4.13, they counted every request and every Edge Management event. For more information, see [Breaking Changes and Deprecations](gamma-breaking-changes.md).
 
 ## New features
 
@@ -64,7 +64,7 @@ Agent Management adds the following in 4.14:
 #### AWS Lambda and Data Cache for LLM Proxies
 
 * In the **Policy Studio** of an LLM Proxy, you can add the **AWS Lambda** and **Data Cache Policy** policies to the request and response phases.
-* **AWS Lambda** invokes an AWS Lambda function. It isn't included in the default distribution, so [download](https://download.gravitee.io/#graviteeio-apim/plugins/policies/gravitee-policy-aws-lambda/) version 3.5.0 or later of its plugin and [deploy it](https://documentation.gravitee.io/apim/plugins/deployment) first.
+* **AWS Lambda** invokes an AWS Lambda function. It isn't included in the default distribution, so [download](https://download.gravitee.io/#graviteeio-apim/plugins/policies/gravitee-policy-aws-lambda/) version 3.5.0 or later of its plugin and [deploy it](https://documentation.gravitee.io/apim/plugins/deployment) first. See [AWS Lambda](https://documentation.gravitee.io/apim/create-and-configure-apis/apply-policies/policy-reference/aws-lambda) for the policy configuration.
 * **Data Cache Policy** reads, writes, and removes values in a cache resource of the LLM Proxy, so add a cache resource on the **Resources** page first. See [Resources](../agent-management/build/configure-an-llm-proxy.md#resources).
 
 #### Alerts for MCP Proxies
