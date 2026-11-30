@@ -1,4 +1,6 @@
 ---
+hidden: true
+noIndex: true
 description: Turn on AI Workspaces in the New Developer Portal 4.14, so members of an AI Workspace find its budget, consumption, endpoint path, key, and models in the portal. Follow the steps here.
 ---
 

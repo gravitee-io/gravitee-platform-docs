@@ -1,13 +1,14 @@
 ---
 hidden: false
 noIndex: false
-description: The Secure group of the Agent Management sidebar holds the proxies that govern LLM, MCP, and agent-to-agent traffic. Start with the proxy you need.
+description: The Secure group of the Agent Management sidebar holds Guardrails and the proxies that govern LLM, MCP, and agent-to-agent traffic.
 ---
 
 # Secure
 
-The **Secure** group of the Agent Management sidebar holds the **LLM Proxies**, **MCP Proxies**, and **A2A Proxies** pages.
+The **Secure** group of the Agent Management sidebar holds **Guardrails** and the **LLM Proxies**, **MCP Proxies**, and **A2A Proxies** pages.
 
+* [**Guardrails**](guardrails.md). Create a reusable guardrail policy sequence and turn it on for an LLM Proxy.
 * [**LLM Proxies**](llm-proxies/README.md). Create, design, and publish an LLM Proxy that routes model traffic through the AI Gateway.
 * [**MCP Proxies**](mcp-proxies/README.md). Create and govern an MCP Proxy that fronts an upstream MCP server with authentication, policies, and observability.
 * [**A2A Proxies**](a2a-proxies/README.md). Expose an upstream agent behind the AI Gateway with an A2A Proxy, then configure and secure it.

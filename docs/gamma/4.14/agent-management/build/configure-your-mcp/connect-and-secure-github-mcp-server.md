@@ -13,7 +13,7 @@ description: A GitHub MCP server token carries every permission its owner holds.
 * **Not covered here.**
   * [What the GitHub MCP server does and which tools it exposes](https://github.com/github/github-mcp-server)
   * [How Gravitee governs MCP servers](govern-mcp-tool-access.md "mention")
-  * [Building the agent that calls these tools](../create-an-agent-identity.md "mention")
+  * [Building the agent that calls these tools](../../import/set-an-agents-identity.md "mention")
 
 GitHub's MCP server authenticates with a personal access token, and that token carries every permission its owner holds. An agent handed the token can read any repository the token can read and write any repository the token can write, and GitHub records the activity as the token's owner rather than as the agent or the person who prompted it. Gravitee closes that gap without changing the upstream server: the token is held once on the Gateway, the tool surface is curated before any policy is written, and each call is authorized, limited, redacted, and logged under the caller's identity.
 
@@ -360,7 +360,7 @@ Step 5 is the result worth keeping. The agent held a valid token, the upstream c
 
 Consider the following refinements once your governed GitHub MCP server is working:
 
-* **Reference the agent, not only the user.** Create an agent identity so policies can name the agent making the call as a principal, and grant an autonomous agent less than the person who runs it. For more information about creating an agent identity, see [Create an agent identity](../create-an-agent-identity.md "mention").
+* **Reference the agent, not only the user.** Set an agent identity so policies can name the agent making the call as a principal, and grant an autonomous agent less than the person who runs it. For more information about setting an agent identity, see [Set an agent's identity](../../import/set-an-agents-identity.md "mention").
 * **Add conditions to write access.** Constrain `create_or_update_file` with a condition, for example a business-hours window or a corporate IP range, so an off-hours commit from an unexpected network is denied rather than reviewed after the fact.
 * **Compose per role rather than per upstream.** A triage role governed by two forbid statements on a five-tool server is weaker than a triage role given a two-tool server. Curation removes the tool from `tools/list` as well as from the permitted set.
 * **Add a longer-period allowance.** A per-minute rate limit does not bound a day. Add the Quota policy for allowances measured over longer periods, and Spike Arrest to smooth bursts.
