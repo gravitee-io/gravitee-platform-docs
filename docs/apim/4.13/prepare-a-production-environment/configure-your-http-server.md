@@ -30,6 +30,7 @@ http:
   requestTimeoutGraceDelay: 30
   secured: false
   alpn: false
+  handle100Continue: false
   ssl:
     clientAuth: none # Supports none, request, required
     keystore:
@@ -58,6 +59,7 @@ gravitee_http_requestTimeout=30000
 gravitee_http_requestTimeoutGraceDelay=30
 gravitee_http_secured=false
 gravitee_http_alpn=false
+gravitee_http_handle100Continue=false
 gravitee_http_ssl_clientAuth=none
 gravitee_http_ssl_keystore_path=/opt/graviteeio-gateway/security/keystore.jks
 gravitee_http_ssl_keystore_password=secret
@@ -202,6 +204,23 @@ If API consumers receive `431` responses with an empty body and the requests are
 3. Run the same request again. The response is no longer `431`.
 
 If requests with large headers still fail after you raise the limit, check any load balancer or ingress controller in front of the Gateway. These components apply their own header size limits and can reject the request before it reaches the Gateway, often with status `400`. Raise that limit as well.
+
+## Handle `Expect: 100-continue` requests
+
+The `handle100Continue` setting decides whether the Gateway answers a request that carries the `Expect: 100-continue` header with an interim `100 Continue` response. The default of `false` disables it, so the Gateway doesn't send the interim response.
+
+When the setting is `true`, the Gateway sends `100 Continue` as soon as it receives the request headers, before it resolves the API. A request that the Gateway then rejects, for example because no API matches its path, still receives it.
+
+```yaml
+http:
+  handle100Continue: true
+```
+
+If you use multiple servers, set `handle100Continue` on each entry of the `servers` list. For more information, see [Multi-server support](configure-your-http-server.md#multi-server-support).
+
+{% hint style="info" %}
+The Helm chart doesn't render this field, in single-server mode or in the `gateway.servers[]` array. In single-server mode, set it with the `gravitee_http_handle100Continue` environment variable.
+{% endhint %}
 
 ## Enable HTTPS support
 
