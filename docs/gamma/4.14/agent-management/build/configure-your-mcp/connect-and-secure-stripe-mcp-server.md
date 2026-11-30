@@ -12,7 +12,7 @@ description: The Stripe MCP server exposes a tool that can write through any Str
 * **Not covered here.**
   * [What the Stripe MCP server does and which tools it exposes](https://docs.stripe.com/mcp)
   * [How Gravitee governs MCP servers](govern-mcp-tool-access.md "mention")
-  * [Building the agent that calls these tools](../create-an-agent-identity.md "mention")
+  * [Building the agent that calls these tools](../../import/set-an-agents-identity.md "mention")
 
 Stripe's MCP server exposes a tool that its own definition describes as writing data through any Stripe API `POST`, `PATCH`, `PUT`, or `DELETE` operation. Creating a customer and canceling a subscription are therefore the same tool. A restricted API key limits what that tool can execute, and it does not change what the agent sees. A restricted key and an unrestricted key return the same tool list, so the model plans against the full write surface regardless of what the key can do. The granularity you need does not exist at the key layer or at the tool layer. It exists at the caller layer, which is where Gravitee applies it.
 
@@ -390,7 +390,7 @@ Step 5 is the result worth keeping. The agent held a valid token, and the restri
 
 Consider the following refinements once your governed Stripe MCP server is working:
 
-* **Reference the agent, not only the user.** Create an agent identity so policies can name the agent making the call as a principal, and grant an autonomous agent less than the person who runs it. For more information about creating an agent identity, see [Create an agent identity](../create-an-agent-identity.md "mention").
+* **Reference the agent, not only the user.** Create an agent identity so policies can name the agent making the call as a principal, and grant an autonomous agent less than the person who runs it. For more information about creating an agent identity, see [Create an agent identity](../../import/set-an-agents-identity.md "mention").
 * **Add conditions to refund access.** Constrain `create_refund` with a condition, for example a business-hours window or a corporate IP range, so an out-of-hours refund from an unexpected network is denied rather than reviewed after the fact.
 * **Compose per role rather than per upstream.** An approver role and a support role are better served by two servers than by one server and a forbid statement. Curation removes `create_refund` from `tools/list` as well as from the permitted set.
 * **Add a longer-period allowance.** A per-minute rate limit does not bound a day. Add the Quota policy for allowances measured over longer periods, and Spike Arrest to smooth bursts.

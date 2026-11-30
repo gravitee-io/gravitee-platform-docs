@@ -76,4 +76,4 @@ For SCIM connector configuration, users and groups synced through SCIM are manag
 ## Next steps
 
 * [Configure your MCP proxy](README.md). Configure mediation and credential management.
-* [Create an agent identity](../create-an-agent-identity.md). Assign identities to agents so policies can reference them as principals.
+* [Create an agent identity](../../import/set-an-agents-identity.md). Assign identities to agents so policies can reference them as principals.
