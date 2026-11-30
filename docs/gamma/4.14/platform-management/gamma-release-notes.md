@@ -59,6 +59,7 @@ Agent Management adds the following in 4.14:
 * **Catalog**: the Catalog imports an MCP server that the control plane can't reach, from the list responses you supply.
 * **Human In the Lead**: approval rules hold the tool calls of MCP Proxies and MCP Studios until a person approves or rejects them, with an inbox, notifications, and a decision history.
 * **Observability**: a dashboard template that ranks your agents by their model calls and tool calls.
+* **Lineage**: a **Lineage** page on each agent and each proxy that shows what an agent called, or who called a proxy, including access that was granted and not used.
 
 #### AWS Lambda and Data Cache for LLM Proxies
 
@@ -148,6 +149,16 @@ Agent Management adds the following in 4.14:
 * The **Dashboards** page in the **Observability** section of the Agent Management sidebar lists a new template, **Agent — Performance**. It reports the model calls that LLM Proxies served and the tool calls that MCP Proxies served, per agent: how many there are, how many fail, how fast they're answered, and what the model calls cost.
 * The **Agent** and **Proxy** filters narrow every widget to one agent or one proxy, and clicking an agent's row in either agent table picks that agent.
 * See [Monitor agent performance](../agent-management/observe/monitor-agent-performance.md).
+
+#### Lineage of agents and proxies
+
+* A new **Lineage** page shows what an agent called through the gateway, or who called a proxy, over a time range you choose. It's in the **Operations** group of an agent's sidebar and in the **Observability** group of an LLM Proxy, MCP Proxy, or A2A Proxy.
+* The page reads gateway traffic, not what the agent declares. A proxy that an agent may call, or a consumer that may call a proxy, can make no calls in the range. Once you turn on the **Show unused access** switch, the page draws it with a **Not called** badge.
+* Select a proxy in an agent's lineage and open **Governed by** to read what governs the access. It lists the subscriptions of the agent's application to the proxy with their plan and status, the Guardrails of an LLM Proxy, and whether an MCP Proxy holds tool calls for approval.
+* The page draws only the proxies whose analytics you may read, and says when it left some out.
+* You can switch between a **Graph** and a **Table**, search, group and collapse nodes, and read the graph in full screen. **Show lineage from here** moves from a node to its own lineage, and the details of a node open its Catalog entry or the Logs page on its calls.
+* Lineage is part of the AIM module and needs the `gamma-aim-module` license feature.
+* See [View the lineage of an agent or a proxy](../agent-management/govern/view-agent-lineage.md).
 
 ### API Management
 
