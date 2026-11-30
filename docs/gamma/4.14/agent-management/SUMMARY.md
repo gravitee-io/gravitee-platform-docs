@@ -45,6 +45,7 @@
     * [Manage AI workspace budgets](build/manage-ai-workspace-budgets.md)
     * [Assign users to an AI workspace](build/assign-users-to-an-ai-workspace.md)
     * [Track AI workspace spend](build/track-ai-workspace-spend.md)
+  * [Guardrails](build/guardrails.md)
   * [LLM Proxies](build/llm-proxies/README.md)
     * [Browse the LLM Proxies list](build/browse-the-llm-proxies-list.md)
     * [Create an LLM Proxy](build/create-an-llm-proxy.md)
