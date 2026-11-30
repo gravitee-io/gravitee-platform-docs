@@ -4,54 +4,52 @@ description: Set an agent's identity from Gravitee Access Management, an externa
 
 # Set an agent's identity
 
-An agent's identity is the OAuth client it presents to prove who it is. The **Identity** page uses that client for delegated access, authorization policies, and observability. You set it in one of three ways.
+An agent's identity is the OAuth client it uses to prove who it is. Delegated access, authorization policies, and observability all rely on that client. You can set it in three ways.
 
 | Way | When to use it |
 | --- | --- |
-| **Gravitee Access Management** | Gravitee creates the OAuth client, or you link a client that already exists in Access Management. |
-| **An external identity provider** | The OAuth client already exists at another provider, such as Microsoft Entra or Okta. |
-| **An Azure AI Foundry import** | The agent was imported from Azure AI Foundry, and the import found its Entra Agent ID. |
+| **Gravitee Access Management** | Gravitee creates the OAuth client, or you link one that already exists in Access Management. |
+| **An external identity provider** | The OAuth client already exists somewhere else, such as Microsoft Entra or Okta. |
+| **An Azure AI Foundry import** | The agent came from Azure AI Foundry, and the import already knows its Entra Agent ID. |
 
-The gateway application that acts for the agent is created with the identity. Subscriptions to proxies belong to that application.
+Setting the identity also creates the gateway application that acts for the agent. Proxy subscriptions belong to that application.
 
 ## Open the Identity page
 
 1. In the Gamma console, open **Agent Management**.
 2. In the **Catalog** section of the sidebar, select **Agents**.
 3. Click the agent's name.
-4. In the **Agent** group of the agent's sidebar, click **Identity**.
+4. Under **Agent** in the agent's sidebar, click **Identity**.
 
-On the agent's **Overview**, **Set up this agent** lists **Give the agent an identity**. **Set up identity** opens this page. See [Manage a registered agent](manage-a-registered-agent.md).
+You can also open it from the agent's **Overview**. Under **Set up this agent**, choose **Set up identity** on **Give the agent an identity**. See [Manage a registered agent](manage-a-registered-agent.md).
 
-The page heading is **Identity**. It reads **Manage this Agent's Identity that is used for the Agent to prove who it is, delegated access, authorization policies, and observability. An Agent may also have other credentials tied to it, such as API Keys, although it is not recommended.**
-
-An agent with no identity yet shows two cards, **Gravitee Agent Identity (Access Management)** and **External Identity Provider**. When the agent was imported from Azure AI Foundry and the import found an Entra identity, that offer sits above the two cards.
+Until an identity is set, the page offers **Gravitee Agent Identity (Access Management)** and **External Identity Provider**. If the agent was imported from Azure AI Foundry and the import found an Entra identity, that option appears above the two cards.
 
 ## Use Gravitee Access Management
 
-The **Gravitee Agent Identity (Access Management)** card carries a **Recommended** badge. It reads **Gravitee creates and manages this agent's OAuth client in Access Management.**
+**Gravitee Agent Identity (Access Management)** is marked **Recommended**. Gravitee creates and manages the agent's OAuth client in Access Management.
 
-* **Create in Access Management** creates a new OAuth client for the agent. The client takes the agent's name, and the gateway application is created with it.
-* **Use an existing client** links a client that already exists in Access Management. The panel reads **Only clients that are not the identity of an agent yet are listed.** The client is not changed, and it stays in Access Management if the identity is deleted later.
+* **Create in Access Management** creates a new OAuth client, named after the agent, and the gateway application with it.
+* **Use an existing client** links a client that already exists in Access Management. Only clients that are not already another agent's identity are listed. The client itself is left unchanged, and it stays in Access Management if you later delete the identity.
 
-When Access Management is not connected, the card reads **Access Management is not connected yet. Once it is, an identity can be created for this agent here.** and offers **Connect Access Management**.
+If Access Management is not connected, choose **Connect Access Management** before you create the identity.
 
 ## Use an external identity provider
 
-The **External Identity Provider** card reads **Use an OAuth client that already exists in another provider, such as Microsoft Entra or Okta.**
+Use this when the OAuth client already exists at another provider, such as Microsoft Entra or Okta.
 
 1. Click **Associate OAuth client**.
-2. Under **Identity Provider**, choose the provider. The sheet reads **Choose the Identity Provider and enter the OAuth client ID that already exists there.**
-3. Under **OAuth client ID**, enter the client ID.
+2. Choose the **Identity Provider**.
+3. Enter the **OAuth client ID**.
 4. Click **Associate**.
 
-Gamma does not create the client at that provider. The client must already exist there. When no provider is registered, the card offers **Add Identity Provider**, or it tells you that an administrator adds one in **Agent Identity Providers**.
+Gamma does not create the client at that provider. If no provider is registered, choose **Add Identity Provider**, or ask an administrator to add one under **Agent Identity Providers**.
 
 ## Use the Entra Agent ID from an Azure AI Foundry import
 
-When an agent is imported from Azure AI Foundry and the import found its Microsoft Entra identity, the **Identity** page offers that Entra Agent ID before the other two ways. The alert reads **The import found a Microsoft Entra identity for this agent.** It says **Use it as the agent's identity, or choose another option below. The agent keeps the client it already runs with; nothing changes in Entra.**
+If the agent was imported from Azure AI Foundry and the import found its Microsoft Entra identity, the page offers that Entra Agent ID first, under **The import found a Microsoft Entra identity for this agent**. Using it does not change anything in Entra. The agent keeps the client it already runs with.
 
-The alert lists what the import found:
+The alert shows:
 
 | Field | What it shows |
 | --- | --- |
@@ -60,17 +58,17 @@ The alert lists what the import found:
 | **Issuer URL** | The issuer of the Entra identity. |
 | **Agent Identity Provider** | The provider registered for that issuer, or **None registered for this issuer yet**. |
 
-**Use this identity** associates that client. **Add the provider and use this identity** adds the provider first, offered as **Microsoft Entra**, and then opens the same association. A user who cannot add a provider is told that an administrator adds one in **Agent Identity Providers**.
+**Use this identity** associates the client. If no provider is registered for the issuer, **Add the provider and use this identity** adds one named **Microsoft Entra** and then associates the client. If you cannot add a provider, an administrator does that under **Agent Identity Providers**.
 
-You can still ignore the import and set the identity with Access Management or another provider instead.
+You can skip this and set the identity with Access Management or another provider instead.
 
-## Read the identity
+## After the identity is set
 
-Once the agent has an identity, the **Agent Identity** card shows the **OAuth client ID**, the **Identity type** **OAuth Client**, the **Agent Identity Provider**, and the **Gateway application**. **Open Application** opens the application in Platform Management. **Open in Access Management** appears when the client lives there.
+The **Agent Identity** card shows the **OAuth client ID**, the identity type (**OAuth Client**), the **Agent Identity Provider**, and the **Gateway application**. **Open Application** opens the application in Platform Management. **Open in Access Management** is available when the client lives there.
 
-**Other Credentials**, below the identity, lists the API keys and other credentials the agent's subscriptions hold. Nothing in that table is changed from this page.
+**Other Credentials**, below the identity, lists the API keys and other credentials from the agent's proxy subscriptions. You only read them on this page.
 
 ## Next steps
 
 * [Manage a registered agent](manage-a-registered-agent.md). Return to the agent's **Overview**.
-* [Read the models an agent uses](subscribe-an-agent-to-an-llm-proxy.md). A subscription on the gateway application is what lets the agent call a model.
+* [Read the models an agent uses](subscribe-an-agent-to-an-llm-proxy.md). The agent reaches models through a subscription on its gateway application.
