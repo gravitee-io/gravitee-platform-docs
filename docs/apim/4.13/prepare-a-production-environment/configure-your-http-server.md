@@ -219,7 +219,7 @@ http:
 If you use multiple servers, set `handle100Continue` on each entry of the `servers` list. For more information, see [Multi-server support](configure-your-http-server.md#multi-server-support).
 
 {% hint style="info" %}
-The Helm chart doesn't render this field, in single-server mode or in the `gateway.servers[]` array. In single-server mode, set it with the `gravitee_http_handle100Continue` environment variable.
+In APIM 4.13, the Helm chart doesn't render this field, in single-server mode or in the `gateway.servers[]` array. In single-server mode, set it with the `gravitee_http_handle100Continue` environment variable.
 {% endhint %}
 
 ## Enable HTTPS support
