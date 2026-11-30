@@ -20,6 +20,7 @@ The **Catalog** group of the Agent Management sidebar holds the **AI Models**, *
 * [**Add a knowledge source**](add-knowledge-source.md). Add a knowledge source so agents can read documentation and reference material as context.
 * [**Upload skills**](upload-skills.md). Upload a skill package so agents can consume it as an MCP resource and you can govern it.
 * [**Manage a registered agent**](manage-a-registered-agent.md). A registered agent's page in the Catalog is the hub for everything Gamma holds and controls for it.
+* [**Set an agent's identity**](set-an-agents-identity.md). Set the OAuth client from Gravitee Access Management, an external identity provider, or the Entra Agent ID found on an Azure AI Foundry import.
 * [**Give an agent an identity**](give-an-agent-an-identity.md). The Identity page of an agent creates the gateway application that acts for it and gives that application an OAuth identity from Gravitee Access Management.
 * [**Read an agent's endpoints**](route-an-agent-through-an-a2a-proxy.md). The Endpoints page of an agent lists how to reach it, and the A2A Proxy that fronts it.
 * [**Read the models an agent uses**](subscribe-an-agent-to-an-llm-proxy.md). Models, Tools, and Agents list what a provider reported and what a subscription grants. You subscribe on the proxy, in the Developer Portal, through automation, or a similar path.
