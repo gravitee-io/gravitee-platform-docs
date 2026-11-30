@@ -89,7 +89,7 @@ Each path mapping is compared with the part of the request path that follows the
 
 A path mapping matches a whole path. `/orders` matches `/orders`, and doesn't match `/orders/42`. Because a segment that starts with `:` also matches an empty value, `/orders/:orderId` matches a request to `/orders` too.
 
-When more than one path mapping matches, the one with the fewest `:` characters is recorded. A request to `/orders/latest` matches both `/orders/latest` and `/orders/:orderId`, and is recorded under `/orders/latest`. Between two path mappings with the same number of `:` characters, the one recorded isn't fixed. A request that matches no path mapping is recorded without one.
+When more than one path mapping matches, the one with the fewest `:` characters is recorded. A request to `/orders/latest` matches both `/orders/latest` and `/orders/:orderId`, and is recorded under `/orders/latest`. Between two path mappings with the same number of `:` characters, the request is recorded under one of them, and you can't choose which. A request that matches no path mapping is recorded without one.
 
 ## Set path mappings from an import or a migration
 
