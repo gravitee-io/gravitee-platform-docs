@@ -23,7 +23,7 @@ Connect Access Management first if it is not connected yet.
 
 An external provider has to be registered before an agent can use a client from it. Open **Agent Identity Providers** in the Catalog and add the provider once. Give it a name and the issuer URL of its OAuth server. That URL is the `iss` value in the tokens the provider issues. You then reuse the provider for every agent whose identity it manages.
 
-Gravitee Access Management is listed there when it is connected. Connect it in Platform. You do not add Access Management as a provider.
+You can use the existing Gravitee Access Management instance link that is set at Platform level. If this is configured, then you are not requested to register Access Management as an Agent Identity Provider. It is set automatically for you.
 
 ## Use an external identity provider
 
