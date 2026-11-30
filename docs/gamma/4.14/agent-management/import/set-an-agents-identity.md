@@ -8,7 +8,7 @@ An agent's identity is the OAuth client it uses to prove who it is. Delegated ac
 
 Set the client from the agent's **Identity** page, under **Agent**. You can also start from **Set up identity** on the agent's **Overview**. See [Manage a registered agent](manage-a-registered-agent.md).
 
-You can set it in three ways. Setting it also creates the gateway application that acts for the agent. Proxy subscriptions belong to that application.
+You can set it in three ways. Setting it also creates the gateway application for the Agent. Proxy subscriptions belong to that application so you can link all agent activity on the gateway.
 
 ## Use Gravitee Access Management
 
