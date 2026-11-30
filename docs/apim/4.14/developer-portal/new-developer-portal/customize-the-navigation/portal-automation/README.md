@@ -48,6 +48,10 @@ A portal is a Next-Gen Developer Portal bound to an environment. Each portal has
 
 A later `PUT` whose HRID differs from the portal that already exists in the environment fails with `400` and the message `hrid does not match the established portal for this environment`.
 
+{% hint style="info" %}
+APIM 4.14 supports one portal per environment. The Management API v2 includes endpoints to create, rename, and delete portals, and to publish an API to a portal, but multiple portals per environment aren't fully supported yet.
+{% endhint %}
+
 The navigation is declared under `structure`, grouped by portal area. `structure.topNavbar` holds the top navigation bar as a flat, ordered list of slash-separated paths. Intermediate folders are created implicitly when they are not listed explicitly. The `GET` response returns `structure` as persisted.
 
 {% hint style="warning" %}
