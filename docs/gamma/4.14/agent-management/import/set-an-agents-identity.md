@@ -43,7 +43,7 @@ Use this when the OAuth client already exists at another provider, such as Micro
 3. Enter the **OAuth client ID**.
 4. Click **Associate**.
 
-Gamma does not create the client at that provider. If no provider is registered, choose **Add Identity Provider**, or ask an administrator to add one under **Agent Identity Providers**.
+Make sure the OAuth application in your IAM is configured so the agent can obtain tokens.
 
 ## Use the Entra Agent ID from an Azure AI Foundry import
 
