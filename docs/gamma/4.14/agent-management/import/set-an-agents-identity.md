@@ -29,7 +29,7 @@ Until an identity is set, the page offers **Gravitee Agent Identity (Access Mana
 
 **Gravitee Agent Identity (Access Management)** is marked **Recommended**. Gravitee creates and manages the agent's OAuth client in Access Management.
 
-* **Create in Access Management** creates a new OAuth client, named after the agent, and the gateway application with it.
+* **Create in Access Management** opens the Access Management wizard on this agent. The page is titled **Create an identity for** the agent. You use the wizard to create the OAuth client, named after the agent, and the gateway application with it. **Back to Identity** returns you to this page.
 * **Use an existing client** links a client that already exists in Access Management. Only clients that are not already another agent's identity are listed. The client itself is left unchanged, and it stays in Access Management if you later delete the identity.
 
 If Access Management is not connected, choose **Connect Access Management** before you create the identity.
