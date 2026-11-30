@@ -6,6 +6,25 @@ description: >-
 
 # AM 4.9.x
 
+## Gravitee Access Management 4.9.40 - November 30, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+
+
+
+
+
+
+**Other**
+
+* Security domain with a / virtual host blocks path-based domains on the same hostname, depending on load order [#12088](https://github.com/gravitee-io/issues/issues/12088)
+
+</details>
+
+
 ## Gravitee Access Management 4.9.39 - November 23, 2026
 
 <details>
