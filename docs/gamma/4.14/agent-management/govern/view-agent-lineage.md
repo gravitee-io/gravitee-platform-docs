@@ -6,7 +6,7 @@ description: View the lineage of an agent or a proxy in Agent Management to see 
 
 Lineage shows what an agent actually depended on, reconstructed from the traffic that crossed the AI Gateway over a time range. From an agent, it shows the proxies the agent called and the models, tools, prompts, and resources those proxies reached. From a proxy, it shows the agents, applications, and keyless callers that called it, and what each of them reached through it. It records what happened, not what the agent declares.
 
-Lineage also shows access that was granted and not used. A proxy the agent may call, or a consumer that may call a proxy, but that made no calls in the range, is drawn with a **Not called** badge once you turn on **Show unused access**. A dependency that exists only in an agent's declaration, with no subscription behind it, isn't drawn.
+Lineage also shows access that was granted and not used. A proxy the agent may call, or a consumer that may call a proxy, can make no calls in the range. Once you turn on **Show unused access**, the graph draws it with a **Not called** badge. A dependency that exists only in an agent's declaration, with no subscription behind it, isn't drawn.
 
 Lineage is part of the AIM module and needs the `gamma-aim-module` license feature.
 
@@ -120,32 +120,32 @@ A node's color shows its health over the range:
     </tbody>
 </table>
 
-The **Table** view lists the same nodes. The first table lists the proxies called, or the consumers of a proxy, with their **Type**, **Most reached**, **Calls**, **Errors**, **Error rate**, and, where the node spends any, **Tokens** and **Cost**. A second table, **What each reached**, lists the nodes each one reached.
+The **Table** view lists the same nodes. The first table lists the proxies called, or the consumers of a proxy. Its columns are **Type**, **Most reached**, **Calls**, **Errors**, **Error rate**, and, where the node spends any, **Tokens** and **Cost**. A second table, **What each reached**, lists the nodes each one reached.
 
 ### Read the details of a node
 
-Select a node to open its details. Select **Close details** or press Escape to close them.
+Select a node to open its details. Select **Close details** or press Escape to close them. The details hold the following:
 
 * The node's badge and name.
 * The numbers of the node over the range: **Calls**, **Errors**, and, where it spends any, **Tokens** and **Cost**. For a node that has access and made no calls, the details say so instead.
 * **Governed by**: what governs the access of the agent to the proxy, in one line that you can open. See [Read what governs an access](#read-what-governs-an-access).
-* **Reached through** on an agent's lineage, or **Reached by** on a proxy's lineage: the nodes that reached the selected node, such as the proxies that routed to a model, each with its calls and errors. A proxy also lists what it reached, for example its models or tools.
+* **Reached through** on an agent's lineage, or **Reached by** on a proxy's lineage: the nodes that reached the selected node, each with its calls and errors. For example, these are the proxies that routed to a model. A proxy also lists what it reached, for example its models or tools.
 * A sentence when the subscription of the agent no longer lets it call the proxy: `Its subscription is closed now: this agent can no longer call this proxy.` The status reads **closed**, **paused**, **pending**, or **rejected**.
 
 ### Move around the lineage
 
-The details of a node offer the ways on from it. Which ones appear depends on the node and on your permissions.
+The details of a node offer the following ways on from it. Which ones appear depends on the node and on your permissions.
 
 * **Show lineage from here** opens the lineage of a proxy, or of a calling agent, with the same range and the node you came from selected. **Back to** the name of the lineage you left returns to it.
 * **Open proxy** opens the Overview page of a proxy. You need permission to read APIs.
-* **Open in catalog**, or **Open MCP server in catalog** for a tool, prompt, or resource the Catalog doesn't list on its own, opens the Catalog entry that a model, tool, prompt, or resource stands for. The entry appears only when every proxy that reached the node routes it to the same Catalog entry.
-* **View this agent's calls** on an agent's lineage, and **View this agent's calls**, **View this application's calls**, or **View these calls** (for keyless calls) on a proxy's lineage, open the Logs page on those calls over the same range.
+* **Open in catalog** opens the Catalog entry that a model, tool, prompt, or resource stands for. For a tool, prompt, or resource the Catalog doesn't list on its own, the button reads **Open MCP server in catalog**. The entry appears only when every proxy that reached the node routes it to the same Catalog entry.
+* On an agent's lineage, **View this agent's calls** opens the Logs page on those calls over the same range. On a proxy's lineage, **View this agent's calls**, **View this application's calls**, and **View these calls** for keyless calls do the same.
 * **Open Application** opens the page of an application in the Platform.
 * **Show lineage from** followed by an agent's name appears on a proxy that fronts another agent of the Catalog, and opens that agent's lineage.
 
 ### Group and collapse nodes
 
-A large lineage stays readable by grouping and collapsing nodes.
+A large lineage stays readable with the following options:
 
 * When a proxy alone reached more than five nodes of one kind, the graph draws them as one **Group** node. Select the group, then click **Show the** number and kind, for example **Show the 8 models**, to draw its members. Click **Group the** number and kind to fold them back. The color of a group is the color of its worst member.
 * When the lineage has many nodes, it opens with its proxies collapsed. Select a proxy, then click **Show** and the number of items, or **Hide** and the number of items, to open or close what it reached. Use **Collapse all** and **Expand all** to do the same for every proxy.
@@ -157,7 +157,7 @@ When the lineage holds nodes with access and no calls, the **Show unused access*
 
 ### Read what governs an access
 
-On an agent's lineage, select a proxy and open **Governed by** to see what governs the access of the agent to that proxy. The line sums it up, for example `Gold plan · API Key · 2 guardrails`. Open it to read:
+On an agent's lineage, select a proxy and open **Governed by** to see what governs the access of the agent to that proxy. The line sums it up, for example `Gold plan · API Key · 2 guardrails`. Open it to read the following:
 
 * The subscriptions of the agent's application to the proxy, with their plan, how the plan has the application prove itself, and their status. An access that comes through an API Product reads **Through an API Product**.
 * For an LLM Proxy, the Guardrails it runs on each phase, or **No Guardrail runs on this proxy.**
@@ -167,15 +167,17 @@ Each part appears only if you may read it. When a part is left out, the details 
 
 ## Read who called an agent
 
-An agent's lineage also draws who called the agent, when an A2A Proxy fronts it. Select the A2A proxy, and **Called by** lists the agents and applications that called the agent through it, most calls first. Calls that carry no application are listed as **No application**. In the **Table** view, a **Callers** table lists the same callers.
+An agent's lineage also draws who called the agent, when an A2A Proxy fronts it. Select the A2A Proxy, and **Called by** lists the agents and applications that called the agent through it, most calls first. Calls that carry no application are listed as **No application**. In the **Table** view, a **Callers** table lists the same callers.
 
 When nobody called the agent through its A2A proxy in the range, the page reads **No agent or application called this agent through its A2A proxy in this range.**
 
 ## What the graph doesn't show
 
+The graph has the following limits:
+
 * **Only what the gateway recorded.** A range with no calls reads **No gateway traffic in this range**. The agent or proxy stays on the page, and the page counts the proxies that have access and weren't called.
 * **Only what you may read.** The lineage draws only proxies whose analytics you may read. When some are left out, the page reads **Some proxies are not shown. You do not have permission to read their analytics.** The same applies to the callers of an agent. On a proxy's lineage, when you can't read the subscriptions of the proxy, the page reads **Access not used and subscription statuses are not shown. You do not have permission to read the subscriptions of this proxy.** When you can't read the subscriptions of an API Product that holds the proxy, the page reads **Subscriptions through an API Product that holds this proxy, and the access they give, are not shown. You do not have permission to read the subscriptions of that API Product.** A proxy you may not read is never described as unused.
-* **Only the most-called items.** The page shows the 20 most-called models, tools, prompts, or resources of each proxy, the 20 consumers with the most calls on a proxy, and the 20 agents and applications that called an agent the most through each A2A proxy. A note on the page says when it left some out. The proxy still counts every call.
+* **Only the most-called items.** The page shows the 20 most-called models, tools, prompts, or resources of each proxy. It shows the 20 consumers with the most calls on a proxy. It shows the 20 agents and applications that called an agent the most through each A2A Proxy. A note on the page says when it left some out. The proxy still counts every call.
 * **A page that can't read traffic.** When the gateway's traffic can't be read for the range, the page reads **Gateway traffic could not be read**. Click **Retry**.
 
 ## Next steps
