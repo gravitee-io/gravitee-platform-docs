@@ -1,12 +1,10 @@
 ---
-description: Create a Guardrail in Gamma and turn it on for an LLM Proxy. A Guardrail is a reusable policy sequence, and it is not a Guardian Agent.
+description: Create a Guardrail in Gamma and turn it on for an LLM Proxy. A Guardrail is a reusable policy sequence.
 ---
 
 # Guardrails
 
 A **Guardrail** is a reusable sequence of guardrail policies that monitors, blocks, and redacts AI traffic on the proxies that turn it on. You define it once for the environment, deploy it, and then turn it on from an LLM Proxy. Every proxy that turns it on runs the same deployed sequence.
-
-This is the feature previously called Guardians. A Guardrail is not a Guardian Agent. A Guardian Agent is an agent with a guardian entrypoint. It is listed in the Catalog and bound to an LLM Proxy from that proxy's **Guardian** page. A Guardrail is a policy sequence under **Secure**, and an LLM Proxy turns it on from its **Guardrails** page. This page does not cover Guardian Agents.
 
 In 4.14 a Guardrail can be written for an **LLM proxy** only. **MCP proxy** and **A2A proxy** are shown on the create page as **not supported yet**.
 
