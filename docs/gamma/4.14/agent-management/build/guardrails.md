@@ -17,7 +17,7 @@ The page heading is **Guardrails**. When the environment has none, the page read
 
 ## Read the list
 
-The search box reads **Search Guardrails…**. When nothing matches, the page reads **No Guardrails match your search.** When the list cannot be loaded, it reads **Could not load Guardrails**.
+The search box reads **Search Guardrails…**. When nothing matches, the page reads **No Guardrails match your search.** When the list cannot be loaded, it reads **Could not load Guardrails**. The list has the following columns:
 
 | Column | What it shows |
 | --- | --- |
@@ -33,9 +33,9 @@ The actions menu offers **Delete**.
 
 ## Create a Guardrail
 
-Click **Create Guardrail**. The page heading is **Create Guardrail**, and it reads **Choose the traffic it guards and the phase it runs in. You add guardrail policies to it next.** Creating a Guardrail does not deploy it, and it starts with an empty sequence.
+Click **Create Guardrail**. The page heading is **Create Guardrail**, and it reads **Choose the traffic it guards and the phase it runs in. You add guardrail policies to it next.** A new Guardrail isn't deployed, and it starts with an empty sequence.
 
-**API type** chooses which proxies can turn the Guardrail on. It cannot be changed afterwards.
+**API type** chooses which proxies can turn the Guardrail on. It cannot be changed afterwards. The options are the following:
 
 | API type | What it guards |
 | --- | --- |
@@ -43,7 +43,7 @@ Click **Create Guardrail**. The page heading is **Create Guardrail**, and it rea
 | **MCP proxy — not supported yet** | Tool calls and their results, through MCP proxies. |
 | **A2A proxy — not supported yet** | Messages exchanged between agents, through A2A proxies. |
 
-**Phase** is the direction the sequence guards. A Guardrail runs in one phase. Create a second one to guard the other direction.
+**Phase** is the direction the sequence guards. A Guardrail runs in one phase. Create a second one to guard the other direction. The options are the following:
 
 | Phase | What the page says |
 | --- | --- |
@@ -75,7 +75,7 @@ A request sequence starts at **Request arrives**, **After the API's request poli
 
 ## Deploy the Guardrail
 
-A Guardrail does nothing on a proxy until it is deployed. While it is **Undeployed** or **Out of sync**, a banner offers the deploy action. Deploy stays unavailable until at least one guardrail policy is enabled, and the banner then reads **Enable at least one guardrail policy before deploying this Guardrail.** After a successful deploy the status is **Deployed**. Editing the Guardrail after that moves it to **Out of sync** until you deploy again.
+A Guardrail does nothing on a proxy until it is deployed. While it is **Undeployed** or **Out of sync**, a banner offers the deploy action. Deploy stays unavailable until at least one guardrail policy is enabled, and the banner then reads **Enable at least one guardrail policy before deploying this Guardrail.** After a successful deploy the status is **Deployed**. After that, an edit to the Guardrail moves it to **Out of sync** until you deploy again.
 
 ## Turn a Guardrail on for an LLM Proxy
 
@@ -86,7 +86,7 @@ A Guardrail does nothing on a proxy until it is deployed. While it is **Undeploy
 5. In **Turn on a Guardrail**, choose a deployed LLM Guardrail of this environment. The dialog reads **Deployed LLM Guardrails of this environment. The proxy runs it once you save.** Click **Turn on**.
 6. Click **Save**.
 
-**Turn on** only adds the Guardrail to a draft. **Save** applies the sequence. On a proxy that is running, the dialog is **Apply this sequence to the gateways?** and the confirm button is **Save and apply**. Saving applies the sequence to the gateways immediately. It does not send other unpublished changes of the proxy with it.
+**Turn on** only adds the Guardrail to a draft. **Save** applies the sequence. On a proxy that is running, the dialog is **Apply this sequence to the gateways?** and the confirm button is **Save and apply**. When you save, the sequence applies to the gateways immediately. It doesn't send other unpublished changes of the proxy with it.
 
 When there is nothing to add, the dialog reads **No Guardrail to turn on** and **Every deployed LLM Guardrail is already on, or none has been deployed yet.** It offers **Go to Guardrails**.
 
