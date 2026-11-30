@@ -79,4 +79,4 @@ There's no capability check on this screen. To confirm which of the capabilities
 
 ## Next steps
 
-* [Create an agent identity](create-an-agent-identity.md). Register your first agent against the connected domain.
+* [Set an agent's identity](../import/set-an-agents-identity.md). Set an agent's OAuth client against the connected domain.

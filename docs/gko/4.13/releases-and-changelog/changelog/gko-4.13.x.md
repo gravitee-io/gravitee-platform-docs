@@ -1,5 +1,12 @@
 # GKO 4.13.x
 
+## Gravitee Kubernetes Operator 4.13.11 - November 30, 2026
+
+There is nothing new in version 4.13.11.
+
+> This version was generated to keep the kubernetes operator in sync with other gravitee products.
+
+
 ## Gravitee Kubernetes Operator 4.13.10 - November 30, 2026
 
 There is nothing new in version 4.13.10.

@@ -165,6 +165,38 @@ Before you upgrade, check the version that these clients are set to, and lower i
 
 # 4.13.0
 
+## Kafka clusters: A cluster that started APIs use can't be undeployed or deleted
+
+From 4.14.0, the Management API refuses to undeploy or delete a Kafka cluster that a started API uses. It also refuses to remove a connection that a started API uses. The started APIs that count are:
+
+* A Kafka Native API that uses the cluster through a Kafka cluster endpoint.
+* A Kafka Native API that uses a deployed Virtual Cluster with a backend on the cluster.
+* A Message API that uses the cluster through its Kafka endpoint in cluster mode.
+
+Stopped APIs never block. The Management API answers `409` with the technical code `cluster.inUse`. The message names up to three of the started APIs, and the response parameters list all of them. In 4.13, the Management API accepted these changes.
+
+Before you upgrade, update any automation, GKO configuration, or script that undeploys or deletes clusters, or removes connections, without stopping the APIs that use them. Stop those APIs first.
+
+## Kafka clusters: Only cluster members can bind an API to a cluster
+
+From 4.14.0, a user can bind an API to a registered Kafka cluster, or change the connection that the API uses, only with the read permission on the definition of the cluster, which cluster members have. When you create or update an API, the Management API checks each binding that the change adds or whose connection it changes. If the user isn't a member, the Management API answers `403` with a message that names the cluster. In 4.13, the Management API didn't check this.
+
+An API keeps the bindings it has, whoever edits it, and removing a binding needs no permission. The check doesn't apply to Virtual Clusters.
+
+Before you upgrade, check that the accounts that your automation, GKO, and scripts use to create or update APIs are members of the clusters that those APIs bind to. To add a member, see [Add members](../kafka-gateway/create-and-configure-kafka-clusters.md#add-members).
+
+## Kafka clusters: Starting or deploying an API is refused when the Gateway can't resolve its cluster
+
+From 4.14.0, the Management API refuses to start or deploy an API that uses a cluster or connection that the Gateway can't resolve. The Gateway can't resolve a use when one of the following applies:
+
+* The cluster is undeployed.
+* The cluster is of the wrong type for the endpoint. For example, an endpoint of a Virtual Cluster names a registered Kafka cluster, or the reverse.
+* The deployed version of the cluster doesn't have the connection. For example, you added the connection to the cluster but didn't deploy the cluster again.
+
+In 4.13, the Management API started or deployed the API when the cluster was deployed or pending, and the Gateway failed later, when a client connected, with `Backend cluster not found` or `Connection not found`.
+
+Before you upgrade, deploy a cluster again after you add a connection to it, and before you start an API that uses the connection.
+
 ## Subscription forms apply only to the APIs they're assigned to
 
 From 4.13.0, an environment holds several subscription forms, and each form applies only to the APIs assigned to it. In 4.12 and earlier, each environment had one form, and it applied to every API of the environment.

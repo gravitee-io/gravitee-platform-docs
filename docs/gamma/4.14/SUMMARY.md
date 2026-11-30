@@ -267,13 +267,12 @@
   * [Add a knowledge source](agent-management/import/add-knowledge-source.md)
   * [Upload skills](agent-management/import/upload-skills.md)
   * [Manage a registered agent](agent-management/import/manage-a-registered-agent.md)
-  * [Give an agent an identity](agent-management/import/give-an-agent-an-identity.md)
+  * [Set an agent's identity](agent-management/import/set-an-agents-identity.md)
   * [Read an agent's endpoints](agent-management/import/route-an-agent-through-an-a2a-proxy.md)
   * [Read the models an agent uses](agent-management/import/subscribe-an-agent-to-an-llm-proxy.md)
   * [Read the tools an agent calls](agent-management/import/subscribe-an-agent-to-an-mcp-proxy.md)
   * [Read the agents an agent calls](agent-management/import/read-the-agents-an-agent-calls.md)
   * [Agent kill switch](agent-management/build/agent-killswitch.md)
-  * [Create an agent identity](agent-management/build/create-an-agent-identity.md)
   * [Re-sync catalog assets](agent-management/import/re-sync-catalog-assets.md)
 * [Secure](agent-management/build/README.md)
   * [AI Workspaces](agent-management/build/ai-workspaces/README.md)
@@ -394,7 +393,7 @@
   * [Review audit logs](agent-management/observe/review-audit-logs.md)
 * [Govern](agent-management/govern/README.md)
   * [View the lineage of an agent or a proxy](agent-management/govern/view-agent-lineage.md)
-  * [Screen prompts and answers with Guardian Agents](agent-management/govern/guard-agent-actions-with-guardian-agents.md)
+  * [Require human approval for MCP tool calls](agent-management/govern/require-human-approval-for-mcp-tool-calls.md)
   * [Agent activity](agent-management/govern/agent-activity-logs.md)
 
 ## Authorization Management

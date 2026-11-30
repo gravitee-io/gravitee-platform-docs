@@ -68,5 +68,4 @@ The call labels are what the gateway recorded: **Inbound:** followed by the path
 ## Next steps
 
 * [Human In the Lead](../human-in-the-lead/README.md). Take the decision a request is waiting for, and read the decision history.
-* [Guard agent actions with Guardian Agents](guard-agent-actions-with-guardian-agents.md). Add the Guardian whose verdicts appear here.
 * [Read what an agent cost](../cost-and-value/read-what-an-agent-cost.md). Price the requests this page lists.
