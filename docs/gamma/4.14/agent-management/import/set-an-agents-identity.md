@@ -35,10 +35,6 @@ Make sure the OAuth application in your IAM is configured so the agent can obtai
 
 When an agent is imported from Azure AI Foundry and the import found its Microsoft Entra identity, use that Entra Agent ID as the agent's identity. The agent keeps the client it already runs with, and nothing changes in Entra.
 
-If no identity provider is registered for that issuer, add one and then use the identity. The provider is offered as **Microsoft Entra**. An administrator adds it under **Agent Identity Providers** when you cannot.
-
-You can skip the imported identity and use Access Management or another provider instead.
-
 ## Next steps
 
 * [Manage a registered agent](manage-a-registered-agent.md). Return to the agent's **Overview**.
