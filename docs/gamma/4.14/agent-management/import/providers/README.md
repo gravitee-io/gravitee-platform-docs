@@ -10,4 +10,4 @@ A provider connects Agent Management to an LLM service. It holds the connection 
 
 * [**Add a provider**](../add-a-provider.md). Connect a custom endpoint, a known provider, or Azure AI Foundry, choose its credential, and add its models.
 * [**Manage a provider**](../manage-a-provider.md). Read a provider's details, change its connection or credential, and remove it.
-* [**Manage provider models**](../manage-provider-models.md). Add models by hand, change a model's name, upstream ID, and prices, and remove a model.
+* [**Manage provider models**](../manage-provider-models.md). Add models by hand or import them, change a model's name, upstream ID, and prices, and remove a model.

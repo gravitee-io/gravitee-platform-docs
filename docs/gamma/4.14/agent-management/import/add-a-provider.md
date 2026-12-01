@@ -42,7 +42,7 @@ To add a custom or known provider, complete the following steps:
 11. On the **Models** step, add the models of the provider. See [Add the models](#add-the-models).
 12. Click **Create provider**.
 
-The step shows **Select a credential.** until you choose one. You can create the provider without models and add them later.
+You can create the provider without models and add them later.
 
 ### Choose the protocol and authentication
 
@@ -54,6 +54,8 @@ The protocol decides which authentication options the provider offers. The follo
 | **OpenAI** | **No authentication**, **API key**, **Bearer token** |
 | **Anthropic** | **No authentication**, **API key** |
 | **Gemini** | **No authentication**, **API key** |
+
+Only a custom provider can use **No authentication**. A known provider needs a credential.
 
 ### Choose or create a credential
 
@@ -71,10 +73,12 @@ Gravitee selects the new credential for you. The provider only references the cr
 
 ### Add the models
 
-The **Models** step depends on the provider type:
+For every provider type, you can click **Add models** and enter each model by hand. See [Add models by hand](manage-provider-models.md#add-models-by-hand).
 
-* **Custom provider**. Click **Add models**, and enter each model by hand. See [Add models by hand](manage-provider-models.md#add-models-by-hand).
+The step also lists models you can select, depending on the provider type:
+
 * **Known provider**. The step lists the models of the provider with their name, upstream model ID, and price. Select the models you want.
+* **Azure AI Foundry**. The step lists the deployments of the Azure account. Select the deployments you want.
 
 ## Add an Azure AI Foundry provider
 
@@ -83,6 +87,8 @@ When you select **Azure AI Foundry**, the **Connection** step has the following 
 * **Azure account**. Enter the **Subscription ID**, **Resource group**, and **Account name**, and optionally the **Inference endpoint** and the **API version**.
 * **Runtime**. Choose the **Runtime credential** that the Gateway calls Azure with.
 * **Discovery**. Choose the **Discovery credential**, or paste an **Azure bearer token**. Gravitee uses the token to list the deployments once, and doesn't store it.
+
+On the **Models** step, the wizard lists the deployments of the account with the discovery credential or the token. See [Add the models](#add-the-models).
 
 ## Verification
 

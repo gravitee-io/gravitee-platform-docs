@@ -165,7 +165,7 @@ Agent Management adds the following in 4.14:
 
 * A new **Providers** page, under **Connect**, lists the LLM providers of an environment. Click **Add provider** to connect a custom endpoint, a known provider such as OpenAI or Anthropic, or Azure AI Foundry.
 * Each provider references a credential from Platform Management, so a rotation of the credential applies to the provider.
-* You add the models of a provider by hand, with their prices, or pick them from the known models of a known provider. You can edit or remove a model, or the whole provider, at any time.
+* You add the models of a provider by hand, with their prices, or pick them from the known models of a known provider or the deployments of an Azure account. You can edit or remove a model, or the whole provider, at any time.
 * See [Add a provider](../agent-management/import/add-a-provider.md), [Manage a provider](../agent-management/import/manage-a-provider.md), and [Manage provider models](../agent-management/import/manage-provider-models.md).
 
 ### API Management
