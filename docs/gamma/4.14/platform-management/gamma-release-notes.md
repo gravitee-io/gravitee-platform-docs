@@ -15,7 +15,7 @@ For release and end-of-life dates, see [Support Model](https://documentation.gra
 * **Authorization Management**: Manage PDP gateways, schema documents, entities, and policies as code, through the Automation API, as Kubernetes resources, and with Terraform. Turn on strict mode on a PDP gateway to refuse the policies, entities, and synced principals that don't match its schema. Add the Authorization list filter policy to hide the list entries that a caller may not use, such as MCP tools, prompts, and resources, and LLM models.
 * **Edge Management**: Choose how Edge Daemons authenticate to the Edge Reactor, apply OAuth2 plans to intercepted routes, edit gateway addresses after the guided setup, and install the Edge Daemon on Windows devices.
 * **Event Stream Management**: Use registered Clusters in Message APIs, bound the metadata requests that the gateway sends to its brokers, disable broker hostname verification over SSL, and encrypt the dynamic properties of Kafka Services and Message APIs.
-* **Platform Management**: Encrypt the sensitive values of environment dictionaries, renew the shared API key of an application with a value you choose, and label, describe, and hide the additional and custom metrics of an environment.
+* **Platform Management**: Encrypt the sensitive values of environment dictionaries, renew the shared API key of an application with a value you choose, label, describe, and hide the additional and custom metrics of an environment, and manage reusable credentials and encrypted environment secrets.
 
 ## Breaking changes and deprecations
 
@@ -355,6 +355,7 @@ Platform Management adds the following in 4.14:
 * **Dictionaries**: encryption of the sensitive values of environment dictionaries.
 * **Applications**: a **Shared API Keys** page, which renews the shared API key of an application with a value you choose.
 * **Additional metrics**: a **Metrics configuration** page for the values that a policy or the gateway attaches to requests and for the values that the Assign metrics policy writes, which the logs and dashboards of API Management and Agent Management now show.
+* **Credentials**: a **Credentials** page for the credentials that modules reuse, and environment secrets that Gravitee stores encrypted.
 
 #### Encrypted dictionary properties
 
@@ -379,3 +380,12 @@ Platform Management adds the following in 4.14:
 * Custom metrics, the values that the Assign metrics policy writes, are listed on the same page with a **Personal data** badge, and take a label, a description, and a visibility setting. The **Logs** pages show them in a **Custom** section of the log detail and under **Custom** in **View** and **Filter by**, and **Group by** of the widget editor offers them.
 * The value suggestions of a filter on a text additional or custom metric list the values that start with what you type, whatever the case.
 * See [Configure additional metrics](configure-additional-metrics.md), [Read additional and custom metrics](../api-management/observe/view-api-logs.md#read-additional-and-custom-metrics), and [Select the data on the Data tab](../agent-management/observe/dashboards/build-a-custom-dashboard.md#select-the-data-on-the-data-tab).
+
+#### Credentials and environment secrets
+
+* A new **Credentials** page, in the **System & Security** group of the **Environment** section, holds the credentials that modules reuse to call a service. A credential is a bearer token, an API key, OAuth2 client credentials, basic auth, or a service account key. Gravitee stores its secret values, or the credential references a secret that already exists.
+* A new **CREDENTIAL** environment permission controls the page. Existing installations grant it to the **ADMIN** and **API_PUBLISHER** roles when they upgrade, unless an administrator already set it.
+* The Management API v2 manages environment secrets. Environment secrets have no console page in 4.14. A new **SECRET** environment permission controls them, and the Management API encrypts every value with a key encryption key that you set.
+* Existing installations grant **SECRET** to the **ADMIN** role only.
+* The Gateway reads these secrets through the new `gravitee` secret provider. A hybrid Gateway reads them through the bridge.
+* See [Manage credentials](manage-credentials.md), [Manage environment secrets](manage-environment-secrets.md), and [Configure the Gravitee secret provider](configure-the-gravitee-secret-provider.md).
