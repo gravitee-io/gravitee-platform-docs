@@ -6,8 +6,11 @@ description: The System & Security group of the Environment section holds primar
 
 # System & Security
 
-The **System & Security** group of the **Environment** section holds the **Primary Owner Mode**, **Access Management**, **API Review**, **Gateways**, **Alerts**, **Notifications**, and **API Health Check** pages. It also holds the **SMTP**, **CORS**, **API Logging**, **Metrics configuration**, **Security Plan Types**, **Client Registration**, and **Audit** pages.
+The **System & Security** group of the **Environment** section holds the **Primary Owner Mode**, **Access Management**, **API Review**, **Gateways**, **Alerts**, **Notifications**, and **API Health Check** pages. It also holds the **SMTP**, **CORS**, **API Logging**, **Metrics configuration**, **Security Plan Types**, **Client Registration**, **Credentials**, and **Audit** pages.
 
+* [**Manage credentials**](../../manage-credentials.md). Create, edit, and delete the credentials that modules reuse, and see where a credential is used.
+* [**Manage environment secrets**](../../manage-environment-secrets.md). Create, rotate, list, and delete the secrets of an environment with the Management API.
+* [**Configure the Gravitee secret provider**](../../configure-the-gravitee-secret-provider.md). Set the key encryption key and let the Gateway read Gravitee secrets.
 * [**Configure primary owner mode**](../../configure-primary-owner-mode.md). Decide who can be the primary owner of an API or API Product in the environment, and set the mode for APIs and for API Products.
 * [**Configure Access Management**](../../configure-access-management.md). Connect the Gamma console to a Gravitee Access Management instance, and recover from a lost connection or an expired token.
 * [**Configure API Review**](../../configure-api-review.md). Turn on API Score and API Review for the environment, and add, edit, and delete the manual rules reviewers check.
