@@ -32,6 +32,12 @@ From 4.14.0, undeploying a Cluster, and so deleting it, is refused while a start
 
 From 4.14.0, starting or deploying a Kafka Service is refused while a Cluster that it uses isn't deployed, or the deployed Cluster doesn't have its connection. For a Kafka Service bound to a Virtual Cluster, the Clusters and connections of the backends are checked too. Deploying a Virtual Cluster is refused while the Cluster of one of its backends isn't deployed, or doesn't have the connection of the backend. Saving a Kafka Service whose endpoint you point at such a Cluster or connection is refused too. In 4.13, only the Virtual Cluster of a Kafka Service was checked. Deploy the Cluster, with every connection that your APIs use, before you start them. See [Manage a Virtual Cluster](../event-stream-management/kafka-infrastructure/virtual-clusters/manage-a-virtual-cluster.md#deploy-and-undeploy).
 
+#### Authorization Management
+
+**PDP gateways need the `AUTHZ_PDP` permission**
+
+PDP gateways and their AuthZEN endpoints are now guarded by the `ENVIRONMENT_AUTHZ_PDP` permission instead of `ENVIRONMENT_AUTHORIZATION`. On upgrade, every custom environment role that grants `AUTHORIZATION` gets the same create, read, and delete rights on `AUTHZ_PDP`. A role you create or apply as code after the upgrade needs `AUTHZ_PDP` to reach PDP gateways.
+
 #### Observability
 
 **COUNT on the LLM token and cost metrics counts requests**

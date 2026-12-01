@@ -169,7 +169,7 @@ For example, a resource search:
 }
 ```
 
-An action search returns names, such as `{ "name": "read" }`. A subject or resource search returns only entities that exist on the gateway. An action search returns the permitted actions among those a schema declares for the subject and resource types, and those that exist as `Action` entities.
+An action search returns names, such as `{ "name": "read" }`. A subject or resource search returns only entities that exist on the gateway. An action search returns the permitted actions among those a schema declares for the subject and resource types, and those that exist as `Action` entities. A subject or resource search matches the type exactly, so a search for `User` doesn't return a `Sales::User`. To cover a namespaced type, search for it on its own.
 
 To get the next page, send the same request with `page.token` set to the `next_token` of the previous response. A token works only with the request it came from, and any other change gives `400`. A page can hold fewer results than `page.limit` even when more follow, so stop only when `next_token` is empty. `page.limit` is `100` by default, and at most `1000`. For how the schema shapes action search, see [What the gateway does with a schema](../../gapl-reference/schema-language.md#what-the-gateway-does-with-a-schema).
 

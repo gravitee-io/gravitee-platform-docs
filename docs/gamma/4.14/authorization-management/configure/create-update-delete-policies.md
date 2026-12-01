@@ -124,6 +124,17 @@ The following table lists each save and deploy action, the status it produces, a
 | **Deploy to PDP Runtime** | `DEPLOYED` | "Policy deployed. Gateway sync expected within 30s." |
 | **Undeploy** | `DISABLED` | "Policy undeployed. Gateway sync will drop it within 30s." |
 
+#### Confirm an open policy
+
+A statement is open when it leaves its principal or its resource unconstrained, for example `permit (principal, action, resource);`. While a policy has an open statement, the editor shows a **This policy is open** banner. Saving or deploying the policy first opens a dialog of the same name, which says how the policy is open:
+
+* "A statement permits any principal on every resource." (or "forbids every principal")
+* "A statement permits any principal." (or "forbids every principal")
+* "A statement applies to every resource."
+* "Part of this policy could not be checked for an open principal or resource.", when the editor can't read part of the policy
+
+Select **Keep editing** to go back to the editor, or select the action again to continue. Deploying an open policy from the list with **Deploy to PDP** asks the same way.
+
 #### Fix schema problems before you deploy
 
 A PDP gateway is strict when its strict mode is on. See [Strict mode](../evaluate/configure-gravitee-gateway-as-runtime.md#strict-mode).

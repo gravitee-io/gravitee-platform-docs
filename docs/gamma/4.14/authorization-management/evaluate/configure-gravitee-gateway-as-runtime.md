@@ -91,6 +91,19 @@ Deleting a PDP gateway doesn't disable its policies. A policy or an entity whose
 | **Regional** | `eu` | `eu-prod` | Dedicated engine on EU-tagged gateways only |
 | **Multi-tenant** | `tenant-a` | `tenant-a-pdp` | Isolated engine per tenant |
 
+## Permissions
+
+| Action | Permission |
+|--------|------------|
+| See **PDP Gateways** and open a gateway | `ENVIRONMENT_AUTHZ_PDP[READ]` |
+| Register a gateway | `ENVIRONMENT_AUTHZ_PDP[CREATE]` |
+| Turn strict mode on or off | `ENVIRONMENT_AUTHZ_PDP[UPDATE]` |
+| Delete a gateway | `ENVIRONMENT_AUTHZ_PDP[DELETE]` |
+| Add an AuthZEN endpoint | `ENVIRONMENT_AUTHZ_PDP[CREATE]` |
+| Delete an AuthZEN endpoint | `ENVIRONMENT_AUTHZ_PDP[DELETE]` |
+
+The **Policies** and **Entities** tabs of a gateway also need `ENVIRONMENT_AUTHZ_POLICIES[READ]` and `ENVIRONMENT_AUTHZ_ENTITIES[READ]`. Without them, the tabs don't appear. The **Schema problems** tab of a strict gateway also needs `ENVIRONMENT_AUTHZ_SCHEMA[READ]`, and lists only the entities and policies you can read.
+
 ## Audit trail
 
 Gravitee records the registration and deletion of a PDP gateway in the audit trail of the environment. To read it, see [Review organization and environment audit logs](../../platform-management/review-audit-logs.md). The **Target** of an event holds the internal ID of the PDP gateway, not its **Target PDP ID**. The event type and type filters of the **Audit** page don't offer these events, so narrow the trail with the time filter instead.
