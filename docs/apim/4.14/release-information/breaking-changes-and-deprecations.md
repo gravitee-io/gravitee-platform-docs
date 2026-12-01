@@ -262,12 +262,13 @@ From 4.14.0, APIM bundles new major versions of the plugins in the following tab
 
 Before you upgrade, if you pin or add any of these plugins yourself, use the major version that matches your APIM version, and upgrade the plugins together with APIM.
 
-## Native Kafka: OAUTHBEARER settings that Kafka client library 4.4 changes
+## Kafka: OAUTHBEARER settings that Kafka client library 4.4 changes
 
-From 4.14.0, the Native Kafka reactor runs on Kafka client library 4.4. The Gateway still gets the OAUTHBEARER token of an `http` or `https` token endpoint without an allow-list of token URLs. Two cases need a change before you upgrade:
+From 4.14.0, the Native Kafka reactor and the Kafka endpoint of Message APIs run on Kafka client library 4.4. The Gateway still gets the OAUTHBEARER token of an `http` or `https` token endpoint without an allow-list of token URLs. Three cases need a change before you upgrade:
 
 * If you set the JVM system property `org.apache.kafka.sasl.oauthbearer.allowed.urls` on the Gateway, even to an empty value, the Gateway applies it to every token endpoint, including the one of the Kafka probe. A token endpoint that the property doesn't list is refused. Add each token endpoint to the property, or remove the property.
 * If you set `kafka.probe.properties.sasl.login.callback.handler.class` to `org.apache.kafka.common.security.oauthbearer.secured.OAuthBearerLoginCallbackHandler`, change it to `org.apache.kafka.common.security.oauthbearer.OAuthBearerLoginCallbackHandler`. Kafka client library 4.4 no longer provides the `secured` package.
+* If a token endpoint is a `file` URL, the Gateway doesn't fetch the token itself, and Kafka client library 4.4 refuses the URL unless `org.apache.kafka.sasl.oauthbearer.allowed.urls` lists it. Kafka client library 3.9 allowed it when the property was unset. Set the property, and list each `file` token URL in it.
 
 ## Analytics: Average, minimum, maximum, and percentile measures return `null` when no request carries a value
 
