@@ -12,12 +12,6 @@ The scenarios and the environment stay fixed between releases so that results re
 These results are measured in a controlled internal environment and are intended to surface changes between releases. They don't establish the maximum capacity of the Gateway, they aren't a capacity guarantee for your own deployment, and the environment isn't published for independent reproduction.
 {% endhint %}
 
-{% hint style="info" %}
-This page lists results only for the Gravitee versions we have benchmarked. If a version is not listed, we have not benchmarked it.
-
-If you need a benchmark for a version that is not listed, contact Gravitee.
-{% endhint %}
-
 ## Test scenarios
 
 <table>
@@ -136,6 +130,8 @@ Load is generated from the load generator cluster and sent to the Gateway, which
 </table>
 
 ## Results
+
+This page lists results only for the Gravitee versions we have benchmarked. If a version is not listed, we have not benchmarked it. If you need a benchmark for a version that is not listed, contact Gravitee.
 
 Select a minor version, and then select a maintenance release to see its results. Each result table reports the following metrics.
 
