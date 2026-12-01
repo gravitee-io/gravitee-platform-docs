@@ -1,5 +1,5 @@
 ---
-description: The Kafka Topic Mapping policy maps one topic name to another so clients can use their own in API Management 4.13. Learn how to set it.
+description: The Kafka Topic Mapping policy maps one topic name to another so clients can use their own in API Management 4.14. Learn how to set it.
 metaLinks:
   alternates:
     - kafka-topic-mapping.md

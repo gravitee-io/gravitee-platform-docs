@@ -1,5 +1,5 @@
 ---
-description: An organization is a logical part of a company sharing settings in API Management 4.13, containing environments. Learn the model.
+description: An organization is a logical part of a company sharing settings in API Management 4.14, containing environments. Learn the model.
 metaLinks:
   alternates:
     - ./

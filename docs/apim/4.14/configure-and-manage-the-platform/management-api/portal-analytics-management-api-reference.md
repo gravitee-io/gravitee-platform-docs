@@ -1,5 +1,5 @@
 ---
-description: The portal analytics REST endpoints let consumers and administrators retrieve API Management 4.13 dashboard data. Browse the reference.
+description: The portal analytics REST endpoints let consumers and administrators retrieve API Management 4.14 dashboard data. Browse the reference.
 ---
 
 # Portal analytics API reference

@@ -1,5 +1,5 @@
 ---
-description: The Guard Rails policy evaluates prompts on an API Management 4.13 LLM proxy for unsafe content. Follow the steps to add it and create a resource.
+description: The Guard Rails policy evaluates prompts on an API Management 4.14 LLM proxy for unsafe content. Follow the steps to add it and create a resource.
 ---
 
 # Add the Guard Rails policy to your LLM proxy

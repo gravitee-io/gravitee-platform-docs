@@ -1,5 +1,5 @@
 ---
-description: Install API Management 4.13 on Kubernetes with the Helm chart, which requires Kubernetes 1.14 or later. Browse the deployment guides.
+description: Install API Management 4.14 on Kubernetes with the Helm chart, which requires Kubernetes 1.14 or later. Browse the deployment guides.
 metaLinks:
   alternates:
     - ./

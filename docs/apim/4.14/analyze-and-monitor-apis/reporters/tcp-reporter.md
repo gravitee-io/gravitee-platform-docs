@@ -1,5 +1,5 @@
 ---
-description: Stream API Management 4.13 Gateway events over TCP with the TCP reporter. Browse the configuration parameters it accepts.
+description: Stream API Management 4.14 Gateway events over TCP with the TCP reporter. Browse the configuration parameters it accepts.
 metaLinks:
   alternates:
     - tcp-reporter.md

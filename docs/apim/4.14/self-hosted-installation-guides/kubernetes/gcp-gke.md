@@ -1,5 +1,5 @@
 ---
-description: Deploy a complete self-hosted API Management 4.13 platform on Google Kubernetes Engine. Follow the steps to install with Helm.
+description: Deploy a complete self-hosted API Management 4.14 platform on Google Kubernetes Engine. Follow the steps to install with Helm.
 hidden: true
 noIndex: true
 metaLinks:

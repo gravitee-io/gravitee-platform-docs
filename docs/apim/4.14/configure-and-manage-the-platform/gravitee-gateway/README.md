@@ -1,5 +1,5 @@
 ---
-description: Configure the general settings of your API Management 4.13 Gateway. Browse the guides covering each part of the configuration.
+description: Configure the general settings of your API Management 4.14 Gateway. Browse the guides covering each part of the configuration.
 ---
 
 # Gravitee Gateway

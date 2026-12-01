@@ -1,5 +1,5 @@
 ---
-description: Each third-party API gateway or event broker has its own integration for federating APIs into API Management 4.13. Compare the providers.
+description: Each third-party API gateway or event broker has its own integration for federating APIs into API Management 4.14. Compare the providers.
 metaLinks:
   alternates:
     - ./

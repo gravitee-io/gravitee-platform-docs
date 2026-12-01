@@ -1,5 +1,5 @@
 ---
-description: The Basic Authentication policy manages basic auth headers on API Management 4.13 calls and compares credentials. Learn how to configure it.
+description: The Basic Authentication policy manages basic auth headers on API Management 4.14 calls and compares credentials. Learn how to configure it.
 metaLinks:
   alternates:
     - basic-authentication.md

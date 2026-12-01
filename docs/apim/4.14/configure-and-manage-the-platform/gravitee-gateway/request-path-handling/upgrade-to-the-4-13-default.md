@@ -1,5 +1,5 @@
 ---
-description: The default path handling value changes, altering which API Management 4.13 API a request resolves to. Learn what to check first.
+description: The default path handling value changes, altering which API Management 4.14 API a request resolves to. Learn what to check first.
 ---
 
 # Upgrade to the 4.13 Path Handling Default

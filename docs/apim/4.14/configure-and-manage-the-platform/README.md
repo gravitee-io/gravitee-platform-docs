@@ -1,5 +1,5 @@
 ---
-description: Configuring and managing the API Management 4.13 platform, split into three sections. Browse the area you need to change.
+description: Configuring and managing the API Management 4.14 platform, split into three sections. Browse the area you need to change.
 ---
 
 # Configure & Manage the Platform

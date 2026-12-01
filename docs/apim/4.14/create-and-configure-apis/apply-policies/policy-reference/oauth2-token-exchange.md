@@ -1,5 +1,5 @@
 ---
-description: The OAuth 2.0 Token Exchange policy exchanges the incoming token for one that a trusted authorization server issues in API Management 4.13. Learn how to set it.
+description: The OAuth 2.0 Token Exchange policy exchanges the incoming token for one that a trusted authorization server issues in API Management 4.14. Learn how to set it.
 ---
 
 # OAuth 2.0 Token Exchange

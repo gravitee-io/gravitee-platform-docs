@@ -1,5 +1,5 @@
 ---
-description: Enable OpenTelemetry tracing for a single Kafka native API in API Management 4.13 once gateway tracing is in place. Follow the steps.
+description: Enable OpenTelemetry tracing for a single Kafka native API in API Management 4.14 once gateway tracing is in place. Follow the steps.
 ---
 
 # Enable OpenTelemetry tracing for a Kafka API

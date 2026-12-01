@@ -1,5 +1,5 @@
 ---
-description: The JSON Validation policy validates payloads against a JSON schema in API Management 4.13. Learn how to configure the schema it uses.
+description: The JSON Validation policy validates payloads against a JSON schema in API Management 4.14. Learn how to configure the schema it uses.
 metaLinks:
   alternates:
     - json-validation.md

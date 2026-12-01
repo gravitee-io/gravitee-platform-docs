@@ -1,5 +1,5 @@
 ---
-description: The Circuit Breaker policy switches backend or fails with 503 on errors or latency in API Management 4.13. Learn the guarantees it gives.
+description: The Circuit Breaker policy switches backend or fails with 503 on errors or latency in API Management 4.14. Learn the guarantees it gives.
 metaLinks:
   alternates:
     - circuit-breaker.md

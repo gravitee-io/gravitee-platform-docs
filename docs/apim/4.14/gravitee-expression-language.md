@@ -1,5 +1,5 @@
 ---
-description: Gravitee Expression Language queries object graphs to configure API Management 4.13 policies dynamically. Learn the syntax and expression markers.
+description: Gravitee Expression Language queries object graphs to configure API Management 4.14 policies dynamically. Learn the syntax and expression markers.
 ---
 
 # Gravitee Expression Language

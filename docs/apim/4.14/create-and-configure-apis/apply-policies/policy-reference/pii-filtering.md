@@ -1,5 +1,5 @@
 ---
-description: The PII Filtering policy detects and redacts personally identifiable information in API Management 4.13 using token classification. Learn how.
+description: The PII Filtering policy detects and redacts personally identifiable information in API Management 4.14 using token classification. Learn how.
 ---
 
 # PII Filtering

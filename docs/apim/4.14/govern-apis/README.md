@@ -1,5 +1,5 @@
 ---
-description: The API governance features API Management 4.13 offers, from scoring through to federation. Browse what is available to you.
+description: The API governance features API Management 4.14 offers, from scoring through to federation. Browse what is available to you.
 metaLinks:
   alternates:
     - ./

@@ -1,5 +1,5 @@
 ---
-description: Caches store different types of data in API Management 4.13. Compare the cache managers available and how each one is configured.
+description: Caches store different types of data in API Management 4.14. Compare the cache managers available and how each one is configured.
 metaLinks:
   alternates:
     - cache.md

@@ -1,5 +1,5 @@
 ---
-description: Create subscription forms in API Management 4.13, assign each one to the APIs it applies to, and control which forms consumers see.
+description: Create subscription forms in API Management 4.14, assign each one to the APIs it applies to, and control which forms consumers see.
 ---
 
 # Creating and managing subscription forms

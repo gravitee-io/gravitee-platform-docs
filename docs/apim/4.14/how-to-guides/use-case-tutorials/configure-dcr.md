@@ -1,5 +1,5 @@
 ---
-description: Configure Dynamic Client Registration between API Management 4.13 and Access Management. Follow the steps to set up both sides.
+description: Configure Dynamic Client Registration between API Management 4.14 and Access Management. Follow the steps to set up both sides.
 metaLinks:
   alternates:
     - configure-dcr.md

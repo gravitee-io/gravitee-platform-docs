@@ -1,5 +1,5 @@
 ---
-description: The Retry policy replays requests in API Management 4.13 when the backend fails or a condition matches. Learn how to configure it.
+description: The Retry policy replays requests in API Management 4.14 when the backend fails or a condition matches. Learn how to configure it.
 metaLinks:
   alternates:
     - retry.md

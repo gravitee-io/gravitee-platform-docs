@@ -1,5 +1,5 @@
 ---
-description: Migrate existing v2 APIs to v4 with the API Management 4.13 Migration feature. Follow the prerequisites and steps to migrate them.
+description: Migrate existing v2 APIs to v4 with the API Management 4.14 Migration feature. Follow the prerequisites and steps to migrate them.
 ---
 
 # Migrate APIs

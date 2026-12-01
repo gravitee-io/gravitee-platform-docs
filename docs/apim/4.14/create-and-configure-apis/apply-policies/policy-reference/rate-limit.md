@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 offers three rate limit policies for capping request volume. Compare them and learn how to configure each one.
+description: API Management 4.14 offers three rate limit policies for capping request volume. Compare them and learn how to configure each one.
 ---
 
 # Rate Limit

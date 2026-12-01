@@ -1,5 +1,5 @@
 ---
-description: Request and apply an Enterprise Edition licence for API Management 4.13. Follow the steps to apply it by environment variable or by file.
+description: Request and apply an Enterprise Edition licence for API Management 4.14. Follow the steps to apply it by environment variable or by file.
 ---
 
 # Enterprise Edition licensing

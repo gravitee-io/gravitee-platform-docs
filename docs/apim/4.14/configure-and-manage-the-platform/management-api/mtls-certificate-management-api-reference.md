@@ -1,5 +1,5 @@
 ---
-description: The REST endpoints that manage application client certificates for mTLS in API Management 4.13. Browse the full reference.
+description: The REST endpoints that manage application client certificates for mTLS in API Management 4.14. Browse the full reference.
 ---
 
 # mTLS certificate management API reference

@@ -1,5 +1,5 @@
 ---
-description: The API Management 4.13 LLM Proxy accepts OpenAI, Anthropic Messages, and Gemini request formats. Compare the supported endpoints.
+description: The API Management 4.14 LLM Proxy accepts OpenAI, Anthropic Messages, and Gemini request formats. Compare the supported endpoints.
 ---
 
 # Accepted request formats

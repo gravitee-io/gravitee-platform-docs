@@ -1,5 +1,5 @@
 ---
-description: The Kafka ACL policy defines access control lists on cluster resources proxied by API Management 4.13. Learn how to configure them.
+description: The Kafka ACL policy defines access control lists on cluster resources proxied by API Management 4.14. Learn how to configure them.
 metaLinks:
   alternates:
     - kafka-acl.md

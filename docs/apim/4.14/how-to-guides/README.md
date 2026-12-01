@@ -1,5 +1,5 @@
 ---
-description: Gravitee how-to guides for API Management 4.13, from your first API to advanced use cases. Browse the tutorials that match your goal.
+description: Gravitee how-to guides for API Management 4.14, from your first API to advanced use cases. Browse the tutorials that match your goal.
 metaLinks:
   alternates:
     - ./

@@ -1,5 +1,5 @@
 ---
-description: A service account is a non-human API Management 4.13 user for automated tools and integrations. Follow the steps to create one.
+description: A service account is a non-human API Management 4.14 user for automated tools and integrations. Follow the steps to create one.
 metaLinks:
   alternates:
     - create-a-service-account.md

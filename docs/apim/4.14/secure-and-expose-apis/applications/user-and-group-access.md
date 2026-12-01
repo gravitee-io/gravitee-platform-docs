@@ -1,5 +1,5 @@
 ---
-description: Manage user and group access to an individual API Management 4.13 application. Follow the steps to add and remove members.
+description: Manage user and group access to an individual API Management 4.14 application. Follow the steps to add and remove members.
 metaLinks:
   alternates:
     - user-and-group-access.md
