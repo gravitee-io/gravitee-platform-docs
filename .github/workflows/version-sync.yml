@@ -32,6 +32,7 @@ on:
       - 'docs/apim/4.14/**'
       - 'docs/am/4.14/**'
       - 'docs/gko/4.14/**'
+      - 'docs/gamma/4.14/**'
   workflow_dispatch:
 
 # Grant write access so the bot can create branches and PRs
@@ -52,6 +53,9 @@ jobs:
             current: "4.14"
             next: "4.15"
           - product: gko
+            current: "4.14"
+            next: "4.15"
+          - product: gamma
             current: "4.14"
             next: "4.15"
 

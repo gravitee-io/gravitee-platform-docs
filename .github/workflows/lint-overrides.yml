@@ -13,6 +13,7 @@ on:
       - 'docs/apim/4.15/**'
       - 'docs/am/4.15/**'
       - 'docs/gko/4.15/**'
+      - 'docs/gamma/4.15/**'
 
 jobs:
   lint:
@@ -30,6 +31,9 @@ jobs:
             current: "4.14"
             next: "4.15"
           - product: gko
+            current: "4.14"
+            next: "4.15"
+          - product: gamma
             current: "4.14"
             next: "4.15"
 
