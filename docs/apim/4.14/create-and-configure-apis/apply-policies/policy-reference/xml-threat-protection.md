@@ -1,5 +1,5 @@
 ---
-description: The XML Threat Protection policy validates an XML request body against structural limits in API Management 4.13. Learn how to set them.
+description: The XML Threat Protection policy validates an XML request body against structural limits in API Management 4.14. Learn how to set them.
 metaLinks:
   alternates:
     - xml-threat-protection.md

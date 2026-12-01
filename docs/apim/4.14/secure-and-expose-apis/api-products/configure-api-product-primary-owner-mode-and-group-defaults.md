@@ -1,5 +1,5 @@
 ---
-description: Set who can be primary owner of a new API Management 4.13 API Product, and the group defaults. Follow the steps to configure it.
+description: Set who can be primary owner of a new API Management 4.14 API Product, and the group defaults. Follow the steps to configure it.
 ---
 
 # Configure API Product Primary Owner Mode and Group Defaults

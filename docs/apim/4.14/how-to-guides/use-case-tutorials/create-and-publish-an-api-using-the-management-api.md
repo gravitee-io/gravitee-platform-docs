@@ -1,5 +1,5 @@
 ---
-description: Create and publish an HTTP proxy API through the Management API in API Management 4.13. Follow the steps from access token to published API.
+description: Create and publish an HTTP proxy API through the Management API in API Management 4.14. Follow the steps from access token to published API.
 metaLinks:
   alternates:
     - create-and-publish-an-api-using-the-management-api.md

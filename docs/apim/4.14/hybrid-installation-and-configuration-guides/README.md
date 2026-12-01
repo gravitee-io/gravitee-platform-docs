@@ -1,5 +1,5 @@
 ---
-description: A hybrid Gateway architecture mixes self-hosted and cloud API Management 4.13 components. Browse the guides for your deployment stack.
+description: A hybrid Gateway architecture mixes self-hosted and cloud API Management 4.14 components. Browse the guides for your deployment stack.
 metaLinks:
   alternates:
     - ./

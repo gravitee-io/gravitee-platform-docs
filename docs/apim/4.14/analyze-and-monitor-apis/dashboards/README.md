@@ -1,5 +1,5 @@
 ---
-description: The dashboards available in API Management 4.13, from the overview through to LLM and MCP usage. Browse the dashboard you need.
+description: The dashboards available in API Management 4.14, from the overview through to LLM and MCP usage. Browse the dashboard you need.
 ---
 
 # Dashboards

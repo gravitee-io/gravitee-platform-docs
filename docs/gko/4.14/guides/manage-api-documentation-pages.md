@@ -1,5 +1,5 @@
 ---
-description: Define API documentation pages in Gravitee Kubernetes Operator 4.13 API definition CRDs for the Classic Developer Portal. See what the CRDs support.
+description: Define API documentation pages in Gravitee Kubernetes Operator 4.14 API definition CRDs for the Classic Developer Portal. See what the CRDs support.
 ---
 
 # Manage API documentation pages

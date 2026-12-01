@@ -1,5 +1,5 @@
 ---
-description: Implement the backend-for-frontend pattern for single-page apps with an API Management 4.13 shared policy group. Learn what it handles.
+description: Implement the backend-for-frontend pattern for single-page apps with an API Management 4.14 shared policy group. Learn what it handles.
 ---
 
 # Implement BFF pattern (with a Shared Policy Group)

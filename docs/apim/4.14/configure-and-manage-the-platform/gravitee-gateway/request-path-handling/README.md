@@ -1,5 +1,5 @@
 ---
-description: The path handling setting decides how the API Management 4.13 Gateway treats a request path before resolving it. Learn the modes.
+description: The path handling setting decides how the API Management 4.14 Gateway treats a request path before resolving it. Learn the modes.
 ---
 
 # Request Path Handling

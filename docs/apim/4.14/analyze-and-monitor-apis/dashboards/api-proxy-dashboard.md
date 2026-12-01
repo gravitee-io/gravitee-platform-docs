@@ -1,5 +1,5 @@
 ---
-description: Access and interpret the v4 proxy API traffic dashboard in API Management 4.13. Follow the steps to read what the dashboard reports.
+description: Access and interpret the v4 proxy API traffic dashboard in API Management 4.14. Follow the steps to read what the dashboard reports.
 ---
 
 # V4 Proxy API traffic dashboard

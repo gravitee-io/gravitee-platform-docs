@@ -1,5 +1,5 @@
 ---
-description: Upgrade API Management 4.13 components in the right order, and roll back to an earlier version from a database backup. Browse the upgrade articles.
+description: Upgrade API Management 4.14 components in the right order, and roll back to an earlier version from a database backup. Browse the upgrade articles.
 metaLinks:
   alternates:
     - ./

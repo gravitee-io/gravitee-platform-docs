@@ -1,5 +1,5 @@
 ---
-description: The primary owner mode decides whether an API Management 4.13 API Product is owned by a user or a group. Learn the ownership models.
+description: The primary owner mode decides whether an API Management 4.14 API Product is owned by a user or a group. Learn the ownership models.
 ---
 
 # API Product Membership and Ownership Models

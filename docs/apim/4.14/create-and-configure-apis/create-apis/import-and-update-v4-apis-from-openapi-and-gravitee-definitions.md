@@ -1,5 +1,5 @@
 ---
-description: Create or update a v4 API Management 4.13 API by importing a Gravitee definition or an OpenAPI spec. Compare the import formats.
+description: Create or update a v4 API Management 4.14 API by importing a Gravitee definition or an OpenAPI spec. Compare the import formats.
 ---
 
 # Import and Update v4 APIs from OpenAPI and Gravitee Definitions

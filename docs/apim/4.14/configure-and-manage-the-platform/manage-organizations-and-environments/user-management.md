@@ -1,5 +1,5 @@
 ---
-description: Set up and manage roles, scopes, permissions and users in API Management 4.13. Follow the steps to configure your organization.
+description: Set up and manage roles, scopes, permissions and users in API Management 4.14. Follow the steps to configure your organization.
 metaLinks:
   alternates:
     - user-management.md

@@ -1,5 +1,5 @@
 ---
-description: Configure user and group access to your API Management 4.13 APIs. Follow the steps to add members and set their permissions.
+description: Configure user and group access to your API Management 4.14 APIs. Follow the steps to add members and set their permissions.
 metaLinks:
   alternates:
     - user-permissions.md

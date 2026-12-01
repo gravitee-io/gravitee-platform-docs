@@ -1,5 +1,5 @@
 ---
-description: The JavaScript policy runs scripts at any stage of API Management 4.13 Gateway processing. Learn how to configure the policy.
+description: The JavaScript policy runs scripts at any stage of API Management 4.14 Gateway processing. Learn how to configure the policy.
 metaLinks:
   alternates:
     - javascript.md

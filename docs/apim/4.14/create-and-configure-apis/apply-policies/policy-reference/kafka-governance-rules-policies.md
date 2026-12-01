@@ -1,5 +1,5 @@
 ---
-description: Kafka governance rules policies enforce compliance standards on Kafka requests through the API Management 4.13 Gateway. Learn what they check.
+description: Kafka governance rules policies enforce compliance standards on Kafka requests through the API Management 4.14 Gateway. Learn what they check.
 ---
 
 # Kafka governance rules policies

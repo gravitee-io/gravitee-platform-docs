@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 can sanitize published API documentation pages. Learn what the sanitizer removes and why that matters.
+description: API Management 4.14 can sanitize published API documentation pages. Learn what the sanitizer removes and why that matters.
 metaLinks:
   alternates:
     - documentation-sanitizer.md

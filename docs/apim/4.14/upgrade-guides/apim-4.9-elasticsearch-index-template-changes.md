@@ -1,5 +1,5 @@
 ---
-description: New Elasticsearch index templates enable extra analytics for API Management 4.13 v2 and v4 APIs. Learn which templates are updated.
+description: New Elasticsearch index templates enable extra analytics for API Management 4.14 v2 and v4 APIs. Learn which templates are updated.
 metaLinks:
   alternates:
     - apim-4.9-elasticsearch-index-template-changes.md

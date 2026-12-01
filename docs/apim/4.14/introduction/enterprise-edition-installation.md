@@ -1,5 +1,5 @@
 ---
-description: Gravitee ships one bundle per product covering Community and Enterprise features. Follow the steps to install API Management 4.13 as Enterprise.
+description: Gravitee ships one bundle per product covering Community and Enterprise features. Follow the steps to install API Management 4.14 as Enterprise.
 ---
 
 # Enterprise Edition installation

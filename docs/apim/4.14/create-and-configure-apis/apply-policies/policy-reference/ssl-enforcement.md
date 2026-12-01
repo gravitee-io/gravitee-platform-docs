@@ -1,5 +1,5 @@
 ---
-description: The SSL Enforcement policy restricts access to requests meeting your SSL criteria in API Management 4.13. Learn how to configure it.
+description: The SSL Enforcement policy restricts access to requests meeting your SSL criteria in API Management 4.14. Learn how to configure it.
 metaLinks:
   alternates:
     - ssl-enforcement.md

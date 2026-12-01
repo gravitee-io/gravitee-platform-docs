@@ -1,5 +1,5 @@
 ---
-description: ApiResource declares reusable pointers to authentication providers and caches for the Gravitee Kubernetes Operator 4.13. Reference them from an API definition.
+description: ApiResource declares reusable pointers to authentication providers and caches for the Gravitee Kubernetes Operator 4.14. Reference them from an API definition.
 ---
 
 # ApiResource

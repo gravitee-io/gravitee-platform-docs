@@ -1,5 +1,5 @@
 ---
-description: Configure in-memory users, LDAP, or Active Directory authentication for API Management 4.13. Follow the steps for your provider.
+description: Configure in-memory users, LDAP, or Active Directory authentication for API Management 4.14. Follow the steps for your provider.
 ---
 
 # Authentication Providers

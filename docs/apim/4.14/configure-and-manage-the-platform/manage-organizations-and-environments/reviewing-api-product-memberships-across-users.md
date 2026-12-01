@@ -1,5 +1,5 @@
 ---
-description: Review API Product memberships across users from the API Management 4.13 Organization menu. Follow the steps to audit them.
+description: Review API Product memberships across users from the API Management 4.14 Organization menu. Follow the steps to audit them.
 ---
 
 # Reviewing API Product Memberships Across Users

@@ -1,5 +1,5 @@
 ---
-description: The API reference for Gravitee Kubernetes Operator 4.13 custom resources lives in the GKO repository. Find the specification for your version.
+description: The API reference for Gravitee Kubernetes Operator 4.14 custom resources lives in the GKO repository. Find the specification for your version.
 ---
 
 # API Reference

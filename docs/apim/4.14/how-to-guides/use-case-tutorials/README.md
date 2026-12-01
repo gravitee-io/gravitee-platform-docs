@@ -1,5 +1,5 @@
 ---
-description: Detailed use case tutorials for the API Management 4.13 platform. Browse the articles that match the problem you are solving.
+description: Detailed use case tutorials for the API Management 4.14 platform. Browse the articles that match the problem you are solving.
 metaLinks:
   alternates:
     - ./

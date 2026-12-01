@@ -1,5 +1,5 @@
 ---
-description: The state attribute on Gravitee Kubernetes Operator 4.13 API definitions starts or stops an API on the Gateway. Follow the steps to deploy and control it.
+description: The state attribute on Gravitee Kubernetes Operator 4.14 API definitions starts or stops an API on the Gateway. Follow the steps to deploy and control it.
 ---
 
 # Deploy APIs to a Gateway

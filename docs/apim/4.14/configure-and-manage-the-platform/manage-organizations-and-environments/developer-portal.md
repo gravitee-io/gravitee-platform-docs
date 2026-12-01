@@ -1,5 +1,5 @@
 ---
-description: The Developer Portal gives API consumers a simplified interface onto your API Management 4.13 APIs. Learn how to configure it.
+description: The Developer Portal gives API consumers a simplified interface onto your API Management 4.14 APIs. Learn how to configure it.
 metaLinks:
   alternates:
     - developer-portal.md

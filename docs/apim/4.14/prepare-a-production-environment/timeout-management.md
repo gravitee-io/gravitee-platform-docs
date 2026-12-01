@@ -1,5 +1,5 @@
 ---
-description: Timeouts apply at two independent scopes in API Management 4.13, both running on every request. Learn how the two interact.
+description: Timeouts apply at two independent scopes in API Management 4.14, both running on every request. Learn how the two interact.
 ---
 
 # Timeout management
