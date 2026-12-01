@@ -10,6 +10,8 @@ The **Gravitee Authorization PEP (GAPL)** policy enforces your authorization pol
 
 You can add it to the flows of HTTP proxy, MCP proxy, LLM proxy, and A2A proxy APIs. When you turn on fine-grained authorization on a Composite MCP Server, Agent Management adds it to the flows of the server for you. For details, see [Govern MCP tool access](../../../agent-management/build/configure-your-mcp/govern-mcp-tool-access.md).
 
+The policy decides a call. To also hide the tools, prompts, resources, and models that a caller may not use from the lists your gateway returns, add the [Authorization list filter policy](authorization-list-filter-policy.md).
+
 ## What happens to a request
 
 The following table describes what the policy does with a request for each outcome:

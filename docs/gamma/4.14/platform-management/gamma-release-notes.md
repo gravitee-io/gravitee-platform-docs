@@ -12,11 +12,10 @@ For release and end-of-life dates, see [Support Model](https://documentation.gra
 
 * **Agent Management**: Add the **AWS Lambda** and **Data Cache Policy** policies to LLM Proxies, set up alerts for MCP Proxies, import MCP servers that the control plane can't reach, and encrypt the dynamic properties of LLM, MCP, and A2A Proxies. A2A Proxies gain a **CORS** page, and MCP Proxies an **API Score** page. Human In the Lead holds MCP tool calls until a person approves or rejects them.
 * **API Management**: Encrypt the dynamic properties of API proxies, group their analytics with path mappings, design flows on API Products in a Policy Studio, configure the resources of API Products, and secure API Products with OAuth2 plans.
-* **Authorization Management**: Manage PDP gateways, schema documents, entities, and policies as code, through the Automation API, as Kubernetes resources, and with Terraform. Turn on strict mode on a PDP gateway to refuse the policies, entities, and synced principals that don't match its schema.
+* **Authorization Management**: Manage PDP gateways, schema documents, entities, and policies as code, through the Automation API, as Kubernetes resources, and with Terraform. Turn on strict mode on a PDP gateway to refuse the policies, entities, and synced principals that don't match its schema. Add the Authorization list filter policy to hide the MCP tools, prompts, and resources, and the LLM models, that a caller may not use.
 * **Edge Management**: Choose how Edge Daemons authenticate to the Edge Reactor, apply OAuth2 plans to intercepted routes, edit gateway addresses after the guided setup, and install the Edge Daemon on Windows devices.
 * **Event Stream Management**: Use registered Clusters in Message APIs, bound the metadata requests that the gateway sends to its brokers, disable broker hostname verification over SSL, and encrypt the dynamic properties of Kafka Services and Message APIs.
 * **Platform Management**: Encrypt the sensitive values of environment dictionaries, renew the shared API key of an application with a value you choose, and label, describe, and hide the additional and custom metrics of an environment.
-* The Authorization List Filter Policy filters the MCP tools, prompts, and resources, and the LLM models, that a response lists, by asking the PDP about each entry.
 
 ## Breaking changes and deprecations
 
@@ -219,8 +218,9 @@ API Management adds the following in 4.14:
 
 ### Authorization Management
 
-Authorization Management adds the following in 4.14: **List filtering.** The Authorization List Filter Policy asks the PDP about each entry of a list in a response, and returns the filtered list.
+Authorization Management adds the following in 4.14:
 
+* **List filtering.** The Authorization list filter policy asks the PDP about each entry of a list in a response, and hides the entries that the caller may not use.
 * **As code.** PDP gateways, schema documents, entities, and policies are managed through the Automation API, as Kubernetes resources, and with Terraform.
 * **Strict mode.** A strict PDP gateway checks the policies, entities, and synced principals written to it against its schema. It also lists the stored ones that don't match.
 * **Schema checks.** The policy editor checks a policy against the schema of its strict PDP gateways before you deploy it. A refused schema document save names the document it conflicts with.
@@ -249,13 +249,12 @@ Authorization Management adds the following in 4.14: **List filtering.** The Aut
 * When the server refuses **Create and Deploy policy** after the editor allowed it, the policy is kept as a draft and the editor reopens on it. Retrying saves that draft instead of creating a second one. If you can't read the schema, you don't get the live check and see problems only after the server refuses the save.
 * A schema document save is refused when the document declares a type or action differently from a document it meets. **Could not save the document** names the type or action, the other document, and the gateways where the two meet. Documents in different environments never conflict. See [Fix schema problems before you deploy](../authorization-management/configure/create-update-delete-policies.md#fix-schema-problems-before-you-deploy) and [Validate schema changes](../authorization-management/manage/schemas/validate-schema-changes.md).
 
-#### The Authorization List Filter Policy filters lists in responses with PDP decisions
+#### The Authorization list filter policy hides the list entries a caller may not use
 
-* The Authorization List Filter Policy finds a list in a response, identifies each entry by one of its fields, and asks the PDP about each entry before it returns the filtered list.
-* Presets set where the list is and which field identifies each entry: `MCP_TOOLS` and `MCP_PROMPTS` identify entries by name, `MCP_RESOURCES` by URI, and `LLM_MODELS` by ID, and `CUSTOM` uses the **List path** and the **Entry id path** that you set.
-* For `LLM_MODELS`, the policy drops everything up to and including the first `:` of the ID before it asks the PDP, so `openai:gpt-4o:mini` is sent as `gpt-4o:mini`, and the filtered response keeps the full original ID.
-* The policy leaves non-2xx responses, `204` responses, and, for MCP presets, upstream JSON-RPC errors unchanged. It returns an empty list without asking the PDP, and removes an entry that has no ID where one is expected.
-* When the policy rewrites a body or returns a failure response, it sets `Cache-Control` to `private, no-store` and removes the `ETag`, `Last-Modified`, `Surrogate-Control`, `CDN-Cache-Control`, and `Cloudflare-CDN-Cache-Control` headers.
+* The policy runs in the response phase of a flow. It asks the PDP about each entry of the list in the response, and returns only the entries that the PDP permits.
+* It filters the tools, prompts, and resources that an MCP server lists, the models that an LLM proxy lists on `GET /models`, and any other JSON list that you point it to.
+* When the PDP can't answer, the caller gets an error instead of the full list: a JSON-RPC error for MCP lists and `503` for the others.
+* See [Authorization list filter policy](../authorization-management/evaluate/ask-for-a-decision/authorization-list-filter-policy.md).
 
 ### Edge Management
 

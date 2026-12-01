@@ -57,6 +57,7 @@
     * [Authorization PEP policy](evaluate/ask-for-a-decision/authorization-pep-policy.md)
     * [AuthZEN endpoint](evaluate/ask-for-a-decision/authzen-endpoint.md)
     * [AuthZEN PDP policy](evaluate/ask-for-a-decision/authzen-policy.md)
+    * [Authorization list filter policy](evaluate/ask-for-a-decision/authorization-list-filter-policy.md)
   * [Analytics sent to the control plane](evaluate/analytics-sent-to-control-plane.md)
   * [Authorization policy synchronization](authz-gateway-sync.md)
 * [Observe](observe/README.md)
