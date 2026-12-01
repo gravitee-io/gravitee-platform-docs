@@ -1,5 +1,5 @@
 ---
-description: The Gravitee Kubernetes Operator 4.13 manages Gravitee APIs, applications, and other assets declaratively in Kubernetes. See how it fits your platform.
+description: The Gravitee Kubernetes Operator 4.14 manages Gravitee APIs, applications, and other assets declaratively in Kubernetes. See how it fits your platform.
 ---
 
 # Introduction

@@ -1,5 +1,5 @@
 ---
-description: How the Gravitee Kubernetes Operator 4.13 fits a platform with a control plane, data planes, and GitOps tooling. See how it fits your architecture.
+description: How the Gravitee Kubernetes Operator 4.14 fits a platform with a control plane, data planes, and GitOps tooling. See how it fits your architecture.
 ---
 
 # Example Architecture

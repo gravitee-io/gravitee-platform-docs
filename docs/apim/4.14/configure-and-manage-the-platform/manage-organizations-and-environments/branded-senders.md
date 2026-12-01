@@ -1,5 +1,5 @@
 ---
-description: By default every API Management 4.13 notification email uses one sender address and subject. Learn how branded senders change that.
+description: By default every API Management 4.14 notification email uses one sender address and subject. Learn how branded senders change that.
 ---
 
 # Branded Senders

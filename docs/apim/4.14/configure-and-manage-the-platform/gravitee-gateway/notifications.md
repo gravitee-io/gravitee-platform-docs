@@ -1,5 +1,5 @@
 ---
-description: Set up alerts and notifications based on events the API Management 4.13 Gateway recognizes. Learn what you can be notified about.
+description: Set up alerts and notifications based on events the API Management 4.14 Gateway recognizes. Learn what you can be notified about.
 metaLinks:
   alternates:
     - notifications.md

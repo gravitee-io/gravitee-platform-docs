@@ -1,5 +1,5 @@
 ---
-description: The REST to SOAP policy exposes a SOAP backend as a REST API through API Management 4.13. Learn how the SOAP envelope is passed on.
+description: The REST to SOAP policy exposes a SOAP backend as a REST API through API Management 4.14. Learn how the SOAP envelope is passed on.
 metaLinks:
   alternates:
     - rest-to-soap.md

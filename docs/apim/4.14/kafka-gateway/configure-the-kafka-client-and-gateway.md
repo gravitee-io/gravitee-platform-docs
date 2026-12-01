@@ -1,5 +1,5 @@
 ---
-description: Configure the Kafka Gateway and a Kafka client so API Management 4.13 can proxy your Kafka cluster. Follow the steps for both sides.
+description: Configure the Kafka Gateway and a Kafka client so API Management 4.14 can proxy your Kafka cluster. Follow the steps for both sides.
 metaLinks:
   alternates:
     - configure-the-kafka-client-and-gateway.md

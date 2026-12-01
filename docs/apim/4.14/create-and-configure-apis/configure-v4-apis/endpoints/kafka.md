@@ -1,5 +1,5 @@
 ---
-description: The Kafka endpoint mediates between a Kafka cluster and an HTTP client in API Management 4.13. Learn the routing modes for native Kafka APIs.
+description: The Kafka endpoint mediates between a Kafka cluster and an HTTP client in API Management 4.14. Learn the routing modes for native Kafka APIs.
 metaLinks:
   alternates:
     - kafka.md

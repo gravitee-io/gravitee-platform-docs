@@ -1,5 +1,5 @@
 ---
-description: Create and publish your first API Management 4.13 API, step by step. Follow the articles in order from creation through to publication.
+description: Create and publish your first API Management 4.14 API, step by step. Follow the articles in order from creation through to publication.
 metaLinks:
   alternates:
     - ./

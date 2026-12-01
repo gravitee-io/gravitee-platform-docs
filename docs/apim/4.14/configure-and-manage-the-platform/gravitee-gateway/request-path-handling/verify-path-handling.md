@@ -1,5 +1,5 @@
 ---
-description: An unrecognized path handling value falls back rather than stopping the API Management 4.13 Gateway. Follow the steps to verify it.
+description: An unrecognized path handling value falls back rather than stopping the API Management 4.14 Gateway. Follow the steps to verify it.
 ---
 
 # Verify Path Handling on a Running Gateway

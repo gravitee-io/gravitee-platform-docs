@@ -1,5 +1,5 @@
 ---
-description: Consumers register an application and subscribe to a published plan to reach API Management 4.13 APIs. Learn what applications do.
+description: Consumers register an application and subscribe to a published plan to reach API Management 4.14 APIs. Learn what applications do.
 metaLinks:
   alternates:
     - ./

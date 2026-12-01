@@ -1,5 +1,5 @@
 ---
-description: Dictionaries let platform administrators manage values across API Management 4.13 APIs, beyond per-API properties, and encrypt sensitive values. Learn how they work.
+description: Dictionaries let platform administrators manage values across API Management 4.14 APIs, beyond per-API properties, and encrypt sensitive values. Learn how they work.
 ---
 
 # Dictionaries

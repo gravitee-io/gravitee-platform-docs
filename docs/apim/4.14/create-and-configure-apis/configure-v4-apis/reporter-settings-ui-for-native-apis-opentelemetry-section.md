@@ -1,5 +1,5 @@
 ---
-description: The Reporter Settings page of a native v4 API Management 4.13 API has an OpenTelemetry section. Learn what Enabled and Verbose do.
+description: The Reporter Settings page of a native v4 API Management 4.14 API has an OpenTelemetry section. Learn what Enabled and Verbose do.
 ---
 
 # Reporter Settings — OpenTelemetry section (native APIs)

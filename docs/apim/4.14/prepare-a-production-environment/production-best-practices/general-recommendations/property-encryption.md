@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 can store encrypted property values on an API. Learn how property encryption works and how to set it up.
+description: API Management 4.14 can store encrypted property values on an API. Learn how property encryption works and how to set it up.
 metaLinks:
   alternates:
     - property-encryption.md

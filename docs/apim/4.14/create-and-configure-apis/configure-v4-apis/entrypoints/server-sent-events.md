@@ -1,5 +1,5 @@
 ---
-description: Configure the Server-Sent Events entrypoint for a v4 API Management 4.13 API, including quality of service. Follow the steps to set it.
+description: Configure the Server-Sent Events entrypoint for a v4 API Management 4.14 API, including quality of service. Follow the steps to set it.
 metaLinks:
   alternates:
     - server-sent-events.md

@@ -1,5 +1,5 @@
 ---
-description: Integrations connect Gravitee to third-party API gateways and event brokers for API Management 4.13. Learn what they provide.
+description: Integrations connect Gravitee to third-party API gateways and event brokers for API Management 4.14. Learn what they provide.
 metaLinks:
   alternates:
     - integrations.md

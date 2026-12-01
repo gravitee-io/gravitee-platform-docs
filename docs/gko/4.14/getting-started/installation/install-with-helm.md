@@ -1,5 +1,5 @@
 ---
-description: Install the Gravitee Kubernetes Operator 4.13 with Helm, the preferred method. Follow the steps from prerequisites through upgrades and configuration.
+description: Install the Gravitee Kubernetes Operator 4.14 with Helm, the preferred method. Follow the steps from prerequisites through upgrades and configuration.
 ---
 
 # Install with Helm

@@ -1,5 +1,5 @@
 ---
-description: Historical analytics survive when you migrate an API Management 4.13 HTTP proxy API from v2 to v4. Follow the steps to update existing indices.
+description: Historical analytics survive when you migrate an API Management 4.14 HTTP proxy API from v2 to v4. Follow the steps to update existing indices.
 ---
 
 # Maintain analytics continuity after migrating v2 APIs to v4

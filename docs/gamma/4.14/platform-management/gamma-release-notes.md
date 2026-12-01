@@ -6,7 +6,7 @@ description: What the Gamma 4.14 release adds to Agent Management, API Managemen
 
 For release and end-of-life dates, see [Support Model](https://documentation.gravitee.io/apim/release-information/support-model).
 
-## Release Date: TBD
+## Release Date: November 30, 2026
 
 ## Highlights
 

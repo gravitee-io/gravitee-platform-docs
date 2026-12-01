@@ -1,5 +1,5 @@
 ---
-description: The Role-based Access Control policy adds authorization on top of an API Management 4.13 JWT plan. Follow the steps to configure your IdP.
+description: The Role-based Access Control policy adds authorization on top of an API Management 4.14 JWT plan. Follow the steps to configure your IdP.
 metaLinks:
   alternates:
     - add-rbac-to-your-jwt-plan.md

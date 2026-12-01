@@ -1,5 +1,5 @@
 ---
-description: Configure access to a secret manager and reference a secret from an API Management 4.13 API. Follow the quick start steps.
+description: Configure access to a secret manager and reference a secret from an API Management 4.14 API. Follow the quick start steps.
 metaLinks:
   alternates:
     - quick-start.md

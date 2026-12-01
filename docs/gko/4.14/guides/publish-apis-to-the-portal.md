@@ -1,5 +1,5 @@
 ---
-description: Publish Gravitee Kubernetes Operator 4.13 APIs to the Developer Portal with the lifecycle state attribute. Follow the steps to publish, deprecate, or archive.
+description: Publish Gravitee Kubernetes Operator 4.14 APIs to the Developer Portal with the lifecycle state attribute. Follow the steps to publish, deprecate, or archive.
 ---
 
 # Publish APIs to the Developer Portal

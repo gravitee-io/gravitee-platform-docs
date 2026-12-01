@@ -1,5 +1,5 @@
 ---
-description: Path handling is a Gateway-wide setting in the http block of API Management 4.13 configuration. Follow the steps to set its value.
+description: Path handling is a Gateway-wide setting in the http block of API Management 4.14 configuration. Follow the steps to set its value.
 ---
 
 # Configure Request Path Handling

@@ -1,5 +1,5 @@
 ---
-description: v2 APIs are deprecated from API Management 4.13. Learn the removal timeline, what you need to do, and how to migrate your v2 APIs to v4.
+description: v2 APIs are deprecated from API Management 4.14. Learn the removal timeline, what you need to do, and how to migrate your v2 APIs to v4.
 ---
 
 # v2 API Deprecation and Migration to v4

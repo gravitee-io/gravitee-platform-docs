@@ -1,5 +1,5 @@
 ---
-description: The Documentation custom resource creates Developer Portal pages through the Gravitee Kubernetes Operator 4.13. Compare portal scope and API scope.
+description: The Documentation custom resource creates Developer Portal pages through the Gravitee Kubernetes Operator 4.14. Compare portal scope and API scope.
 ---
 
 # Documentation

@@ -1,5 +1,5 @@
 ---
-description: Install the API Management 4.13 Data Plane with Docker CLI commands for a Next-Gen Cloud hybrid. Follow the steps to run it.
+description: Install the API Management 4.14 Data Plane with Docker CLI commands for a Next-Gen Cloud hybrid. Follow the steps to run it.
 metaLinks:
   alternates:
     - docker-cli.md

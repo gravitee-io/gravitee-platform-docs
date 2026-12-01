@@ -1,5 +1,5 @@
 ---
-description: Trusted domains declare the outside authorities an Access Management 4.13 security domain trusts for token exchange, Cross App Access, and SPIFFE. Follow the steps to create one.
+description: Trusted domains declare the outside authorities an Access Management 4.14 security domain trusts for token exchange, Cross App Access, and SPIFFE. Follow the steps to create one.
 ---
 
 # Manage Trusted Domains

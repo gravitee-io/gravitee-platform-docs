@@ -1,5 +1,5 @@
 ---
-description: Execution transparency analytics gives actionable diagnostics when an API Management 4.13 call fails. Learn what the components report.
+description: Execution transparency analytics gives actionable diagnostics when an API Management 4.14 call fails. Learn what the components report.
 metaLinks:
   alternates:
     - execution-transparency-analytics.md

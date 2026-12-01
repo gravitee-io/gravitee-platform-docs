@@ -1,5 +1,5 @@
 ---
-description: Reference secrets in Access Management 4.13 domain fields using Expression Language. Follow the steps for the general and secret URI syntax.
+description: Reference secrets in Access Management 4.14 domain fields using Expression Language. Follow the steps for the general and secret URI syntax.
 metaLinks:
   alternates:
     - >-

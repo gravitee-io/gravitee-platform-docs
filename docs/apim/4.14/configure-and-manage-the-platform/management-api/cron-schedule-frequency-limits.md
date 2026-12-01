@@ -1,5 +1,5 @@
 ---
-description: Cron schedule frequency limits let API Management 4.13 administrators enforce minimum intervals. Learn how to set those limits.
+description: Cron schedule frequency limits let API Management 4.14 administrators enforce minimum intervals. Learn how to set those limits.
 ---
 
 # Cron Schedule Frequency Limits

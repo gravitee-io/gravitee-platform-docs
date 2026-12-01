@@ -1,5 +1,5 @@
 ---
-description: An LLM Proxy sits between an LLM consumer and provider in API Management 4.13. Learn what it solves and which providers are supported.
+description: An LLM Proxy sits between an LLM consumer and provider in API Management 4.14. Learn what it solves and which providers are supported.
 ---
 
 # LLM proxy

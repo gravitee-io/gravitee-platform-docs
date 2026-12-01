@@ -1,5 +1,5 @@
 ---
-description: The Mock policy returns mock responses from API Management 4.13 so you can test without a backend. Learn how to configure the mock.
+description: The Mock policy returns mock responses from API Management 4.14 so you can test without a backend. Learn how to configure the mock.
 metaLinks:
   alternates:
     - mock.md

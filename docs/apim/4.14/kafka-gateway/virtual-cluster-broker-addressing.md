@@ -1,5 +1,5 @@
 ---
-description: A Virtual Cluster presents several backend Kafka clusters as one in API Management 4.13. Learn how broker addressing works.
+description: A Virtual Cluster presents several backend Kafka clusters as one in API Management 4.14. Learn how broker addressing works.
 ---
 
 # Virtual Cluster Broker Addressing

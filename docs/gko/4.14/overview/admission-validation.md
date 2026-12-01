@@ -1,5 +1,5 @@
 ---
-description: Admission validation dry-runs a custom resource against the Automation API before the Gravitee Kubernetes Operator 4.13 stores it. See when the call is skipped.
+description: Admission validation dry-runs a custom resource against the Automation API before the Gravitee Kubernetes Operator 4.14 stores it. See when the call is skipped.
 ---
 
 # Admission validation

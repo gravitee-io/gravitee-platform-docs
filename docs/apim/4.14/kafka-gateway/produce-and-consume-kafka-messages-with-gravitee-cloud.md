@@ -1,5 +1,5 @@
 ---
-description: Produce and consume Kafka messages through Gravitee Cloud with API Management 4.13. Follow the steps to send your first messages.
+description: Produce and consume Kafka messages through Gravitee Cloud with API Management 4.14. Follow the steps to send your first messages.
 ---
 
 # Produce and Consume Kafka Messages with Gravitee Cloud

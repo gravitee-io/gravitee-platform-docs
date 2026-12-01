@@ -1,5 +1,5 @@
 ---
-description: The Generic OAuth2 Authorization Server resource introspects an access token for API Management 4.13. Learn how to configure it.
+description: The Generic OAuth2 Authorization Server resource introspects an access token for API Management 4.14. Learn how to configure it.
 metaLinks:
   alternates:
     - generic-oauth2-authorization-server.md

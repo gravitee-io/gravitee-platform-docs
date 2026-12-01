@@ -1,5 +1,5 @@
 ---
-description: The CatalogMcpServer custom resource registers an MCP server in the Agent Management Catalog for the Gravitee Kubernetes Operator 4.13. See the key fields.
+description: The CatalogMcpServer custom resource registers an MCP server in the Agent Management Catalog for the Gravitee Kubernetes Operator 4.14. See the key fields.
 ---
 
 # CatalogMcpServer

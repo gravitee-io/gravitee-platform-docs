@@ -1,5 +1,5 @@
 ---
-description: The JavaScript Policy (New) runs custom scripts during API Management 4.13 request or response processing. Learn what it supports.
+description: The JavaScript Policy (New) runs custom scripts during API Management 4.14 request or response processing. Learn what it supports.
 ---
 
 # JavaScript Policy (New) Reference

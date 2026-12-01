@@ -1,5 +1,5 @@
 ---
-description: An entrypoint is the base URL the Access Management 4.13 Gateway is reached on, and the source of user-facing URLs. Learn how to manage them.
+description: An entrypoint is the base URL the Access Management 4.14 Gateway is reached on, and the source of user-facing URLs. Learn how to manage them.
 ---
 
 # Entrypoints

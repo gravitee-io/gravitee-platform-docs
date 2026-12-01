@@ -1,5 +1,5 @@
 ---
-description: Collect runtime logs for v4 proxy and message APIs in API Management 4.13, including webhook logs. Follow the steps to configure them.
+description: Collect runtime logs for v4 proxy and message APIs in API Management 4.14, including webhook logs. Follow the steps to configure them.
 ---
 
 # Configure API-level Logs

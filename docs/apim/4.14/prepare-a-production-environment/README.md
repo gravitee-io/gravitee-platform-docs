@@ -1,5 +1,5 @@
 ---
-description: Preparing an API Management 4.13 environment for production, from sizing through to best practices. Browse the articles you need.
+description: Preparing an API Management 4.14 environment for production, from sizing through to best practices. Browse the articles you need.
 metaLinks:
   alternates:
     - ./

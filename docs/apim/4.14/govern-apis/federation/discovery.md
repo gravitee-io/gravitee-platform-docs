@@ -1,5 +1,5 @@
 ---
-description: Discovery is how an integration connects to a third-party management API and finds its assets for API Management 4.13. Learn the process.
+description: Discovery is how an integration connects to a third-party management API and finds its assets for API Management 4.14. Learn the process.
 metaLinks:
   alternates:
     - discovery.md

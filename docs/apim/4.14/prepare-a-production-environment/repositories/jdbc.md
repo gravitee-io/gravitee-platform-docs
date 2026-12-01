@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 can use a JDBC repository for its configuration database. Follow the steps to install the driver and configure it.
+description: API Management 4.14 can use a JDBC repository for its configuration database. Follow the steps to install the driver and configure it.
 metaLinks:
   alternates:
     - jdbc.md

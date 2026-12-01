@@ -1,5 +1,5 @@
 ---
-description: Entrypoints define the protocol and settings consumers use to reach a Kafka API in API Management 4.13. Learn how to configure them.
+description: Entrypoints define the protocol and settings consumers use to reach a Kafka API in API Management 4.14. Learn how to configure them.
 metaLinks:
   alternates:
     - entrypoints.md

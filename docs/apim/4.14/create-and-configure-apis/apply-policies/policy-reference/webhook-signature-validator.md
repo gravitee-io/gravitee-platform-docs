@@ -1,5 +1,5 @@
 ---
-description: The Webhook Signature Validator policy checks the HMAC signature of an incoming request in API Management 4.13. Learn how to set it.
+description: The Webhook Signature Validator policy checks the HMAC signature of an incoming request in API Management 4.14. Learn how to set it.
 ---
 
 # Webhook Signature Validator

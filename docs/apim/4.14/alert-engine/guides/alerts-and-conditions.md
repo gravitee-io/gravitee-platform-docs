@@ -1,5 +1,5 @@
 ---
-description: Alert Engine sends alerts when conditions are met across your API Management 4.13 platform. Learn how an alert is structured.
+description: Alert Engine sends alerts when conditions are met across your API Management 4.14 platform. Learn how an alert is structured.
 ---
 
 # Alerts and Conditions
