@@ -1,14 +1,14 @@
 ---
 hidden: false
 noIndex: false
-description: Hide the tools, prompts, resources, and models that a caller may not use from the lists your gateway returns, with the Authorization List Filter policy.
+description: Hide the tools, prompts, resources, and models that a caller may not use from the lists your gateway returns, with the Gravitee Authorization List Filter (GAPL) policy.
 ---
 
 # Authorization list filter policy
 
-The **Gravitee Authorization List Filter (GAPL)** policy hides from a list the entries that the caller isn't allowed to use. It works on the tools, prompts, and resources that an MCP server lists, on the models that an LLM proxy lists on `GET /models`, and on any other JSON list in a response.
+The **Gravitee Authorization List Filter (GAPL)** policy hides from a list the entries that the caller isn't allowed to use. It works on the following lists in a response: the tools, prompts, and resources that an MCP server lists, the models that an LLM proxy lists on `GET /models`, and any other JSON list.
 
-Without it, every caller sees the full list and finds out that an entry is denied only when the call fails. With it, each caller sees only what the [Authorization PEP policy](authorization-pep-policy.md) would let them call.
+Without it, every caller sees the full list and finds out that an entry is denied only when the call fails. With it, each caller sees only what the [Authorization PEP policy](authorization-pep-policy.md) lets them call.
 
 You can add it to the flows of HTTP proxy, MCP proxy, and LLM proxy APIs. It runs in the response phase only. The policy and the PDP service that it asks both ship with 4.14.
 
@@ -30,7 +30,7 @@ Alice receives:
 {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"get_balance"},{"name":"list_transactions"}]}}
 ```
 
-For each tool, the policy asks the PDP the question that the Authorization PEP policy asks when the tool is called, for example whether `User::"alice"` may do `tools/call` on `MCPTool::"transfer_funds"`. It asks about the whole list in one request, and keeps the entries that the PDP permits.
+For each tool, the policy asks the PDP the question that the Authorization PEP policy asks when the tool is called. For example, the policy asks whether `User::"alice"` may do `tools/call` on `MCPTool::"transfer_funds"`. It asks about the whole list in one request, and keeps the entries that the PDP permits.
 
 ## Add the policy
 
@@ -38,11 +38,11 @@ To add the policy, complete the following steps:
 
 1. Add the policy to the **Response** phase of the flow that returns the list:
 
-   | API | Flow |
-   |-----|------|
-   | MCP proxy | A flow with the MCP method `tools/list`, `prompts/list`, or `resources/list` |
-   | LLM proxy | The flow on `GET /models` |
-   | HTTP proxy | The flow on the call that returns the list |
+    | API | Flow |
+    |-----|------|
+    | MCP proxy | A flow with the MCP method `tools/list`, `prompts/list`, or `resources/list` |
+    | LLM proxy | The flow on `GET /models` |
+    | HTTP proxy | The flow on the call that returns the list |
 
 2. In **List**, choose the list that the response holds. See [Choose a list](#choose-a-list).
 3. Set the subject, the action, the context, and the resource so that the policy asks the PDP the same question as the Authorization PEP policy. See [Ask the same question as the PEP policy](#ask-the-same-question-as-the-pep-policy).
@@ -63,7 +63,7 @@ For `LLM_MODELS`, the policy strips everything up to and including the first `:`
 
 ## Ask the same question as the PEP policy
 
-A list entry is allowed when the PDP would permit the call that uses it. Copy **Subject type**, **Subject expression**, **Subject properties**, **Action expression**, **Action properties**, **Context**, and **Agent identity** from the Authorization PEP policy on the call, so that both policies build the same request. Set **Resource type** as in the PEP policy, and set **Resource expression** to read the current entry:
+A list entry is allowed when the PDP permits the call that uses it. Copy the following fields from the Authorization PEP policy on the call, so that both policies build the same request: **Subject type**, **Subject expression**, **Subject properties**, **Action expression**, **Action properties**, **Context**, and **Agent identity**. Set **Resource type** as in the PEP policy, and set **Resource expression** to read the current entry:
 
 | List | Resource expression in this policy | Resource expression in the PEP policy on the call |
 | --- | --- | --- |
@@ -79,23 +79,23 @@ For `CUSTOM`, **Entry attribute** renames the attribute that holds the current e
 
 ## What the caller gets
 
-The policy keeps an entry when the decision for it is a permit, and removes it otherwise. Two cases need a closer look:
+The policy keeps an entry when the decision for it is a permit, and removes it otherwise. The following two cases need a closer look:
 
 * **An entry with no ID is removed.** This applies where the list or the **Entry id path** expects an ID and the entry has none.
 * **An entry that depends on the call stays.** A list request carries no arguments, so the PDP can't decide a policy that reads them. Take a policy that lets alice call `transfer_funds` only below 100:
 
-  ```
+  ```text
   permit (principal == User::"alice", action == Action::"tools/call", resource == MCPTool::"transfer_funds")
   when { context.amount < 100 };
   ```
 
-  The tool stays on the list, and the call decides, as long as the PEP policy on the call has a **Context (EL-mapped)** row that reads `amount` from the arguments: `amount: 50` passes and `amount: 500` is denied. To hide the tool instead, guard the condition with `has`: `when { context has amount && context.amount < 100 }`.
+  The tool stays on the list, and the call decides. This works as long as the PEP policy on the call has a **Context (EL-mapped)** row that reads `amount` from the arguments. Then `amount: 50` passes and `amount: 500` is denied. To hide the tool instead, guard the condition with `has`: `when { context has amount && context.amount < 100 }`.
 
-The rule is wider than arguments. An entry stays listed whenever a permit policy fails on a missing attribute other than the ones the gateway sets itself, such as a context row read from a header, or an attribute of the caller or the entry that doesn't exist. Which attribute the engine reaches first depends on the order of the conditions, so two policies with the same conditions in a different order can list an entry differently. Guard every attribute that the caller controls with `has`.
+The rule is wider than arguments. An entry stays listed whenever a permit policy fails on a missing attribute that the gateway doesn't set itself. Examples are a context row read from a header, and an attribute of the caller or the entry that doesn't exist. Which attribute the engine reaches first depends on the order of the conditions, so two policies with the same conditions in a different order can list an entry differently. Guard every attribute that the caller controls with `has`.
 
 ### Responses the policy leaves unchanged
 
-The policy leaves these responses unchanged:
+The policy leaves the following responses unchanged:
 
 * Responses with a non-2xx status.
 * Responses with status `204`.
@@ -105,7 +105,7 @@ An empty list is returned without asking the PDP.
 
 ### Cache headers
 
-When the policy rewrites a body or returns a failure response, it changes the cache headers that the caller receives, because the body now depends on the caller:
+When the policy rewrites a body or returns a failure response, it changes the cache headers that the caller receives, because the body now depends on the caller. The policy makes the following changes:
 
 * It sets `Cache-Control` to `private, no-store`.
 * It removes `ETag`, `Last-Modified`, `Surrogate-Control`, `CDN-Cache-Control`, and `Cloudflare-CDN-Cache-Control`.
@@ -121,17 +121,24 @@ When the PDP is down, doesn't answer within **PDP timeout (ms)**, or hasn't load
 
 MCP clients read errors from the `error` field of the response, so the MCP answer keeps status `200`. Other clients read the HTTP status, so they get `503`. To change the `503` body, add a response template for the `AUTHZ_LIST_FILTER_UNAVAILABLE` key.
 
-While the PDP has no policies loaded yet, **Cold start** decides: `DENY` answers with the error, `RETRY_THEN_DENY` retries within the budget and then answers with the error, and `PERMIT` returns the full list.
+While the PDP has no policies loaded yet, **Cold start** decides what the policy does. `DENY` answers with the error. `RETRY_THEN_DENY` retries within the budget, and then answers with the error. `PERMIT` returns the full list.
 
-The same error answers a response that the policy can't read: a list that isn't at the expected path, a body with a `Content-Encoding` other than `identity`, a list of more than 1000 entries, or a policy with an invalid path.
+The same error answers a response that the policy can't read. The following responses are unreadable:
+
+* A list that isn't at the expected path.
+* A body with a `Content-Encoding` other than `identity`.
+* A list of more than 1000 entries.
+* A policy with an invalid path.
 
 ## Limits
 
+The policy has the following limits:
+
 * **Changes show on the next list request.** A client that already has the list doesn't get it again by itself.
 * **Prompts and resources need the PEP policy too.** Put it on the `prompts/get` and `resources/read` flows. Otherwise a caller can still fetch a hidden prompt or resource by its name.
-* **A list holds up to 1000 entries.** A longer list gets the error above.
+* **A list holds up to 1000 entries.** A longer list gets the error that [When the PDP can't answer](#when-the-pdp-cant-answer) describes.
 * **Resumed MCP streams aren't filtered.** An MCP client can resume a stream with `GET` and `Last-Event-ID`. A flow on `tools/list` doesn't run on that `GET`, so a server that supports resumption can replay the unfiltered list. The PEP policy still checks every call.
-* **A stream that only prepares a resume gets the error above.** Some MCP servers answer with an event that has an ID and no data, close the stream, and send the list on the resumed `GET`. That list would reach the caller unfiltered, so the policy answers such a stream with the error instead.
+* **A stream that only prepares a resume gets the error.** Some MCP servers answer with an event that has an ID and no data, close the stream, and send the list on the resumed `GET`. That list reaches the caller unfiltered, so the policy answers such a stream with the error instead.
 
 ## Decision records
 
