@@ -47,6 +47,7 @@
     * [Configure the SMTP mail server](platform-management/configure-smtp.md)
     * [Customize notification templates](platform-management/customize-notification-templates.md)
     * [Review organization and environment audit logs](platform-management/review-audit-logs.md)
+    * [Verify and troubleshoot the key encryption key](platform-management/store-secrets-in-gravitee.md)
 * [Environment](platform-management/environment/README.md)
   * [APIs & Assets](platform-management/environment/apis-and-assets/README.md)
     * [Manage applications](platform-management/manage-applications.md)

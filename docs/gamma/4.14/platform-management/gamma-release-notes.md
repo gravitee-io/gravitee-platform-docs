@@ -16,6 +16,7 @@ For release and end-of-life dates, see [Support Model](https://documentation.gra
 * **Edge Management**: Choose how Edge Daemons authenticate to the Edge Reactor, apply OAuth2 plans to intercepted routes, edit gateway addresses after the guided setup, and install the Edge Daemon on Windows devices.
 * **Event Stream Management**: Use registered Clusters in Message APIs, bound the metadata requests that the gateway sends to its brokers, disable broker hostname verification over SSL, and encrypt the dynamic properties of Kafka Services and Message APIs.
 * **Platform Management**: Encrypt the sensitive values of environment dictionaries, renew the shared API key of an application with a value you choose, and label, describe, and hide the additional and custom metrics of an environment.
+* The Management API starts even when the secrets encryption key is missing or wrong. Only secret operations fail, and the log reports why.
 
 ## Breaking changes and deprecations
 
@@ -342,7 +343,7 @@ Event Stream Management adds the following in 4.14:
 
 ### Platform Management
 
-Platform Management adds the following in 4.14:
+Platform Management adds the following in 4.14: When the secrets encryption key is missing or wrong, the Management API still starts and only secret operations fail.
 
 * **Dictionaries**: encryption of the sensitive values of environment dictionaries.
 * **Applications**: a **Shared API Keys** page, which renews the shared API key of an application with a value you choose.
@@ -371,3 +372,11 @@ Platform Management adds the following in 4.14:
 * Custom metrics, the values that the Assign metrics policy writes, are listed on the same page with a **Personal data** badge, and take a label, a description, and a visibility setting. The **Logs** pages show them in a **Custom** section of the log detail and under **Custom** in **View** and **Filter by**, and **Group by** of the widget editor offers them.
 * The value suggestions of a filter on a text additional or custom metric list the values that start with what you type, whatever the case.
 * See [Configure additional metrics](configure-additional-metrics.md), [Read additional and custom metrics](../api-management/observe/view-api-logs.md#read-additional-and-custom-metrics), and [Select the data on the Data tab](../agent-management/observe/dashboards/build-a-custom-dashboard.md#select-the-data-on-the-data-tab).
+
+#### The Management API starts when the secrets encryption key is missing or wrong
+
+* The Management API always starts, even when the secrets encryption key is missing or wrong. Only secret operations fail, and the Management API log reports the condition.
+* When the key isn't set, creating or updating a secret fails. When the key isn't valid base64 or has the wrong length, secret calls fail.
+* When the key differs from the one that wrapped an organization's data key, only that organization's secret calls fail. While any stored data key doesn't match, no new data key is created for any organization, so secrets can't be set up for other organizations either.
+* To verify the key, restart the Management API and confirm that it starts without any warning or error about the secrets encryption key.
+* If you enable DEBUG logging on the MongoDB driver, the driver writes whole commands to the logs, including encrypted secret values.
