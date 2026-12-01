@@ -181,4 +181,4 @@ The widget does not add a default `Authorization` header. For OAuth2-protected M
 * [Customize the Navigation](developer-portal/new-developer-portal/customize-the-navigation.md)
 * [Gravitee Markdown Components](developer-portal/new-developer-portal/gravitee-markdown-components.md)
 * [Secure MCP Proxy with OAuth2](ai-agent-management/secure-mcp-proxy-with-oauth2.md)
-* [APIM 4.12 release notes](release-information/release-notes/apim-4.12.md)
+* [APIM 4.12 release notes](https://documentation.gravitee.io/apim/4.12/release-information/release-notes/apim-4.12)

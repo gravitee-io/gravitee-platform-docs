@@ -5,6 +5,7 @@
 # the Lint Version Overrides check flags divergent 4.14 edits that need one.
 SUMMARY.md
 .gitbook.yaml
+release-information/release-notes/apim-4.12.md
 release-information/release-notes/apim-4.13.md
 # Changelogs of older lines are linked from their own space, so keep them out of 4.14
 release-information/changelog/apim-4.13.x.md
