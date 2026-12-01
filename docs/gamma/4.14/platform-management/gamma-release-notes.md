@@ -57,6 +57,7 @@ Agent Management adds the following in 4.14:
 * **All proxy types**: the pages of LLM Proxies, MCP Proxies, and A2A Proxies name the type of proxy instead of the API, and their **Properties** pages encrypt dynamic properties.
 * **MCP Proxies and MCP Studios**: JWT plans gain two settings, for the claims of the token and for the `Authorization` header, and OAuth2 plans can require a subscription.
 * **Catalog**: the Catalog imports an MCP server that the control plane can't reach, from the list responses you supply.
+* **Providers**: a **Providers** page to add custom, known, and Azure AI Foundry LLM providers, each with a credential and its own models.
 * **Human In the Lead**: approval rules hold the tool calls of MCP Proxies and MCP Studios until a person approves or rejects them, with an inbox, notifications, and a decision history.
 * **Observability**: a dashboard template that ranks your agents by their model calls and tool calls.
 * **Lineage**: a **Lineage** page on each agent and each proxy that shows what an agent called, or who called a proxy, including access that was granted and not used.
@@ -159,6 +160,13 @@ Agent Management adds the following in 4.14:
 * You can switch between a **Graph** and a **Table**, search, group and collapse nodes, and read the graph in full screen. **Show lineage from here** moves from a node to its own lineage, and the details of a node open its Catalog entry or the Logs page on its calls.
 * Lineage is part of the AIM module and needs the `gamma-aim-module` license feature.
 * See [View the lineage of an agent or a proxy](../agent-management/govern/view-agent-lineage.md).
+
+#### Providers
+
+* A new **Providers** page, under **Connect**, lists the LLM providers of an environment. Click **Add provider** to connect a custom endpoint, a known provider such as OpenAI or Anthropic, or Azure AI Foundry.
+* Each provider references a credential from Platform Management, so a rotation of the credential applies to the provider.
+* You add the models of a provider by hand, with their prices, or pick them from the known models of a known provider or the deployments of an Azure account. You can edit or remove a model, or the whole provider, at any time.
+* See [Add a provider](../agent-management/import/add-a-provider.md), [Manage a provider](../agent-management/import/manage-a-provider.md), and [Manage provider models](../agent-management/import/manage-provider-models.md).
 
 ### API Management
 
