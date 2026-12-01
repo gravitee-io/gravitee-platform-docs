@@ -1,5 +1,5 @@
 ---
-description: What to expect from the Gravitee community forum as a user of the Gravitee Kubernetes Operator 4.13 and the wider platform. See how to get involved.
+description: What to expect from the Gravitee community forum as a user of the Gravitee Kubernetes Operator 4.14 and the wider platform. See how to get involved.
 ---
 
 # Community

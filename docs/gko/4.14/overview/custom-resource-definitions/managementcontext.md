@@ -1,5 +1,5 @@
 ---
-description: ManagementContext connects the Gravitee Kubernetes Operator 4.13 to an API Management organization and environment. Compare the four authentication methods.
+description: ManagementContext connects the Gravitee Kubernetes Operator 4.14 to an API Management organization and environment. Compare the four authentication methods.
 ---
 
 # ManagementContext

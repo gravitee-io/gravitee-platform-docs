@@ -1,5 +1,5 @@
 ---
-description: GatewayClassParameters configures the Gravitee Kubernetes Operator 4.13 implementation of the Kubernetes Gateway API. See the options and an example.
+description: GatewayClassParameters configures the Gravitee Kubernetes Operator 4.14 implementation of the Kubernetes Gateway API. See the options and an example.
 ---
 
 # GatewayClassParameters

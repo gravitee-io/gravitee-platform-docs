@@ -1,5 +1,5 @@
 ---
-description: The constraints and validation rules dictionary management enforces in the Gravitee Kubernetes Operator 4.13. Browse the full list of restrictions.
+description: The constraints and validation rules dictionary management enforces in the Gravitee Kubernetes Operator 4.14. Browse the full list of restrictions.
 ---
 
 # Dictionary management restrictions and validation

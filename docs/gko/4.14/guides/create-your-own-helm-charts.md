@@ -1,5 +1,5 @@
 ---
-description: Package Gravitee Kubernetes Operator 4.13 custom resources in your own Helm chart. Follow the steps to define, install, and upgrade CRDs with Helm.
+description: Package Gravitee Kubernetes Operator 4.14 custom resources in your own Helm chart. Follow the steps to define, install, and upgrade CRDs with Helm.
 ---
 
 # Create your own Helm Charts
