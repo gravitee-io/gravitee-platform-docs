@@ -1,5 +1,5 @@
 ---
-description: The Access Management 4.13 Automation API is disabled by default. Follow the steps to enable it in gravitee.yml or through the Helm chart.
+description: The Access Management 4.14 Automation API is disabled by default. Follow the steps to enable it in gravitee.yml or through the Helm chart.
 ---
 
 # Enable the Automation API

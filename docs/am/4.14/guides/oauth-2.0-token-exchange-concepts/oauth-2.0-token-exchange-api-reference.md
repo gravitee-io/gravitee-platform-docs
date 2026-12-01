@@ -1,5 +1,5 @@
 ---
-description: The Access Management 4.13 Token Exchange API request parameters, token type URNs, and response fields. Browse the full reference.
+description: The Access Management 4.14 Token Exchange API request parameters, token type URNs, and response fields. Browse the full reference.
 ---
 
 # OAuth 2.0 Token Exchange API
