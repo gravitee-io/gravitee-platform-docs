@@ -1,0 +1,11 @@
+# Files with version-specific content — do NOT sync from previous version
+# Auto-managed by the documentation pipeline
+# Seeded slim at 4.15 creation (4.15 starts as a byte-identical copy of 4.14), so only
+# genuinely version-specific files belong here. Add entries as 4.15 diverges —
+# the Lint Version Overrides check flags divergent 4.15 edits that need one.
+SUMMARY.md
+.gitbook.yaml
+release-information/release-notes/apim-4.14.md
+# Changelogs of older lines are linked from their own space, so keep them out of 4.15
+release-information/changelog/apim-4.14.x.md
+release-information/release-notes/apim-4.15.md
