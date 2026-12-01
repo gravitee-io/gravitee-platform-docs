@@ -1,5 +1,5 @@
 ---
-description: Self-hosted architecture means you host every API Management 4.13 component on your own infrastructure. Browse the installation guides.
+description: Self-hosted architecture means you host every API Management 4.14 component on your own infrastructure. Browse the installation guides.
 metaLinks:
   alternates:
     - ./

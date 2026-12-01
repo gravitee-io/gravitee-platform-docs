@@ -1,5 +1,5 @@
 ---
-description: The articles covering how to configure a v2 API in API Management 4.13, from proxy settings through to access. Browse what you need.
+description: The articles covering how to configure a v2 API in API Management 4.14, from proxy settings through to access. Browse what you need.
 metaLinks:
   alternates:
     - ./

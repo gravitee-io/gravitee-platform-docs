@@ -1,5 +1,5 @@
 ---
-description: API Products bundle several v4 HTTP proxy APIs into one subscribable package in API Management 4.13. Learn how unified access works.
+description: API Products bundle several v4 HTTP proxy APIs into one subscribable package in API Management 4.14. Learn how unified access works.
 ---
 
 # API Products

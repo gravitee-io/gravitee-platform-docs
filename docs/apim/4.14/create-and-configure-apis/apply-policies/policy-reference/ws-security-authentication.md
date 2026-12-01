@@ -1,5 +1,5 @@
 ---
-description: The WS Security Authentication policy secures SOAP API calls in API Management 4.13 by comparing credentials. Learn how to configure it.
+description: The WS Security Authentication policy secures SOAP API calls in API Management 4.14 by comparing credentials. Learn how to configure it.
 metaLinks:
   alternates:
     - ws-security-authentication.md

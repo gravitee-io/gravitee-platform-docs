@@ -1,5 +1,5 @@
 ---
-description: Promote an API Management 4.13 API from one environment to another. Follow the steps to request and then approve a promotion.
+description: Promote an API Management 4.14 API from one environment to another. Follow the steps to request and then approve a promotion.
 ---
 
 # Promote APIs

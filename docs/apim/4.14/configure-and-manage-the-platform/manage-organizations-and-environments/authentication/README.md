@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 natively supports several authentication types for the Console. Compare the options before you configure one.
+description: API Management 4.14 natively supports several authentication types for the Console. Compare the options before you configure one.
 metaLinks:
   alternates:
     - ./

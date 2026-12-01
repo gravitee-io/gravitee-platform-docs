@@ -1,5 +1,5 @@
 ---
-description: The ArchUnit Maven plugin enforces context-aware logging rules at build time for API Management 4.13 plugins. Follow the steps to configure it.
+description: The ArchUnit Maven plugin enforces context-aware logging rules at build time for API Management 4.14 plugins. Follow the steps to configure it.
 ---
 
 # Enforce Logging Rules with ArchUnit Maven Plugin

@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 API Products require an Enterprise license with the Planet, Galaxy, or Universe tier. Learn the restrictions before you deploy one.
+description: API Management 4.14 API Products require an Enterprise license with the Planet, Galaxy, or Universe tier. Learn the restrictions before you deploy one.
 ---
 
 # API Products restrictions and licensing

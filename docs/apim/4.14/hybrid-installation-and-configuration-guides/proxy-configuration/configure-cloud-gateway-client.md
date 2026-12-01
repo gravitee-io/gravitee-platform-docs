@@ -1,5 +1,5 @@
 ---
-description: In a hybrid deployment the API Management 4.13 Gateway reaches Gravitee Cloud through a proxy. Follow the steps to configure the client.
+description: In a hybrid deployment the API Management 4.14 Gateway reaches Gravitee Cloud through a proxy. Follow the steps to configure the client.
 ---
 
 # Configure Cloud Gateway Client

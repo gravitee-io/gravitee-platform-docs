@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 applies its JDBC schema at startup unless you turn that off. Learn which components own a schema and how to apply the migrations yourself.
+description: API Management 4.14 applies its JDBC schema at startup unless you turn that off. Learn which components own a schema and how to apply the migrations yourself.
 ---
 
 # Apply schema migrations manually

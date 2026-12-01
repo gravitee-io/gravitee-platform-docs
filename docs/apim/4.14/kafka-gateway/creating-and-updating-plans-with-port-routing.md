@@ -1,5 +1,5 @@
 ---
-description: Create and update plans for a native Kafka API when port routing is enabled in API Management 4.13. Follow the steps in the plan screen.
+description: Create and update plans for a native Kafka API when port routing is enabled in API Management 4.14. Follow the steps in the plan screen.
 ---
 
 # Create and Update Plans with Port Routing

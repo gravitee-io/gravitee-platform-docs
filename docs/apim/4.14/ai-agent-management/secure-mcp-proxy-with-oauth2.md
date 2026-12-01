@@ -1,5 +1,5 @@
 ---
-description: Secure an MCP proxy API in API Management 4.13 with an OAuth2 plan and Access Management. Learn the use cases and how the flow works.
+description: Secure an MCP proxy API in API Management 4.14 with an OAuth2 plan and Access Management. Learn the use cases and how the flow works.
 ---
 
 # Secure MCP Proxy with OAuth2

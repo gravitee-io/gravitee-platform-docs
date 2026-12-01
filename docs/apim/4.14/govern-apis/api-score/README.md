@@ -1,5 +1,5 @@
 ---
-description: API Score is the automated governance capability in API Management 4.13, scoring APIs on criteria like security. Learn how it works.
+description: API Score is the automated governance capability in API Management 4.14, scoring APIs on criteria like security. Learn how it works.
 metaLinks:
   alternates:
     - ./

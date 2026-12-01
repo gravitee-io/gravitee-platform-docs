@@ -1,5 +1,5 @@
 ---
-description: The API Management 4.13 Gateway generates an id for every request and sets it in a header. Learn how to change the header names.
+description: The API Management 4.14 Gateway generates an id for every request and sets it in a header. Learn how to change the header names.
 metaLinks:
   alternates:
     - header-ids.md

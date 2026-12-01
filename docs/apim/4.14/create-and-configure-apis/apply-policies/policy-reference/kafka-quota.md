@@ -1,5 +1,5 @@
 ---
-description: The Kafka Quota policy enforces limits on the data Kafka clients exchange through API Management 4.13. Learn how to configure quotas.
+description: The Kafka Quota policy enforces limits on the data Kafka clients exchange through API Management 4.14. Learn how to configure quotas.
 metaLinks:
   alternates:
     - kafka-quota.md

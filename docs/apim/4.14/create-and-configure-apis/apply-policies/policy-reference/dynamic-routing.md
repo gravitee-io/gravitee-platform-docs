@@ -1,5 +1,5 @@
 ---
-description: The Dynamic Routing policy dispatches calls to different targets or rewrites URIs in API Management 4.13. Learn how to configure it.
+description: The Dynamic Routing policy dispatches calls to different targets or rewrites URIs in API Management 4.14. Learn how to configure it.
 metaLinks:
   alternates:
     - dynamic-routing.md

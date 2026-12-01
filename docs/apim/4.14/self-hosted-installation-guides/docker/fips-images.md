@@ -1,5 +1,5 @@
 ---
-description: Every API Management 4.13 component ships a FIPS image variant alongside its ordinary image. Learn what the FIPS builds provide.
+description: Every API Management 4.14 component ships a FIPS image variant alongside its ordinary image. Learn what the FIPS builds provide.
 ---
 
 # FIPS images

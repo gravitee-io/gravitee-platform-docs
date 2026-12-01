@@ -1,5 +1,5 @@
 ---
-description: The GraphQL Rate Limit policy applies basic rate limiting to GraphQL queries in API Management 4.13. Learn how to configure the limits.
+description: The GraphQL Rate Limit policy applies basic rate limiting to GraphQL queries in API Management 4.14. Learn how to configure the limits.
 metaLinks:
   alternates:
     - graphql-rate-limit.md

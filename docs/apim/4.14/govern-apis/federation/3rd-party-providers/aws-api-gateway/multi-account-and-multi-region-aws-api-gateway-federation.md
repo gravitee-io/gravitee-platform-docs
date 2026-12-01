@@ -1,5 +1,5 @@
 ---
-description: Configure the AWS API Gateway federation agent to ingest APIs across accounts and regions into API Management 4.13. Follow the steps.
+description: Configure the AWS API Gateway federation agent to ingest APIs across accounts and regions into API Management 4.14. Follow the steps.
 metaLinks:
   alternates:
     - multi-account-and-multi-region-aws-api-gateway-federation.md

@@ -1,5 +1,5 @@
 ---
-description: The API Key policy checks API keys during request processing so only approved apps reach your API Management 4.13 API. Learn how to set it.
+description: The API Key policy checks API keys during request processing so only approved apps reach your API Management 4.14 API. Learn how to set it.
 metaLinks:
   alternates:
     - api-key.md
