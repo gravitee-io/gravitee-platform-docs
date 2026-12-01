@@ -165,6 +165,10 @@ From 4.14.0, the Kafka Gateway closes the connection of a client that sends a re
 
 Before you upgrade, check the version that these clients are set to, and lower it if the Gateway closes their connections. For more information, see [Troubleshoot Kafka client connections](../kafka-gateway/troubleshoot-kafka-client-connections.md#the-client-cant-connect).
 
+## Event Stream Management: Cluster bindings, deletions, and deployments are checked
+
+From 4.14.0, only the members of a Cluster can bind an API to it, a Cluster that started APIs use can't be undeployed, deleted, or lose a connection, and starting a Kafka Service or deploying a Virtual Cluster checks its Clusters. In 4.13, none of these were checked. For the details, see the Event Stream Management section of the Gamma [Breaking Changes and Deprecations](https://documentation.gravitee.io/platform-management/gamma-release-notes/gamma-breaking-changes) page.
+
 ## Plugins: Kafka, AI, and Edge plugins move to new major versions
 
 From 4.14.0, APIM bundles new major versions of the plugins in the following table. The Kafka plugins run on Kafka client library 4.4. In 4.13, they run on Kafka client library 3.9. The Native Kafka reactor 9 and the Edge reactor 2 require APIM 4.14 or later.
@@ -248,6 +252,11 @@ From 4.14.0, APIM bundles new major versions of the plugins in the following tab
             <td>1</td>
             <td>2</td>
         </tr>
+        <tr>
+            <td>Agent Management module (<code>gamma-module-aim</code>)</td>
+            <td>5</td>
+            <td>6</td>
+        </tr>
     </tbody>
 </table>
 
@@ -290,6 +299,8 @@ Before you upgrade, count the portals in each environment. In each environment w
 
 From 4.14.0, a write to the navigation of an environment through `/environments/{envId}/portal-navigation-items` applies to the default portal of the environment. You can also name the portal in the path with `/environments/{envId}/portals/{portalId}/navigation-items`. In 4.13, items written without a portal weren't attached to any portal.
 
+On upgrade, the Console navigation items that point to no portal, or to a portal that doesn't exist, move onto the portal of their environment. If the environment has no portal yet, they move when its first portal is created. If the environment has several portals and none is the default, they stay where they are, and you move them manually. No action is needed otherwise.
+
 The Management API refuses the write with HTTP `400` and the message `Navigation of environment [<environment ID>] cannot be changed from the console`, followed by the reason, in these cases:
 
 * The portal is managed through the Automation API.
@@ -306,6 +317,12 @@ To read the content of a page of a specific portal, use `GET /portal/{portalId}/
 
 Before you upgrade, review the scripts and integrations that read page content through the environment endpoint, and check that each portal lists the APIs whose documentation they read.
 
+## Management API: Page content configuration is limited to the content of one portal
+
+From 4.14.0, `GET` and `PUT` on `/management/v2/environments/{envId}/portal-page-contents/{portalPageContentId}`, and `PATCH` on `/management/v2/environments/{envId}/portal-page-contents/{portalPageContentId}/configuration`, work only for content that belongs to the default portal of the environment, or that is a documentation page of an API that this portal lists. Any other content answers `404`. In 4.13, these calls weren't limited by portal.
+
+Before you upgrade, review the scripts and integrations that read or update page content through these endpoints.
+
 ## Helm: An unknown `gateway.type` stops the chart from rendering
 
 From 4.14.0, the Helm chart accepts only `Deployment`, `StatefulSet`, or `DaemonSet` for `gateway.type`, and the values are case-sensitive. Any other value stops the render with the error `gateway.type must be Deployment, StatefulSet or DaemonSet, got "<value>"`. When `gateway.type` is `DaemonSet`, the chart renders no PodDisruptionBudget and no HorizontalPodAutoscaler for the Gateway. In 4.13, the chart wrote any value into the kind of the workload without checking it.
@@ -314,7 +331,7 @@ Before you upgrade, check `gateway.type` in your values files, for example for a
 
 ## Helm: The Edge ingress sets the Edge reactor URL of the Management API
 
-From 4.14.0, when you enable the Edge ingress with `gateway.services.edge.ingress.enabled` and at least one host in `gateway.services.edge.ingress.hosts`, the Helm chart gives the Management API the environment variable `installation.edge.reactorUrl`. The value is built from the ingress scheme, `https` by default, the first host, and the path. This variable overrides an `installation.edge.reactorUrl` that you set in `gravitee.yml`. An entry under `installation.standalone.edge-reactor` for an environment still applies before it. In 4.13, the chart didn't set this variable.
+From 4.14.0, when you enable the Edge ingress with `gateway.services.edge.ingress.enabled` and at least one host in `gateway.services.edge.ingress.hosts`, and `gateway.enabled`, `gateway.edge.enabled`, and `gateway.services.edge.enabled` are also on, the Helm chart gives the Management API the environment variable `installation.edge.reactorUrl`. The value is built from the ingress scheme, `https` by default, the first host, and the path. This variable overrides an `installation.edge.reactorUrl` that you set in `gravitee.yml`. An entry under `installation.standalone.edge-reactor` for an environment still applies before it. In 4.13, the chart didn't set this variable.
 
 Before you upgrade, if you use a different Edge reactor URL, set `installation.edge.reactorUrl` in `api.env` to keep your value.
 
@@ -326,7 +343,7 @@ If you build a custom Gateway image or maintain your own `lib/ext`, remove any s
 
 ## Plugin configuration: The Management API saves and returns default values
 
-From 4.14.0, when you save a plugin configuration, the Management API fills in the default value of every property of the plugin schema that you omit, including optional properties, and the saved configuration includes them. In 4.13.0 through 4.13.8, it filled in only the defaults of required properties. This behavior also applies from 4.13.9.
+From 4.14.0, when you save a plugin configuration, the Management API fills in the default value of every property of the plugin schema that you omit, including optional properties, and the saved configuration includes them. In 4.13.0 through 4.13.3, it filled in only the defaults of required properties. This behavior also applies from 4.13.4.
 
 Before you upgrade, if you manage APIs with the Gravitee Kubernetes Operator or Terraform and leave out properties that have a default, expect the Management API to return those defaults. Add them to your configuration, or ignore them when you check for drift, to avoid a permanent difference.
 
@@ -912,7 +929,7 @@ If you enable either subchart, move your data to a MongoDB or Elasticsearch inst
 
 Four settings decide whether the Management API returns the access token and the ID token of the identity provider when a user logs in to the Console or the Developer Portal with an identity provider: `console.authentication.expose.accessToken`, `console.authentication.expose.idToken`, `portal.authentication.expose.accessToken`, and `portal.authentication.expose.idToken`. In 4.13 and 4.14, each defaults to `true`, which keeps the behavior of earlier versions. When you set one to `false`, the Management API returns an empty string for that token instead of its value.
 
-For more information, including a known limitation of the Console, see [Identity provider tokens in the browser](../configure-and-manage-the-platform/management-api/README.md#identity-provider-tokens-in-the-browser).
+For more information, see [Identity provider tokens in the browser](../configure-and-manage-the-platform/management-api/README.md#identity-provider-tokens-in-the-browser).
 
 # 4.4.0
 

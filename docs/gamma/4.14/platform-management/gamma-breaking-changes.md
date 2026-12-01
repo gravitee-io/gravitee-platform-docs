@@ -20,7 +20,7 @@ From 4.14.0, the Gateway reporter and the Management API verify the certificate 
 
 **Only the members of a Cluster bind an API to it**
 
-From 4.14.0, binding a Kafka Service or a Message API to a Cluster, or changing the connection that it uses, is limited to the members of the Cluster, directly or through one of its groups, and to organization administrators. In 4.13, permission to edit a Kafka Service was enough to bind it to a Cluster. A save that binds an API to a Cluster that you're not a member of is refused with HTTP `403` and a message that names the Cluster, and the Cluster lists of the console offer the Clusters that you're a member of, plus the Cluster that the API already uses. This applies to imports and rollbacks too.
+From 4.14.0, binding a Kafka Service or a Message API to a Cluster, or changing the connection that it uses, is limited to the members of the Cluster, directly or through one of its groups, and to organization administrators. In 4.13, permission to edit a Kafka Service was enough to bind it to a Cluster. Removing a binding needs no permission, and the membership check doesn't apply to Virtual Clusters. A save that binds an API to a Cluster that you're not a member of is refused with HTTP `403` and a message that names the Cluster, and the Cluster lists of the console offer the Clusters that you're a member of, plus the Cluster that the API already uses. This applies to imports and rollbacks too.
 
 An API keeps the bindings that it already has, whoever edits it. Before you upgrade, add the users and the accounts that bind APIs to Clusters as members of those Clusters. See [Bind APIs to a cluster](../event-stream-management/kafka-infrastructure/clusters/manage-cluster-permissions.md#bind-apis-to-a-cluster).
 
@@ -34,9 +34,13 @@ From 4.14.0, starting or deploying a Kafka Service is refused while a Cluster th
 
 #### Agent Management
 
+**An A2A Proxy endpoint requires a `target`**
+
+From 4.14.0, the endpoint configuration schema of an A2A Proxy requires `target`. A proxy without a target didn't work in 4.13 either, but saving it can now fail validation. Before you upgrade, check that each A2A Proxy endpoint sets a `target`.
+
 **An OAuth2 plan of an LLM Proxy that checks scopes needs at least one scope**
 
-From 4.14.0, when you turn on `checkRequiredScopes` on an OAuth2 plan of an LLM Proxy, `requiredScopes` must hold at least one scope and no blank entry. Gravitee refuses to save a plan that doesn't meet this, with the message `OAUTH2 plan with checkRequiredScopes=true requires a non-empty 'requiredScopes'.` or `OAUTH2 plan 'requiredScopes' must not contain blank entries.` In 4.13, an LLM Proxy plan accepted an empty list. MCP Proxy and A2A Proxy OAuth2 plans already applied this rule in 4.13.
+From 4.14.0, when you turn on `checkRequiredScopes` on an OAuth2 plan of an LLM Proxy, `requiredScopes` must hold at least one scope. Separately, `requiredScopes` can't contain a blank entry, whether or not `checkRequiredScopes` is on. Gravitee refuses to save a plan that doesn't meet this, with the message `OAUTH2 plan with checkRequiredScopes=true requires a non-empty 'requiredScopes'.` or `OAUTH2 plan 'requiredScopes' must not contain blank entries.` In 4.13, an LLM Proxy plan accepted an empty list. MCP Proxy and A2A Proxy OAuth2 plans already applied this rule in 4.13.
 
 Before you upgrade, review the OAuth2 plans of your LLM Proxies that turn on `checkRequiredScopes`. Add the scopes, or turn the option off.
 
@@ -50,11 +54,17 @@ Before you upgrade, if you don't want the members of your `USER` role to decide 
 
 **PDP gateways need the `AUTHZ_PDP` permission**
 
-From 4.14.0, creating, listing, and deleting policy decision point (PDP) gateways and their endpoints needs the `AUTHZ_PDP` permission on the environment, instead of `AUTHORIZATION`. Turning strict mode on or off needs the `UPDATE` action on `AUTHZ_PDP`. In 4.13, `AUTHORIZATION` guarded these actions.
+From 4.14.0, creating, listing, and deleting policy decision point (PDP) gateways and their endpoints needs the `AUTHZ_PDP` permission on the environment, instead of `AUTHORIZATION`. Turning strict mode on or off needs the `UPDATE` action on `AUTHZ_PDP`. In 4.13, `AUTHORIZATION` guarded creating, listing, and deleting. Strict mode didn't exist in the 4.13 Authorization module.
 
 During the upgrade, APIM copies `CREATE`, `READ`, and `DELETE` from `AUTHORIZATION` to `AUTHZ_PDP` on each custom environment role that holds `AUTHORIZATION`. It doesn't copy `UPDATE`, because `UPDATE` on `AUTHZ_PDP` also deploys and disables policies. The ADMIN role and the `GAMMA_AUTHZ_ADMIN` role already have every action.
 
 After you upgrade, grant `UPDATE` on `AUTHZ_PDP` to the custom roles that must turn strict mode on or off.
+
+**A search with a bare type no longer returns namespaced entities**
+
+From 4.14.0, a subject or resource search in the authorization PDP service matches the type exactly. A search for `User` no longer returns the entities of type `ns::User`. In 4.13, it returned both.
+
+Before you upgrade, update the clients that search for entities of a namespaced type to search for the full type, for example `ns::User`.
 
 #### Edge Management
 
@@ -62,7 +72,7 @@ These Edge changes apply if you ran Edge daemons against a 4.13 Gateway.
 
 **Daemon calls to the Edge endpoints are authenticated**
 
-From 4.14.0, the Gateway authenticates every daemon call to its Edge endpoints, `/config`, `/heartbeat`, `/metrics`, and `/shadow-ai`. The Edge API sets the authentication in `daemonAuthentication`. It allows keyless access, mutual TLS (mTLS), or both. With mTLS, the daemon must present a certificate that is enrolled for the environment and within its validity period, or the Gateway answers `401`. An Edge API without `daemonAuthentication` refuses every daemon call with `401`. In 4.13, these endpoints required no authentication.
+From 4.14.0, the Gateway authenticates every daemon call to its Edge endpoints, `/config`, `/heartbeat`, `/metrics`, and `/shadow-ai`. The Edge API sets the authentication in `daemonAuthentication`. It allows keyless access, mutual TLS (mTLS), or both. With mTLS only, the daemon must present a certificate that is enrolled for the environment and within its validity period, or the Gateway answers `401`. When the Edge API allows both, a daemon without a certificate is served as keyless, and a certificate that a daemon does present must be enrolled and valid. An Edge API without `daemonAuthentication` refuses every daemon call with `401`. In 4.13, these endpoints required no authentication.
 
 The Edge metrics now carry the certificate that the daemon authenticated with, in `keyword_edge_certificate`.
 

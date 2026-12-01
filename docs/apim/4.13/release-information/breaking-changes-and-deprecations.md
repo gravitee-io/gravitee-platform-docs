@@ -576,11 +576,11 @@ From 4.13.0, the `mongodb` and `elasticsearch` subcharts of the APIM Helm chart 
 
 If you enable either subchart, move your data to a MongoDB or Elasticsearch instance deployed outside the chart before you upgrade to 4.15.0. Point `mongo.*` or `es.*` at the new instance, and then set `mongodb.enabled` or `elasticsearch.enabled` to `false`. For more information, see the installation guide for [Vanilla Kubernetes](../self-hosted-installation-guides/kubernetes/vanilla-kubernetes/README.md), [AWS EKS](../self-hosted-installation-guides/kubernetes/aws-eks.md), [Azure AKS](../self-hosted-installation-guides/kubernetes/azure-aks.md), or [OpenShift](../self-hosted-installation-guides/kubernetes/openshift.md).
 
-## The identity provider tokens returned at login will be hidden by default
+## The identity provider tokens returned at login can be hidden
 
-From 4.13.0, four settings decide whether the Management API returns the access token and the ID token of the identity provider when a user logs in to the Console or the Developer Portal with an identity provider: `console.authentication.expose.accessToken`, `console.authentication.expose.idToken`, `portal.authentication.expose.accessToken`, and `portal.authentication.expose.idToken`. In 4.13, each defaults to `true`, which keeps the behavior of earlier versions. APIM 4.14 changes their default to `false`.
+From 4.13.0, four settings decide whether the Management API returns the access token and the ID token of the identity provider when a user logs in to the Console or the Developer Portal with an identity provider: `console.authentication.expose.accessToken`, `console.authentication.expose.idToken`, `portal.authentication.expose.accessToken`, and `portal.authentication.expose.idToken`. In 4.13 and 4.14, each defaults to `true`, which keeps the behavior of earlier versions. When you set one to `false`, the Management API returns an empty string for that token instead of its value.
 
-If an integration reads these tokens from the login response, set the settings it needs to `true` before you upgrade to 4.14.
+If an integration reads these tokens from the login response, keep the settings it needs at `true`.
 
 # 4.4.0
 
