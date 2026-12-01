@@ -1,7 +1,7 @@
 ---
 hidden: false
 noIndex: false
-description: The System & Security group of the Environment section holds primary owner mode, Access Management, API review, gateways, alerts, notifications, API health check, SMTP, CORS, API logging, metrics configuration, plan types, client registration, and audit.
+description: The System & Security group of the Environment section holds primary owner mode, Access Management, API review, gateways, alerts, notifications, API health check, SMTP, CORS, API logging, metrics configuration, plan types, client registration, credentials, and audit.
 ---
 
 # System & Security
@@ -28,4 +28,4 @@ The **System & Security** group of the **Environment** section holds the **Prima
 * [**Save observability dashboards with the Gamma API**](../../save-observability-dashboards.md). List, create, read, update, and delete the dashboards of an environment over the Gamma API.
 * [**Configure OpenAPI viewer**](../../configure-openapi-viewer.md). Choose which viewer the Gamma console and Developer Portal use to render OpenAPI specifications.
 
-The environment audit trail is covered on [Review organization and environment audit logs](../../review-audit-logs.md). The OpenTelemetry pipeline, the dashboards API, and the OpenAPI viewer have no sidebar item and are listed here because they configure the environment.
+The environment audit trail is covered on [Review organization and environment audit logs](../../review-audit-logs.md). Environment secrets, the Gravitee secret provider, the OpenTelemetry pipeline, the dashboards API, and the OpenAPI viewer have no sidebar item and are listed here because they configure the environment.

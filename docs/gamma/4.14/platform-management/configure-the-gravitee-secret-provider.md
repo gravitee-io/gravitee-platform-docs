@@ -102,7 +102,19 @@ Any Gateway that holds the KEK can decrypt the secrets of every environment. Giv
 
 ## Hybrid Gateways
 
-A Gateway that uses the `http` management repository, a hybrid Gateway, reads the decrypted value from the node that hosts the bridge server. The hybrid Gateway needs no KEK. Leave `encryption.key` out of its `gravitee` provider entry.
+A Gateway that uses the `http` management repository, a hybrid Gateway, reads the decrypted value from the node that hosts the bridge server. The hybrid Gateway needs no KEK. In its `gravitee.yml`, set neither `api.secrets.encryption.key` nor the `encryption.key` of the `gravitee` provider entry:
+
+{% code title="gravitee.yml" %}
+```yaml
+api:
+  secrets:
+    providers:
+      - id: gravitee
+        plugin: gravitee
+        configuration:
+          enabled: true
+```
+{% endcode %}
 
 The node that hosts the bridge server decrypts the value, so it must hold the KEK. That node reads the KEK as follows:
 

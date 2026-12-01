@@ -33,7 +33,7 @@ For each credential, you choose where the secret values come from. The following
 * **Store a value**. Gravitee keeps the value as a secret. This needs the permission to create secrets.
 * **Reference a secret**. Point the credential at a secret that already exists, in Gravitee or in a vault, such as `/vault/secret/data/my-service:key`. A reference to a Gravitee secret has the form `/gravitee/{key}:value?envId={envId}`. See [Manage environment secrets](manage-environment-secrets.md).
 
-To let APIs pick up a rotated value without a redeploy, add `?renewable=true&reloadOnChange=true` to the reference. When the reference already has a query, add `&renewable=true&reloadOnChange=true` instead. Running APIs pick up the new value on their next secret refresh. With the default Gateway settings, this takes up to 1 day and 15 minutes.
+To let APIs pick up a rotated value without a redeploy, add `?renewable=true&reloadOnChange=true` to the reference. When the reference already has a query, add `&renewable=true&reloadOnChange=true` instead. Gravitee adds these options itself to the values that it stores. Running APIs pick up the new value on their next secret refresh. With the default Gateway settings, this takes up to 1 day and 15 minutes.
 
 ## Prerequisites
 
@@ -41,6 +41,7 @@ Before you manage credentials, ensure your role has the **CREDENTIAL** environme
 
 The **SECRET** environment permission controls stored values. By default, only the **ADMIN** role has it. The **API_PUBLISHER** role gets **CREDENTIAL** with every action, but not **SECRET**. Your role needs the following **SECRET** actions:
 
+* **Read**, to reference a Gravitee secret.
 * **Create**, to store a value. Without it, the console disables **Store a value**, and you can only reference a secret that already exists.
 * **Update**, to replace a stored value.
 * **Delete**, to delete a credential that stores its values. Without it, the console hides **Delete** on that credential.
@@ -101,7 +102,7 @@ Open a credential to read its details. They include the type, owner, secret sour
 
 To verify the credential works as expected, follow these steps:
 
-1. Check that `Credential created` is shown after you click **Create credential**.
+1. Check that **Credential created** is shown after you click **Create credential**.
 2. Check that the credential appears in the **Credentials** list with the type and expiry you set.
 3. Open the credential and check that **Secret source** reads **Stored by Gravitee** or **References existing secrets**.
 4. If you replaced a secret, check that **Secret last replaced** shows the new date.

@@ -92,6 +92,12 @@ When you create or update an API definition or a shared policy group, Gravitee c
 * The definition can use `#secrets` only in the form `{#secrets.get(...)}`. Any other use is refused.
 * A reference that the definition already had at the same place is kept, whoever saves.
 
-When you rotate a secret, running APIs pick up the new value on their next secret refresh, with no redeploy. With the default Gateway settings, this takes up to 1 day and 15 minutes: `api.secrets.renewal.defaultSecretTtl` (1 day) plus `api.secrets.renewal.check.delay` (15 minutes).
+To let running APIs pick up a rotated value without a redeploy, add `&renewable=true&reloadOnChange=true` to the reference:
 
-For the gateway to resolve the reference, configure the Gravitee secret provider. See [Configure the Gravitee secret provider](configure-the-gravitee-secret-provider.md).
+```
+{#secrets.get('/gravitee/<key>:value?envId=<envId>&renewable=true&reloadOnChange=true')}
+```
+
+Running APIs then pick up the new value on their next secret refresh. With the default Gateway settings, this takes up to 1 day and 15 minutes: `api.secrets.renewal.defaultSecretTtl` (1 day) plus `api.secrets.renewal.check` (15 minutes).
+
+For the Gateway to resolve the reference, configure the Gravitee secret provider. See [Configure the Gravitee secret provider](configure-the-gravitee-secret-provider.md).
