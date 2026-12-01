@@ -377,6 +377,7 @@ Platform Management adds the following in 4.14:
 
 * A new **Credentials** page, in the **System & Security** group of the **Environment** section, holds the credentials that modules reuse to call a service. A credential is a bearer token, an API key, OAuth2 client credentials, basic auth, or a service account key. Gravitee stores its secret values, or the credential references a secret that already exists.
 * A new **CREDENTIAL** environment permission controls the page. Existing installations grant it to the **ADMIN** and **API_PUBLISHER** roles when they upgrade, unless an administrator already set it.
-* The Management API v2 manages environment secrets. A new **SECRET** environment permission controls it, and the Management API encrypts every value with a key encryption key that you set.
+* The Management API v2 manages environment secrets. Environment secrets have no console page in 4.14. A new **SECRET** environment permission controls them, and the Management API encrypts every value with a key encryption key that you set.
+* Existing installations grant **SECRET** to the **ADMIN** role only.
 * The Gateway reads these secrets through the new `gravitee` secret provider. A hybrid Gateway reads them through the bridge.
 * See [Manage credentials](manage-credentials.md), [Manage environment secrets](manage-environment-secrets.md), and [Configure the Gravitee secret provider](configure-the-gravitee-secret-provider.md).

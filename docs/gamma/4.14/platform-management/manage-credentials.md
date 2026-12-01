@@ -24,6 +24,8 @@ You choose the type when you create the credential, and it can't change afterwar
 | **Basic auth** | None | **Username**, **Password** |
 | **Service account** | None | **Service account key** |
 
+The OAuth2 **Token URL** must be an `https` URL, with no user name or password in it.
+
 ## Secret source
 
 For each credential, you choose where the secret values come from. The following options are available:
@@ -31,13 +33,17 @@ For each credential, you choose where the secret values come from. The following
 * **Store a value**. Gravitee keeps the value as a secret. This needs the permission to create secrets.
 * **Reference a secret**. Point the credential at a secret that already exists, in Gravitee or in a vault, such as `/vault/secret/data/my-service:key`. A reference to a Gravitee secret has the form `/gravitee/{key}:value?envId={envId}`. See [Manage environment secrets](manage-environment-secrets.md).
 
-To let APIs pick up a rotated value without a redeploy, add `?renewable=true&reloadOnChange=true` to the reference. When the reference already has a query, add `&renewable=true&reloadOnChange=true` instead.
+To let APIs pick up a rotated value without a redeploy, add `?renewable=true&reloadOnChange=true` to the reference. When the reference already has a query, add `&renewable=true&reloadOnChange=true` instead. Running APIs pick up the new value on their next secret refresh. With the default Gateway settings, this takes up to 1 day and 15 minutes.
 
 ## Prerequisites
 
 Before you manage credentials, ensure your role has the **CREDENTIAL** environment permission. The **Credentials** page is hidden from roles that can't read it. Existing installations grant the permission to the **ADMIN** and **API_PUBLISHER** roles when they upgrade, unless an administrator already set it.
 
-To store a value, your role also needs the **SECRET** permission with the create action. To replace a stored value, it needs the update action.
+The **SECRET** environment permission controls stored values. By default, only the **ADMIN** role has it. The **API_PUBLISHER** role gets **CREDENTIAL** with every action, but not **SECRET**. Your role needs the following **SECRET** actions:
+
+* **Create**, to store a value. Without it, the console disables **Store a value**, and you can only reference a secret that already exists.
+* **Update**, to replace a stored value.
+* **Delete**, to delete a credential that stores its values. Without it, the console hides **Delete** on that credential.
 
 ## Create a credential
 
@@ -73,6 +79,8 @@ To edit a credential, complete the following steps:
 4. To replace a secret, type a new value. Gravitee never shows stored secrets, so leave a value empty to keep the stored one.
 5. Click **Save changes**.
 
+When a module can't apply the change, a warning names each object that kept the former settings of the credential, and the reason. Gravitee keeps the change to the credential.
+
 Only the owner of a credential or an administrator can change or delete it.
 
 ## Delete a credential
@@ -83,7 +91,7 @@ To delete a credential, complete the following steps:
 2. Click **Delete**.
 3. Confirm the deletion.
 
-When you delete a credential, Gravitee also deletes the values it stores for it, and you can't undo the deletion. When something still uses the credential, the dialog lists each consumer. Point each consumer at another credential, and then delete the credential.
+When you delete a credential, Gravitee also deletes the values it stores for it, and you can't undo the deletion. When something still uses the credential, the dialog lists each consumer and disables **Delete**, and Gravitee refuses the deletion. Point each consumer at another credential, and then delete the credential.
 
 ## See where a credential is used
 

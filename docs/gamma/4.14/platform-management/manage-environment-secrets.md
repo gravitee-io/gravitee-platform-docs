@@ -14,14 +14,19 @@ The API never returns a secret value. It returns the secret's key, its path, and
 
 ## Prerequisites
 
-Before you manage secrets, complete the following steps:
+Before you manage secrets, ensure the following:
 
-* Ensure your role has the **SECRET** environment permission with the action you need: create, read, update, or delete.
-* Set the key encryption key of the Management API. Without it, a request to create or update a secret fails. See [Configure the Gravitee secret provider](configure-the-gravitee-secret-provider.md).
+* Your role has the **SECRET** environment permission with the action you need: create, read, update, or delete.
+* The key encryption key of the Management API is set. Without it, a request to create or update a secret fails. See [Configure the Gravitee secret provider](configure-the-gravitee-secret-provider.md).
 
 ## Secrets endpoints
 
-All endpoints work on one environment, under `/environments/{envId}/secrets`. The following table lists the endpoints:
+All endpoints work on one environment. The base URL of the Management API v2 has one of the following forms:
+
+* `/management/v2/environments/{envId}`
+* `/management/v2/organizations/{orgId}/environments/{envId}`
+
+The paths in the following table are relative to the base URL:
 
 | Action | Method and path | Permission action |
 | --- | --- | --- |
@@ -38,11 +43,14 @@ Send a `key` and a `value`, which have the following limits:
 * The **key** has 1 to 128 letters, digits, `.`, `_`, or `-`, starts with a letter or a digit, and is case-sensitive.
 * The **value** is at most 64 KiB once encoded as UTF-8.
 
-```json
-{
-  "key": "db-password",
-  "value": "<the secret value>"
-}
+```bash
+curl -X POST "https://<management-api-host>/management/v2/environments/<envId>/secrets" \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "key": "db-password",
+    "value": "<the secret value>"
+  }'
 ```
 
 The response is `201`, and carries the `id`, `key`, `path`, `createdAt`, and `updatedAt` of the secret. The `path` is what a reference uses, for example `/gravitee/db-password:value?envId=DEFAULT`. When the environment already has a secret with that key, the response is `409`.
@@ -68,5 +76,22 @@ The response is `204`.
 ## Reference a secret
 
 An API or a credential reads a Gravitee secret with the reference `/gravitee/{key}:value?envId={envId}`. The reference must name the `value` key and exactly one `envId`. A reference to the secret of another environment is refused.
+
+In an API definition, use the reference in an expression:
+
+```
+{#secrets.get('/gravitee/<key>:value?envId=<envId>')}
+```
+
+When you create or update an API definition or a shared policy group, Gravitee checks each secret reference as follows:
+
+* A save that adds a reference to a Gravitee secret needs the **SECRET** permission with the read action.
+* A reference whose path the Gateway builds per request also needs the read action, unless the fixed start of the path names another provider.
+* The `envId` must be the environment of the definition, or the save is refused.
+* Only the owner of a credential or an administrator can add a reference to the secret of that credential.
+* The definition can use `#secrets` only in the form `{#secrets.get(...)}`. Any other use is refused.
+* A reference that the definition already had at the same place is kept, whoever saves.
+
+When you rotate a secret, running APIs pick up the new value on their next secret refresh, with no redeploy. With the default Gateway settings, this takes up to 1 day and 15 minutes: `api.secrets.renewal.defaultSecretTtl` (1 day) plus `api.secrets.renewal.check.delay` (15 minutes).
 
 For the gateway to resolve the reference, configure the Gravitee secret provider. See [Configure the Gravitee secret provider](configure-the-gravitee-secret-provider.md).
