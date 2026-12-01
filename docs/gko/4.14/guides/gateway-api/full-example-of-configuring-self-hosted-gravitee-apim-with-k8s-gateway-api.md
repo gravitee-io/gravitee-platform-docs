@@ -1,5 +1,5 @@
 ---
-description: Run self-hosted API Management with the Kubernetes Gateway API for ingress, using the Gravitee Kubernetes Operator 4.13. Follow the configuration steps.
+description: Run self-hosted API Management with the Kubernetes Gateway API for ingress, using the Gravitee Kubernetes Operator 4.14. Follow the configuration steps.
 ---
 
 # Configure a self-hosted Gravitee APIM with Kubernetes Gateway API

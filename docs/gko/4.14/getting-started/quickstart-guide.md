@@ -1,5 +1,5 @@
 ---
-description: Install the Gravitee Kubernetes Operator 4.13, connect it to API Management, and create your first ApiV4Definition. Follow the quickstart or the video tutorial.
+description: Install the Gravitee Kubernetes Operator 4.14, connect it to API Management, and create your first ApiV4Definition. Follow the quickstart or the video tutorial.
 ---
 
 # Quickstart Guide

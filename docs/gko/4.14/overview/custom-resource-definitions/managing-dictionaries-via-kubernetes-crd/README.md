@@ -1,5 +1,5 @@
 ---
-description: The Dictionary custom resource specification for the Gravitee Kubernetes Operator 4.13, with manual and dynamic examples. Find the field you need.
+description: The Dictionary custom resource specification for the Gravitee Kubernetes Operator 4.14, with manual and dynamic examples. Find the field you need.
 ---
 
 # Dictionary CRD reference

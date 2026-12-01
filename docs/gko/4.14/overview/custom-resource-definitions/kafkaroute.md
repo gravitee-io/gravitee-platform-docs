@@ -1,5 +1,5 @@
 ---
-description: KafkaRoute exposes Kafka traffic through the Gravitee Kubernetes Operator 4.13 Gateway API controller, which is off by default. See how to enable it.
+description: KafkaRoute exposes Kafka traffic through the Gravitee Kubernetes Operator 4.14 Gateway API controller, which is off by default. See how to enable it.
 ---
 
 # KafkaRoute

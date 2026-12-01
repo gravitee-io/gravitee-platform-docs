@@ -1,5 +1,5 @@
 ---
-description: The AMIdentityProvider custom resource declares an identity provider of an Access Management security domain for the Gravitee Kubernetes Operator 4.13. See its fields and how it waits for its domain.
+description: The AMIdentityProvider custom resource declares an identity provider of an Access Management security domain for the Gravitee Kubernetes Operator 4.14. See its fields and how it waits for its domain.
 ---
 
 # AMIdentityProvider
