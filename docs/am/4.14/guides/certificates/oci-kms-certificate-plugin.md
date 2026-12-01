@@ -1,5 +1,5 @@
 ---
-description: Sign Access Management 4.13 tokens with a key in an OCI Vault. Install the OCI KMS certificate plugin and create the certificate in AM Console.
+description: Sign Access Management 4.14 tokens with a key in an OCI Vault. Install the OCI KMS certificate plugin and create the certificate in AM Console.
 ---
 
 # Configure the OCI KMS certificate plugin

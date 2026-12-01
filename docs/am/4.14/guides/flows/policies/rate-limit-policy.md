@@ -1,5 +1,5 @@
 ---
-description: The rate limit policy caps how many requests Access Management 4.13 allows over a period. Follow the steps to configure it inside a flow.
+description: The rate limit policy caps how many requests Access Management 4.14 allows over a period. Follow the steps to configure it inside a flow.
 metaLinks:
   alternates:
     - >-

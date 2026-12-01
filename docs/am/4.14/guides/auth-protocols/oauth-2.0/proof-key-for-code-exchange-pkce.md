@@ -3,7 +3,7 @@ metaLinks:
   alternates:
     - >-
       https://app.gitbook.com/s/H4VhZJXn1S232OEmh8Wv/guides/auth-protocols/oauth-2.0/proof-key-for-code-exchange-pkce
-description: PKCE extends the Access Management 4.13 authorization code flow to prevent interception attacks. Learn how it works and see the examples.
+description: PKCE extends the Access Management 4.14 authorization code flow to prevent interception attacks. Learn how it works and see the examples.
 ---
 
 # Proof Key for Code Exchange (PKCE)
