@@ -51,13 +51,13 @@ Click **Create action**. The action appears in the Actions table.
 
 ## Searching and filtering
 
-Use the search field to filter actions by name, Entity ID, or description. The table supports sorting by Action name, Entity ID, and Source.
+Use the search field to filter actions by name, Entity ID, or description. The table can be sorted by **Action** and **Entity ID**.
 
 ## Deleting an action
 
-1. Click the delete icon (trash) on the action row
-2. Confirm in the dialog: "Remove action from Authorization?"
-3. The dialog warns: "Policies that reference this action will no longer match it."
+1. Open the menu at the end of the action row and select **Remove**.
+2. The dialog **Remove action \<display name\>?** names the action and its Entity ID, and warns that policies that reference the action will no longer match it.
+3. Select **Remove action**.
 
 {% hint style="warning" %}
 Deleting an action does not automatically update policies that reference it. Those policies will simply no longer match on that action until you update them.

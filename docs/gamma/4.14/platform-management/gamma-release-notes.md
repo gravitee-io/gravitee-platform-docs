@@ -248,6 +248,14 @@ Authorization Management adds the following in 4.14:
 * When the server refuses **Create and Deploy policy** after the editor allowed it, the policy is kept as a draft and the editor reopens on it. Retrying saves that draft instead of creating a second one. If you can't read the schema, you don't get the live check and see problems only after the server refuses the save.
 * A schema document save is refused when the document declares a type or action differently from a document it meets. **Could not save the document** names the type or action, the other document, and the gateways where the two meet. Documents in different environments never conflict. See [Fix schema problems before you deploy](../authorization-management/configure/create-update-delete-policies.md#fix-schema-problems-before-you-deploy) and [Validate schema changes](../authorization-management/manage/schemas/validate-schema-changes.md).
 
+#### Other changes
+
+* The event type filter of the **Audit** pages lists the Authorization Management events, such as `POLICY_DEPLOYED` and `PDP_CREATED`.
+* The decision panel of the **Decisions** page adds **Additional metrics**, which shows the request the PDP evaluated. With **Log every decision** on, the log line of the PEP and AuthZEN policies ends with the same request.
+* Saving or deploying a policy that leaves its principal or resource unconstrained first asks you to confirm.
+* A subject or resource search of an AuthZEN endpoint matches the type exactly, so a search for `User` no longer returns a `Sales::User`.
+* PDP gateways and their AuthZEN endpoints need the `AUTHZ_PDP` permission instead of `AUTHORIZATION`.
+
 ### Edge Management
 
 Edge Management adds the following in 4.14:
