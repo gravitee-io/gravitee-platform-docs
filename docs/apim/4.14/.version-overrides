@@ -7,6 +7,8 @@ SUMMARY.md
 .gitbook.yaml
 release-information/release-notes/apim-4.12.md
 release-information/release-notes/apim-4.13.md
+# Release notes links for 4.12 point to the 4.12 space
+developer-portal/new-developer-portal/api-overview-page-templates.md
 # Changelogs of older lines are linked from their own space, so keep them out of 4.14
 release-information/changelog/apim-4.13.x.md
 # AI Workspaces in the New Developer Portal (APIM 4.14.0 feature, PORTAL-147)
