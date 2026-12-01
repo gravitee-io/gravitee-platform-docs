@@ -95,4 +95,4 @@ The page subtitle text is now tailored to the API type, with standard APIs empha
 
 * [MCP Server Installation Widget for Portal Pages](../../mcp-server-installation-widget-for-portal-pages.md)
 * [Secure MCP Proxy with OAuth2](../../ai-agent-management/secure-mcp-proxy-with-oauth2.md)
-* [APIM 4.12 release notes](../../release-information/release-notes/apim-4.12.md)
+* [APIM 4.12 release notes](https://documentation.gravitee.io/apim/4.12/release-information/release-notes/apim-4.12)
