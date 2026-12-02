@@ -520,6 +520,6 @@
     * [APIM 4.0.x](https://documentation.gravitee.io/apim/4.0/releases-and-changelog/changelog/apim-4.0.x)
   * [Breaking Changes and Deprecations](release-information/breaking-changes-and-deprecations.md)
   * [Release Types](release-information/release-types.md)
-  * [Release schedule](release-information/release-schedule.md)
+  * [Release schedule](https://documentation.gravitee.io/platform-management/release-schedule)
   * [Support model](https://documentation.gravitee.io/platform-management/support-model)
   * [Support for v1 APIs](release-information/support-for-v1-apis.md)
