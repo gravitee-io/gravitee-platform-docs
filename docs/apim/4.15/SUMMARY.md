@@ -591,6 +591,7 @@
 * [Expose APIM as an MCP Server](expose-apim-as-an-mcp-server.md)
 * [Release Information](release-information/README.md)
   * [API Management release notes](release-information/release-notes/README.md)
+    * [APIM 4.15](release-information/release-notes/apim-4.15.md)
     * [APIM 4.14](release-information/release-notes/apim-4.14.md)
     * [APIM 4.13](https://documentation.gravitee.io/apim/4.13/release-information/release-notes/apim-4.13)
     * [APIM 4.12](https://documentation.gravitee.io/apim/4.12/release-information/release-notes/apim-4.12)
