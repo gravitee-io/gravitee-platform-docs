@@ -268,7 +268,7 @@ From 4.14.0, the Native Kafka reactor and the Kafka endpoint of Message APIs run
 
 * If you set the JVM system property `org.apache.kafka.sasl.oauthbearer.allowed.urls` on the Gateway, even to an empty value, the Gateway applies it to every token endpoint, including the one of the Kafka probe. A token endpoint that the property doesn't list is refused. Add each token endpoint to the property, or remove the property.
 * If you set `kafka.probe.properties.sasl.login.callback.handler.class` to `org.apache.kafka.common.security.oauthbearer.secured.OAuthBearerLoginCallbackHandler`, change it to `org.apache.kafka.common.security.oauthbearer.OAuthBearerLoginCallbackHandler`. Kafka client library 4.4 no longer provides the `secured` package.
-* If a token endpoint is a `file` URL, the Gateway doesn't fetch the token itself, and Kafka client library 4.4 refuses the URL unless `org.apache.kafka.sasl.oauthbearer.allowed.urls` lists it. Kafka client library 3.9 allowed it when the property was unset. Set the property, and list each `file` token URL in it.
+* If the Kafka endpoint of a Message API uses a `file` token endpoint URL, Kafka client library 4.4 refuses the URL unless `org.apache.kafka.sasl.oauthbearer.allowed.urls` lists it. Kafka client library 3.9 allowed it when the property was unset. Set the property, and list each `file` token URL in it. The Native Kafka reactor already rejected a token endpoint that isn't `http` or `https` in 4.13, so this case doesn't apply to it.
 
 ## Analytics: Average, minimum, maximum, and percentile measures return `null` when no request carries a value
 
@@ -300,7 +300,7 @@ Before you upgrade, count the portals in each environment. In each environment w
 
 From 4.14.0, a write to the navigation of an environment through `/environments/{envId}/portal-navigation-items` applies to the default portal of the environment. You can also name the portal in the path with `/environments/{envId}/portals/{portalId}/navigation-items`. In 4.13, items written without a portal weren't attached to any portal.
 
-On upgrade, the Console navigation items that point to no portal, or to a portal that doesn't exist, move onto the portal of their environment. If the environment has no portal yet, they move when its first portal is created. If the environment has several portals and none is the default, they stay where they are, and you move them manually. No action is needed otherwise.
+On upgrade, the Console navigation items that point to no portal, or to a portal that doesn't exist, move onto the portal of their environment. If the environment has no portal yet, they move when its first portal is created. No action is needed.
 
 The Management API refuses the write with HTTP `400` and the message `Navigation of environment [<environment ID>] cannot be changed from the console`, followed by the reason, in these cases:
 
