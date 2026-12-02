@@ -22,7 +22,7 @@ The following table shows when we expect to release upcoming versions of Gravite
   <tbody>
     <tr>
       <td>4.15</td>
-      <td>January 2027 (targeting 8 January, might be sooner)</td>
+      <td>First half of January 2027</td>
     </tr>
   </tbody>
 </table>
