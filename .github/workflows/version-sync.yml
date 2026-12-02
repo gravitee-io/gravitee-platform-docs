@@ -29,9 +29,9 @@ on:
   push:
     branches: [main]
     paths:
-      - 'docs/apim/4.13/**'
-      - 'docs/am/4.13/**'
-      - 'docs/gko/4.13/**'
+      - 'docs/apim/4.14/**'
+      - 'docs/am/4.14/**'
+      - 'docs/gko/4.14/**'
   workflow_dispatch:
 
 # Grant write access so the bot can create branches and PRs
@@ -46,14 +46,14 @@ jobs:
       matrix:
         include:
           - product: apim
-            current: "4.13"
-            next: "4.14"
+            current: "4.14"
+            next: "4.15"
           - product: am
-            current: "4.13"
-            next: "4.14"
+            current: "4.14"
+            next: "4.15"
           - product: gko
-            current: "4.13"
-            next: "4.14"
+            current: "4.14"
+            next: "4.15"
 
     steps:
       - uses: actions/checkout@v4
