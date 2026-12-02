@@ -71,7 +71,7 @@ If the backend answers with a Chat Completions response, that is `"object": "cha
 
 ### Embeddings and models
 
-`/embeddings` forwards the body unchanged. `/models` is a `GET` with no body, and the backend response is returned unchanged.
+`/embeddings` forwards the body unchanged. `/models` is a `GET` with no body, and the backend response is returned unchanged, unless a policy on the flow changes it. For example, the [Authorization list filter policy](../../authorization-management/evaluate/ask-for-a-decision/authorization-list-filter-policy.md) removes the models that the caller may not use.
 
 ## Anthropic Messages format
 

@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 components often need to reach the internet through a corporate proxy. Browse the proxy configuration guides.
+description: API Management 4.14 components often need to reach the internet through a corporate proxy. Browse the proxy configuration guides.
 ---
 
 # Self-host behind a proxy

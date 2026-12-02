@@ -1,5 +1,5 @@
 ---
-description: The WS Security Sign policy signs SOAP messages in API Management 4.13 to guarantee integrity. Learn how to configure the signature.
+description: The WS Security Sign policy signs SOAP messages in API Management 4.14 to guarantee integrity. Learn how to configure the signature.
 metaLinks:
   alternates:
     - ws-security-sign.md

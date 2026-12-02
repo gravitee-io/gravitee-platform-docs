@@ -1,5 +1,5 @@
 ---
-description: An OAuth 2.0 plan gives client applications secure, delegated access to an API Management 4.13 API. Learn how the standard works.
+description: An OAuth 2.0 plan gives client applications secure, delegated access to an API Management 4.14 API. Learn how the standard works.
 metaLinks:
   alternates:
     - oauth2.md

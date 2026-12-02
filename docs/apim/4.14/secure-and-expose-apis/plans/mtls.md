@@ -1,5 +1,5 @@
 ---
-description: An mTLS plan requires a client certificate when connecting to an API Management 4.13 API. Learn how the certificate is used.
+description: An mTLS plan requires a client certificate when connecting to an API Management 4.14 API. Learn how the certificate is used.
 metaLinks:
   alternates:
     - mtls.md

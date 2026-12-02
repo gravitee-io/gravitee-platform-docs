@@ -1,5 +1,5 @@
 ---
-description: AI Semantic Caching cuts token use and latency in API Management 4.13 by caching on meaning rather than exact text. Learn how it works.
+description: AI Semantic Caching cuts token use and latency in API Management 4.14 by caching on meaning rather than exact text. Learn how it works.
 ---
 
 # AI Semantic Caching policy

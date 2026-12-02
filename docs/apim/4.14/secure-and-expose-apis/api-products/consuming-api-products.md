@@ -1,5 +1,5 @@
 ---
-description: Consumers use the same authentication for APIs inside an API Management 4.13 API Product as for individual APIs. Learn how it works.
+description: Consumers use the same authentication for APIs inside an API Management 4.14 API Product as for individual APIs. Learn how it works.
 ---
 
 # Consuming APIs via API Products

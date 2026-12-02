@@ -1,5 +1,5 @@
 ---
-description: Install a fully self-hosted API Management 4.13 with Docker Compose. Follow the steps to download the compose file and verify the stack.
+description: Install a fully self-hosted API Management 4.14 with Docker Compose. Follow the steps to download the compose file and verify the stack.
 metaLinks:
   alternates:
     - local-install-with-docker.md

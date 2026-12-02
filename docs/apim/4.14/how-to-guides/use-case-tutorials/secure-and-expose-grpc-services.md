@@ -1,5 +1,5 @@
 ---
-description: Use API Management 4.13 as a central place to secure and manage your gRPC APIs. Follow the steps to run the samples with Docker.
+description: Use API Management 4.14 as a central place to secure and manage your gRPC APIs. Follow the steps to run the samples with Docker.
 metaLinks:
   alternates:
     - secure-and-expose-grpc-services.md

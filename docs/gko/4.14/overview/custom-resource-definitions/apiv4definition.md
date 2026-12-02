@@ -1,5 +1,5 @@
 ---
-description: ApiV4Definition declares a v4 API for the Gravitee Kubernetes Operator 4.13, carrying synchronous and asynchronous traffic. Follow its lifecycle.
+description: ApiV4Definition declares a v4 API for the Gravitee Kubernetes Operator 4.14, carrying synchronous and asynchronous traffic. Follow its lifecycle.
 ---
 
 # ApiV4Definition

@@ -1,5 +1,5 @@
 ---
-description: The Protobuf to JSON policy applies a transformation to request, response, or message content in API Management 4.13. Learn how to set it.
+description: The Protobuf to JSON policy applies a transformation to request, response, or message content in API Management 4.14. Learn how to set it.
 metaLinks:
   alternates:
     - protobuf-to-json.md

@@ -1,5 +1,5 @@
 ---
-description: Gateway Cluster sync uses Redis to synchronize API Management 4.13 state across gateways. Follow the steps to configure it with Docker.
+description: Gateway Cluster sync uses Redis to synchronize API Management 4.14 state across gateways. Follow the steps to configure it with Docker.
 ---
 
 # Enable Gateway Cluster sync with Docker

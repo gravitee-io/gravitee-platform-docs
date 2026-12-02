@@ -1,5 +1,5 @@
 ---
-description: The Elasticsearch index templates gain an api-product-id field for API Management 4.13 v4 APIs. Learn which templates change and how.
+description: The Elasticsearch index templates gain an api-product-id field for API Management 4.14 v4 APIs. Learn which templates change and how.
 metaLinks:
   alternates:
     - apim-4.12-elasticsearch-index-template-changes.md

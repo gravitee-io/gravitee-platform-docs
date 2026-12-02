@@ -1,5 +1,5 @@
 ---
-description: Deploy an API Management 4.13 plugin by copying its archive into the plugins directory. Follow the steps, including for air-gapped clusters.
+description: Deploy an API Management 4.14 plugin by copying its archive into the plugins directory. Follow the steps, including for air-gapped clusters.
 metaLinks:
   alternates:
     - deployment.md

@@ -1,5 +1,5 @@
 ---
-description: API Score analyses different parts of an API Management 4.13 API against rulesets. Learn which assets are checked and how.
+description: API Score analyses different parts of an API Management 4.14 API against rulesets. Learn which assets are checked and how.
 metaLinks:
   alternates:
     - types-of-assets.md

@@ -1,5 +1,5 @@
 ---
-description: Every v4 API in API Management 4.13 has general settings on its Configuration page. Learn what you can view and change there.
+description: Every v4 API in API Management 4.14 has general settings on its Configuration page. Learn what you can view and change there.
 metaLinks:
   alternates:
     - general-settings.md

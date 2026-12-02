@@ -1,5 +1,5 @@
 ---
-description: The Kafka Gateway is a protocol-aware proxy rewriting broker addresses in API Management 4.13. Learn how to deploy it for high availability.
+description: The Kafka Gateway is a protocol-aware proxy rewriting broker addresses in API Management 4.14. Learn how to deploy it for high availability.
 ---
 
 # Deploy the Kafka Gateway for High Availability

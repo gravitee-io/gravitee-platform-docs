@@ -1,5 +1,5 @@
 ---
-description: Install a fully self-hosted API Management 4.13 platform on Kubernetes with Helm charts. Follow the steps and review the components first.
+description: Install a fully self-hosted API Management 4.14 platform on Kubernetes with Helm charts. Follow the steps and review the components first.
 ---
 
 # Fully self-hosted installation with Vanilla Kubernetes

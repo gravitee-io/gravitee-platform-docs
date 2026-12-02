@@ -1,5 +1,5 @@
 ---
-description: Install a hybrid API Management 4.13 Gateway on Google Kubernetes Engine and connect it to Gravitee Cloud. Follow the steps to deploy.
+description: Install a hybrid API Management 4.14 Gateway on Google Kubernetes Engine and connect it to Gravitee Cloud. Follow the steps to deploy.
 hidden: true
 noIndex: true
 metaLinks:

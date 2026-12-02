@@ -1,5 +1,5 @@
 ---
-description: The subscription form lets an API Management 4.13 publisher collect details when a consumer subscribes. Learn what the feature offers.
+description: The subscription form lets an API Management 4.14 publisher collect details when a consumer subscribes. Learn what the feature offers.
 ---
 
 # Subscription form feature overview

@@ -1,5 +1,5 @@
 ---
-description: Enable and configure logging at Gateway and API level in API Management 4.13, then view the detail. Browse the logging guides.
+description: Enable and configure logging at Gateway and API level in API Management 4.14, then view the detail. Browse the logging guides.
 ---
 
 # Logging

@@ -1,5 +1,27 @@
 # APIM 4.11.x
  
+## Gravitee API Management 4.11.40 - November 30, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Event Stream Management**
+
+*  Pods crash when JWKS is unavailable [#12076](https://github.com/gravitee-io/issues/issues/12076)
+
+**Other**
+
+* Emulate v4 engine: rate-limit counters shared across flows when policies use the same key [#11991](https://github.com/gravitee-io/issues/issues/11991)
+* Alert template "Automatically create this alert for every new API" is not applied to v4 APIs [#12031](https://github.com/gravitee-io/issues/issues/12031)
+* API alert with RATE condition missing comparison is persisted despite a 500 and breaks the API alerts list [#12056](https://github.com/gravitee-io/issues/issues/12056)
+* Federated API ingest does not set environmentId on plans: plan insert fails on JDBC, and plans are saved without an environment on MongoDB [#12090](https://github.com/gravitee-io/issues/issues/12090)
+* Management API v1 OpenAPI spec: wrong 201 schema for POST /applications/{application}/certificates, and Date fields typed as date-time but sent as epoch millis [#12107](https://github.com/gravitee-io/issues/issues/12107)
+* Console SSO login fails when console.authentication.expose.idToken is set to false [#12115](https://github.com/gravitee-io/issues/issues/12115)
+
+</details>
+
+
+ 
 ## Gravitee API Management 4.11.36 - November 26, 2026
 <details>
 

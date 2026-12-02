@@ -1,5 +1,5 @@
 ---
-description: The Traffic Shadowing policy asynchronously copies API Management 4.13 traffic to another service. Learn how to configure the copy.
+description: The Traffic Shadowing policy asynchronously copies API Management 4.14 traffic to another service. Learn how to configure the copy.
 metaLinks:
   alternates:
     - traffic-shadowing.md

@@ -1,5 +1,5 @@
 ---
-description: Analysing and monitoring API Management 4.13 APIs, across dashboards, logging, and quality. Browse the sections that matter to you.
+description: Analysing and monitoring API Management 4.14 APIs, across dashboards, logging, and quality. Browse the sections that matter to you.
 ---
 
 # Analyze & Monitor APIs

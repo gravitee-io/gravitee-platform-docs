@@ -1,5 +1,5 @@
 ---
-description: The AMContext custom resource connects the Gravitee Kubernetes Operator 4.13 to an Access Management organization and environment. See the token it needs and the checks it goes through.
+description: The AMContext custom resource connects the Gravitee Kubernetes Operator 4.14 to an Access Management organization and environment. See the token it needs and the checks it goes through.
 ---
 
 # AMContext

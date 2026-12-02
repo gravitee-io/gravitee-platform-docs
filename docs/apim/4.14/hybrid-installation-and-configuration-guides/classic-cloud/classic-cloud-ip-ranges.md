@@ -1,5 +1,5 @@
 ---
-description: Gravitee is migrating Classic Cloud API Management 4.13 environments to a new platform, changing its IP ranges. Update your firewall rules.
+description: Gravitee is migrating Classic Cloud API Management 4.14 environments to a new platform, changing its IP ranges. Update your firewall rules.
 ---
 
 # Add Classic Cloud IP ranges to your firewall rules

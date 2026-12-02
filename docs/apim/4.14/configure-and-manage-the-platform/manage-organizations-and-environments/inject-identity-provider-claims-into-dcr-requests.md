@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 sends a dynamic client registration request when a user creates an application. Learn how to inject provider claims.
+description: API Management 4.14 sends a dynamic client registration request when a user creates an application. Learn how to inject provider claims.
 ---
 
 # Inject identity provider claims into DCR requests

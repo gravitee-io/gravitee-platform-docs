@@ -1,5 +1,5 @@
 ---
-description: Deploy the Hazelcast rate-limit repository for API Management 4.13 with Helm and Kubernetes discovery. Learn what the plugin configures.
+description: Deploy the Hazelcast rate-limit repository for API Management 4.14 with Helm and Kubernetes discovery. Learn what the plugin configures.
 ---
 
 # Deploying the Hazelcast Rate-Limit Repository with Helm and Kubernetes Discovery

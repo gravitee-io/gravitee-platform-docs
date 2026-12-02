@@ -1,5 +1,5 @@
 ---
-description: The AMSecurityDomain custom resource declares an Access Management security domain for the Gravitee Kubernetes Operator 4.13. See its key, its fields, and what a new domain starts with.
+description: The AMSecurityDomain custom resource declares an Access Management security domain for the Gravitee Kubernetes Operator 4.14. See its key, its fields, and what a new domain starts with.
 ---
 
 # AMSecurityDomain

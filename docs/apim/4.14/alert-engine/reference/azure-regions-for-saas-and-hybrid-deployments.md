@@ -1,5 +1,5 @@
 ---
-description: The Azure regions Gravitee supports for SaaS and hybrid Alert Engine deployments with API Management 4.13. Find your region.
+description: The Azure regions Gravitee supports for SaaS and hybrid Alert Engine deployments with API Management 4.14. Find your region.
 ---
 
 # Azure regions for SaaS and Hybrid Deployments

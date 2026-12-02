@@ -1,5 +1,5 @@
 ---
-description: The major integrations API Management 4.13 offers with event brokers, observability tools, and service discovery. Compare what is supported.
+description: The major integrations API Management 4.14 offers with event brokers, observability tools, and service discovery. Compare what is supported.
 metaLinks:
   alternates:
     - integrations.md

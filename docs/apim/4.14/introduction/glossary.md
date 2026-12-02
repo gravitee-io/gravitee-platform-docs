@@ -1,5 +1,5 @@
 ---
-description: The Gravitee glossary defines products, components, and terms in four sections, covering API Management 4.13 and Access Management. Find a term.
+description: The Gravitee glossary defines products, components, and terms in four sections, covering API Management 4.14 and Access Management. Find a term.
 ---
 
 # Gravitee Glossary

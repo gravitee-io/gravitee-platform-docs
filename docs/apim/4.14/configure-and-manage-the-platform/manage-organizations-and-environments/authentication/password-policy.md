@@ -1,5 +1,5 @@
 ---
-description: The Console and Developer Portal share one user store in API Management 4.13, so one password policy applies. Learn the settings.
+description: The Console and Developer Portal share one user store in API Management 4.14, so one password policy applies. Learn the settings.
 ---
 
 # Password Policy

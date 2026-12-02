@@ -1,5 +1,5 @@
 ---
-description: What to expect from the Gravitee community forum as an API Management 4.13 user. See how to ask a question others can find later.
+description: What to expect from the Gravitee community forum as an API Management 4.14 user. See how to ask a question others can find later.
 metaLinks:
   alternates:
     - community-forum.md

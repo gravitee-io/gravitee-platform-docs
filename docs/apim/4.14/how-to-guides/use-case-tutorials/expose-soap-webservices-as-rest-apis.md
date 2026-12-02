@@ -1,5 +1,5 @@
 ---
-description: Transform a SOAP endpoint and expose it as a REST service with API Management 4.13. Follow the steps in the Gravitee policy studio.
+description: Transform a SOAP endpoint and expose it as a REST service with API Management 4.14. Follow the steps in the Gravitee policy studio.
 metaLinks:
   alternates:
     - expose-soap-webservices-as-rest-apis.md

@@ -1,5 +1,5 @@
 ---
-description: Alert Engine exposes an internal API for monitoring the component alongside API Management 4.13. Follow the steps to configure it.
+description: Alert Engine exposes an internal API for monitoring the component alongside API Management 4.14. Follow the steps to configure it.
 ---
 
 # Configure the Internal API

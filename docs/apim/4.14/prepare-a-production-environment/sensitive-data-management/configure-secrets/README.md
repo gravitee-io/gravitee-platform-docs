@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 integrates with secret managers for configuration-level secrets. Learn how that integration works in practice.
+description: API Management 4.14 integrates with secret managers for configuration-level secrets. Learn how that integration works in practice.
 metaLinks:
   alternates:
     - ./

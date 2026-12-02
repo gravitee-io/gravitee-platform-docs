@@ -1,5 +1,5 @@
 ---
-description: The mTLS policy verifies that a client certificate is present on an API Management 4.13 request. Learn how to configure the policy.
+description: The mTLS policy verifies that a client certificate is present on an API Management 4.14 request. Learn how to configure the policy.
 metaLinks:
   alternates:
     - mtls.md

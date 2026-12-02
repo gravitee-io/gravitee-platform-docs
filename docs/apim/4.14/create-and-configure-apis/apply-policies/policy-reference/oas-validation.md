@@ -1,5 +1,5 @@
 ---
-description: The OAS Validation policy checks requests and responses against an embedded OpenAPI specification in API Management 4.13. Learn how.
+description: The OAS Validation policy checks requests and responses against an embedded OpenAPI specification in API Management 4.14. Learn how.
 metaLinks:
   alternates:
     - oas-validation.md
