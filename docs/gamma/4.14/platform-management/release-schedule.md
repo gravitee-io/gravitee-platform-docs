@@ -5,7 +5,7 @@ description: Expected dates for upcoming Gravitee releases
 # Release schedule
 
 {% hint style="warning" %}
-The release cadence is subject to change.
+The release cadence is subject to change. If expectations change, Gravitee will communicate all changes.
 {% endhint %}
 
 ## Upcoming releases
