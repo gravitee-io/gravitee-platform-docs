@@ -10,7 +10,7 @@ The release cadence is subject to change.
 
 ## Upcoming releases
 
-The following table shows the next planned release. Dates are expectations, not commitments. A release can ship earlier or later than shown.
+The following table shows when we expect to release upcoming versions of Gravitee.
 
 <table>
   <thead>
