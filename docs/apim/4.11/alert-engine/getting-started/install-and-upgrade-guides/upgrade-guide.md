@@ -8,20 +8,9 @@ description: Upgrading Alert Engine alongside API Management 4.11 changes only i
 
 AE 3.1.0 moves to Hazelcast 5.7, and its nodes can't join a cluster of older nodes. **Rolling updates are not supported by this version.**
 
-If you run more than one node, stop all of them before you start the new ones. AE is unavailable for a few seconds, and the alert counters start over.
+If you run more than one node, stop all of them before you start the new ones. AE is unavailable while the new nodes start (about 30 seconds in our test with two pods), and the alert counters start over.
 
-On Kubernetes, a rolling update gets stuck with the new pods in `CrashLoopBackOff`. Upgrade the Helm chart with the `Recreate` strategy instead. From a 3.0.x chart:
-
-```bash
-helm upgrade <release> graviteeio/ae --version 3.1.0 --reuse-values \
-  --set engine.image.tag=3.1.0 \
-  --set engine.deployment.strategy.type=Recreate \
-  --set engine.deployment.strategy.rollingUpdate=null
-```
-
-The same command also fixes an upgrade that is already stuck.
-
-From an older chart, `--reuse-values` fails because the 3.1.0 chart needs values that the old one doesn't have. Use your own values file instead:
+On Kubernetes, upgrade the Helm chart with the `Recreate` strategy and your own values file:
 
 ```bash
 helm upgrade <release> graviteeio/ae --version 3.1.0 -f <your-values.yaml> \
@@ -30,14 +19,12 @@ helm upgrade <release> graviteeio/ae --version 3.1.0 -f <your-values.yaml> \
   --set engine.deployment.strategy.rollingUpdate=null
 ```
 
-`Recreate` then stays in the values of your release. To go back to rolling updates for the next upgrades, add this option to your next `helm upgrade`:
+If you don't have this file, get it with `helm get values <release> -o yaml > values.yaml`.
 
-```bash
---set-json 'engine.deployment.strategy={"type":"RollingUpdate","rollingUpdate":{"maxUnavailable":1}}'
-```
+For the next upgrades, use the same file without the two `strategy` options.
 
 {% hint style="info" %}
-With `engine.type: StatefulSet`, the strategy can't be changed and this command doesn't apply. Stop all the engine pods before you start the new ones.
+With `engine.type: StatefulSet`, the `strategy` options don't apply. Stop all the engine pods before you start the new ones.
 {% endhint %}
 
 ## Upgrade to 2.0.0
