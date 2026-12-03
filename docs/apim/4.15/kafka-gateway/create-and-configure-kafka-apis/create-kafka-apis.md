@@ -70,9 +70,9 @@ Of the following configuration settings, only entering a host/port pair is requi
      * **PLAIN:** Enter the username and password to connect to the broker.
      * **SCRAM-SHA-256:** Enter the username and password to connect to the broker.
      * **SCRAM-SHA-512:** Enter the username and password to connect to the broker.
-     *   **DELEGATE\_TO\_BROKER:** No additional security configuration required.
+     *   **DELEGATE\_TO\_BROKER:** No additional security configuration required. For `OAUTHBEARER` clients, you can set the token claim that names the principal. See [OAUTHBEARER with DELEGATE\_TO\_BROKER](configure-kafka-apis/endpoints.md#oauthbearer-with-delegate_to_broker).
 
-         <div data-gb-custom-block data-tag="hint" data-style="warning" class="hint hint-warning"><p>When using <code>DELEGATE_TO_BROKER</code>, the supported mechanisms available to the client are <code>PLAIN</code> and <code>AWS_MSK_IAM</code>. The <code>AWS_MSK_IAM</code> mechanism requires you to host the Kafka Gateway on AWS. Otherwise, authentication fails.</p></div>
+         <div data-gb-custom-block data-tag="hint" data-style="warning" class="hint hint-warning"><p>When using <code>DELEGATE_TO_BROKER</code>, the supported mechanisms available to the client are <code>PLAIN</code>, <code>AWS_MSK_IAM</code>, and <code>OAUTHBEARER</code>. The <code>AWS_MSK_IAM</code> mechanism requires you to host the Kafka Gateway on AWS. Otherwise, authentication fails.</p></div>
    *   **SSL:** Choose whether to enable host name verification, then use the drop-down menu to configure a truststore type
 
        * **None**
