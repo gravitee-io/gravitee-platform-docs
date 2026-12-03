@@ -24,6 +24,12 @@ If your values set `mongodb-replicaset.enabled` to `true`, the upgrade to 4.14.0
 
 Action Required: Before you upgrade AM, move your data to a MongoDB that runs outside the chart. For the ways to copy the data, see [Backup Methods for a Self-Managed Deployment](https://www.mongodb.com/docs/manual/core/backups/). Point `mongo.uri`, `mongo.servers`, or `mongo.dbhost` at the new MongoDB, and then remove the `mongodb-replicaset` section from your values. For more information, see [Deploy in Kubernetes](deploy-in-kubernetes.md#mongo).
 
+#### **Prometheus: The Vert.x 3 metric names are deprecated**
+
+From 4.14.0, `services.metrics.prometheus.naming.version: 3.10` is deprecated. This setting exposes the Prometheus metrics of the AM Gateway and the AM Management API under their Vert.x 3 names. AM 4.15.0 removes it, and the metrics then keep their current names whatever the setting is. For example, `vertx_http_server_requestCount_total` becomes `vertx_http_server_requests_total`, and `vertx_http_server_responseTime_seconds` becomes `vertx_http_server_response_time_seconds`.
+
+Action Required: If you set `naming.version` to `3.10`, update the dashboards and alerts that use the Vert.x 3 names, and then remove the setting before you upgrade to 4.15. For more information, see [Monitoring](../configuration/configure-monitoring.md).
+
 ### 4.13.0
 
 #### **Removal of Application-Level Password Policy**
