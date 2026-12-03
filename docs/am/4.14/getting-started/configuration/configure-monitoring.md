@@ -78,6 +78,10 @@ services:
         version: 3.10
 ```
 
+{% hint style="warning" %}
+`naming.version: 3.10` is deprecated and is removed in AM 4.15.0. From 4.15.0, the metrics keep their current names whatever the setting is: dashboards and alerts that use the Vert.x 3 names stop receiving data. Update them to the current names before you upgrade, and then remove the setting. For more information, see [Breaking Changes for Access Management](../install-and-upgrade-guides/breaking-changes-for-access-management.md).
+{% endhint %}
+
 ### Prometheus configuration
 
 The following example uses the metrics provided by the [AM Gateway internal API](configure-am-gateway/internal-api.md) and the [AM Management internal API.](configure-am-api/internal-api.md)
