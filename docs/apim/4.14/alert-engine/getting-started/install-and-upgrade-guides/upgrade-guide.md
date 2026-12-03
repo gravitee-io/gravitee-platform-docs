@@ -4,6 +4,33 @@ description: Upgrading Alert Engine alongside API Management 4.14 changes only i
 
 # Upgrade guide
 
+## Upgrade to 3.1.0
+
+AE 3.1.0 moves to Hazelcast 5.7, and its nodes can't join a cluster of older nodes. **Rolling updates are not supported by this version.**
+
+If you run more than one node, stop all of them before you start the new ones. AE is unavailable for a few seconds, and the alert counters start over.
+
+On Kubernetes, a rolling update gets stuck with the new pods in `CrashLoopBackOff`. Upgrade the Helm chart with the `Recreate` strategy instead:
+
+```bash
+helm upgrade <release> graviteeio/ae --version 3.1.0 --reuse-values \
+  --set engine.image.tag=3.1.0 \
+  --set engine.deployment.strategy.type=Recreate \
+  --set engine.deployment.strategy.rollingUpdate=null
+```
+
+The same command also fixes an upgrade that is already stuck.
+
+`Recreate` then stays in the values of your release. To go back to rolling updates for the next upgrades, add this option to your next `helm upgrade`:
+
+```bash
+--set-json 'engine.deployment.strategy={"type":"RollingUpdate","rollingUpdate":{"maxUnavailable":1}}'
+```
+
+{% hint style="info" %}
+With `engine.type: StatefulSet`, the strategy can't be changed and this command doesn't apply. Stop all the engine pods before you start the new ones.
+{% endhint %}
+
 ## Upgrade to 2.0.0
 
 Moving from 1.6.x to 2.0.0 should run smoothly, as only internals have changed.
