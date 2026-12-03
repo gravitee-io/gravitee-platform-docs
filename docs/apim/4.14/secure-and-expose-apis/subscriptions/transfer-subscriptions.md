@@ -1,5 +1,5 @@
 ---
-description: Transfer an active API Management 4.13 subscription to another plan with the same security type. Follow the steps to move it.
+description: Transfer an active API Management 4.14 subscription to another plan with the same security type. Follow the steps to move it.
 metaLinks:
   alternates:
     - transfer-subscriptions.md

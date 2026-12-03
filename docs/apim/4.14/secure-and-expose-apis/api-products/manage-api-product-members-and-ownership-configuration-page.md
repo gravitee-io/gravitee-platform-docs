@@ -1,5 +1,5 @@
 ---
-description: Manage the members and ownership of an API Management 4.13 API Product. Follow the steps, and check the permissions you need first.
+description: Manage the members and ownership of an API Management 4.14 API Product. Follow the steps, and check the permissions you need first.
 ---
 
 # Manage API Product Members and Ownership

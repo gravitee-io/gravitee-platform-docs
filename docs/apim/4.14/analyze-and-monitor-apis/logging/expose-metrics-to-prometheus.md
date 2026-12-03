@@ -1,5 +1,5 @@
 ---
-description: Expose API Management 4.13 metrics to Prometheus. Follow the configuration steps needed to make the metrics available to scrape.
+description: Expose API Management 4.14 metrics to Prometheus. Follow the configuration steps needed to make the metrics available to scrape.
 ---
 
 # Expose metrics to Prometheus

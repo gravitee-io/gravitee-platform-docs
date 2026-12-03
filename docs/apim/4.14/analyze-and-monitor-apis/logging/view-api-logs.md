@@ -1,5 +1,5 @@
 ---
-description: Collect and view runtime logs for v4 proxy and message APIs in API Management 4.13, plus webhook logs. Follow the steps to read them.
+description: Collect and view runtime logs for v4 proxy and message APIs in API Management 4.14, plus webhook logs. Follow the steps to read them.
 ---
 
 # View API Logs

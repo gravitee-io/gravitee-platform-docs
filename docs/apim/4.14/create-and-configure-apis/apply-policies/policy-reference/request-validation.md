@@ -1,5 +1,5 @@
 ---
-description: The Request Validation policy validates incoming HTTP requests against rules in API Management 4.13. Learn how to define the rules.
+description: The Request Validation policy validates incoming HTTP requests against rules in API Management 4.14. Learn how to define the rules.
 metaLinks:
   alternates:
     - request-validation.md

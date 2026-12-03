@@ -1,5 +1,5 @@
 ---
-description: The URL Rewriting policy rewrites URLs in an API Management 4.13 response header or response body. Learn how to configure it.
+description: The URL Rewriting policy rewrites URLs in an API Management 4.14 response header or response body. Learn how to configure it.
 metaLinks:
   alternates:
     - url-rewriting.md

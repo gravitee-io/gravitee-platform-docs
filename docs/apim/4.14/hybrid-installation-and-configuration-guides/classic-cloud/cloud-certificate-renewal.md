@@ -1,5 +1,5 @@
 ---
-description: Renew the certificate that keeps your self-hosted API Management 4.13 instance connected to Gravitee Cloud. Follow the steps to replace it.
+description: Renew the certificate that keeps your self-hosted API Management 4.14 instance connected to Gravitee Cloud. Follow the steps to replace it.
 metaLinks:
   alternates:
     - cloud-certificate-renewal.md

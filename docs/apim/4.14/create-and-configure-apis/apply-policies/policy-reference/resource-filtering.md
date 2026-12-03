@@ -1,5 +1,5 @@
 ---
-description: The Resource Filtering policy restricts or allows access to specific REST resources in API Management 4.13. Learn how to configure it.
+description: The Resource Filtering policy restricts or allows access to specific REST resources in API Management 4.14. Learn how to configure it.
 metaLinks:
   alternates:
     - resource-filtering.md

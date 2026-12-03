@@ -1,5 +1,5 @@
 ---
-description: Federate APIs from Apigee X, Google Cloud's API management solution, into API Management 4.13. Learn how the integration works.
+description: Federate APIs from Apigee X, Google Cloud's API management solution, into API Management 4.14. Learn how the integration works.
 metaLinks:
   alternates:
     - apigee-x.md

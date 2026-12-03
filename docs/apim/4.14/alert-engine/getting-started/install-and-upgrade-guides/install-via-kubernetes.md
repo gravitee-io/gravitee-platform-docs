@@ -1,5 +1,5 @@
 ---
-description: Deploy Alert Engine in Kubernetes alongside API Management 4.13. Follow the steps if you are already familiar with Kubernetes.
+description: Deploy Alert Engine in Kubernetes alongside API Management 4.14. Follow the steps if you are already familiar with Kubernetes.
 ---
 
 # Install via Kubernetes

@@ -1,5 +1,5 @@
 ---
-description: The Entrypoint Connect phase runs when a client opens a Kafka connection in API Management 4.13, before authentication. Learn what runs.
+description: The Entrypoint Connect phase runs when a client opens a Kafka connection in API Management 4.14, before authentication. Learn what runs.
 ---
 
 # Entrypoint Connect phase

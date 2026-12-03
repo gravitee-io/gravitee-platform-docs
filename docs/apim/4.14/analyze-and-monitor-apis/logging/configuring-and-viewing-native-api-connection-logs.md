@@ -1,5 +1,5 @@
 ---
-description: Configure and view connection logs for a native Kafka API in API Management 4.13. Follow the steps to report connection metrics.
+description: Configure and view connection logs for a native Kafka API in API Management 4.14. Follow the steps to report connection metrics.
 ---
 
 # Configure and View Native Kafka API Connection Logs

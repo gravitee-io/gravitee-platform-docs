@@ -1,5 +1,5 @@
 ---
-description: Configure the proxy settings of a v2 API Management 4.13 API, covering entrypoints and CORS. Follow the steps to change them.
+description: Configure the proxy settings of a v2 API Management 4.14 API, covering entrypoints and CORS. Follow the steps to change them.
 metaLinks:
   alternates:
     - proxy-settings.md

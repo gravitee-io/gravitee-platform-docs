@@ -1,5 +1,5 @@
 ---
-description: The JSON to XML policy converts JSON payloads to XML before API Management 4.13 sends or returns them. Learn how to configure it.
+description: The JSON to XML policy converts JSON payloads to XML before API Management 4.14 sends or returns them. Learn how to configure it.
 metaLinks:
   alternates:
     - json-to-xml.md

@@ -1,5 +1,5 @@
 ---
-description: V4 HTTP proxy APIs in API Management 4.13 support partial updates through PATCH, using JSON Merge Patch. Learn what you can change.
+description: V4 HTTP proxy APIs in API Management 4.14 support partial updates through PATCH, using JSON Merge Patch. Learn what you can change.
 ---
 
 # Partial Updates for V4 HTTP Proxy APIs

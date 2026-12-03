@@ -1,5 +1,5 @@
 ---
-description: Install API Management 4.13 with the Docker CLI, persisting data and plugins in your own directories. Follow the steps to set it up.
+description: Install API Management 4.14 with the Docker CLI, persisting data and plugins in your own directories. Follow the steps to set it up.
 metaLinks:
   alternates:
     - docker-cli.md

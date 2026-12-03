@@ -1,5 +1,5 @@
 ---
-description: A catalogue of every API Management 4.13 plugin, linked to its own documentation or listed inline. Find the plugin you need.
+description: A catalogue of every API Management 4.14 plugin, linked to its own documentation or listed inline. Find the plugin you need.
 hidden: true
 noIndex: true
 ---

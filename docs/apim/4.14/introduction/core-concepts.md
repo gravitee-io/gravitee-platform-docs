@@ -1,5 +1,5 @@
 ---
-description: The core concepts behind API Management 4.13, from architecture to component configuration. Learn how the pieces fit together.
+description: The core concepts behind API Management 4.14, from architecture to component configuration. Learn how the pieces fit together.
 metaLinks:
   alternates:
     - core-concepts.md

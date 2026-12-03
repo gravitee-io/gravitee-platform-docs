@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 applies updated Elasticsearch log and metrics templates automatically for API Product analytics. Learn what changes.
+description: API Management 4.14 applies updated Elasticsearch log and metrics templates automatically for API Product analytics. Learn what changes.
 ---
 
 # Infrastructure Changes for API Product Analytics

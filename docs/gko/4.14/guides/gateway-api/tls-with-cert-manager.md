@@ -1,5 +1,5 @@
 ---
-description: Automate TLS certificates for a Gravitee Kubernetes Operator 4.13 Gateway with cert-manager. Follow the steps to create a ClusterIssuer and enable HTTPS.
+description: Automate TLS certificates for a Gravitee Kubernetes Operator 4.14 Gateway with cert-manager. Follow the steps to create a ClusterIssuer and enable HTTPS.
 ---
 
 # Configure TLS with cert-manager

@@ -1,5 +1,5 @@
 ---
-description: A Next-Gen Cloud hybrid API Management 4.13 deployment needs the Gateway and Redis as a minimum. Browse the installation guides.
+description: A Next-Gen Cloud hybrid API Management 4.14 deployment needs the Gateway and Redis as a minimum. Browse the installation guides.
 metaLinks:
   alternates:
     - ./

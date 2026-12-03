@@ -1,5 +1,5 @@
 ---
-description: Create, import, and add metadata to v2 API documentation from the API Management 4.13 Console. Follow the steps to publish it.
+description: Create, import, and add metadata to v2 API documentation from the API Management 4.14 Console. Follow the steps to publish it.
 metaLinks:
   alternates:
     - documentation.md

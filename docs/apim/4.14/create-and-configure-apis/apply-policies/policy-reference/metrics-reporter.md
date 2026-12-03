@@ -1,5 +1,5 @@
 ---
-description: The Metrics Reporter policy pushes request metrics to a custom endpoint from API Management 4.13. Learn how to configure the reporter.
+description: The Metrics Reporter policy pushes request metrics to a custom endpoint from API Management 4.14. Learn how to configure the reporter.
 metaLinks:
   alternates:
     - metrics-reporter.md

@@ -1,5 +1,5 @@
 ---
-description: Install the Alert Engine integration for Access Management alongside API Management 4.13. Follow the steps, or skip them on Enterprise images.
+description: Install the Alert Engine integration for Access Management alongside API Management 4.14. Follow the steps, or skip them on Enterprise images.
 ---
 
 # Link Access Management to Alert Engine

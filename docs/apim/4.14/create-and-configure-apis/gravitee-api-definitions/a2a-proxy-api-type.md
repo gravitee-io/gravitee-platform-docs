@@ -1,5 +1,5 @@
 ---
-description: The A2A Proxy is a v4 API type enabling agent-to-agent communication through API Management 4.13. Learn its reactor architecture.
+description: The A2A Proxy is a v4 API type enabling agent-to-agent communication through API Management 4.14. Learn its reactor architecture.
 ---
 
 # A2A Proxy API Type Overview

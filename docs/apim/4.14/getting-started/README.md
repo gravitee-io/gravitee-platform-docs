@@ -1,5 +1,5 @@
 ---
-description: Start with API Management 4.13 on Gravitee Cloud, hybrid, or fully self-hosted. Compare the deployment options before you install.
+description: Start with API Management 4.14 on Gravitee Cloud, hybrid, or fully self-hosted. Compare the deployment options before you install.
 metaLinks:
   alternates:
     - ./

@@ -1,5 +1,5 @@
 ---
-description: Use the context-aware logging API when developing API Management 4.13 Gateway plugins. Follow the steps for request-scoped logging.
+description: Use the context-aware logging API when developing API Management 4.14 Gateway plugins. Follow the steps for request-scoped logging.
 ---
 
 # Context-aware logging in plugins

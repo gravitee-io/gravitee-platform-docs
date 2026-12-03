@@ -1,5 +1,5 @@
 ---
-description: The Group custom resource creates a group in an API Management environment through the Gravitee Kubernetes Operator 4.13. Follow its validation rules.
+description: The Group custom resource creates a group in an API Management environment through the Gravitee Kubernetes Operator 4.14. Follow its validation rules.
 ---
 
 # Group

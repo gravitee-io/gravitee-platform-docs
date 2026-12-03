@@ -1,5 +1,5 @@
 ---
-description: The HTTP Callout policy invokes an external URL and stores the response in API Management 4.13 variables. Learn how to configure it.
+description: The HTTP Callout policy invokes an external URL and stores the response in API Management 4.14 variables. Learn how to configure it.
 metaLinks:
   alternates:
     - http-callout.md

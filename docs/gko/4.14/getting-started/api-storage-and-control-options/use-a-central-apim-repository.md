@@ -1,5 +1,5 @@
 ---
-description: Send Gravitee Kubernetes Operator 4.13 API definitions and deployment events to the API Management repository, where the Gateway loads them. See the examples.
+description: Send Gravitee Kubernetes Operator 4.14 API definitions and deployment events to the API Management repository, where the Gateway loads them. See the examples.
 ---
 
 # Use a central APIM repository

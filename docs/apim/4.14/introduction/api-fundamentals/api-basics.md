@@ -1,5 +1,5 @@
 ---
-description: An API is a set of publicly exposed specifications defining how to integrate with a service. Learn the basics before using API Management 4.13.
+description: An API is a set of publicly exposed specifications defining how to integrate with a service. Learn the basics before using API Management 4.14.
 ---
 
 # API Basics

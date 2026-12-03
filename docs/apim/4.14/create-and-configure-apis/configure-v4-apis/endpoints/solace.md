@@ -1,5 +1,5 @@
 ---
-description: Configure the Solace endpoint for a v4 message API in API Management 4.13. Learn the configuration it needs and how it is implemented.
+description: Configure the Solace endpoint for a v4 message API in API Management 4.14. Learn the configuration it needs and how it is implemented.
 metaLinks:
   alternates:
     - solace.md

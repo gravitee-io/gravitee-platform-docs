@@ -1,5 +1,5 @@
 ---
-description: A subscription is a contract between an API Management 4.13 publisher and a consumer. Learn how requests are made and approved.
+description: A subscription is a contract between an API Management 4.14 publisher and a consumer. Learn how requests are made and approved.
 metaLinks:
   alternates:
     - subscription-requests.md

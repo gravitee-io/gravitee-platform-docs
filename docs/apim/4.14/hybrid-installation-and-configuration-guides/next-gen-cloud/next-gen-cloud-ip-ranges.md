@@ -1,5 +1,5 @@
 ---
-description: Gravitee is moving Next-Gen Cloud API Management 4.13 environments behind Cloudflare. Update your firewall for the new IP ranges.
+description: Gravitee is moving Next-Gen Cloud API Management 4.14 environments behind Cloudflare. Update your firewall for the new IP ranges.
 ---
 
 # Add Next-Gen Cloud IP ranges to your firewall rules
