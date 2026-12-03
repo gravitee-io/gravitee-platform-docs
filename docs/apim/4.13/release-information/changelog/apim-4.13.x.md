@@ -26,6 +26,15 @@ description: The API Management 4.13 changelog lists the bug fixes in each patch
 
 </details>
 
+## Gravitee API Management 4.13.10 - November 29, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+
+</details>
+
 ## Gravitee API Management 4.13.9 - November 30, 2026
 <details>
 
@@ -37,7 +46,6 @@ description: The API Management 4.13 changelog lists the bug fixes in each patch
 * Gateway: V2 endpoint health checks keep running with stale configuration after a deployed API is migrated to V4 (survive API stop/delete, until gateway restart) [#12096](https://github.com/gravitee-io/issues/issues/12096)
 
 </details>
-
 
 
  
