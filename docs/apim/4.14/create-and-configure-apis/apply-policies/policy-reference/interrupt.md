@@ -1,5 +1,5 @@
 ---
-description: The Interrupt policy breaks request processing in API Management 4.13 when a condition is met. Learn how to configure the condition.
+description: The Interrupt policy breaks request processing in API Management 4.14 when a condition is met. Learn how to configure the condition.
 metaLinks:
   alternates:
     - interrupt.md

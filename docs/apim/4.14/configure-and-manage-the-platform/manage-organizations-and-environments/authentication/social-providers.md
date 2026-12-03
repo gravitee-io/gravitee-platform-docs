@@ -1,5 +1,5 @@
 ---
-description: Let users sign in to API Management 4.13 with a GitHub OAuth application or another social provider. Follow the steps to configure it.
+description: Let users sign in to API Management 4.14 with a GitHub OAuth application or another social provider. Follow the steps to configure it.
 metaLinks:
   alternates:
     - social-providers.md

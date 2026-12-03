@@ -1,5 +1,5 @@
 ---
-description: Automate DNS records for a Gravitee Kubernetes Operator 4.13 Gateway with external-dns annotations. Follow the steps to configure GatewayClassParameters.
+description: Automate DNS records for a Gravitee Kubernetes Operator 4.14 Gateway with external-dns annotations. Follow the steps to configure GatewayClassParameters.
 ---
 
 # Configure DNS with external-dns

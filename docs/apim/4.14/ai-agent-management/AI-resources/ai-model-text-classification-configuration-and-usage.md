@@ -1,5 +1,5 @@
 ---
-description: Configure an API Management 4.13 text classification policy by choosing a model and input sources. Follow the steps and see the known limitations.
+description: Configure an API Management 4.14 text classification policy by choosing a model and input sources. Follow the steps and see the known limitations.
 ---
 
 # AI - Model Text Classification - Configuration and Usage

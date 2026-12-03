@@ -1,5 +1,5 @@
 ---
-description: PortalListing publishes APIs to locations in a portal navigation tree through the Gravitee Kubernetes Operator 4.13. See the key fields and validation.
+description: PortalListing publishes APIs to locations in a portal navigation tree through the Gravitee Kubernetes Operator 4.14. See the key fields and validation.
 ---
 
 # PortalListing

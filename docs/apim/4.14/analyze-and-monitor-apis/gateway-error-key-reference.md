@@ -1,5 +1,5 @@
 ---
-description: The Gateway records an error key on every failed API Management 4.13 request. Browse the reference to interpret the key you see.
+description: The Gateway records an error key on every failed API Management 4.14 request. Browse the reference to interpret the key you see.
 ---
 
 # Gateway error key reference

@@ -1,5 +1,5 @@
 ---
-description: The MongoDB indexes that improve query performance on large API Management 4.13 datasets. Follow the steps to create them manually.
+description: The MongoDB indexes that improve query performance on large API Management 4.14 datasets. Follow the steps to create them manually.
 metaLinks:
   alternates:
     - mongodb-index-management.md

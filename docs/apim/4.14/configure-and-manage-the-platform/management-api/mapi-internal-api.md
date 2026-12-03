@@ -1,5 +1,5 @@
 ---
-description: The API Management 4.13 Management API exposes its own internal API for monitoring. Follow the steps to configure and secure it.
+description: The API Management 4.14 Management API exposes its own internal API for monitoring. Follow the steps to configure and secure it.
 metaLinks:
   alternates:
     - mapi-internal-api.md

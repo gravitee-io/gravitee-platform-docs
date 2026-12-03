@@ -1,5 +1,5 @@
 ---
-description: The Cache policy stores upstream responses in API Management 4.13 so repeat calls skip the backend. Learn how to configure the cache.
+description: The Cache policy stores upstream responses in API Management 4.14 so repeat calls skip the backend. Learn how to configure the cache.
 metaLinks:
   alternates:
     - cache.md

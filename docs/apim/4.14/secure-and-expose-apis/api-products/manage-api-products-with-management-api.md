@@ -1,5 +1,5 @@
 ---
-description: Create and manage API Management 4.13 API Products through the Management API. Follow the steps to post a product definition.
+description: Create and manage API Management 4.14 API Products through the Management API. Follow the steps to post a product definition.
 ---
 
 # Managing API Products with the Management API

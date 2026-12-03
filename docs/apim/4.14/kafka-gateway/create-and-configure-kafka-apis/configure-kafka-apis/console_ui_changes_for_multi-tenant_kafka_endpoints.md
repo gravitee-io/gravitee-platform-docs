@@ -1,5 +1,5 @@
 ---
-description: The API Management 4.13 Console endpoint table shows a Tenants column for multi-tenant Kafka endpoints. Learn what changed in the UI.
+description: The API Management 4.14 Console endpoint table shows a Tenants column for multi-tenant Kafka endpoints. Learn what changed in the UI.
 ---
 
 # Console UI changes for multi-tenant Kafka endpoints

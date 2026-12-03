@@ -1,5 +1,5 @@
 ---
-description: The SharedPolicyGroup custom resource creates a shared policy group for the Gravitee Kubernetes Operator 4.13. Reference it from an ApiV4Definition.
+description: The SharedPolicyGroup custom resource creates a shared policy group for the Gravitee Kubernetes Operator 4.14. Reference it from an ApiV4Definition.
 ---
 
 # SharedPolicyGroup

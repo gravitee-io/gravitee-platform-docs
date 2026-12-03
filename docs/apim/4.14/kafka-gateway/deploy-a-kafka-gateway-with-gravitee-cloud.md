@@ -1,5 +1,5 @@
 ---
-description: Use Gravitee Cloud to deploy an API Management 4.13 Gateway that supports the Kafka protocol. Follow the steps to deploy it.
+description: Use Gravitee Cloud to deploy an API Management 4.14 Gateway that supports the Kafka protocol. Follow the steps to deploy it.
 metaLinks:
   alternates:
     - deploy-a-kafka-gateway-with-gravitee-cloud.md

@@ -1,5 +1,5 @@
 ---
-description: The OpenID Connect UserInfo policy fetches user information from an OAuth2 resource in API Management 4.13. Learn how to configure it.
+description: The OpenID Connect UserInfo policy fetches user information from an OAuth2 resource in API Management 4.14. Learn how to configure it.
 metaLinks:
   alternates:
     - openid-connect-userinfo.md

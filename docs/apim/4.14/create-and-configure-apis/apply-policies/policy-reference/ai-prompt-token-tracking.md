@@ -1,5 +1,5 @@
 ---
-description: The Prompt Token Tracking policy counts tokens sent to and received from an AI API in API Management 4.13. Learn how to configure it.
+description: The Prompt Token Tracking policy counts tokens sent to and received from an AI API in API Management 4.14. Learn how to configure it.
 ---
 
 # AI - Prompt Token Tracking

@@ -1,5 +1,5 @@
 ---
-description: The Application CRD holds several client certificates for mTLS plans in the Gravitee Kubernetes Operator 4.13. Rotate them without downtime.
+description: The Application CRD holds several client certificates for mTLS plans in the Gravitee Kubernetes Operator 4.14. Rotate them without downtime.
 ---
 
 # Kubernetes CRD Configuration for Client Certificates

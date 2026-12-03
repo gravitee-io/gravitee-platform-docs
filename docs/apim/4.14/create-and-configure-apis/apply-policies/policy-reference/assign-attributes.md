@@ -1,5 +1,5 @@
 ---
-description: The Assign Attributes policy sets request and execution context attributes in API Management 4.13. Learn how to configure the variables.
+description: The Assign Attributes policy sets request and execution context attributes in API Management 4.14. Learn how to configure the variables.
 metaLinks:
   alternates:
     - assign-attributes.md

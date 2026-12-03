@@ -1,5 +1,5 @@
 ---
-description: Connect Claude Code to Anthropic through an API Management 4.13 LLM Proxy while users keep their own subscription. Follow the steps to connect.
+description: Connect Claude Code to Anthropic through an API Management 4.14 LLM Proxy while users keep their own subscription. Follow the steps to connect.
 ---
 
 # Connect Claude Code through a Gravitee LLM Proxy

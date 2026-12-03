@@ -1,5 +1,5 @@
 ---
-description: Create a Redis cache resource for API Management 4.13 Cache and Data Cache policies. Follow the steps for per-resource and Sentinel settings.
+description: Create a Redis cache resource for API Management 4.14 Cache and Data Cache policies. Follow the steps for per-resource and Sentinel settings.
 ---
 
 # Create and Configure Redis Cache Resources

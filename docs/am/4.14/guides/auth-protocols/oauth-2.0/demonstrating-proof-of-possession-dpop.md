@@ -1,5 +1,5 @@
 ---
-description: DPoP binds an Access Management 4.13 access token to a key pair the client holds, so a stolen token is useless. Follow the steps to require it.
+description: DPoP binds an Access Management 4.14 access token to a key pair the client holds, so a stolen token is useless. Follow the steps to require it.
 ---
 
 # Demonstrating Proof of Possession (DPoP)

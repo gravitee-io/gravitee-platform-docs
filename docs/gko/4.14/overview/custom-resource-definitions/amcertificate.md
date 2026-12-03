@@ -1,5 +1,5 @@
 ---
-description: The AMCertificate custom resource declares a certificate of an Access Management security domain for the Gravitee Kubernetes Operator 4.13. See how the keystore and its passwords are set.
+description: The AMCertificate custom resource declares a certificate of an Access Management security domain for the Gravitee Kubernetes Operator 4.14. See how the keystore and its passwords are set.
 ---
 
 # AMCertificate

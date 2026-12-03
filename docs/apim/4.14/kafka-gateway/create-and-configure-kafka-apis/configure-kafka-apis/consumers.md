@@ -1,5 +1,5 @@
 ---
-description: The Consumers section manages how a Kafka API is consumed in API Management 4.13, through plans and subscriptions. Learn what it covers.
+description: The Consumers section manages how a Kafka API is consumed in API Management 4.14, through plans and subscriptions. Learn what it covers.
 metaLinks:
   alternates:
     - consumers.md

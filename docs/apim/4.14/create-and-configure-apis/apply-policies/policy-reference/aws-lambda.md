@@ -1,5 +1,5 @@
 ---
-description: The AWS Lambda policy invokes a Lambda function during API Management 4.13 proxy or message requests. Learn how the response is returned.
+description: The AWS Lambda policy invokes a Lambda function during API Management 4.14 proxy or message requests. Learn how the response is returned.
 ---
 
 # AWS Lambda

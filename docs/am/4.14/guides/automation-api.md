@@ -1,5 +1,5 @@
 ---
-description: The Access Management 4.13 Automation API manages resources declaratively over HTTP for infrastructure as code. Compare it with the Management REST API.
+description: The Access Management 4.14 Automation API manages resources declaratively over HTTP for infrastructure as code. Compare it with the Management REST API.
 ---
 
 # Automation API
