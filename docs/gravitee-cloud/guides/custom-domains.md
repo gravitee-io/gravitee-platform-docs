@@ -32,6 +32,8 @@ Custom domains apply to Gravitee Hosted Gateways only. The **Custom Domains** me
 
 {% hint style="info" %}
 The number of custom domains for each Gateway is limited by your subscription plan. The quota usage is displayed on the custom domains page. To increase your limit, contact Gravitee.
+
+If your subscription doesn't include custom domains, the page asks you to contact Gravitee, and the **+ Add Custom Domain** button is disabled. The button is also disabled when the Gateway has used its whole quota.
 {% endhint %}
 
 1.  From the **Dashboard**, navigate to **Gateways**, and then click the Gateway that you want to configure the Custom Domain for. <br>
@@ -49,8 +51,9 @@ The number of custom domains for each Gateway is limited by your subscription pl
     <figure><img src="../.gitbook/assets/cloud-custom-domain-type-list.png" alt="The Custom Domain Type list open, with HTTP selected and Kafka as the alternative."><figcaption></figcaption></figure>
 5. In the **Custom Domain Name** field, enter the name of your custom domain. For example, `api.example.com`. The custom domain name must follow these rules:
    1. The domain must be a valid domain name. The domain name can contain only lowercase letters, numbers, hyphens, and dots.
-   2. The maximum length is 253 characters.
-   3. The domain must be unique across all gateways and accounts.
+   2. Each part between dots is 1 to 63 characters long, and the domain ends in a top-level domain of at least two letters.
+   3. The maximum length is 253 characters.
+   4. The domain must be unique across all gateways and accounts. It also can't match the default domain of any Gateway.
 6.  Scroll to the **CNAME Record Instructions** section. The **Domain Name** row shows the custom domain that you entered, and the **Value** row shows the Gateway host that your CNAME record must point to.<br>
 
     <figure><img src="../.gitbook/assets/cloud-custom-domain-http-cname-record.png" alt="The CNAME Record Instructions section, with the entered domain in the Domain Name row and the Gateway host obscured in the Value row."><figcaption></figcaption></figure>
@@ -116,14 +119,14 @@ Both the bootstrap host and the broker hosts are single labels under the custom 
 
 ## Verification&#x20;
 
-On the custom domains page, each domain shows its protocol in the **Type** column, along with a **CNAME Record Status** column and a **Certificate** column. The values in those two columns depend on the type of custom domain.
+On the custom domains page, each domain shows its protocol in the **Type** column, along with a **CNAME Record Status** column and a **Certificate** column. The values in those two columns depend on the type of custom domain. Gravitee checks the status of every custom domain each time the page opens.
 
 ### HTTP custom domain status
 
 | CNAME Record Status | Certificate    | Meaning                                                       |
 | ------------------- | -------------- | ------------------------------------------------------------- |
-| `verified`          | `issued`       | The CNAME record resolves to the Gateway host, and the domain serves a trusted certificate that matches it |
-| `verified`          | `not verified` | The CNAME record resolves to the Gateway host, but the domain doesn't serve a trusted certificate that matches it yet |
+| `verified`          | `issued`       | The CNAME record resolves to the Gateway host, and the domain serves a trusted certificate that matches it and hasn't expired |
+| `verified`          | `not verified` | The CNAME record resolves to the Gateway host, but the domain doesn't serve a trusted, unexpired certificate that matches it yet |
 | `not verified`      | `not verified` | No CNAME record exists for the domain, or the record points to a different host |
 | `error`             | `error`        | The CNAME record couldn't be looked up |
 | `verifying`         | `verifying`    | Gravitee is checking the CNAME record and the certificate |
@@ -145,7 +148,7 @@ The **Certificate** column shows `managed` for every Kafka custom domain, becaus
 
 ### Check the current status
 
-To open the **Custom Domain setup** page of a saved custom domain, click the **eye** icon in its row on the **Custom Domains** page. The tooltip reads **View setup**.<br>
+To open the **Custom Domain setup** page of a saved custom domain, click the **eye** icon in its row on the **Custom Domains** page. The tooltip reads **View setup**. The **Custom Domain Type** and **Custom Domain Name** fields are read-only for a saved custom domain.<br>
 
 <figure><img src="../.gitbook/assets/cloud-custom-domains-view-setup.png" alt="The Custom Domains table with the eye icon hovered, showing a View setup tooltip beside the refresh and delete icons."><figcaption></figcaption></figure>
 
