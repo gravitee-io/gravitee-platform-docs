@@ -10,7 +10,7 @@ AE 3.1.0 moves to Hazelcast 5.7, and its nodes can't join a cluster of older nod
 
 If you run more than one node, stop all of them before you start the new ones. AE is unavailable for a few seconds, and the alert counters start over.
 
-On Kubernetes, a rolling update gets stuck with the new pods in `CrashLoopBackOff`. Upgrade the Helm chart with the `Recreate` strategy instead:
+On Kubernetes, a rolling update gets stuck with the new pods in `CrashLoopBackOff`. Upgrade the Helm chart with the `Recreate` strategy instead. From a 3.0.x chart:
 
 ```bash
 helm upgrade <release> graviteeio/ae --version 3.1.0 --reuse-values \
@@ -20,6 +20,15 @@ helm upgrade <release> graviteeio/ae --version 3.1.0 --reuse-values \
 ```
 
 The same command also fixes an upgrade that is already stuck.
+
+From an older chart, `--reuse-values` fails because the 3.1.0 chart needs values that the old one doesn't have. Use your own values file instead:
+
+```bash
+helm upgrade <release> graviteeio/ae --version 3.1.0 -f <your-values.yaml> \
+  --set engine.image.tag=3.1.0 \
+  --set engine.deployment.strategy.type=Recreate \
+  --set engine.deployment.strategy.rollingUpdate=null
+```
 
 `Recreate` then stays in the values of your release. To go back to rolling updates for the next upgrades, add this option to your next `helm upgrade`:
 
