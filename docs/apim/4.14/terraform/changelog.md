@@ -8,6 +8,71 @@ metaLinks:
 
 # Terraform changelog
 <!--INSERT_BELOW-->
+## v1.3.0
+
+### Features
+* feat(apiv4): add portal navigation overlays, tests and guide
+* feat(apiv4,application): add ignore_groups to leave groups to the Console
+* feat(dictionary): hold encrypted values against masked reads (EXT-209)
+* feat(documentation): add documentation resource overlays and acceptance tests
+* feat(group): add default_member_roles and ignore_members
+* feat(portal): add portal resource overlays and acceptance tests
+* feat(portal-listing): add portal listing overlays and acceptance tests
+* feat: bring support for MCP proxies
+* feat: manage authorization PDPs
+* feat: manage authorization entities
+* feat: manage authorization policies
+* feat: manage authorization schemas
+* feat: manage the next-gen developer portal
+* feat: sync the OAS with APIM 4.14.x, AIM 6.0.0 and AuthZ 3.25.3
+
+### Bug Fixes
+* fix(GKO-3100): suppress empty response_templates.headers map drift
+* fix(GKO-3219): align portal listing update locations with portal navigation
+* fix(apiv4): keep the override_access APIM stores when it is not configured
+* fix(apiv4): reject a console notification without events at plan time
+* fix(cloud): validate resource scope against cloud token at apply time
+* fix(dictionary): keep encrypted values in state now that APIM reads them masked
+* fix(dictionary): mark HTTP provider header values as sensitive
+* fix(group,apiv4,application): keep plans and imports clean when the platform owns members or groups
+* fix(mcp): rename connection and send authentication write-only
+* fix: add a plan modifier that ignores the JSON fields a configuration leaves out
+* fix: address PR #136 review feedback on portal resources
+* fix: compare JSON numbers exactly and let a left-out type or policy keep the stored JSON
+* fix: ignore the plugin defaults APIM saves into JSON configurations
+* fix: keep MCP proxies working on APIM 4.13 and planning cleanly on 4.14
+* fix: keep the properties the dynamic properties service adds to an API
+* fix: keep the stored MCP proxy flags when anything else changes
+* fix: keep the stored encrypted and dynamic flags of API properties when planning
+* fix: leave the properties the dynamic properties service adds to APIM
+* fix: read every OAS through the GitHub API with a token
+* fix: review changes
+* fix: send X-Gravitee-Set-Hrid on Terraform 1.16 export import
+
+### Other
+* docs(examples): add end-to-end next-gen portal use case
+* docs(guides): name the strings a secret URI stands for
+* docs: describe the fields APIM fills so the text holds on data sources
+* docs: give the APIM 4.14.x default and the 4.14.x CI line
+* docs: give the memory the acceptance cluster takes
+* docs: guide and use case for authorization as code
+* docs: list the IgnoreUndeclaredFields plan modifier as hand-written
+* docs: protect an API with Gravitee AM access tokens
+* docs: refresh CLAUDE.md architecture and CI matrix details
+* docs: run the acceptance cluster with gck
+* docs: warn that an encryptable property plans a change after every apply
+* test(apiv4): ignore override_access on import verification
+* test: add test for groovy policy idempotency
+* test: compare the plan, not the stored JSON, after an import
+* test: cover the plugin defaults APIM fills in configurations
+* test: match the reworded authz findings in the refused tests
+* test: plan the import with an import block in a separate working directory
+* test: read a portal's navigation under that portal when APIM serves it
+* test: reorder the entity's parents by index in the reordered-lists test
+* test: use a path mapping template APIM master accepts
+
+
+
 ## v1.2.0
 
 ### Features
