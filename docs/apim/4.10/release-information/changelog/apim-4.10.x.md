@@ -19,6 +19,15 @@
 
 </details>
 
+## Gravitee API Management 4.10.41 - November 29, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+
+</details>
+
 
  
 ## Gravitee API Management 4.10.39 - November 26, 2026
