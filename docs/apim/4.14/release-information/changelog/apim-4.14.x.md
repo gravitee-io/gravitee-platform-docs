@@ -6,7 +6,12 @@ description: The API Management 4.14 changelog lists the bug fixes in each patch
 
 # APIM 4.14.x
  
-## Gravitee API Management 4.14.1 - December 1, 2026
+## Gravitee API Management 4.14.2 - December 1, 2026
+
+{% hint style="info" %}
+4.14.2 ships the fixes announced for 4.14.1. Because of a packaging error, 4.14.1 was built with the same core as 4.14.0 and does not include them. If you run 4.14.1, upgrade to 4.14.2.
+{% endhint %}
+
 <details>
 
 <summary>Bug Fixes</summary>
@@ -16,6 +21,12 @@ description: The API Management 4.14 changelog lists the bug fixes in each patch
 * Automation API rejects flowExecution.mode: best-match produced by CRD export [#12008](https://github.com/gravitee-io/issues/issues/12008)
 
 </details>
+
+## Gravitee API Management 4.14.1 - December 1, 2026
+
+{% hint style="warning" %}
+Do not use 4.14.1. Because of a packaging error, it was built with the same core as 4.14.0 and contains none of the fixes planned for it. These fixes ship in 4.14.2.
+{% endhint %}
 
 ## Gravitee API Management 4.14.0 - November 30, 2026
 <details>
