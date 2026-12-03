@@ -1,5 +1,5 @@
 ---
-description: The HTML to JSON transformation policy converts response content in API Management 4.13. Learn how to configure the mapping it applies.
+description: The HTML to JSON transformation policy converts response content in API Management 4.14. Learn how to configure the mapping it applies.
 metaLinks:
   alternates:
     - html-to-json.md

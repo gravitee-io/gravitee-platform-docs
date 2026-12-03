@@ -1,5 +1,5 @@
 ---
-description: Generalized recommendations for API Management 4.13 production settings and practices. Browse the articles in this section.
+description: Generalized recommendations for API Management 4.14 production settings and practices. Browse the articles in this section.
 metaLinks:
   alternates:
     - ./

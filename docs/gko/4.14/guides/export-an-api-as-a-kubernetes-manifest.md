@@ -1,5 +1,5 @@
 ---
-description: Export a v2 or v4 API from the Console as a Kubernetes manifest for the Gravitee Kubernetes Operator 4.13. Follow the steps in the UI or the Management API.
+description: Export a v2 or v4 API from the Console as a Kubernetes manifest for the Gravitee Kubernetes Operator 4.14. Follow the steps in the UI or the Management API.
 ---
 
 # Export an API as a Kubernetes manifest

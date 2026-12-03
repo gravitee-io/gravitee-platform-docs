@@ -1,5 +1,5 @@
 ---
-description: The general settings for a v2 API Management 4.13 API, grouped into three sections. Follow the steps to access and edit them.
+description: The general settings for a v2 API Management 4.14 API, grouped into three sections. Follow the steps to access and edit them.
 metaLinks:
   alternates:
     - general-settings.md

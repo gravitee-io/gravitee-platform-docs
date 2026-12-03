@@ -1,5 +1,5 @@
 ---
-description: Multi-tenancy changed how an API Management 4.13 installation connects to Cloud. Learn what to update for connected Consoles and Portals.
+description: Multi-tenancy changed how an API Management 4.14 installation connects to Cloud. Learn what to update for connected Consoles and Portals.
 metaLinks:
   alternates:
     - update-the-connection-to-cloud.md

@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 accelerates and streamlines the governance and delivery of your APIs. Learn what the platform offers and where to start.
+description: API Management 4.14 accelerates and streamlines the governance and delivery of your APIs. Learn what the platform offers and where to start.
 ---
 
 # Introduction

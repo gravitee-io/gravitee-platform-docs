@@ -1,5 +1,5 @@
 ---
-description: The AMReporter custom resource declares an audit reporter of an Access Management security domain for the Gravitee Kubernetes Operator 4.13. See its fields and how to get the default reporter back.
+description: The AMReporter custom resource declares an audit reporter of an Access Management security domain for the Gravitee Kubernetes Operator 4.14. See its fields and how to get the default reporter back.
 ---
 
 # AMReporter

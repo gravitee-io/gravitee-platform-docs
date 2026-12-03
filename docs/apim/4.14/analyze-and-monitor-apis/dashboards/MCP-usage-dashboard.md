@@ -1,5 +1,5 @@
 ---
-description: The MCP Dashboard shows MCP usage across an API Management 4.13 environment. Learn the metrics it reports and its prerequisites.
+description: The MCP Dashboard shows MCP usage across an API Management 4.14 environment. Learn the metrics it reports and its prerequisites.
 ---
 
 # MCP Usage Dashboard

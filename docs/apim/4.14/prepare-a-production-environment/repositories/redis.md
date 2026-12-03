@@ -1,5 +1,5 @@
 ---
-description: The Redis repository plugin connects API Management 4.13 to Redis for the rate limit feature. Follow the steps to configure it.
+description: The Redis repository plugin connects API Management 4.14 to Redis for the rate limit feature. Follow the steps to configure it.
 metaLinks:
   alternates:
     - redis.md

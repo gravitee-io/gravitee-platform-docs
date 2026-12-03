@@ -1,5 +1,5 @@
 ---
-description: Plans, applications, and subscriptions govern how an API Management 4.13 API is exposed to consumers. Learn how the three fit together.
+description: Plans, applications, and subscriptions govern how an API Management 4.14 API is exposed to consumers. Learn how the three fit together.
 metaLinks:
   alternates:
     - ./

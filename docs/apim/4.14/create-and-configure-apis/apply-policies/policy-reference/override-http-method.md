@@ -1,5 +1,5 @@
 ---
-description: The Override HTTP Method policy replaces the method sent by the consumer in API Management 4.13. Learn how to configure the override.
+description: The Override HTTP Method policy replaces the method sent by the consumer in API Management 4.14. Learn how to configure the override.
 metaLinks:
   alternates:
     - override-http-method.md

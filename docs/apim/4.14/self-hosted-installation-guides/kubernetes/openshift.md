@@ -1,5 +1,5 @@
 ---
-description: Install API Management 4.13 within OpenShift. Follow the steps to deploy the platform on an OpenShift cluster of your own.
+description: Install API Management 4.14 within OpenShift. Follow the steps to deploy the platform on an OpenShift cluster of your own.
 metaLinks:
   alternates:
     - openshift.md

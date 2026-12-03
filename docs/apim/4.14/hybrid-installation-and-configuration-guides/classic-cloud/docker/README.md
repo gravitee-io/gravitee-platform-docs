@@ -1,5 +1,5 @@
 ---
-description: Run a Classic Cloud hybrid API Management 4.13 deployment in Docker. Browse the guides for the CLI and Compose approaches.
+description: Run a Classic Cloud hybrid API Management 4.14 deployment in Docker. Browse the guides for the CLI and Compose approaches.
 metaLinks:
   alternates:
     - ./

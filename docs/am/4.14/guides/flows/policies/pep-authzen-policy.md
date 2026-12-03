@@ -1,5 +1,5 @@
 ---
-description: The PEP AuthZEN policy asks an external AuthZEN decision point whether Access Management 4.13 may issue a token. Follow the steps to add it to the token flow.
+description: The PEP AuthZEN policy asks an external AuthZEN decision point whether Access Management 4.14 may issue a token. Follow the steps to add it to the token flow.
 ---
 
 # PEP AuthZEN Policy

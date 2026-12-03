@@ -1,5 +1,5 @@
 ---
-description: Create environment-scoped portal analytics dashboards in the API Management 4.13 Console. Follow the steps to build one from a template.
+description: Create environment-scoped portal analytics dashboards in the API Management 4.14 Console. Follow the steps to build one from a template.
 ---
 
 # Create portal analytics dashboards

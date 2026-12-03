@@ -1,5 +1,5 @@
 ---
-description: Add documentation to your first API Management 4.13 API so consumers can read it. Follow the steps to attach and verify a page.
+description: Add documentation to your first API Management 4.14 API so consumers can read it. Follow the steps to attach and verify a page.
 metaLinks:
   alternates:
     - add-api-documentation.md

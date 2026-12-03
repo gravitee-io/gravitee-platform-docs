@@ -1,5 +1,5 @@
 ---
-description: The JWT Validator policy checks a token's signature and expiration before API Management 4.13 forwards the call. Learn how to configure it.
+description: The JWT Validator policy checks a token's signature and expiration before API Management 4.14 forwards the call. Learn how to configure it.
 metaLinks:
   alternates:
     - jwt-validator.md

@@ -1,5 +1,5 @@
 ---
-description: Which API Management versions the Gravitee Kubernetes Operator 4.13 supports, plus its deprecation policy and known limits. Check it before you upgrade.
+description: Which API Management versions the Gravitee Kubernetes Operator 4.14 supports, plus its deprecation policy and known limits. Check it before you upgrade.
 ---
 
 # Compatibility and Limitations

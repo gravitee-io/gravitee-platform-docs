@@ -1,5 +1,5 @@
 ---
-description: Add the Rate Limit policy to your first API Management 4.13 API. Follow the steps to apply it and verify the limit is enforced.
+description: Add the Rate Limit policy to your first API Management 4.14 API. Follow the steps to apply it and verify the limit is enforced.
 metaLinks:
   alternates:
     - add-a-policy.md

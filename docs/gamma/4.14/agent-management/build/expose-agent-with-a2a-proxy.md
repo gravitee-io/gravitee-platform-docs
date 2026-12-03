@@ -63,7 +63,7 @@ The proxy returns the upstream agent's own card with its advertised endpoint URL
 
 ## Next steps
 
-* **[Create an agent identity](create-an-agent-identity.md)**. Agent identities are managed under **Agent Identity**, in the **Catalog** section of Agent Management.
+* **[Set an agent's identity](../import/set-an-agents-identity.md)**. Set the OAuth client from the agent's Identity page.
 * **[Manage A2A Proxy plans](configure-your-a2a-proxy/manage-a2a-proxy-plans.md)**. Add plans of other security types, publish them, and close them.
 * **[Manage subscriptions](../publish/manage-subscriptions.md)**. Create, approve, reject, and close the subscriptions of the proxy.
 * **[Add policies to your A2A Proxy](configure-your-a2a-proxy/add-policies-to-a2a-proxy.md)**. Use the Policy Studio to apply security, transformation, and traffic policies to agent traffic.

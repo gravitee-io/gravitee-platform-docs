@@ -1,5 +1,5 @@
 ---
-description: Install the Gravitee Kubernetes Operator 4.13 from OperatorHub on OpenShift or on Kubernetes with OLM. Compare the channels and how it differs from Helm.
+description: Install the Gravitee Kubernetes Operator 4.14 from OperatorHub on OpenShift or on Kubernetes with OLM. Compare the channels and how it differs from Helm.
 ---
 
 # Install from OperatorHub

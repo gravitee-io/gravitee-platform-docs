@@ -1,5 +1,5 @@
 ---
-description: Manage JWT subscriptions with the Gravitee Kubernetes Operator 4.13 without an external identity provider. Follow the steps from plan to subscription.
+description: Manage JWT subscriptions with the Gravitee Kubernetes Operator 4.14 without an external identity provider. Follow the steps from plan to subscription.
 ---
 
 # Manage JWT subscriptions with GKO

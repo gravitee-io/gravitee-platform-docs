@@ -1,5 +1,5 @@
 ---
-description: Deliver Gravitee Kubernetes Operator 4.13 API definitions to the Gateway through ConfigMaps local to the cluster. See the examples and the trade-offs.
+description: Deliver Gravitee Kubernetes Operator 4.14 API definitions to the Gateway through ConfigMaps local to the cluster. See the examples and the trade-offs.
 ---
 
 # Store APIs in local ConfigMaps

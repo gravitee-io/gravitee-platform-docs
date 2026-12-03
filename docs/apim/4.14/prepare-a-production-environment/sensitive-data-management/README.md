@@ -1,5 +1,5 @@
 ---
-description: Protecting sensitive information in API Management 4.13, from API secrets to configuration secrets. Browse the articles you need.
+description: Protecting sensitive information in API Management 4.14, from API secrets to configuration secrets. Browse the articles you need.
 metaLinks:
   alternates:
     - ./

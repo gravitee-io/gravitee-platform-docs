@@ -1,5 +1,5 @@
 ---
-description: A sample compose file that sets up a Classic Cloud hybrid API Management 4.13 configuration. Follow the steps to adapt it.
+description: A sample compose file that sets up a Classic Cloud hybrid API Management 4.14 configuration. Follow the steps to adapt it.
 metaLinks:
   alternates:
     - docker-compose.md

@@ -1,5 +1,5 @@
 ---
-description: Configure configuration-level secrets in API Management 4.13. Follow the quick start steps to reference your first secret.
+description: Configure configuration-level secrets in API Management 4.14. Follow the quick start steps to reference your first secret.
 metaLinks:
   alternates:
     - quick-start.md

@@ -1,5 +1,5 @@
 ---
-description: The API Management 4.13 Management API exposes both the Console and Developer Portal REST APIs. Learn how to deploy them safely.
+description: The API Management 4.14 Management API exposes both the Console and Developer Portal REST APIs. Learn how to deploy them safely.
 metaLinks:
   alternates:
     - deployments.md

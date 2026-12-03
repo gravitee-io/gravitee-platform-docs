@@ -1,5 +1,5 @@
 ---
-description: Enable OpenTelemetry logs for an API Management 4.13 API and view the correlated logs in Grafana. Follow the steps to configure it.
+description: Enable OpenTelemetry logs for an API Management 4.14 API and view the correlated logs in Grafana. Follow the steps to configure it.
 ---
 
 # Enable and Use OpenTelemetry Logs for APIs

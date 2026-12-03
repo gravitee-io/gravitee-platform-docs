@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 enables internal APIs on the Management API and Gateway by default. Learn what they expose and how to secure them.
+description: API Management 4.14 enables internal APIs on the Management API and Gateway by default. Learn what they expose and how to secure them.
 metaLinks:
   alternates:
     - internal-apis.md

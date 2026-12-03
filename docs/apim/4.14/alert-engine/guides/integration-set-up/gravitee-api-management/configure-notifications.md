@@ -1,5 +1,5 @@
 ---
-description: Use Alert Engine and API Management 4.13 together to configure notifications for your alerts. Follow the steps to set them up.
+description: Use Alert Engine and API Management 4.14 together to configure notifications for your alerts. Follow the steps to set them up.
 ---
 
 # Configure Notifications

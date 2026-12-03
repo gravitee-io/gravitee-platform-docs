@@ -1,5 +1,5 @@
 ---
-description: The reference fields for plans and subscriptions created against API Management 4.13 API Products. Find the field you need to set.
+description: The reference fields for plans and subscriptions created against API Management 4.14 API Products. Find the field you need to set.
 ---
 
 # API Products configuration reference

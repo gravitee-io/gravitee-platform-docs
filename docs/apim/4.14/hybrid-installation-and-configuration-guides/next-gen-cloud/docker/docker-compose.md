@@ -1,5 +1,5 @@
 ---
-description: Next-Gen Cloud supports hybrid API Management 4.13 deployments through Docker Compose. Follow the steps to configure the compose file.
+description: Next-Gen Cloud supports hybrid API Management 4.14 deployments through Docker Compose. Follow the steps to configure the compose file.
 metaLinks:
   alternates:
     - docker-compose.md

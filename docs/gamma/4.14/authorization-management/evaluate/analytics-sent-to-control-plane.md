@@ -13,6 +13,7 @@ Your Gateways record each authorization decision they're asked for, with the res
 A decision is recorded by what asked for it, not by the PDP Gateway that evaluated it:
 
 * The **PEP policy** records one decision for each evaluation it requests on an API's traffic.
+* The list filter policy records one decision for each entry of a list, and the decisions of one list share a batch ID. When the PDP can't answer, or **Cold start** is `PERMIT` and no policies are loaded, it records one decision for the whole list. See [Authorization list filter policy](ask-for-a-decision/authorization-list-filter-policy.md#decision-records).
 * An **AuthZEN endpoint** of a PDP Gateway records one decision for each evaluation request, and one for each item of a batch request that it returns.
 * The **AuthZEN policy** records one decision for each evaluation request, and one for each item of a batch request that it returns. When a batch stops at its first permit or its first deny, the items after that one aren't recorded, even if they were already evaluated.
 

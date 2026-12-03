@@ -1,0 +1,67 @@
+---
+description: Enable OAuth 2.0 Token Exchange for an Access Management 4.14 domain, then set delegation depth and scope handling. Follow the steps.
+---
+
+# OAuth 2.0 Token Exchange Configuration
+
+## Enable Token Exchange
+
+To enable Token Exchange for your environment:
+
+1.  **Domain level:** Navigate to **Settings > OAuth 2.0 > Token Exchange** and toggle **Enable Token Exchange** on. Configure impersonation and delegation as needed.
+
+    <figure><img src="../../.gitbook/assets/lDpWnmyu__Screenshot 2026-03-05 at 11.53.36.png" alt="The Token Exchange settings with the feature enabled, the allowed subject and requested token types, and impersonation allowed, beside an explanation of OAuth 2.0 token exchange."><figcaption></figcaption></figure>
+2.  **Application level:** In the application's OAuth 2.0 settings, add `Token Exchange` as an allowed grant type.
+
+    <figure><img src="../../.gitbook/assets/oauth-2-0-token-exchange-configuration-r-2.png" alt="The application OAuth 2.0 grant flows with Authorization Code, Password, Client Credentials, and Token Exchange selected, above the refresh token and token exchange scope handling settings."><figcaption></figcaption></figure>
+3. **Client authentication:** The client must authenticate on the token endpoint (e.g., using HTTP Basic authentication with `client_id` and `client_secret`).
+
+## Domain Configuration Reference
+
+**Settings > OAuth 2.0 > Token Exchange > Settings** tab
+
+| Setting                       | Description                                                              | Default                                    |
+| ----------------------------- | ------------------------------------------------------------------------ | ------------------------------------------ |
+| Enable Token Exchange         | Master toggle for the Token Exchange grant                               | Off                                        |
+| Allowed Subject Token Types   | Token types accepted as `subject_token`                                  | Access Token, Refresh Token, ID Token, JWT |
+| Allowed Requested Token Types | Token types that can be issued: Access Token, ID Token, and ID-JAG (Cross App Access) | Access Token, ID Token                     |
+| ID-JAG lax validation         | Also accept an access token as the subject token of an ID-JAG request. See [Cross App Access](../auth-protocols/oauth-2.0/cross-app-access.md#allow-the-id-jag-requested-token-type) | Off |
+| Allow Impersonation           | Enable exchange without `actor_token`                                    | On (when Token Exchange is enabled)        |
+| Allow Delegation              | Enable exchange with `actor_token`; issued tokens include an `act` claim | Off                                        |
+| Allowed Actor Token Types     | Token types accepted as `actor_token` (delegation only)                  | Access Token, ID Token, JWT                |
+| Maximum Delegation Depth      | Maximum nesting depth of `act` claims (1–100)                            | 25                                         |
+| Scope Handling                | Mode controlling what scopes can be granted based on the request         | Downscoping                                |
+
+{% hint style="info" %}
+At least one of **Allow Impersonation** or **Allow Delegation** must be enabled when Token Exchange is active.
+{% endhint %}
+
+### Delegation Depth
+
+The **Maximum Delegation Depth** setting limits how deep the `act` claim chain can grow. Depth is calculated from the subject token only:
+
+* A token with no `act` claim has depth 0.
+* A token with `act: { sub: "A" }` has depth 1.
+* A token with `act: { sub: "B", act: { sub: "A" } }` has depth 2.
+* Each delegation exchange increments the depth by 1. If the resulting depth would exceed the configured maximum, the request is rejected with `invalid_request`.
+
+{% hint style="info" %}
+Only the subject token's `act` chain is counted for depth enforcement. The actor token's own `act` claim (captured as `actor_act`) does not contribute to the depth calculation.
+{% endhint %}
+
+### Scope Handling
+
+The **Scope Handling** setting identifies the default mode for scope narrowing when processing Token Exchange requests within a domain.
+
+* **Downscoping** is the default and recommended mode. Scopes granted in the response are restricted to those present in the `subject_token` (and `actor_token` if provided). Requests for additional scopes are denied. If no scopes are provided in the `scope` parameter, granted scopes are the default scopes configured for the OAuth client (Application or MCP Server) intersected with those of the `subject_token` (and `actor_token` if provided).
+* **Permissive** can be used to exchange tokens with less restriction. Scopes of the `subject_token` (or `actor_token`) are not taken into account during an exchange. Requested scopes are only restricted to those defined for the OAuth client. If no scopes are provided in the `scope` parameter, granted scopes are the default scopes configured for the OAuth client.
+
+**Permissive** mode is less secure but offers a solution for scenarios where `subject_token` or `actor_token` do not define any or sufficient scopes (for example, they are ID tokens and cannot bear scopes).
+
+{% hint style="info" %}
+The Scope Handling setting can be overridden for individual Applications or MCP Servers in the **OAuth 2.0 / OIDC** settings. By default, all instances inherit the Scope Handling setting from the domain settings.
+{% endhint %}
+
+## Trusted Issuers
+
+External issuers whose JWTs are accepted as subject or actor tokens are trusted domains with the **Token exchange** usage. You manage them on the **Trusted Domains** page, in the **Security** section of the security domain settings. Each one declares the issuer URL matched against the `iss` claim, the key material that verifies the signature, and the scope mappings and user binding rules applied to the exchanged token. See [Configure token exchange](../manage-trusted-domains.md#configure-token-exchange).

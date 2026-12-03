@@ -1,5 +1,5 @@
 ---
-description: Assign roles to API Management 4.13 users through groups rather than individually. Learn how group and role mapping works.
+description: Assign roles to API Management 4.14 users through groups rather than individually. Learn how group and role mapping works.
 metaLinks:
   alternates:
     - roles-and-groups-mapping.md
