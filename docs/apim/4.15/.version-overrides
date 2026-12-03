@@ -10,3 +10,6 @@ release-information/release-notes/apim-4.14.md
 release-information/changelog/apim-4.14.x.md
 release-information/release-notes/apim-4.15.md
 release-information/changelog/apim-4.15.x.md
+kafka-gateway/create-and-configure-kafka-apis/configure-kafka-apis/endpoints.md
+kafka-gateway/create-and-configure-kafka-apis/create-kafka-apis.md
+kafka-gateway/troubleshoot-kafka-client-connections.md
