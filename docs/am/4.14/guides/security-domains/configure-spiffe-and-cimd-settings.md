@@ -1,5 +1,5 @@
 ---
-description: SPIFFE and CIMD are configured per Access Management 4.13 security domain rather than in a configuration file. Learn both groups of settings.
+description: SPIFFE and CIMD are configured per Access Management 4.14 security domain rather than in a configuration file. Learn both groups of settings.
 ---
 
 # Configure SPIFFE and CIMD Settings

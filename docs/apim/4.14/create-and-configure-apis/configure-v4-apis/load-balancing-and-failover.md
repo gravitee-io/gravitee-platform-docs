@@ -1,5 +1,5 @@
 ---
-description: The API Management 4.13 Gateway spreads requests across an endpoint group using a load balancing algorithm. Compare the four algorithms.
+description: The API Management 4.14 Gateway spreads requests across an endpoint group using a load balancing algorithm. Compare the four algorithms.
 ---
 
 # Load balancing and failover

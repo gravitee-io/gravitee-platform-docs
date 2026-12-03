@@ -1,5 +1,5 @@
 ---
-description: There is no single rule for designing and exposing API Management 4.13 APIs. Learn the considerations that shape your design.
+description: There is no single rule for designing and exposing API Management 4.14 APIs. Learn the considerations that shape your design.
 metaLinks:
   alternates:
     - api-design.md

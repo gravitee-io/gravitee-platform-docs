@@ -1,5 +1,5 @@
 ---
-description: API Score does not score automatically in API Management 4.13; each API stays unscored until you act. Follow the steps to generate one.
+description: API Score does not score automatically in API Management 4.14; each API stays unscored until you act. Follow the steps to generate one.
 ---
 
 # Generate an API Score

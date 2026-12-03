@@ -1,5 +1,5 @@
 ---
-description: Assign sharding tags to an API Management 4.13 API Product to control where it deploys. Follow the steps on the Deployment tab.
+description: Assign sharding tags to an API Management 4.14 API Product to control where it deploys. Follow the steps on the Deployment tab.
 ---
 
 # Configuring API Product Deployment with Sharding Tags

@@ -1,5 +1,5 @@
 ---
-description: Choose the channel Alert Engine notifies you through when an alert fires in API Management 4.13. Compare the providers available.
+description: Choose the channel Alert Engine notifies you through when an alert fires in API Management 4.14. Compare the providers available.
 ---
 
 # Alert Engine notifications

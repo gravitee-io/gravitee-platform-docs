@@ -1,5 +1,5 @@
 ---
-description: Gravitee encourages you to engage your team first if your API Management 4.13 installation has issues. Learn what support covers.
+description: Gravitee encourages you to engage your team first if your API Management 4.14 installation has issues. Learn what support covers.
 metaLinks:
   alternates:
     - support.md

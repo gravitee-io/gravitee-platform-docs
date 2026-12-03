@@ -1,5 +1,5 @@
 ---
-description: Create or import v2 and v4 APIs in API Management 4.13. Browse the articles covering each creation and import path available.
+description: Create or import v2 and v4 APIs in API Management 4.14. Browse the articles covering each creation and import path available.
 metaLinks:
   alternates:
     - ./

@@ -1,5 +1,5 @@
 ---
-description: The Kafka Transform Key policy adds a custom message key in API Management 4.13 so you can control partitioning. Learn how to set it.
+description: The Kafka Transform Key policy adds a custom message key in API Management 4.14 so you can control partitioning. Learn how to set it.
 metaLinks:
   alternates:
     - kafka-transform-key.md

@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 stores data in repositories configured in gravitee.yml or elsewhere. Compare the repository types available.
+description: API Management 4.14 stores data in repositories configured in gravitee.yml or elsewhere. Compare the repository types available.
 metaLinks:
   alternates:
     - ./

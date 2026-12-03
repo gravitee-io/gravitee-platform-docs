@@ -1,5 +1,5 @@
 ---
-description: Create and update manual and dynamic dictionaries through the Automation API in Gravitee Kubernetes Operator 4.13 deployments. Follow the steps to set one up.
+description: Create and update manual and dynamic dictionaries through the Automation API in Gravitee Kubernetes Operator 4.14 deployments. Follow the steps to set one up.
 ---
 
 # Manage dictionaries with the Automation API

@@ -1,5 +1,5 @@
 ---
-description: Configure a secret manager to hide values inside your API Management 4.13 APIs. Follow the steps to set the integration up.
+description: Configure a secret manager to hide values inside your API Management 4.14 APIs. Follow the steps to set the integration up.
 metaLinks:
   alternates:
     - configuration.md

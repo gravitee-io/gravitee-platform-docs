@@ -1,5 +1,5 @@
 ---
-description: Terraform manages your API Management 4.13 infrastructure from configuration files. Check the compatibility matrix before you start.
+description: Terraform manages your API Management 4.14 infrastructure from configuration files. Check the compatibility matrix before you start.
 ---
 
 # Terraform

@@ -1,5 +1,5 @@
 ---
-description: The Token Rate Limit policy caps inbound and outbound tokens over a period in API Management 4.13. Learn how to configure the limits.
+description: The Token Rate Limit policy caps inbound and outbound tokens over a period in API Management 4.14. Learn how to configure the limits.
 ---
 
 # AI - Token Rate Limit

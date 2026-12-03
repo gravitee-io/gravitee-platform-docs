@@ -24,7 +24,7 @@ When the validator doesn't answer, the editor shows **Validation unavailable** a
 
 ## Errors when you save
 
-When a save is refused, the editor shows **Could not save the document** with the reason. Besides the errors that the editor lists, a save is refused when the document declares a type or action differently from a document it meets. The reason then names the type or action, the other document, and the gateways where the two meet.
+When a save is refused, the editor shows **Could not save the document** with the reason. Besides the errors that the editor lists, a save is refused when the document declares a type or action differently from a document it meets. The reason then names the type or action, the other document, and the gateways where the two meet. A document only meets documents of the same environment, so documents in different environments never conflict.
 
 To fix it, change one of the two documents so that both declare the type or action the same way. Alternatively, assign one of them to a PDP gateway with another **Target PDP ID**, or set it to **Unassigned**.
 

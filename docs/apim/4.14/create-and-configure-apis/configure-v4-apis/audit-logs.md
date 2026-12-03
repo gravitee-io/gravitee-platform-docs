@@ -1,5 +1,5 @@
 ---
-description: View and filter the audit logs and events recorded for a v4 API in API Management 4.13. Follow the steps to access and filter them.
+description: View and filter the audit logs and events recorded for a v4 API in API Management 4.14. Follow the steps to access and filter them.
 metaLinks:
   alternates:
     - audit-logs.md

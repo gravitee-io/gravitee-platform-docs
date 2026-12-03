@@ -1,5 +1,5 @@
 ---
-description: The Status Code Transformation policy rewrites the upstream response status code in API Management 4.13. Learn how to configure it.
+description: The Status Code Transformation policy rewrites the upstream response status code in API Management 4.14. Learn how to configure it.
 metaLinks:
   alternates:
     - status-code-transformation.md

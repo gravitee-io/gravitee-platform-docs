@@ -1,5 +1,5 @@
 ---
-description: Trace every request the API Management 4.13 Gateway handles with the Gravitee OpenTelemetry feature. Learn how tracing is set up.
+description: Trace every request the API Management 4.14 Gateway handles with the Gravitee OpenTelemetry feature. Learn how tracing is set up.
 ---
 
 # OpenTelemetry

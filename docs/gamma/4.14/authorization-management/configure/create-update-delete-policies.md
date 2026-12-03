@@ -124,6 +124,36 @@ The following table lists each save and deploy action, the status it produces, a
 | **Deploy to PDP Runtime** | `DEPLOYED` | "Policy deployed. Gateway sync expected within 30s." |
 | **Undeploy** | `DISABLED` | "Policy undeployed. Gateway sync will drop it within 30s." |
 
+#### Fix schema problems before you deploy
+
+A PDP gateway is strict when its strict mode is on. See [Strict mode](../evaluate/configure-gravitee-gateway-as-runtime.md#strict-mode).
+
+When a policy targets a strict PDP gateway, the editor checks the policy against the schema of that gateway shortly after you stop typing. Problems appear in the **Problems** strip. The strip shows the number of problems and the affected PDP gateways. Each problem has the following parts:
+
+* A plain-language headline.
+* A sentence that explains how to fix it, with links to the schema documents.
+* The message from the engine.
+
+A policy that doesn't parse, or that targets a PDP gateway that doesn't exist, is listed first.
+
+To fix the problems, complete the following steps:
+
+1. Fix each problem in the policy text, or click a schema document link to fix the schema. The link opens the schema document in a new tab, so your unsaved text is kept. The schema document shows a banner that lists the problems. The editor checks the policy again when you return to its tab.
+2. Optional: Click **Check again** to recheck the policy.
+3. Click **Create and Deploy policy** or **Deploy to PDP Runtime**.
+
+While problems remain, the following apply:
+
+* Both deploy buttons are disabled, and the reason appears with them.
+* You can still save the policy as a draft with **Save draft**.
+* For a deployed policy, **Update policy** is disabled, because saving a deployed policy deploys the new text.
+
+The **Problems** strip disappears once the policy matches the schema, and the deploy buttons are enabled.
+
+The server can still refuse **Create and Deploy policy** after the editor allowed it, for example when the schema changed after the editor's check. The policy is then kept as a draft and the editor reopens on it. Retrying saves that draft instead of creating a second one.
+
+If you can't read the schema, you don't get the live check. Problems appear only after the server refuses the save. If the live check fails for another reason, the **Problems** strip doesn't show problems and the server decides whether the deploy succeeds.
+
 ## Update a policy
 
 1. On the policy list page, click a policy name to open the editor.
@@ -195,6 +225,7 @@ The following table lists the permission each policy action requires:
 | Update policy | `ENVIRONMENT_AUTHZ_POLICIES[UPDATE]` |
 | Deploy or undeploy | `ENVIRONMENT_AUTHZ_PDP[UPDATE]` |
 | Delete policy | `ENVIRONMENT_AUTHZ_POLICIES[DELETE]` |
+| Check a policy against the schema while you edit it | `ENVIRONMENT_AUTHZ_SCHEMA[READ]` |
 
 ## Audit trail
 

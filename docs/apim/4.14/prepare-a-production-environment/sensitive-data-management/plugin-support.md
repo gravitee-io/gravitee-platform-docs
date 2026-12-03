@@ -1,5 +1,5 @@
 ---
-description: Which API Management 4.13 plugins support referencing secrets. Browse the support table before you configure a secret in one.
+description: Which API Management 4.14 plugins support referencing secrets. Browse the support table before you configure a secret in one.
 metaLinks:
   alternates:
     - plugin-support.md

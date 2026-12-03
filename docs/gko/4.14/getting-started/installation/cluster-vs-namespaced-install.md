@@ -1,5 +1,5 @@
 ---
-description: Run the Gravitee Kubernetes Operator 4.13 across a whole cluster or scoped to one namespace, set by a Helm parameter. Compare the two before you install.
+description: Run the Gravitee Kubernetes Operator 4.14 across a whole cluster or scoped to one namespace, set by a Helm parameter. Compare the two before you install.
 ---
 
 # Cluster vs Namespaced Install

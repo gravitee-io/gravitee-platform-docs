@@ -1,5 +1,5 @@
 ---
-description: Allow inactive custom API keys to be reused for new subscriptions in API Management 4.13. Learn what enabling reuse changes.
+description: Allow inactive custom API keys to be reused for new subscriptions in API Management 4.14. Learn what enabling reuse changes.
 ---
 
 # Reuse Custom API Keys

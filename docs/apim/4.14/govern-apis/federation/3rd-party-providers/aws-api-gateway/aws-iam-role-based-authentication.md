@@ -1,5 +1,5 @@
 ---
-description: IAM role-based authentication lets the AWS federation agent work without static keys in API Management 4.13. Learn how to configure it.
+description: IAM role-based authentication lets the AWS federation agent work without static keys in API Management 4.14. Learn how to configure it.
 ---
 
 # AWS IAM Role-Based Authentication

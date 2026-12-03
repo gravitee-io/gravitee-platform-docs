@@ -1,5 +1,5 @@
 ---
-description: Configure MDC filtering, log patterns, and Logback overrides for the API Management 4.13 Gateway. Follow the steps to set them.
+description: Configure MDC filtering, log patterns, and Logback overrides for the API Management 4.14 Gateway. Follow the steps to set them.
 ---
 
 # Node logging configuration

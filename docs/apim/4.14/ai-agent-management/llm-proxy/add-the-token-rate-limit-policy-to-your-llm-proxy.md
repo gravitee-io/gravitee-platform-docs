@@ -1,5 +1,5 @@
 ---
-description: The Token Rate Limit policy caps inbound and outbound tokens on an API Management 4.13 LLM proxy. Follow the steps to add and verify it.
+description: The Token Rate Limit policy caps inbound and outbound tokens on an API Management 4.14 LLM proxy. Follow the steps to add and verify it.
 ---
 
 # Add the Token Rate Limit policy to your LLM proxy

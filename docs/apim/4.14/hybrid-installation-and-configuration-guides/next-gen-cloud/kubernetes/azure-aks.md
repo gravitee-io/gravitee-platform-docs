@@ -1,5 +1,5 @@
 ---
-description: Install a hybrid API Management 4.13 Gateway on Azure Kubernetes Service and connect it to Gravitee Cloud. Follow the steps to deploy.
+description: Install a hybrid API Management 4.14 Gateway on Azure Kubernetes Service and connect it to Gravitee Cloud. Follow the steps to deploy.
 metaLinks:
   alternates:
     - azure-aks.md

@@ -1,5 +1,5 @@
 ---
-description: The HTTP Signature policy enforces signature-based authentication on API Management 4.13 calls. Learn how to configure the signature.
+description: The HTTP Signature policy enforces signature-based authentication on API Management 4.14 calls. Learn how to configure the signature.
 metaLinks:
   alternates:
     - http-signature.md

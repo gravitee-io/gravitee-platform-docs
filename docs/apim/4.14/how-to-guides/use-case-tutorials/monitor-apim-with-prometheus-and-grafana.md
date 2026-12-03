@@ -1,5 +1,5 @@
 ---
-description: Deploy a Prometheus and Grafana monitoring stack for API Management 4.13 with Docker Compose. Follow the steps to enable the metrics service.
+description: Deploy a Prometheus and Grafana monitoring stack for API Management 4.14 with Docker Compose. Follow the steps to enable the metrics service.
 ---
 
 # Monitor APIM with Prometheus and Grafana using Docker Compose

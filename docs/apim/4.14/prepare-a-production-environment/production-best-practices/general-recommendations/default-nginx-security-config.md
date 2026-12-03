@@ -1,5 +1,5 @@
 ---
-description: The default Nginx security configuration the API Management 4.13 Console uses. Browse it before you harden your deployment.
+description: The default Nginx security configuration the API Management 4.14 Console uses. Browse it before you harden your deployment.
 metaLinks:
   alternates:
     - default-nginx-security-config.md

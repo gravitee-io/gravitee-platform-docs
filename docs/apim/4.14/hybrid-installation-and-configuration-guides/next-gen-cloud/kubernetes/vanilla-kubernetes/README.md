@@ -1,5 +1,5 @@
 ---
-description: Install a hybrid API Management 4.13 Gateway on Kubernetes and connect it to Next-Gen Cloud. Follow the steps to deploy it.
+description: Install a hybrid API Management 4.14 Gateway on Kubernetes and connect it to Next-Gen Cloud. Follow the steps to deploy it.
 metaLinks:
   alternates:
     - ./

@@ -1,5 +1,5 @@
 ---
-description: Policies act as a proxy controller in the API Management 4.13 Gateway. Follow the steps to generate a policy skeleton and apply your own.
+description: Policies act as a proxy controller in the API Management 4.14 Gateway. Follow the steps to generate a policy skeleton and apply your own.
 metaLinks:
   alternates:
     - custom-policies.md

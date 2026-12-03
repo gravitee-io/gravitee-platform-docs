@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 provides load balancing, failover, and health checks for v2 API backends. Compare the three backend services.
+description: API Management 4.14 provides load balancing, failover, and health checks for v2 API backends. Compare the three backend services.
 metaLinks:
   alternates:
     - load-balancing-failover-and-health-checks.md

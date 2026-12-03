@@ -1,5 +1,5 @@
 ---
-description: A plan is the service and access layer over a Kafka API in API Management 4.13, setting limits and validation. Learn the options.
+description: A plan is the service and access layer over a Kafka API in API Management 4.14, setting limits and validation. Learn the options.
 metaLinks:
   alternates:
     - plans.md

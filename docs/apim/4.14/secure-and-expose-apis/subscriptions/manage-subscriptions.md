@@ -1,5 +1,5 @@
 ---
-description: Find and manage an application's subscriptions from the API Management 4.13 Console. Follow the steps to review and change them.
+description: Find and manage an application's subscriptions from the API Management 4.14 Console. Follow the steps to review and change them.
 metaLinks:
   alternates:
     - manage-subscriptions.md

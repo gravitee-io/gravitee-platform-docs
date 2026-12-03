@@ -1,5 +1,5 @@
 ---
-description: The Docker installation architecture for API Management 4.13, including the FIPS image variants. Compare the installation methods.
+description: The Docker installation architecture for API Management 4.14, including the FIPS image variants. Compare the installation methods.
 metaLinks:
   alternates:
     - ./

@@ -173,7 +173,7 @@ The gateways that receive a schema document use it for the following:
 * **Action groups**. `action in ...` follows the groups the document declares.
 * **Action search**. The `search/action` route of an AuthZEN endpoint returns the actions that your policies permit for the principal and resource of the request. It chooses them from the declared actions whose `appliesTo` covers their types, and from the actions that exist as `Action` entities. An action without a `principal` or a `resource` entry in `appliesTo` covers every type.
 
-A schema doesn't validate requests or policies. A request with a type, an action, or an attribute that the schema doesn't declare is still evaluated, and a policy that uses undeclared names saves and deploys.
+A schema doesn't validate requests. A request with a type, an action, or an attribute that the schema doesn't declare is still evaluated. On a PDP gateway that isn't strict, a policy that uses undeclared names saves and deploys. A [strict PDP gateway](../evaluate/configure-gravitee-gateway-as-runtime.md#strict-mode) refuses the policies and entities that don't match its schema. A policy for a strict PDP gateway reads an optional attribute only after a `has` check, such as `principal has department && principal.department == "sales"`.
 
 ## Rules a document must follow
 

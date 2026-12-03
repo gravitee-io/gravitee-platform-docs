@@ -1,5 +1,5 @@
 ---
-description: The Assign Metrics policy pushes extra metrics alongside the native request metrics in API Management 4.13. Learn how to configure it.
+description: The Assign Metrics policy pushes extra metrics alongside the native request metrics in API Management 4.14. Learn how to configure it.
 metaLinks:
   alternates:
     - assign-metrics.md

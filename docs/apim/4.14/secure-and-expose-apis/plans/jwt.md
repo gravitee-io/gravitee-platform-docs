@@ -1,5 +1,5 @@
 ---
-description: A JWT plan secures an API Management 4.13 API with signed claims passed between two parties. Learn how the token is validated.
+description: A JWT plan secures an API Management 4.14 API with signed claims passed between two parties. Learn how the token is validated.
 metaLinks:
   alternates:
     - jwt.md

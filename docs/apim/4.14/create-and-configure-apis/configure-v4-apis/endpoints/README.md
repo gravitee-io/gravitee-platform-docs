@@ -1,5 +1,5 @@
 ---
-description: Endpoints connect a v4 API Management 4.13 API to its backend, for proxy or message APIs. Compare the endpoint types available.
+description: Endpoints connect a v4 API Management 4.14 API to its backend, for proxy or message APIs. Compare the endpoint types available.
 metaLinks:
   alternates:
     - ./
