@@ -1,5 +1,5 @@
 ---
-description: The API Key plan verifies keys during request processing so only approved applications reach your API Management 4.13 API. Learn how.
+description: The API Key plan verifies keys during request processing so only approved applications reach your API Management 4.14 API. Learn how.
 metaLinks:
   alternates:
     - api-key.md

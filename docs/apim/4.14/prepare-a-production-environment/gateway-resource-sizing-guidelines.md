@@ -1,5 +1,5 @@
 ---
-description: Resource recommendations for an API Management 4.13 Gateway instance, based on traffic and deployment context. Learn how to size it.
+description: Resource recommendations for an API Management 4.14 Gateway instance, based on traffic and deployment context. Learn how to size it.
 metaLinks:
   alternates:
     - gateway-resource-sizing-guidelines.md

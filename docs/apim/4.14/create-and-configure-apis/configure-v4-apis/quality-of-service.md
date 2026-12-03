@@ -1,5 +1,5 @@
 ---
-description: Quality of Service sets the delivery guarantee for an asynchronous API Management 4.13 API. Compare the QoS levels and their compatibility.
+description: Quality of Service sets the delivery guarantee for an asynchronous API Management 4.14 API. Compare the QoS levels and their compatibility.
 metaLinks:
   alternates:
     - quality-of-service.md

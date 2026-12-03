@@ -1,5 +1,5 @@
 ---
-description: Debug mode diagnoses v2 and v4 proxy API flows in API Management 4.13. Learn how to read the debug timeline and the inspector.
+description: Debug mode diagnoses v2 and v4 proxy API flows in API Management 4.14. Learn how to read the debug timeline and the inspector.
 metaLinks:
   alternates:
     - debug-mode.md

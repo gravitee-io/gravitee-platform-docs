@@ -1,5 +1,5 @@
 ---
-description: Which Access Management 4.13 plugins support secrets, their minimum version, and the fields that accept secret values. Find the plugin you need.
+description: Which Access Management 4.14 plugins support secrets, their minimum version, and the fields that accept secret values. Find the plugin you need.
 metaLinks:
   alternates:
     - >-

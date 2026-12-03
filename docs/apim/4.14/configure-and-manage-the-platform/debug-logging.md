@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 supports standard Java logging per component, plus debug logging for specific areas. Learn how to enable it.
+description: API Management 4.14 supports standard Java logging per component, plus debug logging for specific areas. Learn how to enable it.
 metaLinks:
   alternates:
   - debug-logging.md

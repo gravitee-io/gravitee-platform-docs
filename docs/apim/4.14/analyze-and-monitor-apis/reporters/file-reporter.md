@@ -1,5 +1,5 @@
 ---
-description: Write API Management 4.13 Gateway events to a file with the file reporter. Browse the configuration parameters it accepts.
+description: Write API Management 4.14 Gateway events to a file with the file reporter. Browse the configuration parameters it accepts.
 metaLinks:
   alternates:
     - file-reporter.md

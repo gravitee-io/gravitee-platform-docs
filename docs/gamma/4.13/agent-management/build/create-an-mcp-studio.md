@@ -23,13 +23,9 @@ Studio provides a palette of building blocks drawn from the Catalog:
 | **MCP tools**            | From any connected upstream MCP server                                                              |
 | **API tools**            | From REST APIs in API Management (see [Create API tools](../import/create-api-tools.md))               |
 | **Workflow tools**       | From workflow tools published to the Catalog (see [Create workflow tools](../import/create-workflow-tools.md)) |
-| **Kafka API tools**      | From Kafka APIs in Event Stream Management        |
-| **Skill resources**      | Skill folders exposed via FastMCP (see [Upload skills](../import/upload-skills.md))                    |
-| **Repository resources** | Markdown, JSON, and structured docs from Git (see [Add MCP resources](../import/add-mcp-resources.md)) |
-| **Prompt templates**     | Parameterized prompts registered in the Catalog (see [Import prompts](../import/import-prompts.md))    |
 
 {% hint style="info" %}
-Studio doesn't directly ingest APIs or Kafka topics. Instead, REST APIs are first exposed as **API Tools** in the Catalog, and Kafka APIs are first exposed as **Kafka API Tools**. Once cataloged, those tools become available in Studio alongside MCP-native building blocks. The bridge to existing enterprise infrastructure happens at the **Catalog layer** — Studio is the composition step on top.
+Studio doesn't directly ingest APIs. Instead, REST APIs are first exposed as **API Tools** in the Catalog. Once cataloged, those tools become available in Studio alongside MCP-native building blocks. The bridge to existing enterprise infrastructure happens at the **Catalog layer** — Studio is the composition step on top.
 {% endhint %}
 
 ## Create a Composite MCP Server

@@ -1,5 +1,5 @@
 ---
-description: Configure the Kafka Gateway and a Kafka client so API Management 4.13 can proxy your Kafka cluster. Follow the steps for both sides.
+description: Configure the Kafka Gateway and a Kafka client so API Management 4.14 can proxy your Kafka cluster. Follow the steps for both sides.
 metaLinks:
   alternates:
     - configure-the-kafka-client-and-gateway.md
@@ -468,7 +468,7 @@ Keep the defaults unless the warning appears under your usual load. With the Hel
 To use the Kafka Gateway, you use a regular Kafka client. There are many implementations of the Kafka client, and you can use any client that supports the full Kafka protocol.
 
 {% hint style="info" %}
-As of the 4.6.0 release, the Kafka Gateway requires the Kafka client to be version 3.0 or above.
+The Kafka Gateway accepts Java clients from Kafka 2.1. For the clients that it refuses, see [Oldest supported clients](README.md#oldest-supported-clients).
 {% endhint %}
 
 The default client to talk to Kafka is packaged within the Kafka binary and is based on Java. The prerequisite for using this client is a JRE. See the [Java documentation](https://www.java.com/en/) for more information on how to install a JRE.

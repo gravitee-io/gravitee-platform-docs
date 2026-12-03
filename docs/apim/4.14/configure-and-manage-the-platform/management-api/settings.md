@@ -1,5 +1,5 @@
 ---
-description: Configure management settings from the Settings page of the API Management 4.13 Console. Learn what each setting controls.
+description: Configure management settings from the Settings page of the API Management 4.14 Console. Learn what each setting controls.
 metaLinks:
   alternates:
     - settings.md

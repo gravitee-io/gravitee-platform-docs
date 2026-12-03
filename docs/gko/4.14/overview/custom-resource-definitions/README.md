@@ -1,5 +1,5 @@
 ---
-description: The custom resource definitions the Gravitee Kubernetes Operator 4.13 installs, and how to read their status conditions. Browse the full CRD reference.
+description: The custom resource definitions the Gravitee Kubernetes Operator 4.14 installs, and how to read their status conditions. Browse the full CRD reference.
 ---
 
 # Custom Resource Definitions

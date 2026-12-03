@@ -1,5 +1,5 @@
 ---
-description: API Score is available in Gravitee Cloud; a self-hosted API Management 4.13 install needs it enabled. Follow the steps to turn it on.
+description: API Score is available in Gravitee Cloud; a self-hosted API Management 4.14 install needs it enabled. Follow the steps to turn it on.
 metaLinks:
   alternates:
     - enable-api-score.md

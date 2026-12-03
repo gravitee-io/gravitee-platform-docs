@@ -1,5 +1,5 @@
 ---
-description: Filter, expand, and paginate the Access Management 4.13 application list API with query filters and cursors. Follow the steps to build your queries.
+description: Filter, expand, and paginate the Access Management 4.14 application list API with query filters and cursors. Follow the steps to build your queries.
 ---
 
 # Application Filtering, Cursor Pagination, and Expand Parameters

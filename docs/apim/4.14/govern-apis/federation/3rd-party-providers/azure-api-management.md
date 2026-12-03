@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 federates APIs from Azure API Management, Azure's built-in solution. Learn how the integration works for you.
+description: API Management 4.14 federates APIs from Azure API Management, Azure's built-in solution. Learn how the integration works for you.
 metaLinks:
   alternates:
     - azure-api-management.md

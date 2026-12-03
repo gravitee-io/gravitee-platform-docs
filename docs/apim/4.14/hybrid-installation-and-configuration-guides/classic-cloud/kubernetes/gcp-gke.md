@@ -1,5 +1,5 @@
 ---
-description: Install an API Management 4.13 Gateway on Kubernetes with GCP GKE. Follow the steps to complete a Classic Cloud hybrid deployment.
+description: Install an API Management 4.14 Gateway on Kubernetes with GCP GKE. Follow the steps to complete a Classic Cloud hybrid deployment.
 metaLinks:
   alternates:
     - gcp-gke.md

@@ -131,6 +131,8 @@ Load is generated from the load generator cluster and sent to the Gateway, which
 
 ## Results
 
+This page lists results only for the Gravitee versions we have benchmarked. If a version is not listed, we have not benchmarked it. If you need a benchmark for a version that is not listed, [contact Gravitee](https://www.gravitee.io/contact-us).
+
 Select a minor version, and then select a maintenance release to see its results. Each result table reports the following metrics.
 
 <table>

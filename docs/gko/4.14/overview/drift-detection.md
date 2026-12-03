@@ -1,5 +1,5 @@
 ---
-description: Drift detection checks an update to a Gravitee Kubernetes Operator 4.13 resource against the resource's current state in APIM, so a change made in APIM isn't replaced without notice. Learn how to turn it on and read its reports.
+description: Drift detection checks an update to a Gravitee Kubernetes Operator 4.14 resource against the resource's current state in APIM, so a change made in APIM isn't replaced without notice. Learn how to turn it on and read its reports.
 ---
 
 # Drift detection

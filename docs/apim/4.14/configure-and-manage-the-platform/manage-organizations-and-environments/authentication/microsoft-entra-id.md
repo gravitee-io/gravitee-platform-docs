@@ -1,5 +1,5 @@
 ---
-description: Set up API Management 4.13 Console authentication with Microsoft Entra ID. Follow the steps to configure the identity provider.
+description: Set up API Management 4.14 Console authentication with Microsoft Entra ID. Follow the steps to configure the identity provider.
 metaLinks:
   alternates:
     - microsoft-entra-id.md

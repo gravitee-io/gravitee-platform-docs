@@ -1,5 +1,5 @@
 ---
-description: Gravitee offers Access Management alongside API Management 4.13 for full identity handling. Learn how the two products relate.
+description: Gravitee offers Access Management alongside API Management 4.14 for full identity handling. Learn how the two products relate.
 metaLinks:
   alternates:
     - gravitee-access-management.md

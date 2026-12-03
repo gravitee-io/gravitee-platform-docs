@@ -1,5 +1,5 @@
 ---
-description: Configure the API Management 4.13 Gateway HTTP server properties. Follow the steps in the tab that matches your deployment.
+description: Configure the API Management 4.14 Gateway HTTP server properties. Follow the steps in the tab that matches your deployment.
 metaLinks:
   alternates:
     - configure-your-http-server.md

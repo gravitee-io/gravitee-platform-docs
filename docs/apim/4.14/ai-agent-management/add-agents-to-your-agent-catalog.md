@@ -1,5 +1,5 @@
 ---
-description: Add AI agents to your API Management 4.13 Agent Catalog by importing or discovering their Agent Cards. Follow the steps to create an integration.
+description: Add AI agents to your API Management 4.14 Agent Catalog by importing or discovering their Agent Cards. Follow the steps to create an integration.
 metaLinks:
   alternates:
     - add-agents-to-your-agent-catalog.md

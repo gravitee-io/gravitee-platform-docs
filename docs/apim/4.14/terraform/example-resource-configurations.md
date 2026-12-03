@@ -1,5 +1,5 @@
 ---
-description: The Gravitee resources Terraform can create and manage in API Management 4.13. Compare the resources and the features each release adds.
+description: The Gravitee resources Terraform can create and manage in API Management 4.14. Compare the resources and the features each release adds.
 metaLinks:
   alternates:
     - example-resource-configurations.md

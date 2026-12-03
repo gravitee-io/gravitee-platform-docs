@@ -1,5 +1,5 @@
 ---
-description: Install API Management 4.13 on RPM-based Linux such as Red Hat, CentOS, or Oracle. Follow the steps for your distribution.
+description: Install API Management 4.14 on RPM-based Linux such as Red Hat, CentOS, or Oracle. Follow the steps for your distribution.
 metaLinks:
   alternates:
     - ./

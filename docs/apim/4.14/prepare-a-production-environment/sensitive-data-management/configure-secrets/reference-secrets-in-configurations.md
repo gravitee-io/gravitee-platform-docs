@@ -1,5 +1,5 @@
 ---
-description: Reference secret manager values from your API Management 4.13 configuration files. Follow the steps to use them safely in production.
+description: Reference secret manager values from your API Management 4.14 configuration files. Follow the steps to use them safely in production.
 metaLinks:
   alternates:
     - reference-secrets-in-configurations.md

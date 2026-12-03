@@ -1,5 +1,5 @@
 ---
-description: The Prompt Guard Rails policy evaluates prompts for inappropriate or malicious content in API Management 4.13. Learn what it detects.
+description: The Prompt Guard Rails policy evaluates prompts for inappropriate or malicious content in API Management 4.14. Learn what it detects.
 metaLinks:
   alternates:
     - ai-prompt-guard-rails.md

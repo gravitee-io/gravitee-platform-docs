@@ -1,5 +1,5 @@
 ---
-description: Authenticate API Management 4.13 users against an LDAP server or another provider in production. Learn the options available.
+description: Authenticate API Management 4.14 users against an LDAP server or another provider in production. Learn the options available.
 ---
 
 # Authentication best practices

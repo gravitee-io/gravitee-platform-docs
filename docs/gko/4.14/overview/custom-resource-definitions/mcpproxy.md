@@ -1,5 +1,5 @@
 ---
-description: The McpProxy custom resource declares an Agent Management MCP proxy, its plans, and its policy flows for the Gravitee Kubernetes Operator 4.13. See the key fields.
+description: The McpProxy custom resource declares an Agent Management MCP proxy, its plans, and its policy flows for the Gravitee Kubernetes Operator 4.14. See the key fields.
 ---
 
 # McpProxy

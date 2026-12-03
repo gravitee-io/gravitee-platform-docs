@@ -1,5 +1,5 @@
 ---
-description: Create an API Management 4.13 API from a remote URL in the Console, using a Gravitee definition or OpenAPI. Follow the steps to import.
+description: Create an API Management 4.14 API from a remote URL in the Console, using a Gravitee definition or OpenAPI. Follow the steps to import.
 ---
 
 # Import APIs from Remote URLs (Console)

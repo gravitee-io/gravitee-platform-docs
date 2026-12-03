@@ -1,5 +1,5 @@
 ---
-description: Environment-level logs give cross-API visibility into v4 proxy API runtime logs in API Management 4.13. Follow the steps to view them.
+description: Environment-level logs give cross-API visibility into v4 proxy API runtime logs in API Management 4.14. Follow the steps to view them.
 ---
 
 # Configure Environment-level Logs

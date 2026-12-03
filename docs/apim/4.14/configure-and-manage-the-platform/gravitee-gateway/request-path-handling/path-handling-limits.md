@@ -1,5 +1,5 @@
 ---
-description: No path handling mode makes the API Management 4.13 Gateway a general defense against path traversal. Learn what is not supported.
+description: No path handling mode makes the API Management 4.14 Gateway a general defense against path traversal. Learn what is not supported.
 ---
 
 # What Path Handling does not support

@@ -1,5 +1,5 @@
 ---
-description: The Keyless security policy treats every request to an API Management 4.13 API as valid and blocks none. Learn when to use it.
+description: The Keyless security policy treats every request to an API Management 4.14 API as valid and blocks none. Learn when to use it.
 metaLinks:
   alternates:
     - keyless.md

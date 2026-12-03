@@ -1,5 +1,5 @@
 ---
-description: Portal analytics dashboards give consumers and administrators pre-configured views of API Management 4.13 traffic. Learn the key concepts.
+description: Portal analytics dashboards give consumers and administrators pre-configured views of API Management 4.14 traffic. Learn the key concepts.
 ---
 
 # Portal analytics dashboards overview

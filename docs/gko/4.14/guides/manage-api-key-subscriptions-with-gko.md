@@ -1,5 +1,5 @@
 ---
-description: Subscribe an application to an API Key plan with the Gravitee Kubernetes Operator 4.13. Follow the steps to set custom keys and rotate without downtime.
+description: Subscribe an application to an API Key plan with the Gravitee Kubernetes Operator 4.14. Follow the steps to set custom keys and rotate without downtime.
 ---
 
 # Manage API key subscriptions with GKO

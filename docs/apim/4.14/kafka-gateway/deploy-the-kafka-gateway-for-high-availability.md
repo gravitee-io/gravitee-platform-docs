@@ -1,5 +1,5 @@
 ---
-description: The Kafka Gateway is a protocol-aware proxy rewriting broker addresses in API Management 4.13. Learn how to deploy it for high availability.
+description: The Kafka Gateway is a protocol-aware proxy rewriting broker addresses in API Management 4.14. Learn how to deploy it for high availability.
 ---
 
 # Deploy the Kafka Gateway for High Availability
@@ -180,7 +180,7 @@ A perfectly redundant gateway still goes down if the rest of the path isn't redu
 
 ## Virtual cluster (MESH) mode caveat
 
-Everything above holds for the standard single-cluster deployment, where gateways share nothing. Virtual cluster (MESH) mode is different: it keeps shared state in a distributed cache. A multi-pod gateway deployment that uses MESH requires a distributed cache plugin for correctness, for example to keep idempotent producers consistent across pods. The plugin can be Hazelcast or, from APIM 4.13.4, Redis. Without it, each pod falls back to a local in-memory cache and loses cross-pod consistency.
+Everything above holds for the standard single-cluster deployment, where gateways share nothing. Virtual cluster (MESH) mode is different: it keeps shared state in a distributed cache. A multi-pod gateway deployment that uses MESH requires a distributed cache plugin for correctness, for example to keep idempotent producers consistent across pods. The plugin can be Hazelcast or, from APIM 4.13.4, Redis. Without it, each pod falls back to a local in-memory cache and loses cross-pod consistency: an idempotent or transactional producer whose connections land on different pods gets `PRODUCER_FENCED`.
 
 {% hint style="warning" %}
 On APIM 4.13.3 and earlier, native Kafka APIs don't deploy when `cache.type` is `redis`. Use the Hazelcast cache plugin for multi-pod MESH on those versions.

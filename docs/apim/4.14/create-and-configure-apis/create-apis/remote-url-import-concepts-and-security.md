@@ -1,5 +1,5 @@
 ---
-description: Remote URL import creates or updates v4 API Management 4.13 APIs by fetching a definition. Learn the concepts and the security model.
+description: Remote URL import creates or updates v4 API Management 4.14 APIs by fetching a definition. Learn the concepts and the security model.
 ---
 
 # Remote URL Import: Concepts and Security

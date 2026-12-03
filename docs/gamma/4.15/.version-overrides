@@ -1,0 +1,16 @@
+# Files with version-specific content — do NOT sync from previous version
+# Auto-managed by the documentation pipeline
+# Seeded slim at 4.15 creation (4.15 starts as a byte-identical copy of 4.14), so only
+# genuinely version-specific files belong here. Add entries as 4.15 diverges —
+# the Lint Version Overrides check flags divergent 4.15 edits that need one.
+# Gamma has a SUMMARY.md at the root and one in each module, because each module is its own GitBook space.
+SUMMARY.md
+.gitbook.yaml
+agent-management/SUMMARY.md
+api-management/SUMMARY.md
+authorization-management/SUMMARY.md
+edge-management/SUMMARY.md
+event-stream-management/SUMMARY.md
+platform-management/SUMMARY.md
+# Gamma release notes
+platform-management/gamma-release-notes.md

@@ -1,5 +1,5 @@
 ---
-description: The v2 Policy Studio designs flows for APIs using the v2 API Management 4.13 definition. Follow the steps to design and configure flow mode.
+description: The v2 Policy Studio designs flows for APIs using the v2 API Management 4.14 definition. Follow the steps to design and configure flow mode.
 metaLinks:
   alternates:
     - v2-api-policy-studio.md

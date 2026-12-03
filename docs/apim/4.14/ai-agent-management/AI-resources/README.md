@@ -1,5 +1,5 @@
 ---
-description: The resources that support AI-powered policies in API Management 4.13, covering model inference and vector storage. Compare what each provides.
+description: The resources that support AI-powered policies in API Management 4.14, covering model inference and vector storage. Compare what each provides.
 ---
 
 # AI Resources

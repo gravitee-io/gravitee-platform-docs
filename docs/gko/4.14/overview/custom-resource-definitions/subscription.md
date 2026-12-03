@@ -1,5 +1,5 @@
 ---
-description: The Subscription custom resource is the Gravitee Kubernetes Operator 4.13 equivalent of a Console subscription, including API keys. See a worked example.
+description: The Subscription custom resource is the Gravitee Kubernetes Operator 4.14 equivalent of a Console subscription, including API keys. See a worked example.
 ---
 
 # Subscription

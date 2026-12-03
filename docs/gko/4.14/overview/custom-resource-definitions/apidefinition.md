@@ -1,5 +1,5 @@
 ---
-description: ApiDefinition declares a v2 API for the Gravitee Kubernetes Operator 4.13 to deploy to the Gateway. Create one, follow its lifecycle, and delete your API.
+description: ApiDefinition declares a v2 API for the Gravitee Kubernetes Operator 4.14 to deploy to the Gateway. Create one, follow its lifecycle, and delete your API.
 ---
 
 # ApiDefinition

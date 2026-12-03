@@ -1,5 +1,5 @@
 ---
-description: The Transform Query Parameters policy overrides incoming query parameters in API Management 4.13. Learn how to configure the override.
+description: The Transform Query Parameters policy overrides incoming query parameters in API Management 4.14. Learn how to configure the override.
 metaLinks:
   alternates:
     - transform-query-parameters.md

@@ -3,7 +3,7 @@ metaLinks:
   alternates:
     - >-
       https://app.gitbook.com/s/H4VhZJXn1S232OEmh8Wv/getting-started/configuration/configure-am-api/internal-api
-description: The Access Management 4.13 API exposes an internal API for monitoring and technical information about the component. Follow the steps to configure it.
+description: The Access Management 4.14 API exposes an internal API for monitoring and technical information about the component. Follow the steps to configure it.
 ---
 
 # Internal API for Access Management
