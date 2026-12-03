@@ -1,5 +1,5 @@
 ---
-description: Publish APIs to several logical or physical environments from one Gravitee Kubernetes Operator 4.13 deployment. See how the architecture fits together.
+description: Publish APIs to several logical or physical environments from one Gravitee Kubernetes Operator 4.14 deployment. See how the architecture fits together.
 ---
 
 # Multi-environment deployment architecture

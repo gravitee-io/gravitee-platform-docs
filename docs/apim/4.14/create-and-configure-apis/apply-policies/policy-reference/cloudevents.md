@@ -1,5 +1,5 @@
 ---
-description: The CloudEvents policy builds a CloudEvents JSON object from messages in API Management 4.13. Learn how the data content type is set.
+description: The CloudEvents policy builds a CloudEvents JSON object from messages in API Management 4.14. Learn how the data content type is set.
 ---
 
 # CloudEvents

@@ -1,5 +1,5 @@
 ---
-description: The Gravitee Markdown install component embeds one-click MCP installer actions on API Management 4.13 portal pages. Learn the supported AI clients.
+description: The Gravitee Markdown install component embeds one-click MCP installer actions on API Management 4.14 portal pages. Learn the supported AI clients.
 ---
 
 # MCP Server Installation Widget for Portal Pages
@@ -181,4 +181,4 @@ The widget does not add a default `Authorization` header. For OAuth2-protected M
 * [Customize the Navigation](developer-portal/new-developer-portal/customize-the-navigation.md)
 * [Gravitee Markdown Components](developer-portal/new-developer-portal/gravitee-markdown-components.md)
 * [Secure MCP Proxy with OAuth2](ai-agent-management/secure-mcp-proxy-with-oauth2.md)
-* [APIM 4.12 release notes](release-information/release-notes/apim-4.12.md)
+* [APIM 4.12 release notes](https://documentation.gravitee.io/apim/4.12/release-information/release-notes/apim-4.12)

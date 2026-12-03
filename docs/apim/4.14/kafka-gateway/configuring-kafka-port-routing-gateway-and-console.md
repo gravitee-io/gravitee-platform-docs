@@ -1,5 +1,5 @@
 ---
-description: Configure Kafka port routing on the API Management 4.13 Gateway and Console. Check the prerequisites and follow the steps.
+description: Configure Kafka port routing on the API Management 4.14 Gateway and Console. Check the prerequisites and follow the steps.
 ---
 
 # Configure Kafka Port Routing (Gateway and Console)

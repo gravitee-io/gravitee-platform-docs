@@ -1,8 +1,8 @@
 # Lint Overrides Action
 #
-# Blocks PRs that contain divergent version edits (e.g. editing 4.14 but not 4.13)
+# Blocks PRs that contain divergent version edits (e.g. editing 4.15 but not 4.14)
 # unless those files are explicitly added to .version-overrides.
-# This prevents the version-sync bot from silently destroying manual 4.14 work.
+# This prevents the version-sync bot from silently destroying manual 4.15 work.
 
 name: Lint Version Overrides
 
@@ -10,9 +10,10 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
-      - 'docs/apim/4.14/**'
-      - 'docs/am/4.14/**'
-      - 'docs/gko/4.14/**'
+      - 'docs/apim/4.15/**'
+      - 'docs/am/4.15/**'
+      - 'docs/gko/4.15/**'
+      - 'docs/gamma/4.15/**'
 
 jobs:
   lint:
@@ -24,14 +25,17 @@ jobs:
       matrix:
         include:
           - product: apim
-            current: "4.13"
-            next: "4.14"
+            current: "4.14"
+            next: "4.15"
           - product: am
-            current: "4.13"
-            next: "4.14"
+            current: "4.14"
+            next: "4.15"
           - product: gko
-            current: "4.13"
-            next: "4.14"
+            current: "4.14"
+            next: "4.15"
+          - product: gamma
+            current: "4.14"
+            next: "4.15"
 
     steps:
       - uses: actions/checkout@v4

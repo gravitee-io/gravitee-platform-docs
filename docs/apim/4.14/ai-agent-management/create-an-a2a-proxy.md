@@ -1,5 +1,5 @@
 ---
-description: As organizations adopt AI agents, an API Management 4.13 A2A proxy connects them securely. Follow the steps to create one and configure the gateway.
+description: As organizations adopt AI agents, an API Management 4.14 A2A proxy connects them securely. Follow the steps to create one and configure the gateway.
 metaLinks:
   alternates:
     - create-an-a2a-proxy.md

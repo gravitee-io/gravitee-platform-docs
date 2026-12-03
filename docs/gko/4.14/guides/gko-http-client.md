@@ -1,5 +1,5 @@
 ---
-description: Configure the HTTP proxy and TrustStore the Gravitee Kubernetes Operator 4.13 uses for outbound calls. Follow the steps to set them at install time.
+description: Configure the HTTP proxy and TrustStore the Gravitee Kubernetes Operator 4.14 uses for outbound calls. Follow the steps to set them at install time.
 ---
 
 # GKO HTTP Client

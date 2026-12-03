@@ -1,5 +1,5 @@
 ---
-description: The Kafka Message Encryption and Decryption policy secures payloads with AES-GCM in API Management 4.13. Learn how to configure it.
+description: The Kafka Message Encryption and Decryption policy secures payloads with AES-GCM in API Management 4.14. Learn how to configure it.
 ---
 
 # Kafka message encryption and decryption
@@ -160,7 +160,7 @@ Configure the policy with encryption settings for the Publish phase and decrypti
             <td><code>encryption.keyId</code></td>
             <td>String</td>
             <td>Yes</td>
-            <td>Key identifier. Supports EL and secrets.</td>
+            <td>Key identifier. Supports EL and secrets. With a PKCS12 keystore, a key identifier that the keystore doesn't hold, or whose key doesn't match the algorithm, makes the Gateway refuse the produce request.</td>
         </tr>
         <tr>
             <td><code>encryption.algorithm</code></td>
@@ -184,7 +184,7 @@ Configure the policy with encryption settings for the Publish phase and decrypti
             <td><code>decryption.keyId</code></td>
             <td>String</td>
             <td>Yes</td>
-            <td>Key identifier. Supports EL and secrets.</td>
+            <td>Key identifier. Supports EL and secrets. With a PKCS12 keystore, a key identifier that the keystore doesn't hold, or whose key doesn't match the algorithm, makes the Gateway refuse the fetch request.</td>
         </tr>
         <tr>
             <td><code>decryption.algorithm</code></td>

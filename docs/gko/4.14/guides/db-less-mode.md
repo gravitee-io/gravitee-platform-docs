@@ -1,5 +1,5 @@
 ---
-description: DB-less mode runs a Gravitee Kubernetes Operator 4.13 Gateway with no database, for faster starts and autoscaling. See what is available and when to use it.
+description: DB-less mode runs a Gravitee Kubernetes Operator 4.14 Gateway with no database, for faster starts and autoscaling. See what is available and when to use it.
 ---
 
 # DB-less mode

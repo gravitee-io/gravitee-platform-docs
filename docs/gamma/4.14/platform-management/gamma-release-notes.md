@@ -6,16 +6,16 @@ description: What the Gamma 4.14 release adds to Agent Management, API Managemen
 
 For release and end-of-life dates, see [Support Model](https://documentation.gravitee.io/apim/release-information/support-model).
 
-## Release Date: TBD
+## Release Date: November 30, 2026
 
 ## Highlights
 
 * **Agent Management**: Add the **AWS Lambda** and **Data Cache Policy** policies to LLM Proxies, set up alerts for MCP Proxies, import MCP servers that the control plane can't reach, and encrypt the dynamic properties of LLM, MCP, and A2A Proxies. A2A Proxies gain a **CORS** page, and MCP Proxies an **API Score** page. Human In the Lead holds MCP tool calls until a person approves or rejects them.
 * **API Management**: Encrypt the dynamic properties of API proxies, group their analytics with path mappings, design flows on API Products in a Policy Studio, configure the resources of API Products, and secure API Products with OAuth2 plans.
-* **Authorization Management**: Manage PDP gateways, schema documents, entities, and policies as code, through the Automation API, as Kubernetes resources, and with Terraform.
+* **Authorization Management**: Manage PDP gateways, schema documents, entities, and policies as code, through the Automation API, as Kubernetes resources, and with Terraform. Turn on strict mode on a PDP gateway to refuse the policies, entities, and synced principals that don't match its schema. Add the Authorization list filter policy to hide the list entries that a caller may not use, such as MCP tools, prompts, and resources, and LLM models.
 * **Edge Management**: Choose how Edge Daemons authenticate to the Edge Reactor, apply OAuth2 plans to intercepted routes, edit gateway addresses after the guided setup, and install the Edge Daemon on Windows devices.
 * **Event Stream Management**: Use registered Clusters in Message APIs, bound the metadata requests that the gateway sends to its brokers, disable broker hostname verification over SSL, and encrypt the dynamic properties of Kafka Services and Message APIs.
-* **Platform Management**: Encrypt the sensitive values of environment dictionaries, renew the shared API key of an application with a value you choose, and label, describe, and hide the additional and custom metrics of an environment.
+* **Platform Management**: Encrypt the sensitive values of environment dictionaries, renew the shared API key of an application with a value you choose, label, describe, and hide the additional and custom metrics of an environment, and manage reusable credentials and encrypted environment secrets.
 
 ## Breaking changes and deprecations
 
@@ -57,8 +57,10 @@ Agent Management adds the following in 4.14:
 * **All proxy types**: the pages of LLM Proxies, MCP Proxies, and A2A Proxies name the type of proxy instead of the API, and their **Properties** pages encrypt dynamic properties.
 * **MCP Proxies and MCP Studios**: JWT plans gain two settings, for the claims of the token and for the `Authorization` header, and OAuth2 plans can require a subscription.
 * **Catalog**: the Catalog imports an MCP server that the control plane can't reach, from the list responses you supply.
+* **Providers**: a **Providers** page to add custom, known, and Azure AI Foundry LLM providers, each with a credential and its own models.
 * **Human In the Lead**: approval rules hold the tool calls of MCP Proxies and MCP Studios until a person approves or rejects them, with an inbox, notifications, and a decision history.
 * **Observability**: a dashboard template that ranks your agents by their model calls and tool calls.
+* **Lineage**: a **Lineage** page on each agent and each proxy that shows what an agent called, or who called a proxy, including access that was granted and not used.
 
 #### AWS Lambda and Data Cache for LLM Proxies
 
@@ -149,6 +151,23 @@ Agent Management adds the following in 4.14:
 * The **Agent** and **Proxy** filters narrow every widget to one agent or one proxy, and clicking an agent's row in either agent table picks that agent.
 * See [Monitor agent performance](../agent-management/observe/monitor-agent-performance.md).
 
+#### Lineage of agents and proxies
+
+* A new **Lineage** page shows what an agent called through the gateway, or who called a proxy, over a time range you choose. It's in the **Operations** group of an agent's sidebar and in the **Observability** group of an LLM Proxy, MCP Proxy, or A2A Proxy.
+* The page reads gateway traffic, not what the agent declares. A proxy that an agent may call, or a consumer that may call a proxy, can make no calls in the range. Once you turn on the **Show unused access** switch, the page draws it with a **Not called** badge.
+* Select a proxy in an agent's lineage and open **Governed by** to read what governs the access. It lists the subscriptions of the agent's application to the proxy with their plan and status, the Guardrails of an LLM Proxy, and whether an MCP Proxy holds tool calls for approval.
+* The page draws only the proxies whose analytics you may read, and says when it left some out.
+* You can switch between a **Graph** and a **Table**, search, group and collapse nodes, and read the graph in full screen. **Show lineage from here** moves from a node to its own lineage, and the details of a node open its Catalog entry or the Logs page on its calls.
+* Lineage is part of the AIM module and needs the `gamma-aim-module` license feature.
+* See [View the lineage of an agent or a proxy](../agent-management/govern/view-agent-lineage.md).
+
+#### Providers
+
+* A new **Providers** page, under **Connect**, lists the LLM providers of an environment. Click **Add provider** to connect a custom endpoint, a known provider such as OpenAI or Anthropic, or Azure AI Foundry.
+* Each provider references a credential from Platform Management, so a rotation of the credential applies to the provider.
+* You add the models of a provider by hand, with their prices, or pick them from the known models of a known provider or the deployments of an Azure account. You can edit or remove a model, or the whole provider, at any time.
+* See [Add a provider](../agent-management/import/add-a-provider.md), [Manage a provider](../agent-management/import/manage-a-provider.md), and [Manage provider models](../agent-management/import/manage-provider-models.md).
+
 ### API Management
 
 API Management adds the following in 4.14:
@@ -209,7 +228,10 @@ API Management adds the following in 4.14:
 
 Authorization Management adds the following in 4.14:
 
-* **As code**: PDP gateways, schema documents, entities, and policies are managed through the Automation API, as Kubernetes resources, and with Terraform.
+* **List filtering.** The Authorization list filter policy asks the PDP about each entry of a list in a response, and hides the entries that the caller may not use.
+* **As code.** PDP gateways, schema documents, entities, and policies are managed through the Automation API, as Kubernetes resources, and with Terraform.
+* **Strict mode.** A strict PDP gateway checks the policies, entities, and synced principals written to it against its schema. It also lists the stored ones that don't match.
+* **Schema checks.** The policy editor checks a policy against the schema of its strict PDP gateways before you deploy it. A refused schema document save names the document it conflicts with.
 
 #### PDP gateways, schema documents, entities, and policies as code
 
@@ -217,6 +239,30 @@ Authorization Management adds the following in 4.14:
 * The Gravitee Kubernetes Operator declares them with `AuthzPdp`, `AuthzSchema`, `AuthzEntity`, and `AuthzPolicy` resources.
 * The Gravitee Terraform provider declares them with `apim_authz_pdp`, `apim_authz_schema`, `apim_authz_entity`, and `apim_authz_policy` resources.
 * See [Custom Resource Definitions](https://documentation.gravitee.io/gravitee-kubernetes-operator-gko/overview/custom-resource-definitions) and [Gravitee Resources](https://documentation.gravitee.io/apim/terraform/example-resource-configurations).
+
+#### Strict mode on PDP gateways
+
+* Select **Strict mode** when you register a PDP gateway, or click **Turn on strict mode** in its **⋮** menu. The setting applies to every PDP gateway with the same Target PDP ID.
+* The **Add Principal** and edit panels build the attributes from the schema and refuse an entity that doesn't match it. **Import from file** lists the refused entities and doesn't import until you fix them.
+* A SCIM directory sync and an Access Management sync skip the principals that don't match the schema and deactivate the ones an earlier sync stored. The SCIM run report lists them under **Records not written**, and the **Principals** tab shows **The last Access Management sync skipped N entities**.
+* The **Schema problems** tab of a strict PDP gateway lists the stored entities and deployed policies that don't match the schema. The **Policies** tab marks the drafts that the PDP gateway would refuse on deploy.
+* Before you save a schema document, the **Schema** page lists the deployed policies that the change breaks, and asks to confirm the save.
+* See [Strict mode](../authorization-management/evaluate/configure-gravitee-gateway-as-runtime.md#strict-mode).
+
+#### The policy editor checks policies against the schema before you deploy
+
+* When a policy targets a strict PDP gateway, the editor checks the policy against the schema of that gateway shortly after you stop typing. It lists the problems and the affected PDP gateways in a **Problems** strip.
+* Each problem has a plain-language headline, a sentence that explains how to fix it with links to the schema documents, and the message from the engine. A link opens the schema document in a new tab with a banner that lists the problems. The editor checks the policy again when you return to its tab, and **Check again** rechecks it at any time.
+* While problems remain, **Create and Deploy policy** and **Deploy to PDP Runtime** are disabled, and the reason appears with them. **Update policy** is disabled for a deployed policy. You can still save the policy as a draft with **Save draft**.
+* When the server refuses **Create and Deploy policy** after the editor allowed it, the policy is kept as a draft and the editor reopens on it. Retrying saves that draft instead of creating a second one. If you can't read the schema, you don't get the live check and see problems only after the server refuses the save.
+* A schema document save is refused when the document declares a type or action differently from a document it meets. **Could not save the document** names the type or action, the other document, and the gateways where the two meet. Documents in different environments never conflict. See [Fix schema problems before you deploy](../authorization-management/configure/create-update-delete-policies.md#fix-schema-problems-before-you-deploy) and [Validate schema changes](../authorization-management/manage/schemas/validate-schema-changes.md).
+
+#### The Authorization list filter policy hides the list entries a caller may not use
+
+* The policy runs in the response phase of a flow. It asks the PDP about each entry of the list in the response, and returns only the entries that the PDP permits.
+* It filters the tools, prompts, and resources that an MCP server lists, the models that an LLM proxy lists on `GET /models`, and any other JSON list that you point it to.
+* When the PDP can't answer, the caller gets an error instead of the full list: a JSON-RPC error for MCP lists and `503` for the others.
+* See [Authorization list filter policy](../authorization-management/evaluate/ask-for-a-decision/authorization-list-filter-policy.md).
 
 ### Edge Management
 
@@ -317,6 +363,7 @@ Platform Management adds the following in 4.14:
 * **Dictionaries**: encryption of the sensitive values of environment dictionaries.
 * **Applications**: a **Shared API Keys** page, which renews the shared API key of an application with a value you choose.
 * **Additional metrics**: a **Metrics configuration** page for the values that a policy or the gateway attaches to requests and for the values that the Assign metrics policy writes, which the logs and dashboards of API Management and Agent Management now show.
+* **Credentials**: a **Credentials** page for the credentials that modules reuse, and environment secrets that Gravitee stores encrypted.
 
 #### Encrypted dictionary properties
 
@@ -341,3 +388,12 @@ Platform Management adds the following in 4.14:
 * Custom metrics, the values that the Assign metrics policy writes, are listed on the same page with a **Personal data** badge, and take a label, a description, and a visibility setting. The **Logs** pages show them in a **Custom** section of the log detail and under **Custom** in **View** and **Filter by**, and **Group by** of the widget editor offers them.
 * The value suggestions of a filter on a text additional or custom metric list the values that start with what you type, whatever the case.
 * See [Configure additional metrics](configure-additional-metrics.md), [Read additional and custom metrics](../api-management/observe/view-api-logs.md#read-additional-and-custom-metrics), and [Select the data on the Data tab](../agent-management/observe/dashboards/build-a-custom-dashboard.md#select-the-data-on-the-data-tab).
+
+#### Credentials and environment secrets
+
+* A new **Credentials** page, in the **System & Security** group of the **Environment** section, holds the credentials that modules reuse to call a service. A credential is a bearer token, an API key, OAuth2 client credentials, basic auth, or a service account key. Gravitee stores its secret values, or the credential references a secret that already exists.
+* A new **CREDENTIAL** environment permission controls the page. Existing installations grant it to the **ADMIN** and **API_PUBLISHER** roles when they upgrade, unless an administrator already set it.
+* The Management API v2 manages environment secrets. Environment secrets have no console page in 4.14. A new **SECRET** environment permission controls them, and the Management API encrypts every value with a key encryption key that you set.
+* Existing installations grant **SECRET** to the **ADMIN** role only.
+* The Gateway reads these secrets through the new `gravitee` secret provider. A hybrid Gateway reads them through the bridge.
+* See [Manage credentials](manage-credentials.md), [Manage environment secrets](manage-environment-secrets.md), and [Configure the Gravitee secret provider](configure-the-gravitee-secret-provider.md).

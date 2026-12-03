@@ -6,6 +6,26 @@ description: The API Management 4.13 changelog lists the bug fixes in each patch
 
 # APIM 4.13.x
  
+## Gravitee API Management 4.13.12 - November 30, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Event Stream Management**
+
+*  Pods crash when JWKS is unavailable [#12076](https://github.com/gravitee-io/issues/issues/12076)
+
+**Other**
+
+* Alert template "Automatically create this alert for every new API" is not applied to v4 APIs [#12031](https://github.com/gravitee-io/issues/issues/12031)
+* Redis cache resource rejects "ssl": true from older API definitions [#12043](https://github.com/gravitee-io/issues/issues/12043)
+* API alert with RATE condition missing comparison is persisted despite a 500 and breaks the API alerts list [#12056](https://github.com/gravitee-io/issues/issues/12056)
+* Management API v1 OpenAPI spec: wrong 201 schema for POST /applications/{application}/certificates, and Date fields typed as date-time but sent as epoch millis [#12107](https://github.com/gravitee-io/issues/issues/12107)
+* Console SSO login fails when console.authentication.expose.idToken is set to false [#12115](https://github.com/gravitee-io/issues/issues/12115)
+* Policy Studio code editor text matches the background when reduced motion is on [#12119](https://github.com/gravitee-io/issues/issues/12119)
+
+</details>
+
 ## Gravitee API Management 4.13.9 - November 30, 2026
 <details>
 
@@ -17,6 +37,7 @@ description: The API Management 4.13 changelog lists the bug fixes in each patch
 * Gateway: V2 endpoint health checks keep running with stale configuration after a deployed API is migrated to V4 (survive API stop/delete, until gateway restart) [#12096](https://github.com/gravitee-io/issues/issues/12096)
 
 </details>
+
 
 
  

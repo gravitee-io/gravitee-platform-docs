@@ -1,5 +1,5 @@
 ---
-description: Configure a secret manager so you can reference secrets from API Management 4.13 configuration files. Follow the steps to set it up.
+description: Configure a secret manager so you can reference secrets from API Management 4.14 configuration files. Follow the steps to set it up.
 metaLinks:
   alternates:
     - configuration.md

@@ -1,5 +1,5 @@
 ---
-description: Create your first API with API Management 4.13, using the Console. Follow the steps to build it, test it, and move to the next stage.
+description: Create your first API with API Management 4.14, using the Console. Follow the steps to build it, test it, and move to the next stage.
 metaLinks:
   alternates:
     - create-an-api.md

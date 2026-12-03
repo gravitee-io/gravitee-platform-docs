@@ -1,5 +1,5 @@
 ---
-description: Dampening stops Alert Engine flooding users when a condition triggers repeatedly in API Management 4.13. Learn how to configure it.
+description: Dampening stops Alert Engine flooding users when a condition triggers repeatedly in API Management 4.14. Learn how to configure it.
 ---
 
 # Dampening

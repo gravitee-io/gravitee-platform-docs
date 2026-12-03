@@ -1,5 +1,5 @@
 ---
-description: CORS lets a web page request resources from another domain in API Management 4.13. Follow the steps to configure it for your organization.
+description: CORS lets a web page request resources from another domain in API Management 4.14. Follow the steps to configure it for your organization.
 metaLinks:
   alternates:
     - cors-configuration.md

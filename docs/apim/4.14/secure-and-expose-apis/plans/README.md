@@ -1,5 +1,5 @@
 ---
-description: A plan is the service and access layer an API Management 4.13 API needs before you expose it. Compare the plan types available.
+description: A plan is the service and access layer an API Management 4.14 API needs before you expose it. Compare the plan types available.
 metaLinks:
   alternates:
     - ./

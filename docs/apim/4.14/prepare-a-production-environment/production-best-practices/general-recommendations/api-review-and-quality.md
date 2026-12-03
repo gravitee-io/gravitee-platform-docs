@@ -1,5 +1,5 @@
 ---
-description: Enable API review and quality in API Management 4.13 to avoid unexpected exposure on the Developer Portal. Learn how to turn it on.
+description: Enable API review and quality in API Management 4.14 to avoid unexpected exposure on the Developer Portal. Learn how to turn it on.
 metaLinks:
   alternates:
     - api-review-and-quality.md

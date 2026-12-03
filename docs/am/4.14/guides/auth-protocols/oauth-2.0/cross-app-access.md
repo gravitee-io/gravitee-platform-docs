@@ -1,5 +1,5 @@
 ---
-description: In Access Management 4.13, an application can trade a user's ID token for an ID-JAG and redeem it at another authorization server. Follow the steps for both sides.
+description: In Access Management 4.14, an application can trade a user's ID token for an ID-JAG and redeem it at another authorization server. Follow the steps for both sides.
 ---
 
 # Cross App Access

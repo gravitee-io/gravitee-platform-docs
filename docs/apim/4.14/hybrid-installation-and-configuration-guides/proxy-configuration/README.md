@@ -1,5 +1,5 @@
 ---
-description: Hybrid API Management 4.13 components often reach Gravitee Cloud through a corporate proxy. Browse the proxy configuration guides.
+description: Hybrid API Management 4.14 components often reach Gravitee Cloud through a corporate proxy. Browse the proxy configuration guides.
 ---
 
 # Proxies for hybrid deployments

@@ -1,5 +1,5 @@
 ---
-description: Revoking a cloud token breaks the link between Gravitee Cloud and your hybrid API Management 4.13 Gateway. Follow the steps to replace it.
+description: Revoking a cloud token breaks the link between Gravitee Cloud and your hybrid API Management 4.14 Gateway. Follow the steps to replace it.
 metaLinks:
   alternates:
     - generate-a-new-cloud-token.md

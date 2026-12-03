@@ -1,5 +1,5 @@
 ---
-description: The Webhook Signature Generator policy computes an HMAC signature over the response body in API Management 4.13. Learn how to set it.
+description: The Webhook Signature Generator policy computes an HMAC signature over the response body in API Management 4.14. Learn how to set it.
 ---
 
 # Webhook Signature Generator

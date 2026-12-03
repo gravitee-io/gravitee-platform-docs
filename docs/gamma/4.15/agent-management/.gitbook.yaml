@@ -1,0 +1,29 @@
+root: ./
+
+structure:
+  readme: get-started/README.md
+  summary: SUMMARY.md
+
+redirects:
+ build/llm-proxies/configure-an-llm-proxy/configure-llm-proxy-cors: build/configure-llm-proxy-cors.md
+ build/llm-proxies/override-the-model-at-runtime: build/override-the-model-at-runtime.md
+ build/mcp-proxies/configure-your-mcp/gateway: build/mcp-proxies/operations/README.md
+ build/mcp-proxies/configure-your-mcp/gateway/configure-logging-and-tracing: build/configure-your-mcp/configure-logging-and-tracing.md
+ build/mcp-proxies/configure-your-mcp/general/configure-mcp-proxy-notifications: build/configure-mcp-proxy-notifications.md
+ import/create-event-tools: import/README.md
+ overview/ai-resources: build/ai-resources.md
+ overview/llm-proxy-provider-support: build/llm-proxy-provider-support.md
+ overview: get-started/ai-management-overview.md
+ build/a2a-proxies/manage-the-consumers-of-your-a2a-proxy: publish/manage-subscriptions.md
+ build/llm-proxies/configure-an-llm-proxy/consumer-access: publish/README.md
+ import/integrations/manage-a-registered-agent: import/manage-a-registered-agent.md
+ import/give-an-agent-an-identity: import/set-an-agents-identity.md
+ build/create-an-agent-identity: import/set-an-agents-identity.md
+ import/integrations/manage-a-registered-agent/give-an-agent-an-identity: import/set-an-agents-identity.md
+ import/integrations/manage-a-registered-agent/route-an-agent-through-an-a2a-proxy: import/route-an-agent-through-an-a2a-proxy.md
+ import/integrations/manage-a-registered-agent/subscribe-an-agent-to-an-llm-proxy: import/subscribe-an-agent-to-an-llm-proxy.md
+ import/integrations/manage-a-registered-agent/subscribe-an-agent-to-an-mcp-proxy: import/subscribe-an-agent-to-an-mcp-proxy.md
+ build/agent-killswitch: build/agent-killswitch.md
+ observe/monitor-agents-spend-and-compliance: observe/monitor-agents-spend-and-compliance.md
+ observe/monitor-proxy-activity: observe/monitor-proxy-activity.md
+ govern/require-human-approval-for-mcp-tool-calls: govern/require-human-approval-for-mcp-tool-calls.md

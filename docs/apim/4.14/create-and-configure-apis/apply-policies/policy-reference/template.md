@@ -1,5 +1,5 @@
 ---
-description: A policy template to fork as a quick starter for your own API Management 4.13 policy. Learn what the skeleton gives you to build on.
+description: A policy template to fork as a quick starter for your own API Management 4.14 policy. Learn what the skeleton gives you to build on.
 metaLinks:
   alternates:
     - template.md

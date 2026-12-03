@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 stores event and audit data that grows over time. Learn how the cleanup services trim those collections.
+description: API Management 4.14 stores event and audit data that grows over time. Learn how the cleanup services trim those collections.
 ---
 
 # Cleanup Services

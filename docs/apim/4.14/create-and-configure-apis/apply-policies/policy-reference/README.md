@@ -1,5 +1,5 @@
 ---
-description: Every policy you can apply to a Gravitee API in API Management 4.13, linked to its own reference page. Find the policy you need.
+description: Every policy you can apply to a Gravitee API in API Management 4.14, linked to its own reference page. Find the policy you need.
 metaLinks:
   alternates:
     - ./

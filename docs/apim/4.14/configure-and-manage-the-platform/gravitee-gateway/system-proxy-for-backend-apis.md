@@ -1,5 +1,5 @@
 ---
-description: Configure a system proxy so the API Management 4.13 Gateway can reach backend APIs. Follow the steps to set the proxy up.
+description: Configure a system proxy so the API Management 4.14 Gateway can reach backend APIs. Follow the steps to set the proxy up.
 ---
 
 # System proxy for backend APIs

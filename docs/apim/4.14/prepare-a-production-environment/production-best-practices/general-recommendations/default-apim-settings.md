@@ -1,5 +1,5 @@
 ---
-description: Update the most common default settings in the API Management 4.13 Console before going live. Follow the steps for each one.
+description: Update the most common default settings in the API Management 4.14 Console before going live. Follow the steps for each one.
 metaLinks:
   alternates:
     - default-apim-settings.md

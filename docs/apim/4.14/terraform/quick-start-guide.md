@@ -1,5 +1,5 @@
 ---
-description: Manage API Management 4.13 entities with Terraform instead of manual Console updates. Follow the steps to install the Gravitee provider.
+description: Manage API Management 4.14 entities with Terraform instead of manual Console updates. Follow the steps to install the Gravitee provider.
 metaLinks:
   alternates:
     - quick-start-guide.md

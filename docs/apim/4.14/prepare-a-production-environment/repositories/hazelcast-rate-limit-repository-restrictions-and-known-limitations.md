@@ -1,5 +1,5 @@
 ---
-description: The restrictions and known limitations of the Hazelcast rate-limit repository in API Management 4.13. Browse them before you deploy.
+description: The restrictions and known limitations of the Hazelcast rate-limit repository in API Management 4.14. Browse them before you deploy.
 ---
 
 # Hazelcast Rate-Limit Repository Restrictions and Known Limitations

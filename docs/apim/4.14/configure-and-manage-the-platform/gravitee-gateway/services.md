@@ -1,5 +1,5 @@
 ---
-description: Update the default values for API Management 4.13 Gateway services, which are all enabled by default. Follow the steps to change them.
+description: Update the default values for API Management 4.14 Gateway services, which are all enabled by default. Follow the steps to change them.
 metaLinks:
   alternates:
     - services.md

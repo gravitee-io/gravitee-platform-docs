@@ -1,5 +1,5 @@
 ---
-description: API Management 4.13 has four components that communicate with each other. Learn how to configure the Portal and Console deployments.
+description: API Management 4.14 has four components that communicate with each other. Learn how to configure the Portal and Console deployments.
 ---
 
 # Configuring Portal and Console deployments

@@ -1,5 +1,5 @@
 ---
-description: Gravitee v2 and v4 API definitions describe the Gateway APIs consumers call in API Management 4.13. Compare the two definitions.
+description: Gravitee v2 and v4 API definitions describe the Gateway APIs consumers call in API Management 4.14. Compare the two definitions.
 metaLinks:
   alternates:
     - ./

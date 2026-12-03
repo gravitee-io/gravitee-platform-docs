@@ -1,5 +1,5 @@
 ---
-description: Configure the HTTP GET entrypoint parameters for a v4 API Management 4.13 API. Follow the steps to set them for your own API.
+description: Configure the HTTP GET entrypoint parameters for a v4 API Management 4.14 API. Follow the steps to set them for your own API.
 metaLinks:
   alternates:
     - http-get.md

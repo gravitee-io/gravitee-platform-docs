@@ -1,5 +1,5 @@
 ---
-description: Declare the webhook identifier to use the Webhook entrypoint on a v4 API Management 4.13 API. Follow the steps to configure it.
+description: Declare the webhook identifier to use the Webhook entrypoint on a v4 API Management 4.14 API. Follow the steps to configure it.
 metaLinks:
   alternates:
     - webhook.md

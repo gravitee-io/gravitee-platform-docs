@@ -1,5 +1,5 @@
 ---
-description: The toxicity and prompt injection models available to API Management 4.13 text classification, with their performance metrics. Compare the models.
+description: The toxicity and prompt injection models available to API Management 4.14 text classification, with their performance metrics. Compare the models.
 ---
 
 # AI Model Text Classification - Model Reference and Performance Metrics

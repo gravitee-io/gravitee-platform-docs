@@ -1,5 +1,5 @@
 ---
-description: Gravitee connects to Kafka through protocol mediation or native Kafka APIs in API Management 4.13. Compare the two approaches.
+description: Gravitee connects to Kafka through protocol mediation or native Kafka APIs in API Management 4.14. Compare the two approaches.
 metaLinks:
   alternates:
     - other-ways-gravitee-supports-kafka.md

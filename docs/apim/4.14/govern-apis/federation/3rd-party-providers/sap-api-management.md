@@ -1,5 +1,5 @@
 ---
-description: Federate the APIs of SAP API Management on SAP Business Technology Platform into API Management 4.13. Set up the integration and run the agent.
+description: Federate the APIs of SAP API Management on SAP Business Technology Platform into API Management 4.14. Set up the integration and run the agent.
 metaLinks:
   alternates:
     - sap-api-management.md

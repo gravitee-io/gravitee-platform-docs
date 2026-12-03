@@ -1,5 +1,5 @@
 ---
-description: What the Enterprise Edition adds to open source Access Management 4.13, and how it applies your license. Compare the two distributions.
+description: What the Enterprise Edition adds to open source Access Management 4.14, and how it applies your license. Compare the two distributions.
 metaLinks:
   alternates:
     - >-

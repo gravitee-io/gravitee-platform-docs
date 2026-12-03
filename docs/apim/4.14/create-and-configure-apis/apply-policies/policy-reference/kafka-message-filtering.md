@@ -1,5 +1,5 @@
 ---
-description: The Kafka Message Filtering policy controls which Kafka messages reach consumers through API Management 4.13. Learn how to configure it.
+description: The Kafka Message Filtering policy controls which Kafka messages reach consumers through API Management 4.14. Learn how to configure it.
 metaLinks:
   alternates:
     - kafka-message-filtering.md

@@ -1,5 +1,5 @@
 ---
-description: Send API Management 4.13 Gateway events to Datadog with the Datadog reporter plugin. Follow the steps to download and configure it.
+description: Send API Management 4.14 Gateway events to Datadog with the Datadog reporter plugin. Follow the steps to download and configure it.
 metaLinks:
   alternates:
     - datadog-reporter.md

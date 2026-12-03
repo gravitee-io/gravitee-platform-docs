@@ -1,5 +1,5 @@
 ---
-description: An application's global settings hold its details and a danger zone for destructive actions in API Management 4.13. Learn what each does.
+description: An application's global settings hold its details and a danger zone for destructive actions in API Management 4.14. Learn what each does.
 metaLinks:
   alternates:
     - global-settings.md
