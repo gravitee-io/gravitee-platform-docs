@@ -10,6 +10,22 @@ The changelog provides in-depth overviews of what's new in Gravitee major, minor
 
 ## Alert Engine changelog
 
+### 3.1.0 (2026-12-03)
+
+#### Breaking Changes
+
+_**General**_
+
+* a 3.1.0 node cannot join a cluster of older nodes. With more than one node, stop all the nodes before starting the new ones. On Kubernetes, upgrade the Helm chart with the `Recreate` strategy (see the [upgrade guide](../getting-started/install-and-upgrade-guides/upgrade-guide.md)).
+
+#### Improvements
+
+_**General**_
+
+* update Hazelcast to 5.7.0 (CVE-2026-107725, CVE-2026-107726) (CJ-5611)
+* update `gravitee-bom` to 8.3.70 and Freemarker to 2.3.35
+* update Guava to 33.8.0 (CVE-2026-102554, CVE-2026-118042) and `org.json` to 20260719 (CVE-2026-59171)
+
 ### 3.0.4 (2026-11-23)
 
 _**General**_

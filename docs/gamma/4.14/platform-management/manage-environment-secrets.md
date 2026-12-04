@@ -83,14 +83,19 @@ In an API definition, use the reference in an expression:
 {#secrets.get('/gravitee/<key>:value?envId=<envId>')}
 ```
 
-When you create or update an API definition or a shared policy group, Gravitee checks each secret reference as follows:
+When you create or update an API definition or a Shared Policy Group, Gravitee checks each secret reference as follows:
 
 * A save that adds a reference to a Gravitee secret needs the **SECRET** permission with the read action.
 * A reference whose path the Gateway builds per request also needs the read action, unless the fixed start of the path names another provider.
 * The `envId` must be the environment of the definition, or the save is refused.
 * Only the owner of a credential or an administrator can add a reference to the secret of that credential.
 * The definition can use `#secrets` only in the form `{#secrets.get(...)}`. Any other use is refused.
-* A reference that the definition already had at the same place is kept, whoever saves.
+* A fixed reference that the definition already had at the same place is kept, whoever saves.
+* A reference to a Gravitee secret whose path the Gateway builds per request needs the read action on every save, not only when it is added.
+
+{% hint style="warning" %}
+A Plan, API product, or Shared Policy Group save checks only its own flows. Anyone who can edit those flows can set the context attribute that a per-request reference reads, and make the reference resolve any Gravitee secret in the environment. On an API that uses a per-request reference, give flow edit rights only to people who can read the secrets of the environment. A Shared Policy Group applies to every API that uses it.
+{% endhint %}
 
 To let running APIs pick up a rotated value without a redeploy, add `&renewable=true&reloadOnChange=true` to the reference:
 
