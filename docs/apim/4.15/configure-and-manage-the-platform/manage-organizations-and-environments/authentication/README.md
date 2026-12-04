@@ -126,7 +126,7 @@ Your installation decides whether each token reaches the browser. The APIM Conso
 * **ID token, sign-out**: when a user signs out of the APIM Console or the Developer Portal (classic and new) and the provider has a logout endpoint, the request to the provider carries the provider's **Client Id** and no ID token. Check how your provider handles such a request.
 
 {% hint style="warning" %}
-**Known limitation in APIM 4.13:** hiding the ID token from the consoles stops users from signing in to the APIM Console and the Gamma console through a provider whose **Scopes** include `openid`. Keep the ID token visible to the consoles while users sign in through such a provider.
+**Known limitation in APIM 4.13.0 through 4.13.11:** hiding the ID token from the consoles stops users from signing in to the APIM Console and the Gamma console through a provider whose **Scopes** include `openid`. Keep the ID token visible to the consoles while users sign in through such a provider. APIM 4.13.12 and 4.14.0 fix this limitation.
 {% endhint %}
 
 ## Choose how APIM authenticates to the identity provider
