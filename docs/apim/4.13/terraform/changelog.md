@@ -11,7 +11,7 @@ metaLinks:
 ## v1.2.1
 
 ### Features
-* feat(dictionary): hold encrypted values against masked reads (EXT-209)
+* feat(dictionary): hold encrypted values against masked reads
 
 ### Bug Fixes
 * fix(dictionary): keep encrypted values in state now that APIM reads them masked
@@ -21,14 +21,6 @@ metaLinks:
 
 ### Other
 * docs: describe the fields APIM fills so the text holds on data sources
-* docs: give the memory the acceptance cluster takes
-* docs: list the IgnoreUndeclaredFields plan modifier as hand-written
-* docs: quote the default APIM build 1.2.x pins
-* docs: run the acceptance cluster with gck
-* test: compare the plan, not the stored JSON, after an import
-* test: cover the plugin defaults APIM fills in configurations
-* test: plan the import with an import block in a separate working directory
-
 
 
 ## v1.2.0
