@@ -6,6 +6,58 @@ description: The API Management 4.13 changelog lists the bug fixes in each patch
 
 # APIM 4.13.x
  
+## Gravitee API Management 4.13.13 - December 3, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* Manual Refresh Needed to View "Authentication is required to view this folder" Folders After Login [#11933](https://github.com/gravitee-io/issues/issues/11933)
+* Portal navigation editor accepts a whitespace-only title and loses the input on the server error [#11962](https://github.com/gravitee-io/issues/issues/11962)
+* When new Developer Portal set as default, Console “Open Website” link opens a 404 page [#12039](https://github.com/gravitee-io/issues/issues/12039)
+* JS file missing from portal UI container image [#12055](https://github.com/gravitee-io/issues/issues/12055)
+
+**AI Agent Management**
+
+* LLM Proxy: SSE streaming delivered in a single burst (APIM 4.12.25) [#12028](https://github.com/gravitee-io/issues/issues/12028)
+
+**Other**
+
+* Hide the rollback action in API deployment history for read-only (automation-managed) APIs [#11903](https://github.com/gravitee-io/issues/issues/11903)
+* notifiers.webhook.whitelist does not restrict API Notification webhooks [#11993](https://github.com/gravitee-io/issues/issues/11993)
+* Automation API rejects flowExecution.mode: best-match produced by CRD export [#12008](https://github.com/gravitee-io/issues/issues/12008)
+* Organization flows with sharding tags are ignored [#12015](https://github.com/gravitee-io/issues/issues/12015)
+* Redis cache resource loses its host and connects to localhost after saving [#12042](https://github.com/gravitee-io/issues/issues/12042)
+* \[Portal] API Product subscription breaks navigation (500 NPE) when user cannot see a PRIVATE API [#12044](https://github.com/gravitee-io/issues/issues/12044)
+* Subscriber is not emailed when their subscription is accepted or rejected (additional recipients are dropped in NotifierServiceImpl) [#12051](https://github.com/gravitee-io/issues/issues/12051)
+* OAS Validation returns only a generic error for an OpenAPI 3.1 specification [#12053](https://github.com/gravitee-io/issues/issues/12053)
+* Create API tool: an API documented only through Gamma API Proxy → Documentation is not offered as a tool source [#12066](https://github.com/gravitee-io/issues/issues/12066)
+* /responses: response ID with prefix on POST, without prefix on GET [#12126](https://github.com/gravitee-io/issues/issues/12126)
+* API Key plan: apiKeyHeader schema pattern rejects header names containing an underscore [#12132](https://github.com/gravitee-io/issues/issues/12132)
+
+</details>
+
+<details>
+
+<summary>Improvements</summary>
+
+**Other**
+
+* Requests rejected for an expired JWT are logged as “Unknown application (keyless)” although the subscription was resolved [#11968](https://github.com/gravitee-io/issues/issues/11968)
+* apim3 Helm chart: dnsConfig and dnsPolicy cannot be set on component pods [#11994](https://github.com/gravitee-io/issues/issues/11994)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.13.12 - November 30, 2026
 <details>
 
@@ -23,6 +75,27 @@ description: The API Management 4.13 changelog lists the bug fixes in each patch
 * Management API v1 OpenAPI spec: wrong 201 schema for POST /applications/{application}/certificates, and Date fields typed as date-time but sent as epoch millis [#12107](https://github.com/gravitee-io/issues/issues/12107)
 * Console SSO login fails when console.authentication.expose.idToken is set to false [#12115](https://github.com/gravitee-io/issues/issues/12115)
 * Policy Studio code editor text matches the background when reduced motion is on [#12119](https://github.com/gravitee-io/issues/issues/12119)
+
+</details>
+
+## Gravitee API Management 4.13.10 - November 29, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+
+</details>
+
+## Gravitee API Management 4.13.9 - November 30, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* Gamma plan form never lists documentation pages as options for general conditions [#12045](https://github.com/gravitee-io/issues/issues/12045)
+* Gateway: V2 endpoint health checks keep running with stale configuration after a deployed API is migrated to V4 (survive API stop/delete, until gateway restart) [#12096](https://github.com/gravitee-io/issues/issues/12096)
 
 </details>
 
