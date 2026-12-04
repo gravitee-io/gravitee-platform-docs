@@ -1,5 +1,5 @@
 ---
-description: Sizing guidance for the API Management 4.13 Gateway is under review. Learn what affects Gateway resource use and how to plan for availability.
+description: Learn what affects resource use on an API Management 4.13 Gateway, how to set the JVM heap, and how to plan for availability.
 metaLinks:
   alternates:
     - gateway-resource-sizing-guidelines.md
@@ -8,11 +8,9 @@ metaLinks:
 # Gateway Resource Sizing
 
 {% hint style="warning" %}
-**This guidance is under review.**
+**These are recommendations only.**
 
-We've removed the Gateway sizing recommendations that were previously on this page while we update them. Resource needs depend on your traffic, policies, and deployment, so don't rely on earlier figures.
-
-For accurate sizing for your setup, contact your Gravitee account team or Gravitee Support.
+Resource needs depend on your traffic, policies, and deployment. For accurate sizing for your setup, contact your Gravitee account team or Gravitee Support.
 {% endhint %}
 
 ## Configure the JVM heap
