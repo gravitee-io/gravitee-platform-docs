@@ -78,6 +78,25 @@ description: The API Management 4.13 changelog lists the bug fixes in each patch
 
 </details>
 
+## Gravitee API Management 4.13.11 - November 29, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* Federated API ingest does not set environmentId on plans: plan insert fails on JDBC, and plans are saved without an environment on MongoDB [#12090](https://github.com/gravitee-io/issues/issues/12090)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+
+</details>
+
 ## Gravitee API Management 4.13.10 - November 29, 2026
 <details>
 
