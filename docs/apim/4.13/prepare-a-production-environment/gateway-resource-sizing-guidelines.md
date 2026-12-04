@@ -15,15 +15,80 @@ We've removed the Gateway sizing recommendations that were previously on this pa
 For accurate sizing for your setup, contact your Gravitee account team or Gravitee Support.
 {% endhint %}
 
+## Configure the JVM heap
+
+You can set the JVM heap size for the Gateway with two environment variables:
+
+* `GIO_MIN_MEM` sets the initial heap size (`Xms`).
+* `GIO_MAX_MEM` sets the maximum heap size (`Xmx`).
+
+If you don't set them, both default to `256m`. Set both variables to the same value to avoid heap resizing during normal operation.
+
+{% tabs %}
+{% tab title="Docker Compose" %}
+1. In your `docker-compose.yml` file, go to the `gateway` service.
+2. In the `environment` section, add `GIO_MIN_MEM` and `GIO_MAX_MEM` with the same value.
+
+{% code title="docker-compose.yml" %}
+```yaml
+services:
+  gateway:
+    ...
+    environment:
+      - GIO_MIN_MEM=<heap-size>
+      - GIO_MAX_MEM=<heap-size>
+      ...
+```
+{% endcode %}
+
+3. Run `docker compose up -d` to restart your containers with the new configuration.
+
+At startup, the Gateway adds both variables to `JAVA_OPTS`.
+{% endtab %}
+
+{% tab title="Kubernetes (Helm)" %}
+1. In your `values.yaml` file, go to the `gateway` section.
+2. In the `env` list, add `GIO_MIN_MEM` and `GIO_MAX_MEM` with the same value.
+
+{% code title="values.yaml" %}
+```yaml
+gateway:
+  ...
+  env:
+    - name: GIO_MIN_MEM
+      value: <heap-size>
+    - name: GIO_MAX_MEM
+      value: <heap-size>
+```
+{% endcode %}
+
+3. Redeploy with `helm upgrade` and your values file.
+
+At startup, the Gateway adds both variables to `JAVA_OPTS`.
+{% endtab %}
+{% endtabs %}
+
 ## What affects Gateway resource use
 
 ### The number of deployed APIs
 
 Deployed APIs are maintained in memory. Increasing the number of deployed APIs consumes more memory.
 
+### The number of plugins on an API
+
+The more plugins you add to your APIs, the more demand you place on your Gateway, which could negatively impact latency. Some plugins, when badly configured or handling large payloads, can require excessive memory or CPU.
+
+### Payload size
+
+Some plugins, such as `json-xml`, `xslt`, and `cache`, load the entire payload into memory. When you use these plugins, account for your payload sizes when you allocate memory to the Gateway.
+
 ### Analytics and logging
 
-Gravitee offers multiple methods to export analytics using [reporters](../analyze-and-monitor-apis/reporters/README.md).
+Gravitee offers multiple methods to export analytics using [reporters](../analyze-and-monitor-apis/reporters/README.md). Depending on throughput and the level of precision used for logging, you may need to increase the memory or disk space of your Gateway and choose the reporter best suited to handle your traffic analytics.
+
+### Cryptographic operations
+
+TLS, JWT encryption and decryption, and signature verifications can be CPU intensive.
 
 ### High availability
 
