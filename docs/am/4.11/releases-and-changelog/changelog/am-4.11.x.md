@@ -6,6 +6,36 @@ description: >-
 
 # AM 4.11.x
 
+## Gravitee Access Management 4.11.28 - December 4, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+**Gateway**
+
+* MFA challenge POST never responds when "remember device" consent is sent for an already remembered device [#12143](https://github.com/gravitee-io/issues/issues/12143)
+
+
+
+
+
+**Other**
+
+* AM Console login fails with identity providers enforcing exact redirect_uri matching (AD FS Oct 2026 update): ?provider= query parameter in callback URI [#12100](https://github.com/gravitee-io/issues/issues/12100)
+* Organization owner cannot assign the default DOMAIN_OWNER / APPLICATION_OWNER roles (403 on license_notification permissions) [#12124](https://github.com/gravitee-io/issues/issues/12124)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
+
 ## Gravitee Access Management 4.11.27 - November 30, 2026
 
 <details>
