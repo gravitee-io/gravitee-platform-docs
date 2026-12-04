@@ -908,6 +908,12 @@ To stay on Alpine Linux until then, replace each tag without a suffix with its `
 
 For more information about the image variants, see [Self-host with Docker](../self-hosted-installation-guides/docker/README.md#image-variants).
 
+## Prometheus: The Vert.x 3 metric names are deprecated
+
+From 4.14.0, `services.metrics.prometheus.naming.version: 3.10` is deprecated. This setting exposes the Prometheus metrics of the Gateway and the Management API under their Vert.x 3 names. 4.15.0 removes it, and the metrics then keep their current names whatever the setting is. For example, `vertx_http_server_requestCount_total` becomes `vertx_http_server_requests_total`, and `vertx_http_server_responseTime_seconds` becomes `vertx_http_server_response_time_seconds`.
+
+If you set `naming.version` to `3.10`, update the dashboards and alerts that use the Vert.x 3 names, and then remove the setting before you upgrade to 4.15. For more information, see [Expose metrics to Prometheus](../analyze-and-monitor-apis/logging/expose-metrics-to-prometheus.md).
+
 # 4.13.0
 
 ## Automation API: The `navigation` list of a portal is deprecated
