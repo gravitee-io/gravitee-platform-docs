@@ -1,5 +1,25 @@
 # APIM 4.10.x
  
+## Gravitee API Management 4.10.45 - December 4, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* Async rate limit stays disabled until gateway restart when a request is dropped while waiting for the per-key lock [#12120](https://github.com/gravitee-io/issues/issues/12120)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.10.44 - December 3, 2026
 <details>
 
