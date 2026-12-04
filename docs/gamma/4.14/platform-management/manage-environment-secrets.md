@@ -91,7 +91,7 @@ When you create or update an API definition or a shared policy group, Gravitee c
 * Only the owner of a credential or an administrator can add a reference to the secret of that credential.
 * The definition can use `#secrets` only in the form `{#secrets.get(...)}`. Any other use is refused.
 * A fixed reference that the definition already had at the same place is kept, whoever saves.
-* A reference whose path the Gateway builds per request to a Gravitee secret needs the read action on every save, not only when it is added.
+* A reference to a Gravitee secret whose path the Gateway builds per request needs the read action on every save, not only when it is added.
 
 {% hint style="warning" %}
 A plan, API product, or shared policy group save checks only its own flows. A user who can edit those flows can set the context attribute that a per-request reference reads, and make the reference resolve any Gravitee secret in the environment. Give flow edit rights on an API that uses a per-request reference only to users who can read the secrets of the environment. A shared policy group applies to every API that uses it.
