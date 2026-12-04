@@ -5,6 +5,32 @@ noIndex: false
 
 # APIM 4.12.x
  
+## Gravitee API Management 4.12.36 - December 4, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* Next Gen portal does not show an error when closing a subscription is forbidden [#11940](https://github.com/gravitee-io/issues/issues/11940)
+
+**Other**
+
+* Gamma dashboard line charts disappear when reduced motion is on [#12040](https://github.com/gravitee-io/issues/issues/12040)
+* Async rate limit stays disabled until gateway restart when a request is dropped while waiting for the per-key lock [#12120](https://github.com/gravitee-io/issues/issues/12120)
+* LLM Proxy duplicates Anthropic cache_control on a tool call and its result, causing HTTP 400 [#12153](https://github.com/gravitee-io/issues/issues/12153)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.12.35 - December 3, 2026
 <details>
 
