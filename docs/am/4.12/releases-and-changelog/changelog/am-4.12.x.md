@@ -105,9 +105,9 @@ description: >-
 <summary>Bug fixes</summary>
 
 
+**Other**
 
-
-
+* Security fixes
 
 
 
