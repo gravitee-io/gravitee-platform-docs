@@ -183,9 +183,9 @@ From 4.13.0, the Elasticsearch reporter writes authorization decisions to `gravi
 
 From 4.13.0, the Management API validates the `source` of an entity that you write with `POST /organizations/{organizationId}/environments/{environmentId}/modules/authz/entities` or `POST /organizations/{organizationId}/environments/{environmentId}/modules/authz/entities/_bulk`. In 4.12, `source` accepted any value. A missing or blank `source` is stored as `local`.
 
-From 4.13.0 to 4.13.13, and from 4.14.0 to 4.14.3, `source` accepts only `local` and `gravitee-catalog`. From 4.13.14 and 4.14.4, `source` accepts any value except the values reserved for Gravitee syncs: a value that starts with `gravitee` or `scim.`, `apim`, and `automation`. `gravitee-catalog` is accepted. A rejected value returns `400`, or a per-item error in a bulk import.
+From 4.13.0 to 4.13.13, and from 4.14.0 to 4.14.3, `source` accepts only `local` and `gravitee-catalog`. From 4.13.14 and 4.14.4, `source` accepts any value except the values reserved for Gravitee syncs: a value that starts with `gravitee` or `scim.`, and the exact values `apim` and `automation`. `gravitee-catalog` is the one exception to the `gravitee` prefix and is accepted. A rejected value returns `400`, or a per-item error in a bulk import.
 
-A write with another `source` takes over an entity stored with a different source, unless a SCIM directory owns the entity.
+A write with another `source` takes over an entity stored with a different `source`, unless a System for Cross-domain Identity Management (SCIM) directory owns the entity.
 
 Before you upgrade, update the integrations that set `source` to a reserved value. To record which integration wrote an entity, set `source` to the name of the integration, or use an entity attribute.
 
