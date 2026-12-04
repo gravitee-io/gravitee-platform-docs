@@ -5,6 +5,24 @@ noIndex: true
 
 # Release Notes
 
+### Version 3.15.1 (December 4, 2026) <a href="#id-3.15.1" id="id-3.15.1"></a>
+
+#### New v3 license keys
+
+This release supports v3 license keys, the format for all new and renewed license keys going forward. v3 license keys work with Ambassador Edge Stack 3.13.3, 3.14.5, 3.15.1, and later. Your current license key keeps working until it expires. Contact support for a v3 license key when you upgrade or renew.
+
+#### License expiry warnings
+
+Ambassador Edge Stack logs a warning 30, 14, 7 and 3 days, 1 day, 12 hours and 1 hour before its license expires, at error level from 7 days, so you can alert on it.
+
+#### License metrics
+
+The `/metrics` endpoint reports license validity, expiry, features and limits, and license usage against those limits (`ambassador_edge_stack_license_*`). For example, alert on `ambassador_edge_stack_license_expiry_timestamp_seconds - time() < 14 * 86400`.
+
+#### Smaller images
+
+Ambassador Edge Stack's Go binaries are now built without debug information, which reduces the image size.
+
 ### Version 3.15.0 (October 30, 2026) <a href="#id-3.15.0" id="id-3.15.0"></a>
 
 #### Helm chart: Redis now requires a password
@@ -93,6 +111,20 @@ Ambassador Edge Stack is now built with Go 1.26.10. Because of a Go 1.26 change,
 
 **Before you upgrade:** rebuild custom `Plugin` Filters with Go 1.26.10.
 
+### Version 3.14.5 (December 4, 2026) <a href="#id-3.14.5" id="id-3.14.5"></a>
+
+#### New v3 license keys
+
+This release supports v3 license keys, the format for all new and renewed license keys going forward. v3 license keys work with Ambassador Edge Stack 3.13.3, 3.14.5, 3.15.1, and later. Your current license key keeps working until it expires. Contact support for a v3 license key when you upgrade or renew.
+
+#### License expiry warnings
+
+Ambassador Edge Stack logs a warning 30, 14, 7 and 3 days, 1 day, 12 hours and 1 hour before its license expires, at error level from 7 days, so you can alert on it.
+
+#### License metrics
+
+The `/metrics` endpoint reports license validity, expiry, features and limits, and license usage against those limits (`ambassador_edge_stack_license_*`). For example, alert on `ambassador_edge_stack_license_expiry_timestamp_seconds - time() < 14 * 86400`.
+
 ### Version 3.14.4 (October 7, 2026) <a href="#id-3.14.4" id="id-3.14.4"></a>
 
 #### Upgrade to Envoy 1.38.4
@@ -174,6 +206,20 @@ Added an opt-in verbose logging mode for the rate limit service. When enabled, A
 #### Option to disable annotation-based Mapping resources
 
 Added a new environment variable, `AMBASSADOR_DISABLE_ANNOTATION_MAPPINGS`, that prevents `Mapping` resources defined through `getambassador.io/config` annotations from being created. When set to `true`, annotation-based Mappings are no longer applied and an error is surfaced on the object in diagnostics, prompting you to migrate to the `Mapping` CRD. Other annotation-based resource types are unaffected. The variable defaults to `false`, so existing behavior is preserved unless you opt in.
+
+### Version 3.13.3 (December 4, 2026) <a href="#id-3.13.3" id="id-3.13.3"></a>
+
+#### New v3 license keys
+
+This release supports v3 license keys, the format for all new and renewed license keys going forward. v3 license keys work with Ambassador Edge Stack 3.13.3, 3.14.5, 3.15.1, and later. Your current license key keeps working until it expires. Contact support for a v3 license key when you upgrade or renew.
+
+#### License expiry warnings
+
+Ambassador Edge Stack logs a warning 30, 14, 7 and 3 days, 1 day, 12 hours and 1 hour before its license expires, at error level from 7 days, so you can alert on it.
+
+#### License metrics
+
+The `/metrics` endpoint reports license validity, expiry, features and limits, and license usage against those limits (`ambassador_edge_stack_license_*`). For example, alert on `ambassador_edge_stack_license_expiry_timestamp_seconds - time() < 14 * 86400`.
 
 ### Version 3.13.2 (May 21, 2026) <a href="#id-3.13.2" id="id-3.13.2"></a>
 
