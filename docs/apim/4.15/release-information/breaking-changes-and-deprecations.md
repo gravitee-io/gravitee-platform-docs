@@ -46,7 +46,9 @@ In 4.13, the Management API accepted any path mapping that compiled as a regular
 
 Migrating a v2 API to v4 is also blocked when every path mapping of the v2 API is outside these rules, unless its only path mapping is `/`. The migration's message lists those path mappings. In 4.13, the migration dropped every path mapping instead.
 
-Before you upgrade, review the path mappings of your v4 APIs, and replace or remove each one outside the rules. Write a path parameter as `:name`, for example `/users/:userId`. For more information, see [Configure path mappings](../create-and-configure-apis/configure-v4-apis/path-mappings.md).
+When at least one path mapping of the v2 API is valid, the migration keeps the valid ones and drops the others without a warning. It drops a path mapping of `/` the same way.
+
+Before you upgrade, review the path mappings of your v4 APIs and of the v2 APIs that you plan to migrate, and replace or remove each one outside the rules. Write a path parameter as `:name`, for example `/users/:userId`. For more information, see [Configure path mappings](../create-and-configure-apis/configure-v4-apis/path-mappings.md).
 
 ## WebSocket entrypoint: Set the frame type in Terraform configurations
 
@@ -163,39 +165,190 @@ From 4.14.0, the Kafka Gateway closes the connection of a client that sends a re
 
 Before you upgrade, check the version that these clients are set to, and lower it if the Gateway closes their connections. For more information, see [Troubleshoot Kafka client connections](../kafka-gateway/troubleshoot-kafka-client-connections.md#the-client-cant-connect).
 
+## Event Stream Management: Cluster bindings, deletions, and deployments are checked
+
+From 4.14.0, only the members of a Cluster can bind an API to it, a Cluster that started APIs use can't be undeployed, deleted, or lose a connection, and starting a Kafka Service or deploying a Virtual Cluster checks its Clusters. In 4.13, none of these were checked. For the details, see the Event Stream Management section of the Gamma [Breaking Changes and Deprecations](https://documentation.gravitee.io/platform-management/gamma-release-notes/gamma-breaking-changes) page.
+
+## Plugins: Kafka, AI, and Edge plugins move to new major versions
+
+From 4.14.0, APIM bundles new major versions of the plugins in the following table. The Kafka plugins run on Kafka client library 4.4. In 4.13, they run on Kafka client library 3.9. The Native Kafka reactor 9 and the Edge reactor 2 require APIM 4.14 or later.
+
+<table>
+    <thead>
+        <tr>
+            <th width="400">Plugin</th>
+            <th>Major version in APIM 4.13</th>
+            <th>Major version in APIM 4.14</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Kafka endpoint</td>
+            <td>6</td>
+            <td>7</td>
+        </tr>
+        <tr>
+            <td>Native Kafka reactor</td>
+            <td>8</td>
+            <td>9</td>
+        </tr>
+        <tr>
+            <td>Kafka ACL policy</td>
+            <td>3</td>
+            <td>4</td>
+        </tr>
+        <tr>
+            <td>Kafka Namespace policy</td>
+            <td>1</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>Kafka Quota policy</td>
+            <td>1</td>
+            <td>3</td>
+        </tr>
+        <tr>
+            <td>Kafka Rules policy</td>
+            <td>1</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>Kafka Topic Mapping policy</td>
+            <td>2</td>
+            <td>3</td>
+        </tr>
+        <tr>
+            <td>JSON Validation policy</td>
+            <td>3</td>
+            <td>4</td>
+        </tr>
+        <tr>
+            <td>Transform Avro to Protobuf policy</td>
+            <td>2</td>
+            <td>3</td>
+        </tr>
+        <tr>
+            <td>Transform Protobuf to JSON policy</td>
+            <td>2</td>
+            <td>3</td>
+        </tr>
+        <tr>
+            <td>Event Stream Management module</td>
+            <td>1</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>LLM Proxy reactor</td>
+            <td>5</td>
+            <td>6</td>
+        </tr>
+        <tr>
+            <td>MCP Proxy reactor</td>
+            <td>4</td>
+            <td>5</td>
+        </tr>
+        <tr>
+            <td>Edge reactor</td>
+            <td>1</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>Agent Management module (<code>gamma-module-aim</code>)</td>
+            <td>5</td>
+            <td>6</td>
+        </tr>
+    </tbody>
+</table>
+
+Before you upgrade, if you pin or add any of these plugins yourself, use the major version that matches your APIM version, and upgrade the plugins together with APIM.
+
+## Kafka: OAUTHBEARER settings that Kafka client library 4.4 changes
+
+From 4.14.0, the Native Kafka reactor and the Kafka endpoint of Message APIs run on Kafka client library 4.4. The Gateway still gets the OAUTHBEARER token of an `http` or `https` token endpoint without an allow-list of token URLs. Three cases need a change before you upgrade:
+
+* If you set the JVM system property `org.apache.kafka.sasl.oauthbearer.allowed.urls` on the Gateway, even to an empty value, the Gateway applies it to every token endpoint, including the one of the Kafka probe. A token endpoint that the property doesn't list is refused. Add each token endpoint to the property, or remove the property.
+* If you set `kafka.probe.properties.sasl.login.callback.handler.class` to `org.apache.kafka.common.security.oauthbearer.secured.OAuthBearerLoginCallbackHandler`, change it to `org.apache.kafka.common.security.oauthbearer.OAuthBearerLoginCallbackHandler`. Kafka client library 4.4 no longer provides the `secured` package.
+* If the Kafka endpoint of a Message API uses a `file` token endpoint URL, Kafka client library 4.4 refuses the URL unless `org.apache.kafka.sasl.oauthbearer.allowed.urls` lists it. Kafka client library 3.9 allowed it when the property was unset. Set the property, and list each `file` token URL in it. The Native Kafka reactor already rejected a token endpoint that isn't `http` or `https` in 4.13, so this case doesn't apply to it.
+
+## Analytics: Average, minimum, maximum, and percentile measures return `null` when no request carries a value
+
+From 4.14.0, the analytics API returns `null` for the `value` of an average, minimum, maximum, or percentile measure when no request in the period carries the value. The `value` field is now nullable in the v2 analytics OpenAPI specification. Count, sum, and percentage measures still return `0`.
+
+In 4.13, these measures counted a request without the value as `0`, so an empty period returned `0` and the averages and minimums were pulled down. From 4.14.0, they cover only the requests that carry the value. For token and cost metrics, an average is the average per request that carries a token or cost value. A facet ranked by one of these measures lists only the groups that carry the value.
+
+Before you upgrade, update API clients that expect a number in `value` so that they handle `null`. Review your saved dashboards, and use the sum measure where you want a total instead of an average.
+
+## API Products: The Gateway refuses a product whose plan security can't be built or whose plugin isn't licensed
+
+From 4.14.0, the Gateway deploys an API Product only if it can create the security policy of each plan of the product. An API Product that fails this check isn't deployed, and the Gateway logs the reason. The Gateway also checks the license of every plugin that an API Product uses, in plan security, plan flows, product flows, and resources, each time it deploys or updates the product. If an update adds a plugin that your license doesn't allow, the Gateway refuses the update and logs a warning. The previous version keeps serving. A product that already runs isn't stopped when the license changes later.
+
+In 4.13, the Gateway skipped a product plan whose security policy it couldn't create and kept serving the other plans. It checked only that your license includes API Products.
+
+Before you upgrade, check that each API Product uses only plugins that your license includes, and that the security policy and the secret references of each plan resolve on the Gateway.
+
+## Developer Portal: Each environment can have only one portal
+
+From 4.14.0, every environment has a default portal named Developer Portal. On the first start of the 4.14 Management API, an environment with no portal gets one. It is served at the portal URL of the environment followed by `/next`. If the portal URL isn't set, or isn't a valid `http` or `https` URL, the default portal isn't created yet. On Gravitee Cloud, the access point comes from Gravitee Cloud.
+
+If any environment has more than one portal, the Management API doesn't start, and no environment is changed. The log shows a message that begins `No default portal was created and no portal was changed.` and then names each environment, for example `Environment [DEFAULT] has 2 portals`. The Management API fails to start until every environment has no more than one portal.
+
+An environment can hold more than one portal only if you set `automation.portal.allowMultiplePortalPerEnv` to `true`, in Helm `api.automation.portal.allowMultiplePortalPerEnv`, and created several portals with the Automation API. The setting defaults to `false`.
+
+Before you upgrade, count the portals in each environment. In each environment with more than one portal, keep the portal to use and remove the others. For more information, see [Portal automation](../developer-portal/new-developer-portal/customize-the-navigation/portal-automation/README.md).
+
+## Management API: A navigation change needs a portal that the Console manages
+
+From 4.14.0, a write to the navigation of an environment through `/environments/{envId}/portal-navigation-items` applies to the default portal of the environment. You can also name the portal in the path with `/environments/{envId}/portals/{portalId}/navigation-items`. In 4.13, items written without a portal weren't attached to any portal.
+
+On upgrade, the Console navigation items that point to no portal, or to a portal that doesn't exist, move onto the portal of their environment. If the environment has no portal yet, they move when its first portal is created. No action is needed.
+
+The Management API refuses the write with HTTP `400` and the message `Navigation of environment [<environment ID>] cannot be changed from the console`, followed by the reason, in these cases:
+
+* The portal is managed through the Automation API.
+* The environment has several portals and none is the default.
+* The portal URL of the environment isn't set or isn't valid.
+
+Before you upgrade, review the scripts and integrations that create navigation items through the Management API without naming a portal. Name the portal in the path, or manage the navigation through the Automation API.
+
+## Portal API: Page content is returned only for items that the portal lists
+
+From 4.14.0, `GET /portal-navigation-items/{portalNavigationItemId}/content` returns the content of a page only if the page belongs to the default portal of the environment, or if it is a documentation page of an API that this portal lists. In every other case, it answers `404`. In 4.13, it returned the content of any page of the environment that the user was allowed to see.
+
+To read the content of a page of a specific portal, use `GET /portal/{portalId}/portal-navigation-items/{portalNavigationItemId}/content`. To read the documentation of an API, use `GET /apis/{apiId}/pages/{pageId}/content`.
+
+Before you upgrade, review the scripts and integrations that read page content through the environment endpoint, and check that each portal lists the APIs whose documentation they read.
+
+## Management API: Page content configuration is limited to the content of one portal
+
+From 4.14.0, `GET` and `PUT` on `/management/v2/environments/{envId}/portal-page-contents/{portalPageContentId}`, and `PATCH` on `/management/v2/environments/{envId}/portal-page-contents/{portalPageContentId}/configuration`, work only for content that belongs to the default portal of the environment, or that is a documentation page of an API that this portal lists. Any other content answers `404`. In 4.13, these calls weren't limited by portal.
+
+Before you upgrade, review the scripts and integrations that read or update page content through these endpoints.
+
+## Helm: An unknown `gateway.type` stops the chart from rendering
+
+From 4.14.0, the Helm chart accepts only `Deployment`, `StatefulSet`, or `DaemonSet` for `gateway.type`, and the values are case-sensitive. Any other value stops the render with the error `gateway.type must be Deployment, StatefulSet or DaemonSet, got "<value>"`. When `gateway.type` is `DaemonSet`, the chart renders no PodDisruptionBudget and no HorizontalPodAutoscaler for the Gateway. In 4.13, the chart wrote any value into the kind of the workload without checking it.
+
+Before you upgrade, check `gateway.type` in your values files, for example for a value in lowercase.
+
+## Helm: The Edge ingress sets the Edge reactor URL of the Management API
+
+From 4.14.0, when you enable the Edge ingress with `gateway.services.edge.ingress.enabled` and at least one host in `gateway.services.edge.ingress.hosts`, and `gateway.enabled`, `gateway.edge.enabled`, and `gateway.services.edge.enabled` are also on, the Helm chart gives the Management API the environment variable `installation.edge.reactorUrl`. The value is built from the ingress scheme, `https` by default, the first host, and the path. This variable overrides an `installation.edge.reactorUrl` that you set in `gravitee.yml`. An entry under `installation.standalone.edge-reactor` for an environment still applies before it. In 4.13, the chart didn't set this variable.
+
+Before you upgrade, if you use a different Edge reactor URL, set `installation.edge.reactorUrl` in `api.env` to keep your value.
+
+## Gateway: `jose4j` ships with the Gateway
+
+From 4.14.0, the Gateway distribution includes the `jose4j` library in `lib/ext`, which the OAUTHBEARER login of Kafka needs. In 4.13, the distribution didn't include it.
+
+If you build a custom Gateway image or maintain your own `lib/ext`, remove any separate copy of `jose4j` that you added, and check that the copy that ships with 4.14 is present.
+
+## Plugin configuration: The Management API saves and returns default values
+
+From 4.14.0, when you save a plugin configuration, the Management API fills in the default value of every property of the plugin schema that you omit, including optional properties, and the saved configuration includes them. In 4.13.0 through 4.13.3, it filled in only the defaults of required properties. This behavior also applies from 4.13.4.
+
+Before you upgrade, if you manage APIs with the Gravitee Kubernetes Operator or Terraform and leave out properties that have a default, expect the Management API to return those defaults. Add them to your configuration, or ignore them when you check for drift, to avoid a permanent difference.
+
 # 4.13.0
-
-## Kafka clusters: A cluster that started APIs use can't be undeployed or deleted
-
-From 4.14.0, the Management API refuses to undeploy or delete a Kafka cluster that a started API uses. It also refuses to remove a connection that a started API uses. The started APIs that count are:
-
-* A Kafka Native API that uses the cluster through a Kafka cluster endpoint.
-* A Kafka Native API that uses a deployed Virtual Cluster with a backend on the cluster.
-* A Message API that uses the cluster through its Kafka endpoint in cluster mode.
-
-Stopped APIs never block. The Management API answers `409` with the technical code `cluster.inUse`. The message names up to three of the started APIs, and the response parameters list all of them. In 4.13, the Management API accepted these changes.
-
-Before you upgrade, update any automation, GKO configuration, or script that undeploys or deletes clusters, or removes connections, without stopping the APIs that use them. Stop those APIs first.
-
-## Kafka clusters: Only cluster members can bind an API to a cluster
-
-From 4.14.0, a user can bind an API to a registered Kafka cluster, or change the connection that the API uses, only with the read permission on the definition of the cluster, which cluster members have. When you create or update an API, the Management API checks each binding that the change adds or whose connection it changes. If the user isn't a member, the Management API answers `403` with a message that names the cluster. In 4.13, the Management API didn't check this.
-
-An API keeps the bindings it has, whoever edits it, and removing a binding needs no permission. The check doesn't apply to Virtual Clusters.
-
-Before you upgrade, check that the accounts that your automation, GKO, and scripts use to create or update APIs are members of the clusters that those APIs bind to. To add a member, see [Add members](../kafka-gateway/create-and-configure-kafka-clusters.md#add-members).
-
-## Kafka clusters: Starting or deploying an API is refused when the Gateway can't resolve its cluster
-
-From 4.14.0, the Management API refuses to start or deploy an API that uses a cluster or connection that the Gateway can't resolve. The Gateway can't resolve a use when one of the following applies:
-
-* The cluster is undeployed.
-* The cluster is of the wrong type for the endpoint. For example, an endpoint of a Virtual Cluster names a registered Kafka cluster, or the reverse.
-* The deployed version of the cluster doesn't have the connection. For example, you added the connection to the cluster but didn't deploy the cluster again.
-
-In 4.13, the Management API started or deployed the API when the cluster was deployed or pending, and the Gateway failed later, when a client connected, with `Backend cluster not found` or `Connection not found`.
-
-Before you upgrade, deploy a cluster again after you add a connection to it, and before you start an API that uses the connection.
 
 ## Subscription forms apply only to the APIs they're assigned to
 
@@ -773,11 +926,11 @@ From 4.13.0, the `mongodb` and `elasticsearch` subcharts of the APIM Helm chart 
 
 If you enable either subchart, move your data to a MongoDB or Elasticsearch instance deployed outside the chart before you upgrade to 4.15.0. Point `mongo.*` or `es.*` at the new instance, and then set `mongodb.enabled` or `elasticsearch.enabled` to `false`. For more information, see the installation guide for [Vanilla Kubernetes](../self-hosted-installation-guides/kubernetes/vanilla-kubernetes/README.md), [AWS EKS](../self-hosted-installation-guides/kubernetes/aws-eks.md), [Azure AKS](../self-hosted-installation-guides/kubernetes/azure-aks.md), or [OpenShift](../self-hosted-installation-guides/kubernetes/openshift.md).
 
-## The identity provider tokens returned at login will be hidden by default
+## The identity provider tokens returned at login can be hidden
 
-From 4.13.0, four settings decide whether the Management API returns the access token and the ID token of the identity provider when a user logs in to the Console or the Developer Portal with an identity provider: `console.authentication.expose.accessToken`, `console.authentication.expose.idToken`, `portal.authentication.expose.accessToken`, and `portal.authentication.expose.idToken`. In 4.13, each defaults to `true`, which keeps the behavior of earlier versions. APIM 4.14 changes their default to `false`.
+Four settings decide whether the Management API returns the access token and the ID token of the identity provider when a user logs in to the Console or the Developer Portal with an identity provider: `console.authentication.expose.accessToken`, `console.authentication.expose.idToken`, `portal.authentication.expose.accessToken`, and `portal.authentication.expose.idToken`. In 4.13 and 4.14, each defaults to `true`, which keeps the behavior of earlier versions. When you set one to `false`, the Management API returns an empty string for that token instead of its value.
 
-If an integration reads these tokens from the login response, set the settings it needs to `true` before you upgrade to 4.14.
+For more information, see [Identity provider tokens in the browser](../configure-and-manage-the-platform/management-api/README.md#identity-provider-tokens-in-the-browser).
 
 # 4.4.0
 
