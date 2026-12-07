@@ -8,6 +8,8 @@ SUMMARY.md
 releases-and-changelog/release-notes/am-4.13.md
 # AM 4.14 release notes page (first created in this version)
 releases-and-changelog/release-notes/am-4.14.md
+# AM 4.14 changelog page (first created in this version)
+releases-and-changelog/changelog/am-4.14.x.md
 # Lightweight JWT (AM 4.14.0 feature, AM-7006)
 guides/auth-protocols/oauth-2.0/lightweight-jwt.md
 guides/auth-protocols/oauth-2.0/README.md
