@@ -12,7 +12,7 @@ The upgrade policy applies only to Gravitee Cloud accounts. If you run a complet
 
 The upgrades occur 14 days after the release of API Management, which occurs once a quarter. Gravitee notifies you 14 days before the upgrade.
 
-For more information about the upgrade of API Management, see [Release Schedule.](https://documentation.gravitee.io/apim/release-information/release-schedule)
+For more information about the upgrade of API Management, see [Release schedule](https://documentation.gravitee.io/platform-management/release-schedule).
 
 Gravitee automatically upgrades your Control plane.
 
