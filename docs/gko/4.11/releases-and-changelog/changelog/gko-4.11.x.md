@@ -4,6 +4,26 @@ description: Every patch release in the Gravitee Kubernetes Operator 4.11 series
 
 # GKO 4.11.x
 
+## Gravitee Kubernetes Operator 4.11.41 - December 4, 2026
+
+> Version 4.11.40 ships the same changes. It was generated to keep the kubernetes operator in sync with other gravitee products.
+
+    
+<details>
+<summary>Bug fixes</summary>
+
+  **GKO**
+
+  * GKO crashes on every sync when a Gravitee Cloud ManagementContext has no auth section [#12082](https://github.com/gravitee-io/issues/issues/12082)
+  * Admission evaluates [[ ]] templates twice when a resource has a contextRef, so literal brackets cannot be published [#11951](https://github.com/gravitee-io/issues/issues/11951)
+
+  **Others**
+
+  * CRD export lowercases plan keys, causing GKO to replace existing plans and close their subscriptions [#12067](https://github.com/gravitee-io/issues/issues/12067)
+
+</details>
+
+
 ## Gravitee Kubernetes Operator 4.11.39 - November 30, 2026
 
 There is nothing new in version 4.11.39.

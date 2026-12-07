@@ -1,5 +1,28 @@
 # GKO 4.13.x
 
+## Gravitee Kubernetes Operator 4.13.13 - December 4, 2026
+
+> Version 4.13.12 ships the same changes. It was generated to keep the kubernetes operator in sync with other gravitee products.
+
+    
+<details>
+<summary>Bug fixes</summary>
+
+  **GKO**
+
+  * ApiV4Definitions that GKO 4.11 synced fail on GKO 4.12+ against the Automation API [#12095](https://github.com/gravitee-io/issues/issues/12095)
+  * GKO crashes on every sync when a Gravitee Cloud ManagementContext has no auth section [#12082](https://github.com/gravitee-io/issues/issues/12082)
+  * GKO: Updating Subscription spec.metadata fails with “plan cannot be changed” when the API and Application are UUID-managed [#12036](https://github.com/gravitee-io/issues/issues/12036)
+  * Admission evaluates [[ ]] templates twice when a resource has a contextRef, so literal brackets cannot be published [#11951](https://github.com/gravitee-io/issues/issues/11951)
+
+  **Others**
+
+  * CRD export lowercases plan keys, causing GKO to replace existing plans and close their subscriptions [#12067](https://github.com/gravitee-io/issues/issues/12067)
+  * ApiV4Definition status.plans has empty plan ids when the API is tracked by HRID (GKO 4.12+) [#12026](https://github.com/gravitee-io/issues/issues/12026)
+
+</details>
+
+
 ## Gravitee Kubernetes Operator 4.13.11 - November 30, 2026
 
 There is nothing new in version 4.13.11.
