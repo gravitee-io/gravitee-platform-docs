@@ -1,5 +1,26 @@
 # APIM 4.10.x
  
+## Gravitee API Management 4.10.46 - December 7, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* Invalid Vault path returns 504 instead of error after deploy/restart [#12000](https://github.com/gravitee-io/issues/issues/12000)
+* mTLS plan rejects client certificates forwarded by AWS ALB (+ in header decoded as space) [#12106](https://github.com/gravitee-io/issues/issues/12106)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.10.45 - December 4, 2026
 <details>
 
