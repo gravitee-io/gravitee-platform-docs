@@ -6,6 +6,36 @@ description: The API Management 4.14 changelog lists the bug fixes in each patch
 
 # APIM 4.14.x
  
+## Gravitee API Management 4.14.5 - December 7, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Gateway**
+
+* MCP entrypoint: tools/call with an unknown tool or invalid arguments answers a bare HTTP 500 instead of a JSON-RPC response [#12091](https://github.com/gravitee-io/issues/issues/12091)
+
+**AI Agent Management**
+
+* LLM Proxy: requests with a non-JSON body on unlisted OpenAI paths are rejected with 400 mapping_error instead of being forwarded (e.g. multipart POST /files) [#12105](https://github.com/gravitee-io/issues/issues/12105)
+
+**Other**
+
+* Invalid Vault path returns 504 instead of error after deploy/restart [#12000](https://github.com/gravitee-io/issues/issues/12000)
+* Create API tool: an API documented only through Gamma API Proxy → Documentation is not offered as a tool source [#12066](https://github.com/gravitee-io/issues/issues/12066)
+* Deleting an application fails with HTTP 500 when one of its subscriptions has no API reference [#12074](https://github.com/gravitee-io/issues/issues/12074)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.14.4 - December 4, 2026
 <details>
 
