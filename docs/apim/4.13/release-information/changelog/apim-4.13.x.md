@@ -6,6 +6,32 @@ description: The API Management 4.13 changelog lists the bug fixes in each patch
 
 # APIM 4.13.x
  
+## Gravitee API Management 4.13.14 - December 4, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* Next Gen portal does not show an error when closing a subscription is forbidden [#11940](https://github.com/gravitee-io/issues/issues/11940)
+* Deleting an API leaves its portal navigation entry published, shown as an empty node [#11963](https://github.com/gravitee-io/issues/issues/11963)
+
+**Other**
+
+* Gamma dashboard line charts disappear when reduced motion is on [#12040](https://github.com/gravitee-io/issues/issues/12040)
+* Async rate limit stays disabled until gateway restart when a request is dropped while waiting for the per-key lock [#12120](https://github.com/gravitee-io/issues/issues/12120)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.13.13 - December 3, 2026
 <details>
 
