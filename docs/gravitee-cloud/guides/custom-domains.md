@@ -102,7 +102,7 @@ A Kafka custom domain needs two CNAME records at your registrar:
    * If no delegation record exists at that name, if the record points to a different target, or if the record can't be looked up, the warning **This custom domain can't be saved until its CNAME record is in place and resolves to the gateway** appears below the buttons. The domain isn't saved and nothing is deployed. Wait for your DNS change to propagate, and then click **Save** again.
    * Other errors appear in an error banner at the top of the form.
 
-A Kafka custom domain name follows these rules:
+The following rules apply to a Kafka custom domain name:
 
 * The part you enter contains only lowercase letters, numbers, hyphens, and dots, and it ends in a top-level domain of at least two letters. A protocol prefix, a path, and uppercase letters are rejected.
 * Each part between dots is 1 to 63 characters long.
