@@ -75,7 +75,7 @@ To add a Kafka custom domain instead, see [#add-a-kafka-custom-domain](custom-do
 
 ### SSL certificate issuance
 
-Once the CNAME record is detected, Gravitee automatically performs an **HTTP-01 challenge** with Google CA to generate an SSL certificate. This process is fully automated and takes between 5 minutes and 24 hours, depending on DNS propagation and CA availability. Gravitee continuously maintained the CNAME record.
+Once the CNAME record is detected, Gravitee automatically performs an **HTTP-01 challenge** with Google CA to generate an SSL certificate. This process is fully automated and takes between 5 minutes and 24 hours, depending on DNS propagation and CA availability. Gravitee renews the certificate automatically.
 
 ## Add a Kafka custom domain
 
@@ -105,6 +105,7 @@ A Kafka custom domain needs two CNAME records at your registrar:
 A Kafka custom domain name follows these rules:
 
 * The part you enter contains only lowercase letters, numbers, hyphens, and dots, and it ends in a top-level domain of at least two letters. A protocol prefix, a path, and uppercase letters are rejected.
+* Each part between dots is 1 to 63 characters long.
 * A port isn't accepted. A Kafka custom domain never changes the port, so clients keep connecting on the same port as the default Kafka domain.
 * The maximum length of the part you enter is 243 characters, because Gravitee adds the 10-character `{apiHost}.` prefix and the whole domain is limited to 253 characters.
 * The domain is unique across all Gateways. A host that's already a custom or default Kafka domain on any Gateway is rejected.
