@@ -53,7 +53,7 @@ If your subscription doesn't include custom domains, the page asks you to contac
    1. The domain must be a valid domain name. The domain name can contain only lowercase letters, numbers, hyphens, and dots.
    2. Each part between dots is 1 to 63 characters long, and the domain ends in a top-level domain of at least two letters.
    3. The maximum length is 253 characters.
-   4. The domain must be unique across all gateways and accounts. It also can't match the default domain of any Gateway.
+   4. The domain can't already be in use on another Gateway. If Gravitee reports the domain as already in use and it isn't on one of your Gateways, contact Gravitee.
 6.  Scroll to the **CNAME Record Instructions** section. The **Domain Name** row shows the custom domain that you entered, and the **Value** row shows the Gateway host that your CNAME record must point to.<br>
 
     <figure><img src="../.gitbook/assets/cloud-custom-domain-http-cname-record.png" alt="The CNAME Record Instructions section, with the entered domain in the Domain Name row and the Gateway host obscured in the Value row."><figcaption></figcaption></figure>
