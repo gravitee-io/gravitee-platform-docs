@@ -6,6 +6,25 @@ description: >-
 
 # AM 4.9.x
 
+## Gravitee Access Management 4.9.41 - December 4, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+**Gateway**
+
+* MFA challenge POST never responds when "remember device" consent is sent for an already remembered device [#12143](https://github.com/gravitee-io/issues/issues/12143)
+
+
+
+
+
+
+
+</details>
+
+
 ## Gravitee Access Management 4.9.40 - November 30, 2026
 
 <details>

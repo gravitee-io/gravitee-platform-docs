@@ -8,6 +8,21 @@ metaLinks:
 
 # Terraform changelog
 <!--INSERT_BELOW-->
+## v1.2.1
+
+### Features
+* feat(dictionary): hold encrypted values against masked reads
+
+### Bug Fixes
+* fix(dictionary): keep encrypted values in state now that APIM reads them masked
+* fix: add a plan modifier that ignores the JSON fields a configuration leaves out
+* fix: compare JSON numbers exactly and let a left-out type or policy keep the stored JSON
+* fix: ignore the plugin defaults APIM saves into JSON configurations
+
+### Other
+* docs: describe the fields APIM fills so the text holds on data sources
+
+
 ## v1.2.0
 
 ### Features
