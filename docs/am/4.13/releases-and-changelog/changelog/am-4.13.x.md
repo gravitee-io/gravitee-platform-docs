@@ -8,6 +8,35 @@ description: >-
 
 # AM 4.13.x
 
+## Gravitee Access Management 4.13.11 - December 8, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+
+
+
+
+
+
+**Other**
+
+* Bulk user creation (POST /users/bulk) ignores user.email.required=true [#12128](https://github.com/gravitee-io/issues/issues/12128)
+* [JDBC] Expired tokens are never purged from the tokens table by the Gateway purge service [#12136](https://github.com/gravitee-io/issues/issues/12136)
+* [OIDC IdP] Client Secret required and sent when Client Authentication Method is tls_client_auth [#12160](https://github.com/gravitee-io/issues/issues/12160)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
+
 ## Gravitee Access Management 4.13.10 - December 4, 2026
 
 <details>
