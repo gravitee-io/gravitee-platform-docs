@@ -8,6 +8,7 @@
 * [Release Notes](platform-management/gamma-release-notes.md)
   * [Breaking Changes and Deprecations](platform-management/gamma-breaking-changes.md)
 * [Support model](platform-management/support-model.md)
+* [Release schedule](platform-management/release-schedule.md)
 * [Get started with Platform Management](platform-management/get-started/README.md)
   * [Get started for new users](platform-management/get-started/get-started-for-new-users/README.md)
     * [Fully self-hosted installation with Vanilla Kubernetes](platform-management/get-started/get-started-for-new-users/fully-self-hosted-with-vanilla-kubernetes.md)
