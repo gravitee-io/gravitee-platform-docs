@@ -11,7 +11,6 @@
   * [Claude Code](connect/claude-code.md)
   * [Cursor](connect/cursor.md)
   * [Codex](connect/codex.md)
-  * [MCP client](connect/mcp-client.md)
 
 ## Add models
 
