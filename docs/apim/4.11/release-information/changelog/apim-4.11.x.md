@@ -1,5 +1,97 @@
 # APIM 4.11.x
  
+## Gravitee API Management 4.11.43 - December 7, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Gateway**
+
+* MCP entrypoint: tools/call with an unknown tool or invalid arguments answers a bare HTTP 500 instead of a JSON-RPC response [#12091](https://github.com/gravitee-io/issues/issues/12091)
+
+**Other**
+
+* Invalid Vault path returns 504 instead of error after deploy/restart [#12000](https://github.com/gravitee-io/issues/issues/12000)
+* Deleting an application fails with HTTP 500 when one of its subscriptions has no API reference [#12074](https://github.com/gravitee-io/issues/issues/12074)
+* mTLS plan rejects client certificates forwarded by AWS ALB (+ in header decoded as space) [#12106](https://github.com/gravitee-io/issues/issues/12106)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.11.42 - December 4, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* Next Gen portal does not show an error when closing a subscription is forbidden [#11940](https://github.com/gravitee-io/issues/issues/11940)
+
+**Other**
+
+* Async rate limit stays disabled until gateway restart when a request is dropped while waiting for the per-key lock [#12120](https://github.com/gravitee-io/issues/issues/12120)
+* LLM Proxy duplicates Anthropic cache_control on a tool call and its result, causing HTTP 400 [#12153](https://github.com/gravitee-io/issues/issues/12153)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.11.41 - December 3, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* Manual Refresh Needed to View "Authentication is required to view this folder" Folders After Login [#11933](https://github.com/gravitee-io/issues/issues/11933)
+* Portal navigation editor accepts a whitespace-only title and loses the input on the server error [#11962](https://github.com/gravitee-io/issues/issues/11962)
+* When new Developer Portal set as default, Console “Open Website” link opens a 404 page [#12039](https://github.com/gravitee-io/issues/issues/12039)
+
+**Other**
+
+* Hide the rollback action in API deployment history for read-only (automation-managed) APIs [#11903](https://github.com/gravitee-io/issues/issues/11903)
+* notifiers.webhook.whitelist does not restrict API Notification webhooks [#11993](https://github.com/gravitee-io/issues/issues/11993)
+* \[Portal] API Product subscription breaks navigation (500 NPE) when user cannot see a PRIVATE API [#12044](https://github.com/gravitee-io/issues/issues/12044)
+* Subscriber is not emailed when their subscription is accepted or rejected (additional recipients are dropped in NotifierServiceImpl) [#12051](https://github.com/gravitee-io/issues/issues/12051)
+* API Key plan: apiKeyHeader schema pattern rejects header names containing an underscore [#12132](https://github.com/gravitee-io/issues/issues/12132)
+
+</details>
+
+<details>
+
+<summary>Improvements</summary>
+
+**Other**
+
+* Requests rejected for an expired JWT are logged as “Unknown application (keyless)” although the subscription was resolved [#11968](https://github.com/gravitee-io/issues/issues/11968)
+* apim3 Helm chart: dnsConfig and dnsPolicy cannot be set on component pods [#11994](https://github.com/gravitee-io/issues/issues/11994)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.11.40 - November 30, 2026
 <details>
 

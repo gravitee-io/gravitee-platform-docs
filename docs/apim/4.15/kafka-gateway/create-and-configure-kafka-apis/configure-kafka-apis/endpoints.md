@@ -47,8 +47,82 @@ In addition to [Kafka's](https://kafka.apache.org/documentation/#security_overvi
 * **DELEGATE\_TO\_BROKER**: Authentication is delegated to the Kafka broker.
 
 {% hint style="warning" %}
-When using `DELEGATE_TO_BROKER`, the supported mechanisms available to the client are `PLAIN` and `AWS_MSK_IAM`. The `AWS_MSK_IAM` mechanism requires you to host the Kafka Gateway on AWS. Otherwise, authentication fails.
+When you use `DELEGATE_TO_BROKER`, the supported mechanisms available to the client are `PLAIN`, `AWS_MSK_IAM`, and `OAUTHBEARER`. The `AWS_MSK_IAM` mechanism requires you to host the Kafka Gateway on AWS. Otherwise, authentication fails.
 {% endhint %}
+
+### OAUTHBEARER with DELEGATE\_TO\_BROKER
+
+With `DELEGATE_TO_BROKER`, the client chooses the SASL mechanism. When it chooses `OAUTHBEARER`, the Gateway relays the client's token to the broker, as defined in [RFC 7628](https://datatracker.ietf.org/doc/html/rfc7628).
+
+{% hint style="info" %}
+Only the broker validates the token. The Gateway doesn't verify the token's signature, expiration, or audience, and it doesn't call an introspection endpoint.
+{% endhint %}
+
+#### Gateway principal
+
+After the broker accepts the token, the Gateway names the connection's principal. This principal appears in logs, metrics, and analytics. It's also available in the [Gravitee Expression Language](../../../gravitee-expression-language.md) as `context.principal`, and policies such as Kafka ACL use it. The client's SASL extensions are available as `context.principal.saslExtensions`.
+
+The following table shows the Gateway principal for each type of token:
+
+| Token | Gateway principal |
+| --- | --- |
+| JWT | The principal claim of the token, which is `sub` by default. |
+| JWT without the principal claim, or whose claim is empty or isn't a string | None. |
+| Opaque token, with a SASL authorization ID (`authzid`) | The SASL authorization ID. |
+| Opaque token, without a SASL authorization ID | None. |
+
+If the broker accepts a token from which the Gateway can't name a principal, the connection is accepted without a Gateway principal. Rules that match a principal then don't apply to it.
+
+If the broker reads its principal from a claim other than `sub`, set **OAUTHBEARER principal claim** to the value of the broker's `sasl.oauthbearer.sub.claim.name` property. In the JSON configuration, this setting is `principalClaimName`. The setting is on the `DELEGATE_TO_BROKER` mechanism, in the endpoint's security settings and in the connection settings of a Kafka cluster. The claim name can't contain whitespace.
+
+{% hint style="warning" %}
+A broker with a custom principal builder can give the client a principal that isn't the value of a claim. The Gateway principal then differs from the principal that the broker authorizes.
+{% endhint %}
+
+#### Refused tokens and re-authentication
+
+When the broker refuses the token, the client receives `SASL_AUTHENTICATION_FAILED` with the status that the broker returns, for example `invalid_token`.
+
+When the broker sets `connections.max.reauth.ms`, the Gateway relays the client's re-authentication to the broker. The Gateway principal doesn't change on re-authentication.
+
+#### Limits
+
+With `DELEGATE_TO_BROKER`, a Virtual Cluster with several backends supports only `PLAIN`. It refuses any other mechanism, including `OAUTHBEARER`, with `UNSUPPORTED_SASL_MECHANISM`.
+
+#### Example
+
+The API has a Keyless plan, and its endpoint delegates authentication to a broker that reads its principals from the `azp` claim. For a broker that uses `sub`, omit `principalClaimName`.
+
+The endpoint's security configuration:
+
+```json
+{
+  "security": {
+    "protocol": "SASL_SSL",
+    "sasl": {
+      "mechanism": {
+        "type": "DELEGATE_TO_BROKER",
+        "principalClaimName": "azp"
+      }
+    }
+  }
+}
+```
+
+The client's configuration:
+
+```properties
+security.protocol=SASL_SSL
+sasl.mechanism=OAUTHBEARER
+sasl.login.callback.handler.class=org.apache.kafka.common.security.oauthbearer.OAuthBearerLoginCallbackHandler
+sasl.oauthbearer.token.endpoint.url=https://idp.example.com/oauth2/token
+sasl.jaas.config=org.apache.kafka.common.security.oauthbearer.OAuthBearerLoginModule required \
+  clientId="<client-id>" \
+  clientSecret="<client-secret>" \
+  scope="<scope>";
+```
+
+A client that uses the Apache Kafka 4.0 client library or later also needs the token endpoint in the `org.apache.kafka.sasl.oauthbearer.allowed.urls` JVM system property.
 
 ## Prerequisites
 
