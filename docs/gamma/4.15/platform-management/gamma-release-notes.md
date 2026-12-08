@@ -5,3 +5,17 @@ description: Release notes for Gamma 4.15.
 # Release Notes
 
 For release and end-of-life dates, see [Support Model](https://documentation.gravitee.io/apim/release-information/support-model).
+
+## 4.15 new features
+
+The 4.15 release adds the following capabilities.
+
+### Platform Management
+
+API logging now explains what happens to analytics when the end user setting is off.
+
+#### Disabling the end user setting hides it from analytics and masks saved dashboards
+
+* With the end user setting off, it's hidden from the filter and facet catalogs, and analytics queries that name it are refused with an error.
+* A dashboard saved with an end-user widget before the setting was turned off can still be read, but each end-user value in it is masked and returned as `null`.
+* Sending a masked dashboard back unchanged is refused the same way, so remove the widget or enable the setting before updating the dashboard.
