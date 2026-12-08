@@ -1,5 +1,12 @@
 # GKO 4.14.x
 
+## Gravitee Kubernetes Operator 4.14.5 - December 8, 2026
+
+There is nothing new in versions 4.14.4 and 4.14.5.
+
+> These versions were generated to keep the kubernetes operator in sync with other gravitee products.
+
+
 ## Gravitee Kubernetes Operator 4.14.3 - December 4, 2026
 
 > Versions 4.14.1 and 4.14.2 ship the same changes. They were generated to keep the kubernetes operator in sync with other gravitee products.
