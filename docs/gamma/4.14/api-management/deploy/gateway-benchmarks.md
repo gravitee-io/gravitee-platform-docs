@@ -724,6 +724,55 @@ Each figure comes from a single run, so small differences between releases fall 
 </table>
 {% endtab %}
 
+{% tab title="4.14.4" %}
+<table>
+    <thead>
+        <tr>
+            <th width="225">Scenario</th>
+            <th width="72" align="right">TPS</th>
+            <th width="80" align="right">Average<br>(ms)</th>
+            <th width="58" align="right">P95<br>(ms)</th>
+            <th width="58" align="right">P99<br>(ms)</th>
+            <th width="55" align="right">CPU<br>(%)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Keyless</td>
+            <td align="right">16,200</td>
+            <td align="right">4.78</td>
+            <td align="right">6.02</td>
+            <td align="right">9.85</td>
+            <td align="right">80</td>
+        </tr>
+        <tr>
+            <td>API Key</td>
+            <td align="right">16,100</td>
+            <td align="right">4.78</td>
+            <td align="right">6.13</td>
+            <td align="right">9.98</td>
+            <td align="right">81</td>
+        </tr>
+        <tr>
+            <td>OAuth 2.0</td>
+            <td align="right">14,900</td>
+            <td align="right">4.79</td>
+            <td align="right">5.72</td>
+            <td align="right">9.60</td>
+            <td align="right">79</td>
+        </tr>
+        <tr>
+            <td>Keyless with Rate Limit policy</td>
+            <td align="right">13,100</td>
+            <td align="right">5.14</td>
+            <td align="right">6.35</td>
+            <td align="right">9.52</td>
+            <td align="right">77</td>
+        </tr>
+    </tbody>
+</table>
+{% endtab %}
+
 {% endtabs %}
 {% endtab %}
 
