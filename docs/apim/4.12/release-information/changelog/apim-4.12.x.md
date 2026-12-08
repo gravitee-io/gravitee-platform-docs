@@ -5,6 +5,33 @@ noIndex: false
 
 # APIM 4.12.x
  
+## Gravitee API Management 4.12.37 - December 8, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Gateway**
+
+* MCP entrypoint: tools/call with an unknown tool or invalid arguments answers a bare HTTP 500 instead of a JSON-RPC response [#12091](https://github.com/gravitee-io/issues/issues/12091)
+
+**Other**
+
+* Invalid Vault path returns 504 instead of error after deploy/restart [#12000](https://github.com/gravitee-io/issues/issues/12000)
+* V4 HTTP proxy APIs return a truncated response body (HTTP 200) when endpoint Keep-Alive is disabled [#12030](https://github.com/gravitee-io/issues/issues/12030)
+* Closing a PENDING API Product subscription fails with NullPointerException on JDBC [#12041](https://github.com/gravitee-io/issues/issues/12041)
+* Deleting an application fails with HTTP 500 when one of its subscriptions has no API reference [#12074](https://github.com/gravitee-io/issues/issues/12074)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.12.36 - December 4, 2026
 <details>
 
