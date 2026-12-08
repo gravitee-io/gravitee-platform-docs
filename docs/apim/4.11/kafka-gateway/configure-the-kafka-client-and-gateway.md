@@ -286,6 +286,30 @@ The following behavior applies to the pool:
 
 Keep the defaults unless the warning appears under your usual load. With the Helm chart, set `gateway.kafka.backendLogin.threads` and `gateway.kafka.backendLogin.queueCapacity`.
 
+### Close connections whose access is withdrawn
+
+{% hint style="info" %}
+Available from APIM 4.11.43.
+{% endhint %}
+
+The Gateway re-checks the open client connections of every plan that has a subscription, and closes a connection when its API key is revoked, expired, or deleted, or when its subscription is closed, paused, or past its end date. Without this check, an open connection would keep working until the client disconnects, because an API Key plan never re-authenticates. For more information, see [When access changes take effect](plans.md#when-access-changes-take-effect).
+
+The following keys control the check in `gravitee.yml`:
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `kafka.credentialRevalidationInterval` | `10000` | How often, in milliseconds, the Gateway re-checks the open connections. A value of `0` or less turns the check off. |
+| `kafka.oauthbearer.maxTokenLifetime` | `3600000` | With a JWT or OAuth2 plan, the longest time, in milliseconds, that a connection stays authenticated with one token. The client must re-authenticate before the token expires or this time ends, whichever comes first, or the Gateway closes the connection. |
+
+```yaml
+kafka:
+  credentialRevalidationInterval: 10000
+  oauthbearer:
+    maxTokenLifetime: 3600000
+```
+
+With the Helm chart, set `gateway.kafka.credentialRevalidationInterval` and `gateway.kafka.oauthbearer.maxTokenLifetime`. The chart renders each key only when you set it.
+
 ## Configure the Kafka client
 
 To use the Kafka Gateway, you use a regular Kafka client. There are many implementations of the Kafka client, and you can use any client that supports the full Kafka protocol.
@@ -430,6 +454,11 @@ kafka:
     #      myapi-broker0.mycompany.org        myapi-broker0.mycompany.com
     #      myapi-broker1.mycompany.org        myapi-broker1.mycompany.com
     #      ...
+
+  # Close the connections whose API key or subscription is withdrawn. See Close connections whose access is withdrawn above.
+  credentialRevalidationInterval: 10000 # Milliseconds between two checks of the open connections. Default is 10000. 0 or less turns the check off
+  oauthbearer:
+    maxTokenLifetime: 3600000 # JWT and OAuth2 plans: longest time, in milliseconds, a connection stays authenticated with one token. Default is 3600000 (1 hour)
 
   # Backend login pool. See Configure the backend login pool above.
   backendLogin:

@@ -72,10 +72,16 @@ To close a plan, click on the 'x' icon:
 
 ## When access changes take effect
 
-The Gateway checks a client's plan and subscription when the client connects, and again each time the client re-authenticates. If you close a subscription or revoke an API key, the client can't open new connections, but a connection that's already open keeps working:
+The Gateway checks a client's plan and subscription when the client connects, and again each time the client re-authenticates. While a connection is open, the Gateway also re-checks it every 10 seconds by default, and closes it when:
 
-* With a JWT plan, the client re-authenticates before its token expires, and at least once an hour. To change this limit, set `kafka.oauthbearer.maxTokenLifetime` in `gravitee.yml`, in milliseconds. The client loses access when it re-authenticates.
-* With any other plan, the client keeps access until it disconnects.
+* Its API key is revoked, expired, or deleted.
+* Its subscription is closed, paused, or past its end date.
+
+This applies to every plan that has a subscription: API Key, JWT, OAuth2, and mTLS. Keyless plans have no subscription, so their connections aren't re-checked. If the client reconnects, the Gateway refuses the new connection. A change takes effect once it reaches the Gateway, at the next synchronization of the API data, and then within the check interval.
+
+To change the check interval, or to turn the check off, see [Close connections whose access is withdrawn](configure-the-kafka-client-and-gateway.md#close-connections-whose-access-is-withdrawn).
+
+With a JWT or OAuth2 plan, the client also re-authenticates before its token expires, and at least once an hour. To change this limit, set `kafka.oauthbearer.maxTokenLifetime` in `gravitee.yml`, in milliseconds.
 
 To cut off access straight away, redeploy the API. Redeploying closes every open connection to the API.
 
