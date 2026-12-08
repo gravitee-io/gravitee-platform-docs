@@ -12,10 +12,10 @@ The 4.15 release adds the following capabilities.
 
 ### Platform Management
 
-API logging now explains what happens to analytics when the end user setting is off.
+The end user setting now controls whether the end user can be used in Observability.
 
-#### Disabling the end user setting hides it from analytics and masks saved dashboards
+#### Disabling the end user setting hides it from Observability and masks saved dashboards
 
-* With the end user setting off, it's hidden from the filter and facet catalogs, and analytics queries that name it are refused with an error.
+* With the end user setting off, it's hidden from the filter and facet catalogs, and Observability queries that name it are refused with an error.
 * A dashboard saved with an end-user widget before the setting was turned off can still be read, but each end-user value in it is masked and returned as `null`.
 * Sending a masked dashboard back unchanged is refused the same way, so remove the widget or enable the setting before updating the dashboard.
