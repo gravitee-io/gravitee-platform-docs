@@ -13,14 +13,10 @@ description: >-
 <summary>Bug fixes</summary>
 
 
-
-
-
-
-
 **Other**
 
 * Security domain with a / virtual host blocks path-based domains on the same hostname, depending on load order [#12088](https://github.com/gravitee-io/issues/issues/12088)
+* Security fixes
 
 </details>
 

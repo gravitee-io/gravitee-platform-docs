@@ -17,13 +17,11 @@ description: >-
 
 
 
-
-
-
 **Other**
 
 * Security domain with a / virtual host blocks path-based domains on the same hostname, depending on load order [#12088](https://github.com/gravitee-io/issues/issues/12088)
 * Netty 4.2.15.Final in 4.12.24, 4.12.25 and 4.13.1 reintroduces CVE-2026-75595 [#12118](https://github.com/gravitee-io/issues/issues/12118)
+* Security fixes
 
 </details>
 
