@@ -21,8 +21,14 @@ Connect Cursor to AI Hub to see what its chat and agent requests send and what t
 Give Cursor its own key, so that you can revoke it without affecting your other apps.
 
 1. In AI Hub, click **Connect an app**.
+
+   <figure><img src="../.gitbook/assets/connect-an-app.png" alt="Connect an app page with the model, sign-in method, and user fields above a sample request"><figcaption></figcaption></figure>
+
 2. In the **For** field, select the user who runs Cursor.
 3. Click **Create one for** followed by their name.
+
+   <figure><img src="../.gitbook/assets/create-key.png" alt="Create key panel with the name, access, budget, and expiry fields"><figcaption></figcaption></figure>
+
 4. In the **Name** field, enter `cursor`.
 5. Click **Create key**.
 6. Copy the key. AI Hub shows it only once.
@@ -47,6 +53,8 @@ While **Override OpenAI Base URL** is on, Cursor sends requests for all OpenAI m
 1. In a Cursor chat, select the model that you added.
 2. Send a prompt, such as `Say hello`. Cursor answers.
 3. In AI Hub, click **Activity**. Your request appears with the user, the model, and the status `200`.
+
+   <figure><img src="../.gitbook/assets/claude-code-activity.png" alt="Activity page listing successful requests with the user, the requested model, and the status"><figcaption></figcaption></figure>
 
 ## If the request fails
 
