@@ -1,5 +1,32 @@
 # APIM 4.10.x
  
+## Gravitee API Management 4.10.47 - December 8, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Management API**
+
+* Automation API: an API update wipes plan hrids, and a failed update leaves them null [#12135](https://github.com/gravitee-io/issues/issues/12135)
+
+**Other**
+
+* Application group updates do not invalidate cached effective permissions [#11987](https://github.com/gravitee-io/issues/issues/11987)
+* Archiving an application doesn’t release its API keys, so their values can never be reused [#12046](https://github.com/gravitee-io/issues/issues/12046)
+* \[UI] Chart issue [#12071](https://github.com/gravitee-io/issues/issues/12071)
+* mTLS plan rejects client certificates forwarded by AWS ALB (+ in header decoded as space) [#12106](https://github.com/gravitee-io/issues/issues/12106)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.10.46 - December 7, 2026
 <details>
 
