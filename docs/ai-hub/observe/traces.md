@@ -12,7 +12,7 @@ A trace shows the steps of one call, in order, from AI Hub's own checks to the m
 
 * **Outcome.** You see the steps of one call, in order.
 * **Use this when.** You want to find where a slow or failed call spent its time.
-* **Not covered here.** For related tasks, see [Review activity](activity.md "mention") and [View dashboards](dashboards.md "mention").
+* **Not covered here.** For related tasks, see [Review activity](activity.md) and [View dashboards](dashboards.md).
 
 ## Prerequisites
 
@@ -57,9 +57,9 @@ Check the following causes:
 * Tracing is off. Turn it on in **Settings**.
 * You changed the setting recently. It applies after the APIs are redeployed, so new calls can take a moment.
 
-To find a call without traces, use the [Activity](activity.md "mention") page.
+To find a call without traces, use the [Activity](activity.md) page.
 
 ## Next steps
 
-* [See individual calls](activity.md "mention")
-* [Review dashboards](dashboards.md "mention")
+* [See individual calls](activity.md)
+* [Review dashboards](dashboards.md)

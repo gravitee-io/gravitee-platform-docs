@@ -14,7 +14,7 @@ Apps and agents call AI Hub with an API key. Each key belongs to a user or agent
 
 * **Outcome.** An API key that an app or agent uses to call AI Hub.
 * **Use this when.** You connect a new app, or you replace or revoke a key.
-* **Not covered here.** For related tasks, see [Manage users and agents](users-and-agents.md "mention"), [Set budgets](../manage-spend/budgets.md "mention"), and [Connect an app](../connect/connect-an-app.md "mention").
+* **Not covered here.** For related tasks, see [Manage users and agents](users-and-agents.md), [Set budgets](../manage-spend/budgets.md), and [Connect an app](../connect/connect-an-app.md).
 
 ## Prerequisites
 
@@ -40,7 +40,7 @@ Complete the following steps:
 5. Under **Can use**, choose one of the following options:
    * Everything the user or agent can use. The key follows their access as it changes.
    * **Only some of them**, and then select the access groups.
-6. Optional: Next to **Key budget**, click **Set** to [limit what the key spends](../manage-spend/budgets.md "mention").
+6. Optional: Next to **Key budget**, click **Set** to [limit what the key spends](../manage-spend/budgets.md).
 7. In the **Expires** field, choose when the key expires. The default is 90 days. A key expires at the end of that day, in UTC.
 
 ### Copy the key
@@ -147,5 +147,5 @@ The following table lists each message and what to do about it:
 
 ## Next steps
 
-* [Set a budget](../manage-spend/budgets.md "mention")
-* [Connect an app](../connect/connect-an-app.md "mention")
+* [Set a budget](../manage-spend/budgets.md)
+* [Connect an app](../connect/connect-an-app.md)

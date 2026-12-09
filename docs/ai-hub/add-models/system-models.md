@@ -8,7 +8,7 @@ description: Add the system models that AI Hub asks when it routes or checks a r
 
 System models are models that AI Hub asks when it routes or checks a request. Your apps can't call them, and access groups can't give access to them.
 
-You need one only if a [routing strategy](../control-requests/routing-strategies.md "mention") or a [guardrail](../control-requests/guardrails.md "mention") reads the content of messages.
+You need one only if a [routing strategy](../control-requests/routing-strategies.md) or a [guardrail](../control-requests/guardrails.md) reads the content of messages.
 
 {% hint style="warning" %}
 AI Hub sends message content to a system model when a rule asks it. Choose a provider that you trust with that content.
@@ -18,7 +18,7 @@ AI Hub sends message content to a system model when a rule asks it. Choose a pro
 
 * **Outcome.** A system model that a routing strategy or guardrail can ask about a message.
 * **Use this when.** A routing rule or guardrail reads the content of messages.
-* **Not covered here.** For related tasks, see [Manage routing strategies](../control-requests/routing-strategies.md "mention") and [Manage guardrails](../control-requests/guardrails.md "mention").
+* **Not covered here.** For related tasks, see [Manage routing strategies](../control-requests/routing-strategies.md) and [Manage guardrails](../control-requests/guardrails.md).
 
 ## Model types
 
@@ -80,4 +80,4 @@ To verify that the system model is available, follow these steps:
 
 ## Next steps
 
-* [Create a routing strategy](../control-requests/routing-strategies.md "mention")
+* [Create a routing strategy](../control-requests/routing-strategies.md)

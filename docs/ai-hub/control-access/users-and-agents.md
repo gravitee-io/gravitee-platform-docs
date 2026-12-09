@@ -19,7 +19,7 @@ Adding a person doesn't send them an invitation or let them sign in to the conso
 
 * **Outcome.** A user or agent that has access to models and tools, keys, and a budget.
 * **Use this when.** A person, bot, or app needs to call AI Hub.
-* **Not covered here.** For related tasks, see [Manage teams](teams.md "mention"), [Manage API keys](api-keys.md "mention"), and [Set budgets](../manage-spend/budgets.md "mention").
+* **Not covered here.** For related tasks, see [Manage teams](teams.md), [Manage API keys](api-keys.md), and [Set budgets](../manage-spend/budgets.md).
 
 ## Add a user or agent
 
@@ -41,8 +41,8 @@ A user or agent can't call anything until they have access and a way to identify
 
 1. On their **Overview** tab, click **Choose access groups**.
 2. Select what they can use.
-3. Click **Create key**. See [API keys](api-keys.md "mention").
-4. Optional: Click **Set budget**. See [Budgets](../manage-spend/budgets.md "mention").
+3. Click **Create key**. See [API keys](api-keys.md).
+4. Optional: Click **Set budget**. See [Budgets](../manage-spend/budgets.md).
 
 Their access combines the groups of their team and the groups that you give them directly. To remove a group that you gave directly, open their **Access** tab, and then click **Take away** for that group.
 
@@ -58,7 +58,7 @@ To let them call again, open their menu, and then click **Reactivate**. Either c
 
 ## Delete a user or agent
 
-You can't delete a user or agent who still holds API keys. [Revoke their keys](api-keys.md#revoke-a-key "mention") first.
+You can't delete a user or agent who still holds API keys. [Revoke their keys](api-keys.md#revoke-a-key) first.
 
 1. Open their menu.
 2. Click **Delete**.
@@ -101,9 +101,9 @@ The following table lists each message and what to do about it:
     </tbody>
 </table>
 
-If delete is refused for another reason, check whether a [routing strategy](../control-requests/routing-strategies.md "mention") names them.
+If delete is refused for another reason, check whether a [routing strategy](../control-requests/routing-strategies.md) names them.
 
 ## Next steps
 
-* [Create an API key](api-keys.md "mention")
-* [Group users into teams](teams.md "mention")
+* [Create an API key](api-keys.md)
+* [Group users into teams](teams.md)

@@ -6,7 +6,7 @@ description: See what AI Hub guardrails and routing strategies did to your calls
 
 # Review decisions
 
-The **Decisions** page lists what [guardrails](../control-requests/guardrails.md "mention") and [routing strategies](../control-requests/routing-strategies.md "mention") did to your calls, and why. It never stores the messages themselves.
+The **Decisions** page lists what [guardrails](../control-requests/guardrails.md) and [routing strategies](../control-requests/routing-strategies.md) did to your calls, and why. It never stores the messages themselves.
 
 <figure><img src="../.gitbook/assets/decisions.png" alt="Decisions page with a blocked call and a rerouted call, and the reason for each."><figcaption>Each row shows what AI Hub did to a call and why.</figcaption></figure>
 
@@ -14,7 +14,7 @@ The **Decisions** page lists what [guardrails](../control-requests/guardrails.md
 
 * **Outcome.** You see what guardrails and routing strategies did to your calls, and why.
 * **Use this when.** You want to know why a call was blocked or sent to another model.
-* **Not covered here.** For related tasks, see [Review activity](activity.md "mention") and [Manage guardrails](../control-requests/guardrails.md "mention").
+* **Not covered here.** For related tasks, see [Review activity](activity.md) and [Manage guardrails](../control-requests/guardrails.md).
 
 ## What each row shows
 
@@ -73,7 +73,7 @@ To verify that Decisions records a guardrail, follow these steps:
 1. Send a request that a deployed guardrail blocks.
 2. Click **Decisions**.
 3. Check that the call appears as **Blocked**, with the name of the check that matched.
-4. To find the same call, search for its request ID on the [Activity](activity.md "mention") page.
+4. To find the same call, search for its request ID on the [Activity](activity.md) page.
 
 ## If a decision is missing
 
@@ -82,9 +82,9 @@ Check the following causes:
 * The call was let through, or a strategy didn't change it. Turn on **Calls left as they were**.
 * The time range is too short. Select a longer one.
 * The guardrail or strategy isn't deployed or active.
-* A call that AI Hub refused before it let the caller in has no decision. Check the [Activity](activity.md "mention") page for the reason.
+* A call that AI Hub refused before it let the caller in has no decision. Check the [Activity](activity.md) page for the reason.
 
 ## Next steps
 
-* [Create a guardrail](../control-requests/guardrails.md "mention")
-* [Create a routing strategy](../control-requests/routing-strategies.md "mention")
+* [Create a guardrail](../control-requests/guardrails.md)
+* [Create a routing strategy](../control-requests/routing-strategies.md)

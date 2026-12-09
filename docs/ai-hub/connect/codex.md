@@ -12,19 +12,19 @@ Route Codex CLI through AI Hub to see what it sends and what it costs, without g
 
 * **Outcome.** Codex CLI sends its requests through AI Hub with its own key.
 * **Use this when.** You want to see what Codex sends and what it costs.
-* **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md "mention") and [Set budgets](../manage-spend/budgets.md "mention").
+* **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md) and [Set budgets](../manage-spend/budgets.md).
 
 ## Prerequisites
 
 Before you begin, ensure you have the following:
 
 * [Codex CLI](https://developers.openai.com/codex) installed.
-* An OpenAI model [connected in AI Hub](../add-models/connected-models.md "mention").
+* An OpenAI model [connected in AI Hub](../add-models/connected-models.md).
 * A user in AI Hub with access to that model.
 
 ## Create a key for Codex
 
-Give Codex its own key, so that you can revoke it without affecting your other apps. [Create an API key](../control-access/api-keys.md#create-a-key "mention") named `codex`, and then copy it.
+Give Codex its own key, so that you can revoke it without affecting your other apps. [Create an API key](../control-access/api-keys.md#create-a-key) named `codex`, and then copy it.
 
 ## Point Codex at AI Hub
 
@@ -105,4 +105,4 @@ Codex retries a failed request a few times before it shows the error. The follow
 
 ## Next steps
 
-* [Set a budget for your Codex key](../manage-spend/budgets.md "mention")
+* [Set a budget for your Codex key](../manage-spend/budgets.md)

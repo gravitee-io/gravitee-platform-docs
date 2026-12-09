@@ -14,7 +14,7 @@ A budget is a limit in US dollars on what model requests can cost over a period.
 
 * **Outcome.** A spending limit on AI Hub, a team, a user or agent, or an API key.
 * **Use this when.** You need to cap what model requests cost.
-* **Not covered here.** For related tasks, see [Review usage](usage.md "mention") and [Configure budget alerts](alerts.md "mention").
+* **Not covered here.** For related tasks, see [Review usage](usage.md) and [Configure budget alerts](alerts.md).
 
 ## How budgets work
 
@@ -25,7 +25,7 @@ The following points describe how budgets work:
 * Budgets reset on calendar boundaries in UTC: each hour, at midnight, on Monday, or on the first day of the month.
 * AI Hub checks a budget before a request and adds the cost after the response. Spend can go over the limit by the requests already in progress.
 * Tool calls don't count against budgets.
-* A model without both an input price and an output price costs $0 against budgets. See [Connected models](../add-models/connected-models.md#change-a-models-name-or-price "mention").
+* A model without both an input price and an output price costs $0 against budgets. See [Connected models](../add-models/connected-models.md#change-a-models-name-or-price).
 
 ## Set a budget
 
@@ -40,7 +40,7 @@ The following points describe how budgets work:
     <figure><img src="../.gitbook/assets/set-budget.png" alt="Set budget panel with the limit, period, daily cap, and alert fields."><figcaption></figcaption></figure>
 
 4. Optional: Set a lower limit for a shorter period, such as a daily cap on a monthly budget.
-5. Optional: In the **Alert at** field, enter percentages of the limit, such as `50, 80, 100`. AI Hub sends alerts to the webhooks that you configure in [Alerts](alerts.md "mention").
+5. Optional: In the **Alert at** field, enter percentages of the limit, such as `50, 80, 100`. AI Hub sends alerts to the webhooks that you configure in [Alerts](alerts.md).
 6. Optional: Under **More limits**, set **Calls per minute**.
 7. Click **Set budget**.
 
@@ -85,5 +85,5 @@ A `429` message that mentions the request rate means that the **Calls per minute
 
 ## Next steps
 
-* [Configure alerts](alerts.md "mention")
-* [Review usage](usage.md "mention")
+* [Configure alerts](alerts.md)
+* [Review usage](usage.md)

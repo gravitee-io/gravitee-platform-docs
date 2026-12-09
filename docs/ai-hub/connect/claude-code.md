@@ -14,7 +14,7 @@ This guide uses Claude models. Anthropic doesn't support using Claude Code with 
 
 * **Outcome.** Claude Code sends its requests through AI Hub with its own key.
 * **Use this when.** You want to see what Claude Code sends and what it costs.
-* **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md "mention") and [Set budgets](../manage-spend/budgets.md "mention").
+* **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md) and [Set budgets](../manage-spend/budgets.md).
 
 ## Prerequisites
 
@@ -108,6 +108,6 @@ A request with a wrong key doesn't appear on the **Activity** page.
 
 ## Next steps
 
-* [Set a budget for your Claude Code key](../manage-spend/budgets.md "mention")
-* [Use Cursor with AI Hub](cursor.md "mention")
-* [Use Codex with AI Hub](codex.md "mention")
+* [Set a budget for your Claude Code key](../manage-spend/budgets.md)
+* [Use Cursor with AI Hub](cursor.md)
+* [Use Codex with AI Hub](codex.md)

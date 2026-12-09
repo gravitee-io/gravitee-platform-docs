@@ -77,6 +77,6 @@ The following table defines the key concepts in AI Hub:
 
 ## Next steps
 
-* [Send your first request](get-started/quickstart.md "mention" "mention")
-* [Connect an app](connect/connect-an-app.md "mention" "mention")
-* [Set a budget](manage-spend/budgets.md "mention" "mention")
+* [Send your first request](get-started/quickstart.md)
+* [Connect an app](connect/connect-an-app.md)
+* [Set a budget](manage-spend/budgets.md)

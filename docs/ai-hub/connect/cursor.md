@@ -12,14 +12,14 @@ Connect Cursor to AI Hub to see what its chat and agent requests send and what t
 
 * **Outcome.** Cursor chat and agent requests go through AI Hub with their own key.
 * **Use this when.** You want to see what Cursor sends and what it costs.
-* **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md "mention") and [Set budgets](../manage-spend/budgets.md "mention").
+* **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md) and [Set budgets](../manage-spend/budgets.md).
 
 ## Prerequisites
 
 Before you begin, ensure you have the following:
 
 * Cursor installed, on a plan that lets you use your own API key.
-* A connected model in AI Hub. If you don't have one yet, complete the [Send your first request](../get-started/quickstart.md "mention").
+* A connected model in AI Hub. If you don't have one yet, complete the [Send your first request](../get-started/quickstart.md).
 * A user in AI Hub with access to that model.
 
 ## Create a key for Cursor
@@ -102,5 +102,5 @@ The following table lists each problem and what to do about it:
 
 ## Next steps
 
-* [Set a budget for your Cursor key](../manage-spend/budgets.md "mention")
-* [Use Codex with AI Hub](codex.md "mention")
+* [Set a budget for your Cursor key](../manage-spend/budgets.md)
+* [Use Codex with AI Hub](codex.md)

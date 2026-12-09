@@ -12,7 +12,7 @@ This guide takes you from a new AI Hub account to your first model request. The 
 
 * **Outcome.** You send a model request through AI Hub and see it counted.
 * **Use this when.** You're new to AI Hub and want to confirm that it works.
-* **Not covered here.** For related tasks, see [Connect an app](../connect/connect-an-app.md "mention") and [Set budgets](../manage-spend/budgets.md "mention").
+* **Not covered here.** For related tasks, see [Connect an app](../connect/connect-an-app.md) and [Set budgets](../manage-spend/budgets.md).
 
 ## Prerequisites
 
@@ -166,5 +166,5 @@ If the page still shows **Waiting for your first call**, check that you sent the
 
 ## Next steps
 
-* [Connect an app](../connect/connect-an-app.md "mention")
-* [Set a budget](../manage-spend/budgets.md "mention")
+* [Connect an app](../connect/connect-an-app.md)
+* [Set a budget](../manage-spend/budgets.md)

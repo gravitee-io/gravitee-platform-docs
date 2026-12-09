@@ -14,7 +14,7 @@ A team gives several users and agents the same access at once. It also has one b
 
 * **Outcome.** A team whose members share access and budgets.
 * **Use this when.** Several users and agents need the same access.
-* **Not covered here.** For related tasks, see [Manage users and agents](users-and-agents.md "mention") and [Set budgets](../manage-spend/budgets.md "mention").
+* **Not covered here.** For related tasks, see [Manage users and agents](users-and-agents.md) and [Set budgets](../manage-spend/budgets.md).
 
 ## Create a team
 
@@ -48,7 +48,7 @@ A team sets the following for its members:
 * **Team budget**. This is one amount that all members share.
 * **Budget per member**. This is each member's limit. A budget set on the user or agent replaces it.
 
-AI Hub refuses a request that exceeds any budget that applies to it. To set team budgets, see [Budgets](../manage-spend/budgets.md "mention").
+AI Hub refuses a request that exceeds any budget that applies to it. To set team budgets, see [Budgets](../manage-spend/budgets.md).
 
 ## Remove a member
 
@@ -83,9 +83,9 @@ To verify that the team is created, follow these steps:
 A team can't be deleted for one of the following reasons:
 
 * The team still has members. Remove or move them.
-* A [routing strategy](../control-requests/routing-strategies.md "mention") uses the team in its activation. Change the strategy first.
+* A [routing strategy](../control-requests/routing-strategies.md) uses the team in its activation. Change the strategy first.
 
 ## Next steps
 
-* [Set a budget](../manage-spend/budgets.md "mention")
-* [Review usage](../manage-spend/usage.md "mention")
+* [Set a budget](../manage-spend/budgets.md)
+* [Review usage](../manage-spend/usage.md)

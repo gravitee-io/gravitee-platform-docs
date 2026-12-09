@@ -14,7 +14,7 @@ The **Usage** page shows who is spending, on which provider, and which budgets a
 
 * **Outcome.** You see who is spending, on which provider, and which budgets are close to their limit.
 * **Use this when.** You check spend or look for what drives it.
-* **Not covered here.** For related tasks, see [Set budgets](budgets.md "mention") and [Configure budget alerts](alerts.md "mention").
+* **Not covered here.** For related tasks, see [Set budgets](budgets.md) and [Configure budget alerts](alerts.md).
 
 ## Summary cards
 
@@ -85,9 +85,9 @@ The following points explain how to read the numbers:
 
 ## If spend looks too low
 
-A model without both an input price and an output price costs $0. Set the prices in [Connected models](../add-models/connected-models.md#change-a-models-name-or-price "mention").
+A model without both an input price and an output price costs $0. Set the prices in [Connected models](../add-models/connected-models.md#change-a-models-name-or-price).
 
 ## Next steps
 
-* [Set a budget](budgets.md "mention")
-* [Get alerts before a budget runs out](alerts.md "mention")
+* [Set a budget](budgets.md)
+* [Get alerts before a budget runs out](alerts.md)

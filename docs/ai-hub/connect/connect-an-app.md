@@ -14,13 +14,13 @@ If your code already uses an OpenAI SDK, change only the base URL, the API key, 
 
 * **Outcome.** Your app sends requests to a model through AI Hub with an AI Hub API key.
 * **Use this when.** You have a connected model and want your code to call it.
-* **Not covered here.** For related tasks, see [Connect Claude Code](claude-code.md "mention"), [Connect Cursor](cursor.md "mention"), and [Manage API keys](../control-access/api-keys.md "mention").
+* **Not covered here.** For related tasks, see [Connect Claude Code](claude-code.md), [Connect Cursor](cursor.md), and [Manage API keys](../control-access/api-keys.md).
 
 ## Prerequisites
 
 Before you begin, ensure you have the following:
 
-* A connected model. If you don't have one yet, complete the [Send your first request](../get-started/quickstart.md "mention").
+* A connected model. If you don't have one yet, complete the [Send your first request](../get-started/quickstart.md).
 * A user or agent with access to the model.
 
 ## Build the request
@@ -178,6 +178,6 @@ If your app receives an error, the following table lists each error and what to 
 
 ## Next steps
 
-* [Use Claude Code with AI Hub](claude-code.md "mention")
-* [Use Cursor with AI Hub](cursor.md "mention")
-* [Use Codex with AI Hub](codex.md "mention")
+* [Use Claude Code with AI Hub](claude-code.md)
+* [Use Cursor with AI Hub](cursor.md)
+* [Use Codex with AI Hub](codex.md)

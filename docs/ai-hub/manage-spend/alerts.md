@@ -17,7 +17,7 @@ You configure the following two items:
 
 * **Outcome.** A webhook receives a message when a budget crosses a threshold.
 * **Use this when.** You want to know before a budget runs out.
-* **Not covered here.** For related tasks, see [Set budgets](budgets.md "mention") and [Review usage](usage.md "mention").
+* **Not covered here.** For related tasks, see [Set budgets](budgets.md) and [Review usage](usage.md).
 
 ## Prerequisites
 
@@ -40,7 +40,7 @@ Before you begin, ensure you have the following:
 
 ## Set a threshold
 
-1. Open the budget that you want alerts for. See [Set a budget](budgets.md#set-a-budget "mention").
+1. Open the budget that you want alerts for. See [Set a budget](budgets.md#set-a-budget).
 2. In the **Alert at** field, enter percentages of the limit, such as `50, 80, 100`.
 3. Click **Set budget**.
 
@@ -124,5 +124,5 @@ Check the following causes:
 
 ## Next steps
 
-* [Set a budget](budgets.md "mention")
-* [Review usage](usage.md "mention")
+* [Set a budget](budgets.md)
+* [Review usage](usage.md)

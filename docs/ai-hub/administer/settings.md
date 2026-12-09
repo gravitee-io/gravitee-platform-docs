@@ -16,7 +16,7 @@ All settings share one **Save** bar. Changes apply when you save.
 
 * **Outcome.** The path prefix, model catalog, provider timeouts, and tracing are set for your hub.
 * **Use this when.** You set up AI Hub, or change how it reaches providers.
-* **Not covered here.** For related tasks, see [Review traces](../observe/traces.md "mention") and [Manage connected models](../add-models/connected-models.md "mention").
+* **Not covered here.** For related tasks, see [Review traces](../observe/traces.md) and [Manage connected models](../add-models/connected-models.md).
 
 ## Path prefix
 
@@ -70,7 +70,7 @@ Enter a number above zero. When you save a timeout, AI Hub redeploys the models 
 
 ## Tracing
 
-Tracing records each step of a call, so that you can follow a slow or failed one. Turn on **Trace AI Hub's calls** to trace both models and tools. To see the traces, click **Open traces**. See [Traces](../observe/traces.md "mention").
+Tracing records each step of a call, so that you can follow a slow or failed one. Turn on **Trace AI Hub's calls** to trace both models and tools. To see the traces, click **Open traces**. See [Traces](../observe/traces.md).
 
 ## Change a setting
 
@@ -97,5 +97,5 @@ If one change fails, the changes after it aren't saved. Fix the field and save a
 
 ## Next steps
 
-* [Connect a model provider](../add-models/connected-models.md "mention")
-* [Review traces](../observe/traces.md "mention")
+* [Connect a model provider](../add-models/connected-models.md)
+* [Review traces](../observe/traces.md)

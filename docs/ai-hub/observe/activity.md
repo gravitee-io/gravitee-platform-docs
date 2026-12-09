@@ -14,7 +14,7 @@ The **Activity** page lists calls to models and tools: who made each one, what t
 
 * **Outcome.** You find individual calls and see how each one ended.
 * **Use this when.** You confirm that an app is connected, or investigate a failed request.
-* **Not covered here.** For related tasks, see [Review decisions](decisions.md "mention"), [Review traces](traces.md "mention"), and [View dashboards](dashboards.md "mention").
+* **Not covered here.** For related tasks, see [Review decisions](decisions.md), [Review traces](traces.md), and [View dashboards](dashboards.md).
 
 ## What each row shows
 
@@ -89,9 +89,9 @@ To verify that Activity records your calls, follow these steps:
 Check the following causes:
 
 * The time range is too short. Select a longer one.
-* AI Hub refused the call before it let the caller in. Calls with a wrong, disabled, or expired key, or from a caller with no access group, aren't listed. Check the status and message that your app received. See [API keys](../control-access/api-keys.md#if-a-request-is-refused "mention").
+* AI Hub refused the call before it let the caller in. Calls with a wrong, disabled, or expired key, or from a caller with no access group, aren't listed. Check the status and message that your app received. See [API keys](../control-access/api-keys.md#if-a-request-is-refused).
 * A filter hides it. Remove your filters.
 
 ## Next steps
 
-* [Review usage](../manage-spend/usage.md "mention")
+* [Review usage](../manage-spend/usage.md)

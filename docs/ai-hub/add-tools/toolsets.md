@@ -6,19 +6,19 @@ description: Group tools from any AI Hub MCP server into a toolset, give it to s
 
 # Manage toolsets
 
-A toolset is a named group of tools, taken from any of your [MCP servers](mcp-servers.md "mention"). Give a toolset to several access groups at once, so that you don't pick the same tools for each group. Each toolset also has its own MCP address.
+A toolset is a named group of tools, taken from any of your [MCP servers](mcp-servers.md). Give a toolset to several access groups at once, so that you don't pick the same tools for each group. Each toolset also has its own MCP address.
 
 ## Overview
 
 * **Outcome.** A named group of tools that you give to access groups.
 * **Use this when.** Several access groups need the same tools.
-* **Not covered here.** For related tasks, see [Manage MCP servers](mcp-servers.md "mention") and [Manage API keys](../control-access/api-keys.md "mention").
+* **Not covered here.** For related tasks, see [Manage MCP servers](mcp-servers.md) and [Manage API keys](../control-access/api-keys.md).
 
 ## Prerequisites
 
 Before you begin, ensure you have the following:
 
-* At least one [MCP server](mcp-servers.md "mention").
+* At least one [MCP server](mcp-servers.md).
 
 ## Create a toolset
 
@@ -117,5 +117,5 @@ The following table lists each message and what to do about it:
 
 ## Next steps
 
-* [Add an MCP server](mcp-servers.md "mention")
-* [Create an API key](../control-access/api-keys.md "mention")
+* [Add an MCP server](mcp-servers.md)
+* [Create an API key](../control-access/api-keys.md)
