@@ -466,7 +466,7 @@ httpClient:
 
 ### Configure client URI fetching
 
-When a client supplies a `jwks_uri`, `request_uri`, or `sector_identifier_uri`, the AM Gateway fetches the document at that URL. By default, the gateway doesn't fetch the document if the host resolves to a loopback, private, link-local, or other non-public address. It returns the error for the flow without making the request:
+When a client supplies a `jwks_uri`, `request_uri`, or `sector_identifier_uri`, the AM Gateway fetches the document at that URL. By default, the gateway doesn't fetch the document if the host resolves to a loopback, private, link-local, or other non-public address. It returns one of the following errors without making the request:
 
 * `invalid_client` on the token endpoint.
 * `invalid_request_uri` on the authorization endpoint.
@@ -474,6 +474,7 @@ When a client supplies a `jwks_uri`, `request_uri`, or `sector_identifier_uri`, 
 
 These fetches don't follow redirects, and they're limited in response size and duration. Configure them in the `security.oidc.http.client` section of `gravitee.yml`:
 
+{% code title="gravitee.yml" %}
 ```yaml
 security:
   oidc:
@@ -483,6 +484,9 @@ security:
         maxResponseSizeBytes: 1048576
         requestTimeoutMs: 10000
 ```
+{% endcode %}
+
+The following table describes the `security.oidc.http.client` properties:
 
 <table>
     <thead>
@@ -511,7 +515,7 @@ security:
     </tbody>
 </table>
 
-Enable `allowPrivateIpAddress` only if your clients must publish documents on an internal network, for example a Kubernetes service. While it's enabled, any client can make the gateway send requests to internal addresses.
+Enable `allowPrivateIpAddress` only if your clients host these documents on an internal network, for example, a Kubernetes service. While it's enabled, any client can make the gateway send requests to internal addresses.
 
 {% hint style="warning" %}
 When `httpClient.proxy` is enabled, the gateway fetches `jwks_uri` documents through the proxy, and the proxy resolves the host. In that case, the gateway only checks for `localhost` and IP addresses written as literals. Configure the proxy to refuse internal destinations.
