@@ -421,6 +421,59 @@ httpClient:
     keepAliveTimeout: 60 # in seconds
 ```
 
+### Configure client URI fetching
+
+When a client supplies a `jwks_uri`, `request_uri`, or `sector_identifier_uri`, the AM Gateway fetches the document at that URL. By default, the gateway doesn't fetch the document if the host resolves to a loopback, private, link-local, or other non-public address. It returns the error for the flow without making the request:
+
+* `invalid_client` on the token endpoint.
+* `invalid_request_uri` on the authorization endpoint.
+* `invalid_client_metadata` on dynamic client registration.
+
+These fetches don't follow redirects, and they're limited in response size and duration. Configure them in the `security.oidc.http.client` section of `gravitee.yml`:
+
+```yaml
+security:
+  oidc:
+    http:
+      client:
+        allowPrivateIpAddress: false
+        maxResponseSizeBytes: 1048576
+        requestTimeoutMs: 10000
+```
+
+<table>
+    <thead>
+        <tr>
+            <th width="260">Property</th>
+            <th>Description</th>
+            <th width="120">Default</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>allowPrivateIpAddress</code></td>
+            <td>Allows the URLs to resolve to loopback, private, link-local, or other non-public addresses. The setting applies to the whole gateway and to all three URI types. Environment variable: <code>gravitee_security_oidc_http_client_allowPrivateIpAddress</code>.</td>
+            <td><code>false</code></td>
+        </tr>
+        <tr>
+            <td><code>maxResponseSizeBytes</code></td>
+            <td>Maximum size of a fetched document, in bytes. The gateway rejects larger responses. Must be greater than 0.</td>
+            <td><code>1048576</code></td>
+        </tr>
+        <tr>
+            <td><code>requestTimeoutMs</code></td>
+            <td>Maximum duration of each request, in milliseconds. Must be greater than 0.</td>
+            <td><code>10000</code></td>
+        </tr>
+    </tbody>
+</table>
+
+Enable `allowPrivateIpAddress` only if your clients must publish documents on an internal network, for example a Kubernetes service. While it's enabled, any client can make the gateway send requests to internal addresses.
+
+{% hint style="warning" %}
+When `httpClient.proxy` is enabled, the gateway fetches `jwks_uri` documents through the proxy, and the proxy resolves the host. In that case, the gateway only checks for `localhost` and IP addresses written as literals. Configure the proxy to refuse internal destinations.
+{% endhint %}
+
 ### Token request response
 
 By default, all additional parameters, except for the following standard parameters are mapped to `/token` response:

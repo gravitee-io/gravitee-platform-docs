@@ -8,6 +8,14 @@ description: Breaking changes across the 4.x releases, and what to change before
 
 Here are the breaking changes from versions 4.X of Gravitee.
 
+### 4.10.34
+
+**Client URI fetching blocks non-public addresses**
+
+The AM Gateway no longer fetches `jwks_uri`, `request_uri`, or `sector_identifier_uri` documents that resolve to non-public addresses (loopback, private, link-local, and similar). It doesn't follow redirects for these requests. The gateway returns the error for the flow without making the request: `invalid_client` on the token endpoint, `invalid_request_uri` on the authorization endpoint, and `invalid_client_metadata` on dynamic client registration. For example, a `private_key_jwt` client whose `jwks_uri` points to an internal Kubernetes service fails with `invalid_client`.
+
+Action required: if your clients use internal URLs, set `security.oidc.http.client.allowPrivateIpAddress` to `true` in `gravitee.yml`. For `jwks_uri`, you can instead configure the client's keys inline (JWKS). See [Configure client URI fetching](../configuration/configure-am-gateway/README.md#configure-client-uri-fetching).
+
 ### 4.10.0
 
 #### Optimized Audit Logging for Client Authentication
