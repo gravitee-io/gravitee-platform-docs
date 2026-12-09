@@ -216,7 +216,7 @@ When you move an item onto an API item, or into one of its folders, the item and
 
 An API item inside an API Product shows only the items added under it there, never the API's own documentation.
 
-When you delete the API itself, its portal documentation is deleted with it. Pages, folders, links, and portal listings that belong only to that API disappear from the New Developer Portal. Documentation owned by the portal, by other APIs, or by other environments stays in place. Before you can delete a running API, stop it and remove or unpublish its published plans.
+When you delete an API, its API items are deleted from the portal navigation, including the API items inside API Products, together with everything stored under them, even the items that belong to the portal.
 
 **Add an API**
 
