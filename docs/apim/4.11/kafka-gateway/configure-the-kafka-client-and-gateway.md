@@ -5,19 +5,19 @@ metaLinks:
     - configure-the-kafka-client-and-gateway.md
 ---
 
-# Configure the Kafka Client & Gateway
+# Configure the Kafka client and Gateway
 
 ## Overview
 
-Before you can use Gravitee to proxy in a Kafka cluster, you need to configure the Gravitee Kafka Gateway and a Kafka client.
+Before you can use Gravitee to proxy a Kafka cluster, you must configure the Gravitee Kafka Gateway and a Kafka client.
 
 ## Configure the Kafka Gateway
 
 {% hint style="info" %}
-Running the Kafka Gateway requires an Enterprise license with the Kafka Gateway feature included. This does not come by default with a Universe license; it must be purchased separately from Gravitee.
+To run the Kafka Gateway, you need an Enterprise license with the Kafka Gateway feature included. A Universe license doesn't include this feature by default. You must purchase it separately from Gravitee.
 {% endhint %}
 
-To run the Kafka Gateway, enable the Gateway server in `gravitee.yml`. The full example of the configuration is defined [below](configure-the-kafka-client-and-gateway.md#appendix-full-gateway-configuration). The baseline required configuration is:
+To run the Kafka Gateway, enable the Gateway server in `gravitee.yml`. For a full example, see [Appendix: Full Gateway Configuration](configure-the-kafka-client-and-gateway.md#appendix-full-gateway-configuration). The following is the baseline required configuration:
 
 ```yaml
 
@@ -39,19 +39,19 @@ kafka:
 
 ### Bootstrap server domain
 
-* The Gateway runs multiple APIs on different **domains**. The Kafka client will connect to the API using the bootstrap server `{apiHost}.{defaultDomain}:{defaultPort}`, where `{apiHost}` is host prefix defined for each API and `{defaultDomain}` is one of the configured `domains`.
+* The Gateway runs multiple APIs on different **domains**. The Kafka client connects to the API using the bootstrap server `{apiHost}.{defaultDomain}:{defaultPort}`, where `{apiHost}` is host prefix defined for each API and `{defaultDomain}` is one of the configured `domains`.
 
-<figure><img src="../.gitbook/assets/kafka-gateway-configure-the-kafka-client-17-1.png" alt="A diagram of a Kafka client connecting over SSL to a gateway server, where an API resolver uses SNI to route the connection to the matching API." width="555"><figcaption><p>The Kafka client routes to the correct API through the gateway using SNI routing.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/kafka-gateway-configure-the-kafka-client-17-1.png" alt="A diagram of a Kafka client connecting over SSL to a gateway server, where an API resolver uses SNI to route the connection to the matching API." width="555"><figcaption><p>The Kafka client routes to the correct API through the Gateway using SNI routing.</p></figcaption></figure>
 
-* To route to the correct API, the Gateway uses [SNI routing](https://en.wikipedia.org/wiki/Server_Name_Indication), which is part of the TLS protocol. Consequently, all client connections **must** happen over TLS (with at least `security.protocol=SSL` set in the Kafka client configuration).
-* The client **must** trust the certificate provided by the Gateway. To handle the variable host in the proxy bootstrap server URL, you will likely need to request a wildcard SAN to use as the certificate presented by the Gateway.
-* Using the default configuration, you will ideally need a wildcard DNS entry, so that you don't need a new DNS entry for every API. In this example, the DNS and wildcard certificate should be for `*.mycompany.org`.
+* To route to the correct API, the Gateway uses [SNI routing](https://en.wikipedia.org/wiki/Server_Name_Indication), which is part of the TLS protocol. Consequently, all client connections **must** happen over TLS, with at least `security.protocol=SSL` set in the Kafka client configuration.
+* The client **must** trust the certificate provided by the Gateway. To handle the variable host in the proxy bootstrap server URL, you likely need to request a wildcard SAN to use as the certificate presented by the Gateway.
+* With the default configuration, you need a wildcard DNS entry so that you don't need a new DNS entry for every API. In this example, the DNS and wildcard certificate are for `*.mycompany.org`.
 
 <details>
 
 <summary>What if I have restrictions on the domains I can use?</summary>
 
-If you have restrictions on the domain names you can use for APIs, you can override the default hostname by updating the Gateway configuration. For example, instead of `{apiHost}.{defaultDomain}` as the hostname, you can set the pattern to `my-bootstrap-{apiHost}.{defaultDomain}` by configuring the variables below:
+If you have restrictions on the domain names you can use for APIs, you can override the default hostname by updating the Gateway configuration. For example, instead of `{apiHost}.{defaultDomain}` as the hostname, you can set the pattern to `my-bootstrap-{apiHost}.{defaultDomain}` by configuring the following variables:
 
 ```yaml
 
@@ -75,19 +75,19 @@ kafka:
     bootstrapDomainPattern: "my-bootstrap-{apiHost}.{defaultDomain}"
 ```
 
-Then, for two APIs, the client will connect to, for example, `my-bootstrap-api1.mycompany.org:9092` and `my-bootstrap-api2.mycompany.org:9092`, as opposed to the default of `api1.mycompany.org:9092` and `api2.mycompany.org:9092`.
+Then, for two APIs, the client connects to, for example, `my-bootstrap-api1.mycompany.org:9092` and `my-bootstrap-api2.mycompany.org:9092`, as opposed to the default of `api1.mycompany.org:9092` and `api2.mycompany.org:9092`.
 
 </details>
 
 ### Broker mapping
 
-After the Kafka client connects to the API, the Gateway (acting as the bootstrap server) returns the list of brokers in the upstream cluster.
+After the Kafka client connects to the API, the Gateway, acting as the bootstrap server, returns the list of brokers in the upstream cluster.
 
 <figure><img src="../.gitbook/assets/kafka-gw-configure-the-kafka-client-151.png" alt="A diagram of a Kafka client connecting over SSL to a gateway server, where an API resolver uses SNI to route the connection to the matching API and on to the brokers." width="563"><figcaption><p>The proxy obtains the list of brokers from the upstream cluster.</p></figcaption></figure>
 
-To properly provide the client with the list of brokers and the associated metadata about topics and partitions on those brokers, the Gateway creates a one-to-one mapping between the brokers in the upstream cluster and the brokers seen by the client.
+The client needs the list of brokers and the associated metadata about topics and partitions on those brokers. To provide them properly, the Gateway creates a one-to-one mapping between the brokers in the upstream cluster and the brokers seen by the client.
 
-<figure><img src="../.gitbook/assets/kafka-gateway-configure-the-kafka-client-153-1.png" alt="A diagram of a Kafka client connecting over SSL to a gateway server, showing the per-API broker names the client is given after the API resolver matches it." width="563"><figcaption><p>The gateway returns the list of brokers back to the client, rewritten to use the gateway hostname.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/kafka-gateway-configure-the-kafka-client-153-1.png" alt="A diagram of a Kafka client connecting over SSL to a gateway server, showing the per-API broker names the client is given after the API resolver matches it." width="563"><figcaption><p>The Gateway returns the list of brokers back to the client, rewritten to use the Gateway hostname.</p></figcaption></figure>
 
 The mapping combines the `brokerPrefix` and `domainSeparator` variables and the configured domain, along with the API host prefix. The Kafka client must be able to route to `{brokerPrefix}{brokerId}{domainSeparator}{apiHost}.{defaultDomain}`, for as many brokers as there are in the Kafka cluster, on each configured domain. Again, a wildcard DNS entry is the preferred way to do this.
 
@@ -95,7 +95,7 @@ The mapping combines the `brokerPrefix` and `domainSeparator` variables and the 
 
 <summary>What if I have restrictions on the domains I can use?</summary>
 
-If you have restrictions on the domain names you can use for APIs, then, as [above](configure-the-kafka-client-and-gateway.md#what-if-i-have-restrictions-on-the-domains-i-can-use), you can override the broker domain pattern. The configuration will then be as follows (with `brokerDomainPattern` being the relevant option):
+If you have restrictions on the domain names you can use for APIs, you can override the broker domain pattern. The approach is described in [What if I have restrictions on the domains I can use?](configure-the-kafka-client-and-gateway.md#what-if-i-have-restrictions-on-the-domains-i-can-use). The relevant option is `brokerDomainPattern`, and the configuration is as follows:
 
 ```yaml
 
@@ -121,7 +121,7 @@ kafka:
     brokerDomainPattern: "{apiHost}-broker-{brokerId}-test.{defaultDomain}"
 ```
 
-With this, if there are three brokers in the upstream cluster, the client must be able to route to `api1-broker-0-test.mycompany.org`, `api1-broker-1-test.mycompany.org`, and `api1-broker-2-test.mycompany.org`, along with `my-bootstrap-api1.mycompany.org` — and to the same four hostnames on every other configured domain.
+With this, if there are three brokers in the upstream cluster, the client must be able to route to `api1-broker-0-test.mycompany.org`, `api1-broker-1-test.mycompany.org`, and `api1-broker-2-test.mycompany.org`, along with `my-bootstrap-api1.mycompany.org`. The same applies to those four hostnames on every other configured domain.
 
 </details>
 
@@ -129,9 +129,9 @@ With this, if there are three brokers in the upstream cluster, the client must b
 
 <summary>What if I don't have a valid DNS entry?</summary>
 
-If you do not have a valid DNS entry for your Gateway because, for example, you're running the Gateway on `localhost`, then you may need to update your `/etc/hosts` file.
+If you don't have a valid DNS entry for your Gateway, you may need to update your `/etc/hosts` file. For example, this applies when you run the Gateway on `localhost`.
 
-If you are running the Gateway locally in Docker, with `kafka.local` as the only entry of `domains`, you can update your `/etc/hosts` file with the following entries:
+If you're running the Gateway locally in Docker, with `kafka.local` as the only entry of `domains`, you can update your `/etc/hosts` file with the following entries:
 
 ```
 127.0.0.1    localhost kafka.local api1.kafka.local
@@ -139,7 +139,7 @@ If you are running the Gateway locally in Docker, with `kafka.local` as the only
 127.0.0.1    localhost broker-0-api1.kafka.local broker-1-api1.kafka.local broker-2-api1.kafka.local
 ```
 
-To add more APIs, you will need to add another API host to the first line and two more entries for each API to the IPs `::1` and `127.0.0.1`. With two APIs, this becomes:
+To add more APIs, add another API host to the first line and two more entries for each API to the IPs `::1` and `127.0.0.1`. With two APIs, this becomes:
 
 ```
 127.0.0.1    localhost kafka.local api1.kafka.local api2.kafka.local
@@ -153,7 +153,7 @@ To add more APIs, you will need to add another API host to the first line and tw
 
 ### Expose APIs on several domains
 
-A single Gateway can expose its Kafka APIs on more than one domain — a public one and an internal one, or one per tenant. List them under `domains`:
+A single Gateway can expose its Kafka APIs on more than one domain, such as a public one and an internal one, or one per tenant. List them under `domains`:
 
 ```yaml
 kafka:
@@ -174,7 +174,7 @@ kafka:
 
 Every API is then reachable on each domain: `api1.mycompany.org:9092` **and** `api1.mycompany.com:9092`, with the matching broker hostnames `broker-0-api1.mycompany.org`, `broker-0-api1.mycompany.com`, and so on.
 
-Each domain needs its own wildcard DNS entry, and the Gateway must be able to present a certificate matching it — either one certificate per domain or a single certificate carrying all of them as SANs. Routing is done on SNI, so the name the client asks for is the name that has to be served.
+Each domain needs its own wildcard DNS entry, and the Gateway must be able to present a certificate matching it. Use either one certificate per domain or a single certificate carrying all of them as SANs. Routing is done on SNI, so the name the client asks for is the name that has to be served.
 
 At deployment, the Gateway logs the domains it resolved:
 
@@ -188,14 +188,14 @@ Routing host mode for api my-api resolves 2 domain(s): [mycompany.org, mycompany
 
 #### Custom patterns and the `{defaultDomain}` placeholder
 
-`bootstrapDomainPattern` and `brokerDomainPattern` are evaluated **once per configured domain**. The `{defaultDomain}` placeholder is substituted with the domain currently being evaluated — despite its name, it is not tied to the deprecated `defaultDomain` property. Use it so that a custom pattern keeps working across all configured domains:
+`bootstrapDomainPattern` and `brokerDomainPattern` are evaluated **once per configured domain**. The `{defaultDomain}` placeholder is substituted with the domain currently being evaluated. Despite its name, it isn't tied to the deprecated `defaultDomain` property. Use it so that a custom pattern keeps working across all configured domains:
 
 ```yaml
     bootstrapDomainPattern: "bootstrap-{apiHost}.{defaultDomain}"
     brokerDomainPattern: "{apiHost}-broker{brokerId}.{defaultDomain}"
 ```
 
-With the two domains above, this yields:
+With the preceding two domains, this yields the following hostnames:
 
 ```
 bootstrap-api1.mycompany.org      bootstrap-api1.mycompany.com
@@ -204,32 +204,32 @@ api1-broker1.mycompany.org        api1-broker1.mycompany.com
 ```
 
 {% hint style="warning" %}
-Writing a domain literally in a pattern instead of using `{defaultDomain}` makes **every** configured domain resolve to that same hostname, leaving the others unroutable.
+If you write a domain literally in a pattern instead of using `{defaultDomain}`, it makes **every** configured domain resolve to that same hostname, leaving the others unroutable.
 
-In 4.11 the Gateway does not detect this: the deployment succeeds and nothing in the logs reports it. Check the `resolves N domain(s)` line against the hostnames your clients are actually offered. From **4.12.14** onwards (Kafka reactor 7.0.2), the Gateway detects the collapse and warns, and the placeholder gains the shorter alias `{domain}`.
+In 4.11, the Gateway doesn't detect this: the deployment succeeds and nothing in the logs reports it. Check the `resolves N domain(s)` line against the hostnames your clients are actually offered. From **4.12.14** onward, which is Kafka reactor 7.0.2, the Gateway detects the collapse and warns, and the placeholder gains the shorter alias `{domain}`.
 {% endhint %}
 
 ### Configure mTLS authentication
 
 {% hint style="info" %}
-All Kafka plans already use TLS for transport encryption by default. The configuration below is **only** required when using an mTLS plan, which adds client certificate authentication on top of standard TLS.
+All Kafka plans already use TLS for transport encryption by default. The following configuration is **only** required when you use an mTLS plan, which adds client certificate authentication on top of standard TLS.
 {% endhint %}
 
-To require client certificate authentication for Kafka native APIs, add the following SSL properties to `gravitee.yml`. This is an infrastructure-level configuration that applies globally to all Kafka native APIs deployed on the gateway.
+To require client certificate authentication for Native Kafka APIs, add the following SSL properties to `gravitee.yml`. This is an infrastructure-level configuration that applies globally to all Native Kafka APIs deployed on the Gateway:
 
 | Property                        | Description                                                              | Example                          |
 | ------------------------------- | ------------------------------------------------------------------------ | -------------------------------- |
 | `kafka.ssl.clientAuth`          | Require client certificate authentication                                | `required`                       |
 | `kafka.ssl.truststore.type`     | Gateway truststore type for verifying client certificates                | `jks`                            |
 | `kafka.ssl.truststore.password` | Gateway truststore password                                              | `gravitee`                       |
-| `kafka.ssl.truststore.path`     | Path to gateway truststore containing CA that signed client certificates | `/path/to/server.truststore.jks` |
+| `kafka.ssl.truststore.path`     | Path to Gateway truststore containing CA that signed client certificates | `/path/to/server.truststore.jks` |
 | `kafka.ssl.keystore.type`       | Gateway keystore type                                                    | `jks`                            |
 | `kafka.ssl.keystore.password`   | Gateway keystore password                                                | `gravitee`                       |
-| `kafka.ssl.keystore.path`       | Path to gateway keystore                                                 | `/path/to/server.keystore.jks`   |
+| `kafka.ssl.keystore.path`       | Path to Gateway keystore                                                 | `/path/to/server.keystore.jks`   |
 
-The gateway truststore must contain the CA certificate that signed the client certificates. The gateway keystore contains the gateway's identity certificate.
+The Gateway truststore must contain the CA certificate that signed the client certificates. The Gateway keystore contains the Gateway's identity certificate.
 
-To reject connections from clients whose certificates have been revoked, add a `kafka.ssl.crl` block to `gravitee.yml`. The CRL options mirror the HTTP server's CRL options — see[ Reject revoked client certificates with a CRL](../prepare-a-production-environment/configure-your-http-server.md#reject-revoked-client-certificates-with-a-crl) for the full reference and behaviour.
+To reject connections from clients whose certificates have been revoked, add a `kafka.ssl.crl` block to `gravitee.yml`. The CRL options mirror the HTTP server's CRL options. See [Reject revoked client certificates with a CRL](../prepare-a-production-environment/configure-your-http-server.md#reject-revoked-client-certificates-with-a-crl) for the full reference and behavior.
 
 ```yaml
 kafka:
@@ -243,11 +243,11 @@ kafka:
 
 By default, clients talk to Kafka APIs by setting the bootstrap server as `{apiHost}.{defaultDomain}:{defaultPort}`, where `{defaultDomain}` is one of the configured `domains`. This is set in `gravitee.yml`, but for convenience, when developing APIs in the UI, you can set the default values appended to the hostname. You can also leave this value blank and respecify the full hostname in the API.
 
-To configure the APIM Console to use the Kafka domain and port values for your Organization:
+To configure the Management Console to use the Kafka domain and port values for your Organization:
 
-1. Log in to your APIM Console.
-2. Select **Organization** from the bottom of the left nav.
-3. Select **Entrypoints & Sharding Tags** from the left nav.
+1. Log in to your Management Console.
+2. Select **Organization**.
+3. Select **Entrypoints & Sharding Tags**.
 4.  In the **Entrypoint Configuration** section, confirm that the **Default Kafka domain** and **Default Kafka port** values match those of your Kafka API.
 
     <figure><img src="../.gitbook/assets/00 kafka.png" alt="The Entrypoints and Sharding Tags page, with the default Kafka domain and port fields highlighted below the default entrypoint and TCP port."><figcaption></figcaption></figure>
@@ -262,7 +262,7 @@ To configure the APIM Console to use the Kafka domain and port values for your O
 Available from APIM 4.11.33.
 {% endhint %}
 
-When the Gateway connects a client to a Kafka cluster that it authenticates to with the `SASL_PLAINTEXT` or `SASL_SSL` security protocol, it prepares its login to that cluster. With the `OAUTHBEARER` mechanism, this step can call the token endpoint. Each Gateway instance runs this step on a dedicated pool of threads, separate from the threads that serve client connections and shared by all native Kafka APIs. Connections that use the `NONE` or `DELEGATE_TO_BROKER` mechanism don't use the pool.
+The Gateway can authenticate to a Kafka cluster with the `SASL_PLAINTEXT` or `SASL_SSL` security protocol. When it connects a client to such a cluster, it prepares its login. With the `OAUTHBEARER` mechanism, this step can call the token endpoint. Each Gateway instance runs this step on a dedicated pool of threads. The pool is separate from the threads that serve client connections, and all Native Kafka APIs share it. Connections that use the `NONE` or `DELEGATE_TO_BROKER` mechanism don't use the pool.
 
 The following keys size the pool in `gravitee.yml`:
 
@@ -286,20 +286,44 @@ The following behavior applies to the pool:
 
 Keep the defaults unless the warning appears under your usual load. With the Helm chart, set `gateway.kafka.backendLogin.threads` and `gateway.kafka.backendLogin.queueCapacity`.
 
+### Close connections whose access is withdrawn
+
+{% hint style="info" %}
+Available from APIM 4.11.43.
+{% endhint %}
+
+The Gateway re-checks the open client connections of every plan that has a subscription. It closes a connection when its API key is revoked, expired, or deleted, or when its subscription is closed, paused, or past its end date. Without this check, an open connection keeps working until the client disconnects, because an API Key plan never re-authenticates. For more information, see [When access changes take effect](plans.md#when-access-changes-take-effect).
+
+The following keys control the check in `gravitee.yml`:
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `kafka.credentialRevalidationInterval` | `10000` | How often, in milliseconds, the Gateway re-checks the open connections. A value of `0` or less disables the check. |
+| `kafka.oauthbearer.maxTokenLifetime` | `3600000` | With a JWT or OAuth2 plan, the longest time, in milliseconds, that a connection stays authenticated with one token. The client must re-authenticate before the token expires or this time ends, whichever comes first. Otherwise, the Gateway closes the connection. |
+
+```yaml
+kafka:
+  credentialRevalidationInterval: 10000
+  oauthbearer:
+    maxTokenLifetime: 3600000
+```
+
+With the Helm chart, set `gateway.kafka.credentialRevalidationInterval` and `gateway.kafka.oauthbearer.maxTokenLifetime`. The chart renders each key only when you set it.
+
 ## Configure the Kafka client
 
 To use the Kafka Gateway, you use a regular Kafka client. There are many implementations of the Kafka client, and you can use any client that supports the full Kafka protocol.
 
 {% hint style="info" %}
-As of the 4.6.0 release, the Kafka Gateway requires the Kafka client to be version 3.0 or above.
+As of the 4.6.0 release, the Kafka Gateway requires the Kafka client to be version 3.0 or later.
 {% endhint %}
 
 The default client to talk to Kafka is packaged within the Kafka binary and is based on Java. The prerequisite for using this client is a JRE. See the [Java documentation](https://www.java.com/en/) for more information on how to install a JRE.
 
 1. Download Kafka. Gravitee Kafka Gateway is compatible with the source code or either binary download of each supported Kafka release. For more information about downloading Kafka, go to [Kafka's download page](https://kafka.apache.org/downloads).
-2. Store the downloaded file structure in a secure place. The root folder will be your working directory when calling your Kafka API.
+2. Store the downloaded file structure in a secure place. The root folder is your working directory when you call your Kafka API.
 
-The client is now ready to use, but to produce and consume messages you must create a `.properties` file in the root folder as described below.
+The client is now ready to use, but to produce and consume messages, you must create a `.properties` file in the root folder, as described in the [Example](#example) section.
 
 {% hint style="info" %}
 At this point, you can begin creating and deploying APIs to the Gravitee Kafka Gateway.
@@ -307,7 +331,7 @@ At this point, you can begin creating and deploying APIs to the Gravitee Kafka G
 
 ### Configure Kafka clients for mTLS authentication
 
-When using an mTLS plan, Kafka clients must present a client certificate during the TLS handshake in addition to the standard TLS configuration. Add the following SSL properties to the client's `.properties` file:
+When you use an mTLS plan, Kafka clients must present a client certificate during the TLS handshake in addition to the standard TLS configuration. Add the following SSL properties to the client's `.properties` file:
 
 | Property                | Description                                        | Example                        |
 | ----------------------- | -------------------------------------------------- | ------------------------------ |
@@ -324,10 +348,10 @@ You can use the Kafka Gateway and client to call your [Kafka API](create-and-con
 The following prerequisites must be met before you can produce and consume Kafka messages:
 
 * You must have an active subscription to a published API [plan](../secure-and-expose-apis/plans/README.md) belonging to your Gravitee Kafka API.
-* If you are subscribing to an OAuth2 or JWT plan, your application must reference the same client ID that you use for authorization.
+* If you're subscribing to an OAuth2 or JWT plan, your application must reference the same client ID that you use for authorization.
 
 {% hint style="info" %}
-When using [Gravitee Access Management (AM)](https://documentation.gravitee.io/am) as the authorization server, the client ID is generated when you create a Gravitee AM Authorization Server resource. To access this resource, you must also create an application in Gravitee Access Management.
+When you use [Gravitee Access Management (AM)](https://documentation.gravitee.io/am) as the authorization server, the client ID is generated when you create a Gravitee AM Authorization Server resource. To access this resource, you must also create an application in Gravitee Access Management.
 {% endhint %}
 
 For plan, application, subscription, and resource information, see the following:
@@ -339,7 +363,7 @@ For plan, application, subscription, and resource information, see the following
 
 ### Plan security mutual exclusion
 
-Kafka native APIs enforce strict separation between plan security types. You can't mix Keyless, mTLS, and authentication plans (OAuth2, JWT, API Key) in published state. When you publish a plan of one type, all published plans of conflicting types are automatically closed. Multiple plans of the same security type (for example, two mTLS plans) can coexist.
+Native Kafka APIs enforce strict separation between plan security types. You can't mix Keyless, mTLS, and authentication plans such as OAuth2, JWT, and API Key in published state. When you publish a plan of one type, all published plans of conflicting types are automatically closed. Multiple plans of the same security type can coexist. For example, two mTLS plans can coexist.
 
 | Plan Type            | Can Coexist With           | Conflicts With                |
 | -------------------- | -------------------------- | ----------------------------- |
@@ -353,9 +377,9 @@ If you need to support multiple security types simultaneously, create separate A
 
 ### Certificate-based subscription resolution
 
-The gateway extracts the client certificate from the TLS session, computes its MD5 hash, and uses the hash as a security token to look up the subscription. The subscription must be registered in the gateway's trust store manager.
+The Gateway extracts the client certificate from the TLS session, computes its MD5 hash, and uses the hash as a security token to look up the subscription. The subscription must be registered in the Gateway's trust store manager.
 
-On successful validation, the gateway populates the connection context with the following attributes for metrics and analytics:
+On successful validation, the Gateway populates the connection context with the following attributes for metrics and analytics:
 
 * `planId`
 * `applicationId`
@@ -363,23 +387,23 @@ On successful validation, the gateway populates the connection context with the 
 
 ### Example
 
-The following example provides a template for how to produce and consume messages using the Kafka Gateway, Kafka client, and the prerequisites mentioned above.
+The following example provides a template for how to produce and consume messages using the Kafka Gateway, Kafka client, and the preceding prerequisites.
 
 1. In the top-level folder of your Kafka download, create an empty `.properties` file named `connect.properties`.
 2. Go to the Developer Portal and find your API.
-3. After selecting your API, click on the **My Subscriptions** tab.
-4.  Copy the script in the **Review Kafka Properties** section and paste it into your `connect.properties` file.
+3. After you select your API, click the **My Subscriptions** tab.
+4.  Copy the script in the **Review Kafka Properties** section, and then paste it into your `connect.properties` file.
 
     <div align="left"><figure><img src="../.gitbook/assets/1 pc 2.png" alt="A connect.properties file for calling the API, with the security protocol set to SASL_SSL, the OAUTHBEARER mechanism, and placeholder token endpoint, client, and truststore values." width="563"><figcaption></figcaption></figure></div>
 5.  Copy either the produce or consume commands from the **Calling the API** section.
 
     <div align="left"><figure><img src="../.gitbook/assets/00 kafka 2.png" alt="The Producer tab of the calling instructions, showing a kafka-console-producer command with a bootstrap server, topic, and producer config file." width="563"><figcaption></figcaption></figure></div>
 6. In a terminal, change your working directory to the top-level folder of your Kafka download.
-7. Paste and execute the commands you copied to produce or consume messages.
+7. Paste the commands you copied, and then execute them to produce or consume messages.
 
 ## Appendix: Full Gateway Configuration
 
-Here is a reference for the full server configuration of the Kafka Gateway.
+The following is the full server configuration for the Kafka Gateway.
 
 ```yaml
 
@@ -430,6 +454,11 @@ kafka:
     #      myapi-broker0.mycompany.org        myapi-broker0.mycompany.com
     #      myapi-broker1.mycompany.org        myapi-broker1.mycompany.com
     #      ...
+
+  # Close the connections whose API key or subscription is withdrawn. See Close connections whose access is withdrawn above.
+  credentialRevalidationInterval: 10000 # Milliseconds between two checks of the open connections. Default is 10000. 0 or less turns the check off
+  oauthbearer:
+    maxTokenLifetime: 3600000 # JWT and OAuth2 plans: longest time, in milliseconds, a connection stays authenticated with one token. Default is 3600000 (1 hour)
 
   # Backend login pool. See Configure the backend login pool above.
   backendLogin:

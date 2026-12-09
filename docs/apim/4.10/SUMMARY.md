@@ -345,7 +345,7 @@
   * [Define an APIM service account for Terraform](terraform/define-an-apim-service-account-for-terraform.md)
   * [Gravitee Resources](terraform/example-resource-configurations.md)
 * [Kafka Gateway](kafka-gateway/README.md)
-  * [Configure the Kafka Client & Gateway](kafka-gateway/configure-the-kafka-client-and-gateway.md)
+  * [Configure the Kafka client and Gateway](kafka-gateway/configure-the-kafka-client-and-gateway.md)
   * [Deploy a Kafka Gateway with Gravitee Cloud](kafka-gateway/deploy-a-kafka-gateway-with-gravitee-cloud.md)
   * [Produce and Consume Kafka Messages with Gravitee Cloud](kafka-gateway/produce-and-consume-kafka-messages-with-gravitee-cloud.md)
   * [Create & Configure Kafka APIs](kafka-gateway/create-and-configure-kafka-apis/README.md)
