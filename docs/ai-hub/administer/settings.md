@@ -4,26 +4,32 @@ noIndex: true
 description: Change the AI Hub path, refresh the model catalog, set provider timeouts, and turn tracing on or off, from one page of settings.
 ---
 
-# Settings
+# Configure hub settings
 
 The **Settings** page holds the options that you set once: the path that your apps call, how models stay current, how AI Hub reaches providers, and what it traces.
 
-<figure><img src="../.gitbook/assets/settings.png" alt="Settings page with the path prefix, model catalog, updates, and provider timeouts"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/settings.png" alt="Settings page with the path prefix, model catalog, updates, and provider timeouts."><figcaption>The page groups the settings that you set once.</figcaption></figure>
 
-All settings share one **Save** bar at the bottom of the page. Changes apply when you save.
+All settings share one **Save** bar. Changes apply when you save.
+
+## Overview
+
+* **Outcome.** The path prefix, model catalog, provider timeouts, and tracing are set for your hub.
+* **Use this when.** You set up AI Hub, or change how it reaches providers.
+* **Not covered here.** For related tasks, see [Review traces](../observe/traces.md "mention") and [Manage connected models](../add-models/connected-models.md "mention").
 
 ## Path prefix
 
 The path prefix is the start of both addresses that your apps call. For the prefix `ai`, they are `/ai/llm` for models and `/ai/mcp` for tools.
 
-The path prefix locks when you add a connection or an MCP server, because apps use it. To change it, you can't have either. Use lowercase letters, digits, and single dashes.
+The path prefix locks when you add a connection or an MCP server, because apps use it. To change it, first remove all connections and MCP servers. Use lowercase letters, digits, and single dashes.
 
 ## Model catalog
 
-The catalog is where model names, limits, and prices come from. When you add a model from the catalog, AI Hub copies those details.
+The catalog is where model names, limits, and prices come from. When you add a model from the catalog, AI Hub copies those details. The catalog has the following options:
 
-* **Keep catalog models up to date**: when on, AI Hub updates the limits and prices of models that you added from the catalog whenever the catalog changes. Values that you changed stay as they are. When off, your models stay the same until you refresh them.
-* **Refresh now**: updates your catalog models immediately. AI Hub shows how many models it updated and how many new models you can add.
+* **Keep catalog models up to date**. When enabled, AI Hub updates the limits and prices of models that you added from the catalog whenever the catalog changes. Values that you changed stay as they are. When disabled, your models stay the same until you refresh them.
+* **Refresh now**. This option updates your catalog models immediately. AI Hub shows how many models it updated and how many new models you can add.
 
 A model that the catalog removes stays in AI Hub and is marked as deprecated. New models in the catalog aren't added to your hub for you. Add them from a connection. Models that you added by hand never change.
 
@@ -31,15 +37,40 @@ The **Source** card is read-only. It shows where the catalog comes from, when it
 
 ## Provider timeouts
 
-These limits apply to every provider connection. Leave a field empty to keep the default.
+These limits apply to every provider connection. Leave a field empty to keep the default. The following table lists the provider timeouts:
 
-<table><thead><tr><th width="240">Setting</th><th>What it limits</th></tr></thead><tbody><tr><td><strong>Read timeout</strong></td><td>The longest a provider can go without sending anything. A long prompt answered without streaming sends nothing until it's done. The default is 10 seconds.</td></tr><tr><td><strong>Connect timeout</strong></td><td>The longest that opening a connection to a provider can take. The default is 3 seconds.</td></tr><tr><td><strong>Idle timeout</strong></td><td>How long an unused connection stays open.</td></tr><tr><td><strong>Connections per provider</strong></td><td>How many connections AI Hub opens to each provider. Calls beyond that wait for a free connection. The default is 20.</td></tr></tbody></table>
+<table>
+    <thead>
+        <tr>
+            <th width="240">Setting</th>
+            <th>What it limits</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Read timeout</strong></td>
+            <td>The longest a provider can go without sending anything. A long prompt answered without streaming sends nothing until it's done. The default is 10 seconds.</td>
+        </tr>
+        <tr>
+            <td><strong>Connect timeout</strong></td>
+            <td>The longest that opening a connection to a provider can take. The default is 3 seconds.</td>
+        </tr>
+        <tr>
+            <td><strong>Idle timeout</strong></td>
+            <td>How long an unused connection stays open.</td>
+        </tr>
+        <tr>
+            <td><strong>Connections per provider</strong></td>
+            <td>How many connections AI Hub opens to each provider. Calls beyond that wait for a free connection. The default is 20.</td>
+        </tr>
+    </tbody>
+</table>
 
-Enter a number above zero. Saving a timeout redeploys the models endpoint.
+Enter a number above zero. When you save a timeout, AI Hub redeploys the models endpoint.
 
 ## Tracing
 
-Tracing records each step of a call, so that you can follow a slow or failed one. Turn on **Trace AI Hub's calls** to trace both models and tools. To see the traces, click **Open traces**. See [Traces](../observe/traces.md).
+Tracing records each step of a call, so that you can follow a slow or failed one. Turn on **Trace AI Hub's calls** to trace both models and tools. To see the traces, click **Open traces**. See [Traces](../observe/traces.md "mention").
 
 ## Change a setting
 
@@ -49,17 +80,22 @@ Tracing records each step of a call, so that you can follow a slow or failed one
 
 ## Verification
 
-AI Hub shows **Settings saved**.
+To verify that your settings are saved, follow these steps:
+
+1. Click **Save**.
+2. Check that AI Hub shows **Settings saved**.
 
 ## If a setting isn't saved
 
-* **Use lower-case letters, digits and single dashes**: the path prefix isn't valid.
-* **Enter a number above zero, or leave it empty**: a timeout or the connection limit isn't valid. A timeout can be up to one hour.
+Check the following causes:
+
+* **Use lower-case letters, digits and single dashes**. The path prefix isn't valid.
+* **Enter a number above zero, or leave it empty**. A timeout or the connection limit isn't valid. A timeout can be up to one hour.
 * The path prefix is locked. You can change it only while you have no connection and no MCP server.
 
 If one change fails, the changes after it aren't saved. Fix the field and save again.
 
 ## Next steps
 
-* [Connect a model provider](../add-models/connected-models.md).
-* [Review traces](../observe/traces.md).
+* [Connect a model provider](../add-models/connected-models.md "mention")
+* [Review traces](../observe/traces.md "mention")

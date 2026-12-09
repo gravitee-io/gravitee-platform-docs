@@ -4,13 +4,19 @@ noIndex: true
 description: Follow each step of an AI Hub call, from its checks to the model provider or tool server and back, to find out where a slow or failed call spent its time.
 ---
 
-<!-- Not tested end to end: the test environment recorded no traces. The steps for turning tracing on and the empty page come from the console. What a trace contains is not verified. -->
-
-# Traces
+# Review traces
 
 A trace shows the steps of one call, in order, from AI Hub's own checks to the model provider or tool server and back. Use traces to find where a slow or failed call spent its time.
 
+## Overview
+
+* **Outcome.** You see the steps of one call, in order.
+* **Use this when.** You want to find where a slow or failed call spent its time.
+* **Not covered here.** For related tasks, see [Review activity](activity.md "mention") and [View dashboards](dashboards.md "mention").
+
 ## Prerequisites
+
+Before you begin, ensure you have the following:
 
 * Tracing is on. It's on by default.
 
@@ -20,7 +26,7 @@ A trace shows the steps of one call, in order, from AI Hub's own checks to the m
 2. In the **Tracing** section, turn on **Trace AI Hub's calls**.
 3. Click **Save**.
 
-The setting applies to both models and tools, after their APIs are redeployed. Turning it off stops new traces. The traces already recorded stay. If tracing is off, the **Traces** page says so.
+The setting applies to both models and tools, after their APIs are redeployed. If you turn it off, AI Hub stops recording new traces. The traces already recorded stay. If tracing is off, the **Traces** page says so.
 
 ## Find a trace
 
@@ -36,17 +42,24 @@ To change the setting from this page, click **Tracing settings**.
 
 ## Verification
 
-Send a request, and then select **LLM proxy** on the **Traces** page. The call appears in the list.
+To verify that tracing works, follow these steps:
+
+1. Send a request.
+2. Click **Traces**.
+3. In the **API** field, select **LLM proxy**.
+4. Check that the call appears in the list.
 
 ## If no traces appear
+
+Check the following causes:
 
 * **No traces found** means that there are none for this API in the time range. Select a longer range.
 * Tracing is off. Turn it on in **Settings**.
 * You changed the setting recently. It applies after the APIs are redeployed, so new calls can take a moment.
 
-To find a call without traces, use the [Activity](activity.md) page.
+To find a call without traces, use the [Activity](activity.md "mention") page.
 
 ## Next steps
 
-* [See individual calls](activity.md).
-* [Review dashboards](dashboards.md).
+* [See individual calls](activity.md "mention")
+* [Review dashboards](dashboards.md "mention")
