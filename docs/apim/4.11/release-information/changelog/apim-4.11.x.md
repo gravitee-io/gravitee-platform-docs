@@ -146,6 +146,42 @@
 
 
  
+## Gravitee API Management 4.11.39 - November 29, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+## Gravitee API Management 4.11.38 - November 29, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+## Gravitee API Management 4.11.37 - November 27, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* Application group updates do not invalidate cached effective permissions [#11987](https://github.com/gravitee-io/issues/issues/11987)
+* Gateway: V2 endpoint health checks keep running with stale configuration after a deployed API is migrated to V4 (survive API stop/delete, until gateway restart) [#12096](https://github.com/gravitee-io/issues/issues/12096)
+* GET /subscriptions always returns an empty list since the subscription list security fix [#12101](https://github.com/gravitee-io/issues/issues/12101)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
 ## Gravitee API Management 4.11.36 - November 26, 2026
 <details>
 

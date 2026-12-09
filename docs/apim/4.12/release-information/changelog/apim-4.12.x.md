@@ -158,6 +158,14 @@ noIndex: false
 
 </details>
 
+## Gravitee API Management 4.12.33 - November 29, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
 ## Gravitee API Management 4.12.32 - November 29, 2026
 <details>
 
@@ -169,6 +177,25 @@ noIndex: false
 
 
  
+## Gravitee API Management 4.12.31 - November 27, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* Gateway: V2 endpoint health checks keep running with stale configuration after a deployed API is migrated to V4 (survive API stop/delete, until gateway restart) [#12096](https://github.com/gravitee-io/issues/issues/12096)
+* GET /subscriptions always returns an empty list since the subscription list security fix [#12101](https://github.com/gravitee-io/issues/issues/12101)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
 ## Gravitee API Management 4.12.30 - November 26, 2026
 <details>
 
