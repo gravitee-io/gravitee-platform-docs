@@ -17,6 +17,7 @@ description: >-
 * The Management API reference lists the Portal API once per Developer Portal: **Next Gen Portal** for the New Developer Portal, the entry to build a custom developer portal on, and **Classic Portal** for the Classic Developer Portal.
 * The Console and the Management API renew the shared API key of an application with a custom API key.
 * The **Entrypoints** menu of a v4 API that clients reach over HTTP has a **Path Mappings** tab, to group the API's analytics by path template, such as `/orders/:orderId`.
+* When you delete an API, its portal documentation is deleted with it, so pages, folders, links, and listings that belong only to that API no longer linger in the New Developer Portal.
 
 ## Breaking Changes and deprecations
 
@@ -162,3 +163,14 @@ APIM 4.14 adds the following features.
 * **TEXT** requires APIM 4.14.0 or later. Upgrade the Management API first: gateways that don't run APIM 4.14 yet keep sending binary frames until they're upgraded.
 * With Terraform provider 1.2.0 or earlier, set `subscriber.frameType` explicitly. Otherwise, once the 4.14 Management API saves the API, every `terraform plan` shows a change. Later versions of the provider need no change. For more information, see [Breaking changes and deprecations](../breaking-changes-and-deprecations.md#websocket-entrypoint-set-the-frame-type-in-terraform-configurations).
 * For more information, see [WebSocket](../../create-and-configure-apis/configure-v4-apis/entrypoints/websocket.md#text-frames).
+
+## Improvements
+
+APIM 4.14 adds the following improvements.
+
+#### **Deleting an API deletes its New Developer Portal documentation**
+
+* When you delete an API, the New Developer Portal deletes the pages, folders, links, and portal listings that belong only to that API, so nothing owned solely by the API is left behind.
+* Documentation owned by the portal, by other APIs, or by other environments stays in place.
+* Before you can delete a running API, stop it and remove or unpublish its published plans.
+* For more information, see Customize the navigation.
