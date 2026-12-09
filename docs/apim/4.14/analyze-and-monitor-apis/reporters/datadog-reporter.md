@@ -21,7 +21,7 @@ If you are installing the Gravitee Gateway via Helm, add the following entry in 
 gateway:
   ...
   additionalPlugins:
-    - https://download.gravitee.io/graviteeio-ee/apim/plugins/reporters/gravitee-reporter-datadog/gravitee-reporter-datadog-8.2.0.zip
+    - https://download.gravitee.io/graviteeio-ee/apim/plugins/reporters/gravitee-reporter-datadog/gravitee-reporter-datadog-9.0.0.zip
 ```
 
 ## Configuration
@@ -61,7 +61,7 @@ reporters:
     #  s1.company.com:9092,
     #  s2.company.com:9092,
     #  s3.company.com:9092
-    #log: # (Following mapping section is also available for other types: node, health-check, log, v4-log, v4-metrics, v4-message-metrics, v4-message-log)
+    #log: # (Following mapping section is also available for other types: node, health-check, log, v4-log, v4-metrics, v4-message-metrics, v4-message-log, decision)
     #  exclude: # Can be a wildcard (ie '*') to exclude all fields (supports json path)
     #    - clientRequest
     #    - clientResponse
@@ -125,7 +125,8 @@ You can obscure the value of this API key by using [configuration-level secrets]
 
 | Datadog Reporter Plugin version | Gravitee APIM version |
 | ------------------------------- | --------------------- |
-| 8.x                             | 4.12.x and later      |
+| 9.x                             | 4.13.x and later      |
+| 8.x                             | 4.12.x                |
 | 7.x                             | 4.10.x to 4.11.x      |
 | 6.x                             | 4.9.x and later       |
 | 5.x                             | 4.8.x and later       |
@@ -133,6 +134,8 @@ You can obscure the value of this API key by using [configuration-level secrets]
 | 4.x                             | 4.5.x and later       |
 | 3.x                             | 4.5.x and later       |
 | 2.x                             | 4.0.x to 4.4.x        |
+
+Authorization decisions need 9.x. With 8.x on APIM 4.13 or later, the Gateway does not send them to Datadog.
 
 ## Data type mapping
 
@@ -145,8 +148,35 @@ Gravitee has different types of reporting data, and each type maps to a differen
 | EndpointStatus                           | Health check status                                                          | Events             |
 | [Metrics](README.md#metrics-sent-via-reporters) | Response time (for both gateway and endpoint), content length, request count | Metrics            |
 | [Logs](README.md#log-data-sent-via-reporters)   | Request body, response body, headers, request id, method                     | Log                |
+| [Decisions](datadog-reporter.md#authorization-decisions) | Subject, action, resource, outcome, matched policies                         | Log                |
 
 The reporter sends metrics to Datadog with the prefix `gravitee.apim`. Metrics in Datadog appear with underscores between words, instead of the CamelCase default shown in the metrics page. For example, `proxyResponseTimeMs` appears in Datadog as `proxy_response_time_ms`.
+
+## Authorization decisions
+
+From APIM 4.13 and Datadog Reporter 9.x, the Gateway reports each authorization decision of the AuthZEN endpoints and the PEP policy. The reporter sends decisions as logs, with the decision JSON as the log message. Datadog parses the message, so you can filter on any decision field in the Log Explorer, for example `@decisionPointType:authz @enforced:DENY`.
+
+Datadog takes the log status from the decision `status`:
+
+* A successful evaluation shows as `OK`. A denied request is a successful evaluation, so it also shows as `OK`. To find denials, filter on `@enforced` or `@outcome`.
+* A failed evaluation shows as `Error`.
+* If you exclude or rename `status`, every decision shows as `Info`.
+
+When a decision has a trace ID, the reporter also sets it as the log `trace_id`, so Datadog can link the decision to the Gateway trace when the Gateway sends its OpenTelemetry traces to Datadog.
+
+A decision carries the subject ID. From AuthZEN endpoints 3.1.0 and PEP policy 3.2.0, it also carries the full authorization request in `additionalMetrics` (`json_authz_request`). To keep identities and the request out of Datadog, exclude these fields with the `decision` type:
+
+```yaml
+reporters:
+  datadog:
+    decision:
+      exclude:
+        - subjectId
+        - actorId
+        - additionalMetrics
+```
+
+`additionalMetrics` can only be excluded as a whole. To stop sending decisions, set `ignore: true` under `decision`.
 
 ## Tags
 
