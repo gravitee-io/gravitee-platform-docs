@@ -6,6 +6,64 @@ description: >-
 
 # AM 4.10.x
 
+## Gravitee Access Management 4.10.35 - December 8, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+
+
+
+
+
+
+**Other**
+
+* Bulk user creation (POST /users/bulk) ignores user.email.required=true [#12128](https://github.com/gravitee-io/issues/issues/12128)
+* [OIDC IdP] Client Secret required and sent when Client Authentication Method is tls_client_auth [#12160](https://github.com/gravitee-io/issues/issues/12160)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
+
+## Gravitee Access Management 4.10.34 - December 4, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+**Gateway**
+
+* MFA challenge POST never responds when "remember device" consent is sent for an already remembered device [#12143](https://github.com/gravitee-io/issues/issues/12143)
+
+
+
+
+
+**Other**
+
+* AM Console login fails with identity providers enforcing exact redirect_uri matching (AD FS Oct 2026 update): ?provider= query parameter in callback URI [#12100](https://github.com/gravitee-io/issues/issues/12100)
+* Organization owner cannot assign the default DOMAIN_OWNER / APPLICATION_OWNER roles (403 on license_notification permissions) [#12124](https://github.com/gravitee-io/issues/issues/12124)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
+
 ## Gravitee Access Management 4.10.33 - November 30, 2026
 
 <details>

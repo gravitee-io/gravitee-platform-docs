@@ -1,5 +1,63 @@
 # APIM 4.11.x
  
+## Gravitee API Management 4.11.44 - December 8, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Gateway**
+
+* MCP entrypoint: tools/call with an unknown tool or invalid arguments answers a bare HTTP 500 instead of a JSON-RPC response [#12091](https://github.com/gravitee-io/issues/issues/12091)
+
+**Management API**
+
+* Automation API: an API update wipes plan hrids, and a failed update leaves them null [#12135](https://github.com/gravitee-io/issues/issues/12135)
+
+**Other**
+
+* Application group updates do not invalidate cached effective permissions [#11987](https://github.com/gravitee-io/issues/issues/11987)
+* Archiving an application doesn’t release its API keys, so their values can never be reused [#12046](https://github.com/gravitee-io/issues/issues/12046)
+* \[UI] Chart issue [#12071](https://github.com/gravitee-io/issues/issues/12071)
+* Deleting an application fails with HTTP 500 when one of its subscriptions has no API reference [#12074](https://github.com/gravitee-io/issues/issues/12074)
+* mTLS plan rejects client certificates forwarded by AWS ALB (+ in header decoded as space) [#12106](https://github.com/gravitee-io/issues/issues/12106)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.11.43 - December 7, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Gateway**
+
+* MCP entrypoint: tools/call with an unknown tool or invalid arguments answers a bare HTTP 500 instead of a JSON-RPC response [#12091](https://github.com/gravitee-io/issues/issues/12091)
+
+**Other**
+
+* Invalid Vault path returns 504 instead of error after deploy/restart [#12000](https://github.com/gravitee-io/issues/issues/12000)
+* Deleting an application fails with HTTP 500 when one of its subscriptions has no API reference [#12074](https://github.com/gravitee-io/issues/issues/12074)
+* mTLS plan rejects client certificates forwarded by AWS ALB (+ in header decoded as space) [#12106](https://github.com/gravitee-io/issues/issues/12106)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.11.42 - December 4, 2026
 <details>
 
@@ -88,6 +146,42 @@
 
 
  
+## Gravitee API Management 4.11.39 - November 29, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+## Gravitee API Management 4.11.38 - November 29, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+## Gravitee API Management 4.11.37 - November 27, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* Application group updates do not invalidate cached effective permissions [#11987](https://github.com/gravitee-io/issues/issues/11987)
+* Gateway: V2 endpoint health checks keep running with stale configuration after a deployed API is migrated to V4 (survive API stop/delete, until gateway restart) [#12096](https://github.com/gravitee-io/issues/issues/12096)
+* GET /subscriptions always returns an empty list since the subscription list security fix [#12101](https://github.com/gravitee-io/issues/issues/12101)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
 ## Gravitee API Management 4.11.36 - November 26, 2026
 <details>
 

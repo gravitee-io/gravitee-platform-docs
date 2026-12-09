@@ -40,6 +40,14 @@ The **Audit** card has two switches, both off by default:
 
 **Display end user on API Logging (in case of OAuth2/JWT plan)** is off by default. When it's on, API logs exported as a CSV file carry a **User** column.
 
+The setting has to be on to use the end user anywhere in Observability. While it's off, the end user is hidden from the filter and facet catalogs, Observability queries that name it are refused with an error, and Observability dashboards can't use it.
+
+{% hint style="info" %}
+Turning the setting off doesn't delete end-user data or stop it from being recorded. The data stays stored, and the setting only controls whether you can see and query it.
+{% endhint %}
+
+A dashboard saved with an end-user widget before the setting was turned off can still be read, but each end-user value in it is masked: the condition keeps its name and operator while its value is returned as `null`. Sending it back unchanged is refused the same way. Remove the widget or enable the setting before updating the dashboard.
+
 ## Set the message sampling defaults and limits
 
 The **Message Sampling** card sets a default and a limit for each of the four sampling strategies of message APIs:

@@ -6,6 +6,70 @@ description: The API Management 4.14 changelog lists the bug fixes in each patch
 
 # APIM 4.14.x
  
+## Gravitee API Management 4.14.6 - December 8, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Management API**
+
+* Automation API: an API update wipes plan hrids, and a failed update leaves them null [#12135](https://github.com/gravitee-io/issues/issues/12135)
+
+**AI Agent Management**
+
+* LLM proxy detail returns "not found" for API members who are not the primary owner [#12121](https://github.com/gravitee-io/issues/issues/12121)
+* Gamma JWT plans have no Client ID claim field for Agent Management Proxies [#12122](https://github.com/gravitee-io/issues/issues/12122)
+
+**Other**
+
+* Application group updates do not invalidate cached effective permissions [#11987](https://github.com/gravitee-io/issues/issues/11987)
+* V4 HTTP proxy APIs return a truncated response body (HTTP 200) when endpoint Keep-Alive is disabled [#12030](https://github.com/gravitee-io/issues/issues/12030)
+* Archiving an application doesn’t release its API keys, so their values can never be reused [#12046](https://github.com/gravitee-io/issues/issues/12046)
+* \[UI] Chart issue [#12071](https://github.com/gravitee-io/issues/issues/12071)
+* mTLS plan rejects client certificates forwarded by AWS ALB (+ in header decoded as space) [#12106](https://github.com/gravitee-io/issues/issues/12106)
+* cache-redis Sentinel mode authenticates to Sentinel as default with the data password [#12110](https://github.com/gravitee-io/issues/issues/12110)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.14.5 - December 7, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Gateway**
+
+* MCP entrypoint: tools/call with an unknown tool or invalid arguments answers a bare HTTP 500 instead of a JSON-RPC response [#12091](https://github.com/gravitee-io/issues/issues/12091)
+
+**AI Agent Management**
+
+* LLM Proxy: requests with a non-JSON body on unlisted OpenAI paths are rejected with 400 mapping_error instead of being forwarded (e.g. multipart POST /files) [#12105](https://github.com/gravitee-io/issues/issues/12105)
+
+**Other**
+
+* Invalid Vault path returns 504 instead of error after deploy/restart [#12000](https://github.com/gravitee-io/issues/issues/12000)
+* Create API tool: an API documented only through Gamma API Proxy → Documentation is not offered as a tool source [#12066](https://github.com/gravitee-io/issues/issues/12066)
+* Deleting an application fails with HTTP 500 when one of its subscriptions has no API reference [#12074](https://github.com/gravitee-io/issues/issues/12074)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.14.4 - December 4, 2026
 <details>
 

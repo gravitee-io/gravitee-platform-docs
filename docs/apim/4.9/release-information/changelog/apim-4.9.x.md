@@ -7,6 +7,14 @@ metaLinks:
 
 # APIM 4.9.x
  
+## Gravitee API Management 4.9.42 - November 26, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
 ## Gravitee API Management 4.9.41 - November 20, 2026
 
  

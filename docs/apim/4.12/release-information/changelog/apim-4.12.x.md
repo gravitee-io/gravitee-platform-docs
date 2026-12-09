@@ -5,6 +5,62 @@ noIndex: false
 
 # APIM 4.12.x
  
+## Gravitee API Management 4.12.38 - December 8, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Management API**
+
+* Automation API: an API update wipes plan hrids, and a failed update leaves them null [#12135](https://github.com/gravitee-io/issues/issues/12135)
+
+**AI Agent Management**
+
+* Gamma JWT plans have no Client ID claim field for Agent Management Proxies [#12122](https://github.com/gravitee-io/issues/issues/12122)
+
+**Other**
+
+* mTLS plan rejects client certificates forwarded by AWS ALB (+ in header decoded as space) [#12106](https://github.com/gravitee-io/issues/issues/12106)
+* cache-redis Sentinel mode authenticates to Sentinel as default with the data password [#12110](https://github.com/gravitee-io/issues/issues/12110)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.12.37 - December 8, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Gateway**
+
+* MCP entrypoint: tools/call with an unknown tool or invalid arguments answers a bare HTTP 500 instead of a JSON-RPC response [#12091](https://github.com/gravitee-io/issues/issues/12091)
+
+**Other**
+
+* Invalid Vault path returns 504 instead of error after deploy/restart [#12000](https://github.com/gravitee-io/issues/issues/12000)
+* V4 HTTP proxy APIs return a truncated response body (HTTP 200) when endpoint Keep-Alive is disabled [#12030](https://github.com/gravitee-io/issues/issues/12030)
+* Closing a PENDING API Product subscription fails with NullPointerException on JDBC [#12041](https://github.com/gravitee-io/issues/issues/12041)
+* Deleting an application fails with HTTP 500 when one of its subscriptions has no API reference [#12074](https://github.com/gravitee-io/issues/issues/12074)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.12.36 - December 4, 2026
 <details>
 
@@ -102,6 +158,14 @@ noIndex: false
 
 </details>
 
+## Gravitee API Management 4.12.33 - November 29, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
 ## Gravitee API Management 4.12.32 - November 29, 2026
 <details>
 
@@ -113,6 +177,25 @@ noIndex: false
 
 
  
+## Gravitee API Management 4.12.31 - November 27, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* Gateway: V2 endpoint health checks keep running with stale configuration after a deployed API is migrated to V4 (survive API stop/delete, until gateway restart) [#12096](https://github.com/gravitee-io/issues/issues/12096)
+* GET /subscriptions always returns an empty list since the subscription list security fix [#12101](https://github.com/gravitee-io/issues/issues/12101)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
 ## Gravitee API Management 4.12.30 - November 26, 2026
 <details>
 
