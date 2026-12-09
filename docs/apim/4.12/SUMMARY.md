@@ -493,7 +493,7 @@
   * [Terraform release notes](terraform/release-notes.md)
   * [Terraform changelog](terraform/changelog.md)
 * [Kafka Gateway](kafka-gateway/README.md)
-  * [Configure the Kafka Client & Gateway](kafka-gateway/configure-the-kafka-client-and-gateway.md)
+  * [Configure the Kafka client and Gateway](kafka-gateway/configure-the-kafka-client-and-gateway.md)
   * [Deploy the Kafka Gateway for High Availability](kafka-gateway/deploy-the-kafka-gateway-for-high-availability.md)
   * [Configuring Kafka Port Routing (Gateway and Console)](kafka-gateway/configuring-kafka-port-routing-gateway-and-console.md)
   * [Creating and Updating Plans with Port Routing](kafka-gateway/creating-and-updating-plans-with-port-routing.md)
