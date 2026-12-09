@@ -23,6 +23,52 @@ AI Hub provides the following features:
 * **Apply guardrails.** Check prompts and responses before they go further.
 * **Connect tool servers.** Put your Model Context Protocol (MCP) servers behind one MCP endpoint.
 
+## When to use AI Hub
+
+AI Hub suits the following situations:
+
+* **You want to see what your coding agents cost.** Route Claude Code, Cursor, or Codex through AI Hub to see each request with its tokens and cost.
+* **You want each person and agent to have a key and a budget.** Revoke one key without affecting the others, and cap what each key spends.
+* **You want to keep provider keys out of your apps.** Your provider API key stays in AI Hub, and callers use AI Hub keys.
+* **You use more than one model provider.** Your apps change only the base URL, the API key, and the model name. A virtual model gives an app a backup when a model fails.
+* **You want to check what goes to a model.** Guardrails block or redact content, such as personal data, before it reaches the model.
+* **You want one place for your tool servers.** AI Hub serves the tools of all your MCP servers from one MCP endpoint.
+
+## What AI Hub supports
+
+The following table lists what AI Hub supports:
+
+<table>
+    <thead>
+        <tr>
+            <th width="220">Area</th>
+            <th>Support</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Model providers</td>
+            <td>OpenAI, Anthropic, Mistral AI, Google Gemini, DeepSeek, Groq, xAI, Together AI, Fireworks AI, and Azure OpenAI. You can also connect any endpoint that is OpenAI-compatible.</td>
+        </tr>
+        <tr>
+            <td>Request paths</td>
+            <td><code>/chat/completions</code>, <code>/responses</code>, and <code>/messages</code>.</td>
+        </tr>
+        <tr>
+            <td>Apps with a guide</td>
+            <td>Claude Code, Cursor, and Codex. Any app or SDK that uses an OpenAI-compatible endpoint also works, such as the OpenAI SDK for Python and JavaScript.</td>
+        </tr>
+        <tr>
+            <td>Tool servers</td>
+            <td>Remote MCP servers that support Streamable HTTP and have a public HTTPS address.</td>
+        </tr>
+        <tr>
+            <td>Caller authentication</td>
+            <td>An AI Hub API key, sent in the <code>Authorization</code>, <code>x-api-key</code>, or <code>X-Gravitee-Api-Key</code> header.</td>
+        </tr>
+    </tbody>
+</table>
+
 ## How a request works
 
 A request follows these steps:
