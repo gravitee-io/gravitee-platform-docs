@@ -5,6 +5,35 @@ noIndex: false
 
 # APIM 4.12.x
  
+## Gravitee API Management 4.12.38 - December 8, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Management API**
+
+* Automation API: an API update wipes plan hrids, and a failed update leaves them null [#12135](https://github.com/gravitee-io/issues/issues/12135)
+
+**AI Agent Management**
+
+* Gamma JWT plans have no Client ID claim field for Agent Management Proxies [#12122](https://github.com/gravitee-io/issues/issues/12122)
+
+**Other**
+
+* mTLS plan rejects client certificates forwarded by AWS ALB (+ in header decoded as space) [#12106](https://github.com/gravitee-io/issues/issues/12106)
+* cache-redis Sentinel mode authenticates to Sentinel as default with the data password [#12110](https://github.com/gravitee-io/issues/issues/12110)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.12.37 - December 8, 2026
 <details>
 
