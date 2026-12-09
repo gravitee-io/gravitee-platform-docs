@@ -10,6 +10,17 @@ The changelog provides in-depth overviews of what's new in Gravitee major, minor
 
 ## Alert Engine changelog
 
+### 3.1.1 (2026-12-08)
+
+#### Bug fixes
+
+_**General**_
+
+* fix: keep missing-data buckets in the cluster when the master node changes, whatever their window (CJ-5628). After a rolling update from 3.1.0, a missing-data alert can still stay silent until its next event. Save the alert again, or restart the APIM Management API, to start it again
+* fix: stop syncing rate and aggregation buckets whose window is shorter than the sync interval, unless they can fire without any event (a count lower than 1 for example). After a master change, they start again from the next event (CJ-5628)
+* fix: keep the notification parameters when a new master node notifies from an event without properties (CJ-5628)
+* fix: keep processing events and notifications after one of them fails (CJ-5688)
+
 ### 3.1.0 (2026-12-03)
 
 #### Breaking Changes
