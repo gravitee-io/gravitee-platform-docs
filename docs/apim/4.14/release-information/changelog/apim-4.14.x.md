@@ -6,6 +6,29 @@ description: The API Management 4.14 changelog lists the bug fixes in each patch
 
 # APIM 4.14.x
  
+## Gravitee API Management 4.14.7 - December 9, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* \[JDBC] Alerts list causes OutOfMemoryError on the Management API when an alert has a large event history [#11943](https://github.com/gravitee-io/issues/issues/11943)
+* OAS Validation (OAS 3.1) rejects valid multipart/form-data and binary request bodies [#12073](https://github.com/gravitee-io/issues/issues/12073)
+* Logs Plan filter returns only the first 10 plans, so closed plans hide published and deprecated ones. [#12127](https://github.com/gravitee-io/issues/issues/12127)
+* SSE entrypoint blocks the event loop with large multi-line messages since 4.11.32 [#12149](https://github.com/gravitee-io/issues/issues/12149)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.14.6 - December 8, 2026
 <details>
 
