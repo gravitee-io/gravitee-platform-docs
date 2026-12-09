@@ -8,7 +8,7 @@ description: Copy an existing MCP Proxy or MCP Studio with a new context path an
 
 ## Overview
 
-The **Duplicate** action creates a new MCP Proxy from the configuration of an existing one, in either mode. A copy of a proxy sits in front of the same upstream MCP server, and a copy of an MCP Studio composes the same tools, prompts, and resources. The panel asks you for a version and for a context path, which the copy can't share with its source.
+The **Duplicate** action creates a new MCP Proxy from the configuration of an existing one, in either mode. A copy of a proxy sits in front of the same upstream MCP server, and a copy of an MCP Studio composes the same tools, plus any prompts and resources the source holds. A studio you create in the console holds tools only. The panel asks you for a version and for a context path, which the copy can't share with its source.
 
 Use **Duplicate** to copy a proxy inside one environment. To move a proxy to a different environment, export it and import the file there instead. For more information about exporting and importing an MCP Proxy, see [Export and import an MCP Proxy](export-and-import-an-mcp-proxy.md).
 
