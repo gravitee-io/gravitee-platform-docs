@@ -6,7 +6,7 @@
 
 * [Send your first request](get-started/quickstart.md)
 * [Connect an app](get-started/connect-an-app.md)
-  * [Move your app to AI Hub](get-started/migrate-an-app.md)
+  * [Move your app to AI Gateway](get-started/migrate-an-app.md)
   * [Connect Claude Code](get-started/claude-code.md)
   * [Connect Cursor](get-started/cursor.md)
   * [Connect Codex](get-started/codex.md)

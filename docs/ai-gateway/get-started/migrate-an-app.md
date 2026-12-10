@@ -1,19 +1,19 @@
 ---
 hidden: true
 noIndex: true
-description: Move an app that calls a model provider directly to AI Hub. Change the base URL, the API key, and the model name in your OpenAI or Anthropic SDK code.
+description: Move an app that calls a model provider directly to AI Gateway. Change the base URL, the API key, and the model name in your OpenAI or Anthropic SDK code.
 ---
 
-# Move your app to AI Hub
+# Move your app to AI Gateway
 
-If your app calls a model provider directly, you move it to AI Hub by changing three values. Your provider API key stays in AI Hub.
+If your app calls a model provider directly, you move it to AI Gateway by changing three values. Your provider API key stays in AI Gateway.
 
-<!-- Untested: the SDK examples are written from AI Hub's paths and headers, not run against a hub. -->
+<!-- Untested: the SDK examples are written from AI Gateway's paths and headers, not run against a hub. -->
 
 ## Overview
 
-* **Outcome.** Your app sends its requests through AI Hub instead of straight to a provider.
-* **Use this when.** Your app uses an OpenAI or Anthropic SDK, and you want AI Hub to sit in front of it.
+* **Outcome.** Your app sends its requests through AI Gateway instead of straight to a provider.
+* **Use this when.** Your app uses an OpenAI or Anthropic SDK, and you want AI Gateway to sit in front of it.
 * **Not covered here.** To build a request from scratch, see [Connect an app](connect-an-app.md).
 
 ## Prerequisites
@@ -21,7 +21,7 @@ If your app calls a model provider directly, you move it to AI Hub by changing t
 Before you begin, ensure you have the following:
 
 * A connected model. If you don't have one yet, complete the [Send your first request](../get-started/quickstart.md).
-* An AI Hub API key for a user or agent with access to the model. See [Manage API keys](../control-access/api-keys.md).
+* An AI Gateway API key for a user or agent with access to the model. See [Manage API keys](../control-access/api-keys.md).
 
 ## What changes
 
@@ -44,17 +44,17 @@ The following table lists the three values that you change:
         <tr>
             <td>API key</td>
             <td>Your provider key</td>
-            <td>Your AI Hub key</td>
+            <td>Your AI Gateway key</td>
         </tr>
         <tr>
             <td>Model name</td>
             <td>The provider's model name</td>
-            <td>The name of the model in AI Hub</td>
+            <td>The name of the model in AI Gateway</td>
         </tr>
     </tbody>
 </table>
 
-AI Hub accepts the OpenAI chat completions and responses formats, and the Anthropic messages format. Your requests keep the same shape.
+AI Gateway accepts the OpenAI chat completions and responses formats, and the Anthropic messages format. Your requests keep the same shape.
 
 ## Move an app that uses the OpenAI SDK
 
@@ -93,12 +93,12 @@ const answer = await client.chat.completions.create({
 Replace the following placeholders:
 
 * `<AI_HUB_BASE_URL>`. This is the address under **Endpoint** on the **Connect an app** page. Use it as it is, without adding `/v1`.
-* `<AI_HUB_API_KEY>`. This is your AI Hub key, not your provider key.
-* `<MODEL_NAME>`. This is the name of the model, as it appears in AI Hub.
+* `<AI_HUB_API_KEY>`. This is your AI Gateway key, not your provider key.
+* `<MODEL_NAME>`. This is the name of the model, as it appears in AI Gateway.
 
 {% hint style="info" %}
-* **`401` `This hub only accepts API keys` or `Unknown API key`.** AI Hub doesn't accept the key. Use your AI Hub key, not your provider key. AI Hub keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
-* **`404` `The AI Hub serves no call on this method and path`.** Check the base URL. Remove any `/v1` that you added to the end.
+* **`401` `This hub only accepts API keys` or `Unknown API key`.** AI Gateway doesn't accept the key. Use your AI Gateway key, not your provider key. AI Gateway keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
+* **`404` `The AI Gateway serves no call on this method and path`.** Check the base URL. Remove any `/v1` that you added to the end.
 * **`403` `Your access groups do not include this model`.** Use a model that the user or agent has access to.
 {% endhint %}
 
@@ -138,21 +138,21 @@ const message = await client.messages.create({
 {% endtab %}
 {% endtabs %}
 
-Use the same placeholders as for the OpenAI SDK. The Anthropic SDK sends the key in the `x-api-key` header, and AI Hub reads it there.
+Use the same placeholders as for the OpenAI SDK. The Anthropic SDK sends the key in the `x-api-key` header, and AI Gateway reads it there.
 
 {% hint style="info" %}
-* **`401` `Unknown API key`.** AI Hub doesn't recognize the key. Use your AI Hub key, not your Anthropic key. AI Hub keys start with `aih_`.
-* **`404` `The AI Hub serves no call on this method and path`.** Check the base URL. Remove any `/v1` that you added to the end.
+* **`401` `Unknown API key`.** AI Gateway doesn't recognize the key. Use your AI Gateway key, not your Anthropic key. AI Gateway keys start with `aih_`.
+* **`404` `The AI Gateway serves no call on this method and path`.** Check the base URL. Remove any `/v1` that you added to the end.
 * **`403` `Your access groups do not include this model`.** Use a model that the user or agent has access to.
 {% endhint %}
 
 ## Verification
 
-To verify that your app uses AI Hub, follow these steps:
+To verify that your app uses AI Gateway, follow these steps:
 
 1. Run your app.
 2. Check that your app receives an answer.
-3. In AI Hub, click **Activity**.
+3. In AI Gateway, click **Activity**.
 4. Check that your request appears with the user, the model, and the status `200`.
 
 ## Next steps
