@@ -14,7 +14,7 @@ Dashboards show how your AI Gateway is used over time: tokens, spend, speed and 
 
 * **Outcome.** You see how models and tools are used over time.
 * **Use this when.** You want trends instead of individual calls.
-* **Not covered here.** For related tasks, see [Review activity](activity.md) and [Review usage](../manage-spend/usage.md).
+* **Not covered here.** For related tasks, see [Review activity](activity.md) and [Review usage](../spend/usage.md).
 
 ## Built-in dashboards
 
@@ -75,7 +75,7 @@ In a table, click a row to limit the whole dashboard to it. For example, click a
 Keep the following points in mind:
 
 * A dashboard shows only calls that AI Gateway let in. Calls refused before that, such as calls with a wrong or expired key, aren't counted.
-* Spend uses the prices of your [connected models](../add-models/connected-models.md#change-a-models-name-or-price). A model without prices counts as $0.
+* Spend uses the prices of your [connected models](../connect/connected-models.md#change-a-models-name-or-price). A model without prices counts as $0.
 * A dashboard doesn't show prompts or responses.
 
 ## Verification
@@ -96,5 +96,5 @@ Check the following causes:
 
 ## Next steps
 
-* [Review usage and budgets](../manage-spend/usage.md)
+* [Review usage and budgets](../spend/usage.md)
 * [See individual calls](activity.md)

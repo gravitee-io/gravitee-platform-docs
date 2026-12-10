@@ -16,7 +16,7 @@ All settings share one **Save** bar. Changes apply when you save.
 
 * **Outcome.** The path prefix, model catalog, provider timeouts, and tracing are set for your AI Gateway.
 * **Use this when.** You set up AI Gateway, or change how it reaches providers.
-* **Not covered here.** For related tasks, see [Review traces](../observe/traces.md) and [Manage connected models](../add-models/connected-models.md).
+* **Not covered here.** For related tasks, see [Review traces](../observe/traces.md) and [Manage connected models](../connect/connected-models.md).
 
 ## Path prefix
 
@@ -97,5 +97,5 @@ To verify that your settings are saved, follow these steps:
 
 ## Next steps
 
-* [Connect a model provider](../add-models/connected-models.md)
+* [Connect a model provider](../connect/connected-models.md)
 * [Review traces](../observe/traces.md)

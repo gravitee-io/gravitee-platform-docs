@@ -12,7 +12,7 @@ An MCP server is a remote server that offers tools to apps and agents. When you 
 
 * **Outcome.** AI Gateway lists the tools of a remote MCP server and serves them from one MCP endpoint.
 * **Use this when.** You want apps and agents to use tools through AI Gateway.
-* **Not covered here.** For related tasks, see [Manage toolsets](toolsets.md) and [Manage API keys](../control-access/api-keys.md).
+* **Not covered here.** For related tasks, see [Manage toolsets](toolsets.md) and [Manage API keys](../control/api-keys.md).
 
 ## Prerequisites
 

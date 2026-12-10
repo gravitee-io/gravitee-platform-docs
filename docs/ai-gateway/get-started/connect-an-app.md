@@ -14,13 +14,13 @@ If your code already uses an OpenAI SDK, change only the base URL, the API key, 
 
 * **Outcome.** Your app sends requests to a model through AI Gateway with an AI Gateway API key.
 * **Use this when.** You have a connected model and want your code to call it.
-* **Not covered here.** For related tasks, see [Connect Claude Code](claude-code.md), [Connect Cursor](cursor.md), and [Manage API keys](../control-access/api-keys.md).
+* **Not covered here.** For related tasks, see [Connect Claude Code](claude-code.md), [Connect Cursor](cursor.md), and [Manage API keys](../control/api-keys.md).
 
 ## Prerequisites
 
 Before you begin, ensure you have the following:
 
-* A connected model. If you don't have one yet, complete the [Send your first request](../get-started/quickstart.md).
+* A connected model. If you don't have one yet, complete the [Send your first request](quickstart.md).
 * A user or agent with access to the model.
 
 ## Build the request
@@ -117,7 +117,7 @@ Keep your API key out of your source code. Store it in an environment variable o
 {% hint style="info" %}
 * **`401` `Send an API key, or a token from the hub's identity provider`.** Your request carries no key. Send your AI Gateway key as `Authorization: Bearer`. AI Gateway also reads the `x-api-key` and `X-Gravitee-Api-Key` headers.
 * **`401` `This hub only accepts API keys` or `Unknown API key`.** AI Gateway doesn't accept the key. Send your AI Gateway key, not your provider key, as `Authorization: Bearer`. AI Gateway keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
-* **`401` `Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control-access/api-keys.md).
+* **`401` `Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control/api-keys.md).
 * **`401` with your provider's own message, such as `Incorrect API key provided`.** The provider rejected your saved credential. Open **Connected models**, click your connection, and then click **Change credential**.
 * **`403` `Your access groups do not include this model`.** Use a model that the user or agent can call.
 * **`404` `The AI Gateway serves no call on this method and path`.** Check your base URL. Remove any `/v1` that you added to the end.

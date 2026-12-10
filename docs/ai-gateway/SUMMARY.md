@@ -1,44 +1,42 @@
 # Table of contents
 
+* [AI Gateway overview](README.md)
+
 ## Get started
 
-* [What is AI Gateway](README.md)
 * [Send your first request](get-started/quickstart.md)
+* [Connect an app](get-started/connect-an-app.md)
+  * [Connect Claude Code](get-started/claude-code.md)
+  * [Connect Cursor](get-started/cursor.md)
+  * [Connect Codex](get-started/codex.md)
 
 ## Connect
 
-* [Connect an app](connect/connect-an-app.md)
-  * [Connect Claude Code](connect/claude-code.md)
-  * [Connect Cursor](connect/cursor.md)
-  * [Connect Codex](connect/codex.md)
+* [Manage connected models](connect/connected-models.md)
+* [Manage virtual models](connect/virtual-models.md)
+* [Manage system models](connect/system-models.md)
+* [Manage MCP servers](connect/mcp-servers.md)
+* [Manage toolsets](connect/toolsets.md)
 
-## Add models
+## Control
 
-* [Manage connected models](add-models/connected-models.md)
-* [Manage virtual models](add-models/virtual-models.md)
-* [Manage system models](add-models/system-models.md)
+* [Manage users and agents](control/users-and-agents.md)
+* [Manage teams](control/teams.md)
+* [Manage API keys](control/api-keys.md)
 
-## Add tools
+## Spend
 
-* [Manage MCP servers](add-tools/mcp-servers.md)
-* [Manage toolsets](add-tools/toolsets.md)
+* [Review usage](spend/usage.md)
+* [Set budgets](spend/budgets.md)
+* [Configure budget alerts](spend/alerts.md)
 
-## Control access
+## Guardrails
 
-* [Manage users and agents](control-access/users-and-agents.md)
-* [Manage teams](control-access/teams.md)
-* [Manage API keys](control-access/api-keys.md)
+* [Manage guardrails](guardrails/guardrails.md)
 
-## Control requests
+## Routing
 
-* [Manage guardrails](control-requests/guardrails.md)
-* [Manage routing strategies](control-requests/routing-strategies.md)
-
-## Manage spend
-
-* [Review usage](manage-spend/usage.md)
-* [Set budgets](manage-spend/budgets.md)
-* [Configure budget alerts](manage-spend/alerts.md)
+* [Manage routing strategies](routing/routing-strategies.md)
 
 ## Observe
 
@@ -47,6 +45,6 @@
 * [Review traces](observe/traces.md)
 * [Review decisions](observe/decisions.md)
 
-## Administer
+## Settings
 
-* [Configure AI Gateway settings](administer/settings.md)
+* [Configure AI Gateway settings](settings/settings.md)

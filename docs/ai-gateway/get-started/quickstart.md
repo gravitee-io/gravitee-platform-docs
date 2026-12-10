@@ -12,7 +12,7 @@ This guide takes you from a new AI Gateway account to your first model request. 
 
 * **Outcome.** You send a model request through AI Gateway and see it counted.
 * **Use this when.** You're new to AI Gateway and want to confirm that it works.
-* **Not covered here.** For related tasks, see [Connect an app](../connect/connect-an-app.md) and [Set budgets](../manage-spend/budgets.md).
+* **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md) and [Set budgets](../spend/budgets.md).
 
 ## Prerequisites
 
@@ -146,5 +146,5 @@ If the page still shows **Waiting for your first call**, check that you sent the
 
 ## Next steps
 
-* [Connect an app](../connect/connect-an-app.md)
-* [Set a budget](../manage-spend/budgets.md)
+* [Connect an app](connect-an-app.md)
+* [Set a budget](../spend/budgets.md)

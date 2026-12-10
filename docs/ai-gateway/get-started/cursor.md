@@ -12,14 +12,14 @@ Connect Cursor to AI Gateway to see what its chat and agent requests send and wh
 
 * **Outcome.** Cursor chat and agent requests go through AI Gateway with their own key.
 * **Use this when.** You want to see what Cursor sends and what it costs.
-* **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md) and [Set budgets](../manage-spend/budgets.md).
+* **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md) and [Set budgets](../spend/budgets.md).
 
 ## Prerequisites
 
 Before you begin, ensure you have the following:
 
 * Cursor installed, on a plan that lets you use your own API key.
-* A connected model in AI Gateway. If you don't have one yet, complete the [Send your first request](../get-started/quickstart.md).
+* A connected model in AI Gateway. If you don't have one yet, complete the [Send your first request](quickstart.md).
 * A user in AI Gateway with access to that model.
 
 ## Create a key for Cursor
@@ -49,7 +49,7 @@ Add the key, the address, and the model, in that order.
 
 {% hint style="info" %}
 * **`401` `This hub only accepts API keys` or `Unknown API key`.** AI Gateway doesn't accept the key. In the **OpenAI API Key** field, use your AI Gateway key, not your provider key. AI Gateway keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
-* **`401` `Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control-access/api-keys.md).
+* **`401` `Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control/api-keys.md).
 * **You can't type in the API key or address fields.** Update Cursor to version 3.15.20 or later.
 {% endhint %}
 
@@ -91,5 +91,5 @@ To verify that Cursor uses AI Gateway, follow these steps:
 
 ## Next steps
 
-* [Set a budget for your Cursor key](../manage-spend/budgets.md)
+* [Set a budget for your Cursor key](../spend/budgets.md)
 * [Use Codex with AI Gateway](codex.md)

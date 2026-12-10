@@ -12,7 +12,7 @@ A virtual model is one model name that your apps use, backed by one or more conn
 
 * **Outcome.** One model name that moves a request to the next connected model when the first one fails.
 * **Use this when.** You want a backup for a model without changing your apps.
-* **Not covered here.** For related tasks, see [Manage routing strategies](../control-requests/routing-strategies.md) and [Manage connected models](connected-models.md).
+* **Not covered here.** For related tasks, see [Manage routing strategies](../routing/routing-strategies.md) and [Manage connected models](connected-models.md).
 
 ## Prerequisites
 
@@ -69,7 +69,7 @@ Choose one of the following actions:
 * To rename it, open **General**. Apps that send the old name are refused, so update them.
 * To delete it, open its menu, click **Delete**, and then confirm. If an access group gives it, you also need to type its name. Requests that name it are then refused.
 
-You can't delete a virtual model that a [routing strategy](../control-requests/routing-strategies.md) uses. Change the strategy first.
+You can't delete a virtual model that a [routing strategy](../routing/routing-strategies.md) uses. Change the strategy first.
 
 ## Verification
 
@@ -93,4 +93,4 @@ To verify that the virtual model works, follow these steps:
 
 ## Next steps
 
-* [Choose models by who calls or what they ask](../control-requests/routing-strategies.md)
+* [Choose models by who calls or what they ask](../routing/routing-strategies.md)

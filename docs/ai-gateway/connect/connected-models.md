@@ -14,7 +14,7 @@ A connection is your account at a model provider. Its models join your one AI Ga
 
 * **Outcome.** Your provider's models are available at your AI Gateway endpoint, under the names and prices that you choose.
 * **Use this when.** You add a model provider, or change what a provider offers.
-* **Not covered here.** For related tasks, see [Manage virtual models](virtual-models.md), [Manage system models](system-models.md), and [Manage API keys](../control-access/api-keys.md).
+* **Not covered here.** For related tasks, see [Manage virtual models](virtual-models.md), [Manage system models](system-models.md), and [Manage API keys](../control/api-keys.md).
 
 ## Prerequisites
 
@@ -105,9 +105,9 @@ To verify that the connection works, follow these steps:
 
 1. Click **Connected models**.
 2. Check that the model appears with its connection marked **Deployed**.
-3. To test the model, [connect an app](../connect/connect-an-app.md).
+3. To test the model, [connect an app](../get-started/connect-an-app.md).
 
 ## Next steps
 
-* [Create an API key](../control-access/api-keys.md)
-* [Set a budget](../manage-spend/budgets.md)
+* [Create an API key](../control/api-keys.md)
+* [Set a budget](../spend/budgets.md)

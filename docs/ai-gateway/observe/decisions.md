@@ -6,7 +6,7 @@ description: See what AI Gateway guardrails and routing strategies did to your c
 
 # Review decisions
 
-The **Decisions** page lists what [guardrails](../control-requests/guardrails.md) and [routing strategies](../control-requests/routing-strategies.md) did to your calls, and why. It never stores the messages themselves.
+The **Decisions** page lists what [guardrails](../guardrails/guardrails.md) and [routing strategies](../routing/routing-strategies.md) did to your calls, and why. It never stores the messages themselves.
 
 <figure><img src="../.gitbook/assets/decisions.png" alt="Decisions page with a blocked call and a rerouted call, and the reason for each."><figcaption>Each row shows what AI Gateway did to a call and why.</figcaption></figure>
 
@@ -14,7 +14,7 @@ The **Decisions** page lists what [guardrails](../control-requests/guardrails.md
 
 * **Outcome.** You see what guardrails and routing strategies did to your calls, and why.
 * **Use this when.** You want to know why a call was blocked or sent to another model.
-* **Not covered here.** For related tasks, see [Review activity](activity.md) and [Manage guardrails](../control-requests/guardrails.md).
+* **Not covered here.** For related tasks, see [Review activity](activity.md) and [Manage guardrails](../guardrails/guardrails.md).
 
 ## What each row shows
 
@@ -86,5 +86,5 @@ Check the following causes:
 
 ## Next steps
 
-* [Create a guardrail](../control-requests/guardrails.md)
-* [Create a routing strategy](../control-requests/routing-strategies.md)
+* [Create a guardrail](../guardrails/guardrails.md)
+* [Create a routing strategy](../routing/routing-strategies.md)
