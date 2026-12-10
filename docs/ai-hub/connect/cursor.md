@@ -39,20 +39,45 @@ Give Cursor its own key, so that you can revoke it without affecting your other 
 
 ## Point Cursor at AI Hub
 
+Add the key, the address, and the model, in that order.
+
+### Add your key
+
 1. In Cursor, open **Settings**.
 2. Click **Models**.
 3. In the **OpenAI API Key** field, paste your AI Hub key.
-4. Turn on **Override OpenAI Base URL**.
-5. Enter `<AI_HUB_BASE_URL>` as the base URL.
-6. Under **Custom Models**, add `<MODEL_NAME>`.
 
-Replace the following placeholders:
+{% hint style="info" %}
+* **`401` `Send an API key, or a token from the hub's identity provider`.** AI Hub received no key. Check that the **OpenAI API Key** field holds your AI Hub key.
+* **`401` `Unknown API key`.** Check the **OpenAI API Key** field. Use your AI Hub key, not your provider key.
+* **`401` `Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control-access/api-keys.md).
+* **You can't type in the API key or address fields.** Update Cursor to version 3.15.20 or later.
+{% endhint %}
 
-* `<AI_HUB_BASE_URL>`. This is the address under **Endpoint** on the **Connect an app** page in AI Hub. Use it as it is, without adding `/v1`.
-* `<MODEL_NAME>`. This is the name of your model, as it appears in AI Hub.
+### Set the address
+
+1. Turn on **Override OpenAI Base URL**.
+2. Enter `<AI_HUB_BASE_URL>` as the base URL.
+
+Replace `<AI_HUB_BASE_URL>` with the address under **Endpoint** on the **Connect an app** page in AI Hub. Use it as it is, without adding `/v1`.
 
 {% hint style="warning" %}
 While **Override OpenAI Base URL** is on, Cursor sends requests for all OpenAI models to AI Hub, including Cursor's built-in ones. To use the built-in models again, turn off the setting.
+{% endhint %}
+
+{% hint style="info" %}
+**`404` `The AI Hub serves no call on this method and path`.** Check the address in **Override OpenAI Base URL**. Remove any `/v1` that you added to the end.
+{% endhint %}
+
+### Add the model
+
+1. Under **Custom Models**, add `<MODEL_NAME>`.
+
+Replace `<MODEL_NAME>` with the name of your model, as it appears in AI Hub.
+
+{% hint style="info" %}
+* **`403` `Your access groups do not include this model`.** Select a model that the user can call. If you selected a built-in OpenAI model, turn off **Override OpenAI Base URL**.
+* **Cursor says that the model is already available.** Your model has the same name as a built-in Cursor model. In AI Hub, offer the model under a different public name, and then add that name to Cursor.
 {% endhint %}
 
 ## Verification
@@ -60,45 +85,10 @@ While **Override OpenAI Base URL** is on, Cursor sends requests for all OpenAI m
 To verify that Cursor uses AI Hub, follow these steps:
 
 1. In a Cursor chat, select the model that you added.
-2. Send a prompt, such as `Say hello`. Cursor answers.
+2. Send a prompt, such as `Say hello`. Cursor answers. If Cursor shows an error instead, use the notes in [Point Cursor at AI Hub](#point-cursor-at-ai-hub).
 3. In AI Hub, click **Activity**. Your request appears with the user, the model, and the status `200`.
 
     <figure><img src="../.gitbook/assets/claude-code-activity.png" alt="Activity page listing successful requests with the user, the requested model, and the status."><figcaption></figcaption></figure>
-
-## If the request fails
-
-The following table lists each problem and what to do about it:
-
-<table>
-    <thead>
-        <tr>
-            <th width="320">Problem</th>
-            <th>What to do</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>401</code> <code>Unknown API key</code></td>
-            <td>Check the <strong>OpenAI API Key</strong> field. Use your AI Hub key, not your provider key.</td>
-        </tr>
-        <tr>
-            <td><code>403</code> <code>Your access groups do not include this model</code></td>
-            <td>Select a model that the user can call. If you selected a built-in OpenAI model, turn off <strong>Override OpenAI Base URL</strong>.</td>
-        </tr>
-        <tr>
-            <td><code>404</code> <code>The AI Hub serves no call on this method and path</code></td>
-            <td>Check the address in <strong>Override OpenAI Base URL</strong>. Remove any <code>/v1</code> that you added to the end.</td>
-        </tr>
-        <tr>
-            <td>Cursor says that the model is already available</td>
-            <td>Your model has the same name as a built-in Cursor model. In AI Hub, offer the model under a different public name, and then add that name to Cursor.</td>
-        </tr>
-        <tr>
-            <td>You can't type in the API key or address fields</td>
-            <td>Update Cursor to version 3.15.20 or later.</td>
-        </tr>
-    </tbody>
-</table>
 
 ## Next steps
 

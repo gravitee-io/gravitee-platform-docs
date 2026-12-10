@@ -58,6 +58,11 @@ Complete the following steps:
 
 To send every request to one model, add no rules, and choose that model under **If no rule matches**.
 
+{% hint style="info" %}
+* **`403` `Your access groups do not include the model this call is routed to`.** Give the caller access to the target model, or change the strategy.
+* **`503` `AIHUB_TARGET_UNAVAILABLE`.** No provider connection offers the target model. Choose another target.
+{% endhint %}
+
 ### Review and create the strategy
 
 Complete the following steps:
@@ -148,29 +153,6 @@ To verify that the strategy works, follow these steps:
 2. Check that the `X-AIHub-Model` response header names the model that answered.
 3. For a strategy in **Observe** mode, open the strategy.
 4. Click **Decisions** to see where requests would go.
-
-## If a request is refused
-
-The following table lists each message and what to do about it:
-
-<table>
-    <thead>
-        <tr>
-            <th width="360">Status and message</th>
-            <th>What to do</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>403</code> <code>Your access groups do not include the model this call is routed to</code></td>
-            <td>Give the caller access to the target model, or change the strategy.</td>
-        </tr>
-        <tr>
-            <td><code>503</code> <code>AIHUB_TARGET_UNAVAILABLE</code></td>
-            <td>No provider connection offers the target model. Choose another target.</td>
-        </tr>
-    </tbody>
-</table>
 
 ## Next steps
 

@@ -28,6 +28,10 @@ Give Codex its own key, so that you can revoke it without affecting your other a
 
 ## Point Codex at AI Hub
 
+Add AI Hub as a model provider, and then give Codex your key.
+
+### Add AI Hub as a provider
+
 1. Open `~/.codex/config.toml`. If the file doesn't exist, create it.
 2. Add the following settings. Put the first two lines before any section header in square brackets. If the file already sets `model` or `model_provider`, change those lines instead.
 
@@ -47,7 +51,14 @@ Give Codex its own key, so that you can revoke it without affecting your other a
    * `<MODEL_NAME>`. This is the name of your model, as it appears in AI Hub.
    * `<AI_HUB_BASE_URL>`. This is the address under **Endpoint** on the **Connect an app** page in AI Hub. Use it as it is, without adding `/v1`.
 
-3. Set your AI Hub key in the terminal where you run Codex:
+{% hint style="info" %}
+* **`403 Forbidden: Your access groups do not include this model`.** Check that `model` matches a name in AI Hub that the user can call.
+* **`404 Not Found: The AI Hub serves no call on this method and path`.** Check `base_url`. Remove any `/v1` that you added to the end.
+{% endhint %}
+
+### Set your key and start Codex
+
+1. Set your AI Hub key in the terminal where you run Codex:
 
    ```bash
    export AI_HUB_API_KEY="<AI_HUB_API_KEY>"
@@ -57,7 +68,7 @@ Give Codex its own key, so that you can revoke it without affecting your other a
 
    * `<AI_HUB_API_KEY>`. This is the key that you created for Codex.
 
-4. Start Codex:
+2. Start Codex:
 
    ```bash
    codex
@@ -65,43 +76,19 @@ Give Codex its own key, so that you can revoke it without affecting your other a
 
 Codex might warn that it didn't find metadata for your model. Your requests still go through AI Hub.
 
+{% hint style="info" %}
+* **``Missing environment variable: `AI_HUB_API_KEY` ``.** Set the variable in the same terminal, and then start Codex again.
+* **`401 Unauthorized: Send an API key, or a token from the hub's identity provider`.** AI Hub received no key. Check that `AI_HUB_API_KEY` holds your AI Hub key.
+* **`401 Unauthorized: Unknown API key`.** Use your AI Hub key, not your provider key.
+* **`401 Unauthorized: Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control-access/api-keys.md).
+{% endhint %}
+
 ## Verification
 
 To verify that Codex uses AI Hub, follow these steps:
 
-1. In Codex, send a prompt, such as `Say hello`. Codex answers.
+1. In Codex, send a prompt, such as `Say hello`. Codex answers. Codex retries a failed request a few times before it shows an error. If it shows an error, use the notes in [Point Codex at AI Hub](#point-codex-at-ai-hub).
 2. In AI Hub, click **Activity**. Your request appears with the user, the model, and the status `200`.
-
-## If Codex shows an error
-
-Codex retries a failed request a few times before it shows the error. The following table lists each message and what to do about it:
-
-<table>
-    <thead>
-        <tr>
-            <th width="320">Message</th>
-            <th>What to do</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>Missing environment variable: `AI_HUB_API_KEY`</code></td>
-            <td>Set the variable in the same terminal, and then start Codex again.</td>
-        </tr>
-        <tr>
-            <td><code>401 Unauthorized: Unknown API key</code></td>
-            <td>Use your AI Hub key, not your provider key.</td>
-        </tr>
-        <tr>
-            <td><code>403 Forbidden: Your access groups do not include this model</code></td>
-            <td>Check that <code>model</code> matches a name in AI Hub that the user can call.</td>
-        </tr>
-        <tr>
-            <td><code>404 Not Found: The AI Hub serves no call on this method and path</code></td>
-            <td>Check <code>base_url</code>. Remove any <code>/v1</code> that you added to the end.</td>
-        </tr>
-    </tbody>
-</table>
 
 ## Next steps
 

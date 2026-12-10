@@ -35,6 +35,10 @@ Adding a person doesn't send them an invitation or let them sign in to the conso
 
 8. Click **Add and open**. The button also shows the name that you entered.
 
+{% hint style="info" %}
+**The email is already used by someone else.** Use a different email address, or open the existing user.
+{% endhint %}
+
 ## Let them make calls
 
 A user or agent can't call anything until they have access and a way to identify themselves.
@@ -56,6 +60,10 @@ To stop their calls but keep their keys, settings, and history, deactivate them.
 
 To let them call again, open their menu, and then click **Reactivate**. Either change applies within a few seconds.
 
+{% hint style="info" %}
+**`403` `Your access to the AI Hub was deactivated`.** Reactivate the user or agent.
+{% endhint %}
+
 ## Delete a user or agent
 
 You can't delete a user or agent who still holds API keys. [Revoke their keys](api-keys.md#revoke-a-key) first.
@@ -66,6 +74,11 @@ You can't delete a user or agent who still holds API keys. [Revoke their keys](a
 
 AI Hub refuses their calls immediately, and they no longer appear on the **Usage** page. To keep their history, deactivate them instead.
 
+{% hint style="info" %}
+* **Delete is blocked because they hold keys.** Revoke their keys, and then delete them.
+* **Delete is refused for another reason.** Check whether a [routing strategy](../control-requests/routing-strategies.md) names them.
+{% endhint %}
+
 ## Verification
 
 To verify that the user or agent is added, follow these steps:
@@ -73,35 +86,6 @@ To verify that the user or agent is added, follow these steps:
 1. Click **Users and agents**.
 2. Check that the user or agent appears in the list.
 3. Check that the **Can use** column shows what they can call.
-
-## If something is refused
-
-The following table lists each message and what to do about it:
-
-<table>
-    <thead>
-        <tr>
-            <th width="360">Message</th>
-            <th>What to do</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>The email is already used by someone else</td>
-            <td>Use a different email address, or open the existing user.</td>
-        </tr>
-        <tr>
-            <td>Delete is blocked because they hold keys</td>
-            <td>Revoke their keys, and then delete them.</td>
-        </tr>
-        <tr>
-            <td><code>403</code> <code>Your access to the AI Hub was deactivated</code></td>
-            <td>Reactivate the user or agent.</td>
-        </tr>
-    </tbody>
-</table>
-
-If delete is refused for another reason, check whether a [routing strategy](../control-requests/routing-strategies.md) names them.
 
 ## Next steps
 

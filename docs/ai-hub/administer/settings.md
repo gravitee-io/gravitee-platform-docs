@@ -78,22 +78,22 @@ Tracing records each step of a call, so that you can follow a slow or failed one
 2. Change the settings that you want.
 3. Click **Save**.
 
-## Verification
-
-To verify that your settings are saved, follow these steps:
-
-1. Click **Save**.
-2. Check that AI Hub shows **Settings saved**.
-
-## If a setting isn't saved
-
-Check the following causes:
+{% hint style="info" %}
+If a setting isn't saved, check the following causes:
 
 * **Use lower-case letters, digits and single dashes**. The path prefix isn't valid.
 * **Enter a number above zero, or leave it empty**. A timeout or the connection limit isn't valid. A timeout can be up to one hour.
 * The path prefix is locked. You can change it only while you have no connection and no MCP server.
 
 If one change fails, the changes after it aren't saved. Fix the field and save again.
+{% endhint %}
+
+## Verification
+
+To verify that your settings are saved, follow these steps:
+
+1. Click **Save**.
+2. Check that AI Hub shows **Settings saved**.
 
 ## Next steps
 

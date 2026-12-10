@@ -70,6 +70,13 @@ Replace the following placeholder:
 
 AI Hub also accepts the key in the `x-api-key` or `X-Gravitee-Api-Key` header.
 
+{% hint style="info" %}
+* **`401` `Unknown API key`.** The key is mistyped, replaced, or revoked. Use a current key.
+* **`401` `Your API key has expired`.** Edit the key's expiry date, or create a new key.
+* **`403` `Your access to the AI Hub was deactivated`.** Reactivate the user or agent.
+* **`403` `Your access groups do not include this model`.** Use a model that the key can call, or change its access.
+{% endhint %}
+
 ## Change a key
 
 1. Open the key's menu.
@@ -79,6 +86,10 @@ AI Hub also accepts the key in the `x-api-key` or `X-Gravitee-Api-Key` header.
 
 {% hint style="warning" %}
 If a key is limited to access groups that its owner no longer has, saving the key can remove the limit. The key can then use everything that its owner can. AI Hub warns you before you save.
+{% endhint %}
+
+{% hint style="info" %}
+**`403` `Your key is limited to access groups you no longer have`.** Edit what the key is limited to.
 {% endhint %}
 
 ## Replace a key
@@ -106,44 +117,9 @@ You can't undo this. You also need to revoke a user's or agent's keys before you
 To verify that the key works, follow these steps:
 
 1. Send a request with the key.
-2. Check that the response contains an answer.
+2. Check that the response contains an answer. If it contains an error instead, use the notes in [Send the key](#send-the-key).
 3. Click **Activity**.
 4. Check that the request appears in the list.
-
-## If a request is refused
-
-The following table lists each message and what to do about it:
-
-<table>
-    <thead>
-        <tr>
-            <th width="360">Status and message</th>
-            <th>What to do</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>401</code> <code>Unknown API key</code></td>
-            <td>The key is mistyped, replaced, or revoked. Use a current key.</td>
-        </tr>
-        <tr>
-            <td><code>401</code> <code>Your API key has expired</code></td>
-            <td>Edit the key's expiry date, or create a new key.</td>
-        </tr>
-        <tr>
-            <td><code>403</code> <code>Your access to the AI Hub was deactivated</code></td>
-            <td>Reactivate the user or agent.</td>
-        </tr>
-        <tr>
-            <td><code>403</code> <code>Your access groups do not include this model</code></td>
-            <td>Use a model that the key can call, or change its access.</td>
-        </tr>
-        <tr>
-            <td><code>403</code> <code>Your key is limited to access groups you no longer have</code></td>
-            <td>Edit what the key is limited to.</td>
-        </tr>
-    </tbody>
-</table>
 
 ## Next steps
 

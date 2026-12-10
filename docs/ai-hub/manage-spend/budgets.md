@@ -24,8 +24,6 @@ The following points describe how budgets work:
 * Every budget that applies to a request counts its full cost. A request is refused as soon as any one of them is used up.
 * Budgets reset on calendar boundaries in UTC: each hour, at midnight, on Monday, or on the first day of the month.
 * AI Hub checks a budget before a request and adds the cost after the response. Spend can go over the limit by the requests already in progress.
-* Tool calls don't count against budgets.
-* A model without both an input price and an output price costs $0 against budgets. See [Connected models](../add-models/connected-models.md#change-a-models-name-or-price).
 
 ## Set a budget
 
@@ -46,6 +44,24 @@ The following points describe how budgets work:
 
 The new limit applies within a few seconds.
 
+{% hint style="info" %}
+A request over budget returns a `429` status with a message in the following form:
+
+```text
+Cost budget exceeded! Limit is $<LIMIT> per <PERIOD>. Current spend: $<SPEND>.
+```
+
+In the message, the placeholders mean the following:
+
+* `<LIMIT>`. This is the limit that was reached.
+* `<PERIOD>`. This is the budget's period.
+* `<SPEND>`. This is the amount spent in the period.
+
+The message doesn't say which budget was reached. Check the budgets of the API key, the user or agent, their team, and AI Hub. Then raise the limit, reset the spend, or wait for the budget to reset.
+
+A `429` message that mentions the request rate means that the **Calls per minute** limit was reached.
+{% endhint %}
+
 ## Change, reset, or remove a budget
 
 Choose one of the following actions:
@@ -64,24 +80,6 @@ To verify that the budget is set, follow these steps:
 
 1. Click **Budgets**.
 2. Check that the budget appears with the amount spent in the current period.
-
-## If a request is refused
-
-A request over budget returns a `429` status with a message in the following form:
-
-```text
-Cost budget exceeded! Limit is $<LIMIT> per <PERIOD>. Current spend: $<SPEND>.
-```
-
-In the message, the placeholders mean the following:
-
-* `<LIMIT>`. This is the limit that was reached.
-* `<PERIOD>`. This is the budget's period. A monthly budget shows `30 days`, although it resets on the first day of the month.
-* `<SPEND>`. This is the amount spent in the period.
-
-The message doesn't say which budget was reached. Check the budgets of the API key, the user or agent, their team, and AI Hub. Then raise the limit, reset the spend, or wait for the budget to reset.
-
-A `429` message that mentions the request rate means that the **Calls per minute** limit was reached.
 
 ## Next steps
 
