@@ -48,8 +48,7 @@ Add the key, the address, and the model, in that order.
 3. In the **OpenAI API Key** field, paste your AI Hub key.
 
 {% hint style="info" %}
-* **`401` `Send an API key, or a token from the hub's identity provider`.** AI Hub received no key. Check that the **OpenAI API Key** field holds your AI Hub key.
-* **`401` `Unknown API key`.** Check the **OpenAI API Key** field. Use your AI Hub key, not your provider key.
+* **`401` `This hub only accepts API keys` or `Unknown API key`.** AI Hub doesn't accept the key. In the **OpenAI API Key** field, use your AI Hub key, not your provider key. AI Hub keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
 * **`401` `Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control-access/api-keys.md).
 * **You can't type in the API key or address fields.** Update Cursor to version 3.15.20 or later.
 {% endhint %}

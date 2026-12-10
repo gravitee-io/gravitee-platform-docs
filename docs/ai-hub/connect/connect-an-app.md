@@ -116,11 +116,12 @@ Keep your API key out of your source code. Store it in an environment variable o
 
 {% hint style="info" %}
 * **`401` `Send an API key, or a token from the hub's identity provider`.** Your request carries no key. Send your AI Hub key as `Authorization: Bearer`. AI Hub also reads the `x-api-key` and `X-Gravitee-Api-Key` headers.
-* **`401` `Unknown API key`.** Send your AI Hub key, not your provider key, as `Authorization: Bearer`.
+* **`401` `This hub only accepts API keys` or `Unknown API key`.** AI Hub doesn't accept the key. Send your AI Hub key, not your provider key, as `Authorization: Bearer`. AI Hub keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
 * **`401` `Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control-access/api-keys.md).
 * **`401` with your provider's own message, such as `Incorrect API key provided`.** The provider rejected your saved credential. Open **Connected models**, click your connection, and then click **Change credential**.
 * **`403` `Your access groups do not include this model`.** Use a model that the user or agent can call.
 * **`404` `The AI Hub serves no call on this method and path`.** Check your base URL. Remove any `/v1` that you added to the end.
+* **`400` `This request names no model: name the model to call in its body`.** The request body has no `model` field, or AI Hub can't read the body as JSON. Check that the body is valid JSON and that `model` is the name of a model in AI Hub.
 {% endhint %}
 
 ## Share the setup with a teammate

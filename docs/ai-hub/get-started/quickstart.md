@@ -123,9 +123,10 @@ If the page shows **AI Hub isn't live yet**, wait about a minute before you run 
 A successful response contains the model's answer.
 
 {% hint style="info" %}
-* **`401` `Unknown API key`.** AI Hub doesn't recognize your key. Send your AI Hub key, not your provider key, as `Authorization: Bearer`.
+* **`401` `This hub only accepts API keys` or `Unknown API key`.** AI Hub doesn't accept your key. Send your AI Hub key, not your provider key, as `Authorization: Bearer`. AI Hub keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
 * **`401` with your provider's own message, such as `Incorrect API key provided`.** The provider rejected the API key that you saved during setup. Open **Connected models**, click your connection, and then click **Change credential**.
 * **`403` `Your access groups do not include this model`.** Use the name of a model that you added during setup.
+* **`400` `This request names no model: name the model to call in its body`.** The request body has no `model` field, or AI Hub can't read the body as JSON. Check that the body is valid JSON and that `model` is the name of a model in AI Hub.
 {% endhint %}
 
 ## Verification

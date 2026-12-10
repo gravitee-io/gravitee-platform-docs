@@ -60,7 +60,7 @@ To send every request to one model, add no rules, and choose that model under **
 
 {% hint style="info" %}
 * **`403` `Your access groups do not include the model this call is routed to`.** Give the caller access to the target model, or change the strategy.
-* **`503` `AIHUB_TARGET_UNAVAILABLE`.** No provider connection offers the target model. Choose another target.
+* **`503` `No connection offers a model this call can be sent to`.** No provider connection offers the target model. Choose another target.
 {% endhint %}
 
 ### Review and create the strategy
