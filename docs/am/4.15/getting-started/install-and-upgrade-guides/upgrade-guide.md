@@ -13,6 +13,13 @@ description: Upgrading Access Management 4.14 creates application table indexes 
 **Run scripts on the correct database:** `gravitee` is not always the default database. Run `show dbs` to return your database name.
 {% endhint %}
 
+## 4.15 Upgrade guide
+
+### Before the upgrade
+
+If you are using groovy scripts, scripts that read object field with `obj["key"]` may fail. The fix is to use `obj.get("key")`.
+Maps aere not impacted.
+
 ## 4.13 Upgrade guide
 
 ### Before the upgrade
