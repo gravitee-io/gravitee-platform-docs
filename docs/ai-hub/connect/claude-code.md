@@ -68,16 +68,14 @@ Don't put your key in a project's `.claude/settings.json` file. That file is sha
 {% hint style="info" %}
 **Key.**
 
-* **`API Error: 401 Send an API key, or a token from the hub's identity provider`.** AI Hub received no key. Check that `ANTHROPIC_AUTH_TOKEN` is set to your AI Hub key.
-* **`API Error: 401 Unknown API key`.** Check `ANTHROPIC_AUTH_TOKEN`. Use your AI Hub key, not your Anthropic key.
+* **`API Error: 401 This hub only accepts API keys` or `Unknown API key`.** AI Hub doesn't accept the key. In `ANTHROPIC_AUTH_TOKEN`, use your AI Hub key, not your Anthropic key. AI Hub keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
 * **`API Error: 401 Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control-access/api-keys.md).
 {% endhint %}
 
 {% hint style="info" %}
 **Address.**
 
-* **`404` `The AI Hub serves no call on this method and path`.** Check `ANTHROPIC_BASE_URL`. Remove any `/v1` that you added to the end.
-* **`There's an issue with the selected model`.** Check `ANTHROPIC_BASE_URL`. Remove any `/v1` that you added to the end.
+* **`404` `The AI Hub serves no call on this method and path` or `There's an issue with the selected model`.** Check `ANTHROPIC_BASE_URL`. Remove any `/v1` that you added to the end.
 {% endhint %}
 
 Set both model names. If you don't, Claude Code asks for its default model, and AI Hub refuses the request unless you offer that exact model.

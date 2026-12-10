@@ -71,7 +71,7 @@ Replace the following placeholder:
 AI Hub also accepts the key in the `x-api-key` or `X-Gravitee-Api-Key` header.
 
 {% hint style="info" %}
-* **`401` `Unknown API key`.** The key is mistyped, replaced, or revoked. Use a current key.
+* **`401` `This hub only accepts API keys` or `Unknown API key`.** AI Hub doesn't accept the key. Use your AI Hub key, not your provider key. AI Hub keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
 * **`401` `Your API key has expired`.** Edit the key's expiry date, or create a new key.
 * **`403` `Your access to the AI Hub was deactivated`.** Reactivate the user or agent.
 * **`403` `Your access groups do not include this model`.** Use a model that the key can call, or change its access.

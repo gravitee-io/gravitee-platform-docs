@@ -78,8 +78,7 @@ Codex might warn that it didn't find metadata for your model. Your requests stil
 
 {% hint style="info" %}
 * **``Missing environment variable: `AI_HUB_API_KEY` ``.** Set the variable in the same terminal, and then start Codex again.
-* **`401 Unauthorized: Send an API key, or a token from the hub's identity provider`.** AI Hub received no key. Check that `AI_HUB_API_KEY` holds your AI Hub key.
-* **`401 Unauthorized: Unknown API key`.** Use your AI Hub key, not your provider key.
+* **`401 Unauthorized: This hub only accepts API keys` or `Unknown API key`.** AI Hub doesn't accept the key. Use your AI Hub key, not your provider key. AI Hub keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
 * **`401 Unauthorized: Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control-access/api-keys.md).
 {% endhint %}
 
