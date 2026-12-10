@@ -20,6 +20,7 @@
 
 ## Control
 
+* [Manage access groups](control/access-groups.md)
 * [Manage users and agents](control/users-and-agents.md)
 * [Manage teams](control/teams.md)
 * [Manage API keys](control/api-keys.md)
