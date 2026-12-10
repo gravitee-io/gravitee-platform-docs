@@ -38,7 +38,6 @@ Before you begin, ensure you have the following:
 When you add the server, AI Gateway connects to it and lists its tools. If AI Gateway can't connect, or a tool name is already taken, nothing is saved. Correct the fields and try again.
 
 {% hint style="info" %}
-* **`url must be an https URL`.** Use an `https://` address.
 * **`Endpoint must not point to a private or loopback address`.** Use a public address. AI Gateway can't reach a server on a private network or on `localhost`.
 * **`Cannot resolve endpoint host`.** Check the address for typos.
 * **The server refused the credentials.** Check the authentication and the credential.
