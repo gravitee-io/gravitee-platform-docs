@@ -19,7 +19,7 @@ Adding a person doesn't send them an invitation or let them sign in to the conso
 
 * **Outcome.** A user or agent that has access to models and tools, keys, and a budget.
 * **Use this when.** A person, bot, or app needs to call AI Gateway.
-* **Not covered here.** For related tasks, see [Manage teams](teams.md), [Manage API keys](api-keys.md), and [Set budgets](../manage-spend/budgets.md).
+* **Not covered here.** For related tasks, see [Manage teams](teams.md), [Manage API keys](api-keys.md), and [Set budgets](../spend/budgets.md).
 
 ## Add a user or agent
 
@@ -46,7 +46,7 @@ A user or agent can't call anything until they have access and a way to identify
 1. On their **Overview** tab, click **Choose access groups**.
 2. Select what they can use.
 3. Click **Create key**. See [API keys](api-keys.md).
-4. Optional: Click **Set budget**. See [Budgets](../manage-spend/budgets.md).
+4. Optional: Click **Set budget**. See [Budgets](../spend/budgets.md).
 
 Their access combines the groups of their team and the groups that you give them directly. To remove a group that you gave directly, open their **Access** tab, and then click **Take away** for that group.
 
@@ -76,7 +76,7 @@ AI Gateway refuses their calls immediately, and they no longer appear on the **U
 
 {% hint style="info" %}
 * **Delete is blocked because they hold keys.** Revoke their keys, and then delete them.
-* **Delete is refused for another reason.** Check whether a [routing strategy](../control-requests/routing-strategies.md) names them.
+* **Delete is refused for another reason.** Check whether a [routing strategy](../routing/routing-strategies.md) names them.
 {% endhint %}
 
 ## Verification

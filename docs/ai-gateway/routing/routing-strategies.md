@@ -8,7 +8,7 @@ description: Send AI Gateway requests to a different model based on who calls, w
 
 A routing strategy sends requests to a model other than the one your app asks for. You decide which requests it applies to and where they go. Your apps stay as they are.
 
-If you only need a backup when a model fails, create a [virtual model](../add-models/virtual-models.md) instead.
+If you only need a backup when a model fails, create a [virtual model](../connect/virtual-models.md) instead.
 
 <figure><img src="../.gitbook/assets/routing-strategies.png" alt="Routing strategies page with one enforcing strategy that sends every call to a virtual model."><figcaption>One strategy sends every call to a virtual model.</figcaption></figure>
 
@@ -16,7 +16,7 @@ If you only need a backup when a model fails, create a [virtual model](../add-mo
 
 * **Outcome.** A strategy that sends requests to a model other than the one that the app asked for.
 * **Use this when.** You want to route by who calls, which model they ask for, or what the message says.
-* **Not covered here.** For related tasks, see [Manage virtual models](../add-models/virtual-models.md) and [Manage system models](../add-models/system-models.md).
+* **Not covered here.** For related tasks, see [Manage virtual models](../connect/virtual-models.md) and [Manage system models](../connect/system-models.md).
 
 ## How strategies work
 
@@ -78,7 +78,7 @@ Complete the following steps:
 
 ## Routing rules
 
-Rules read the last user message, in order. The first rule that matches decides where the request goes. Each rule needs a [system model](../add-models/system-models.md). The following table lists the criteria and the system model that each one uses:
+Rules read the last user message, in order. The first rule that matches decides where the request goes. Each rule needs a [system model](../connect/system-models.md). The following table lists the criteria and the system model that each one uses:
 
 <table>
     <thead>
@@ -156,5 +156,5 @@ To verify that the strategy works, follow these steps:
 
 ## Next steps
 
-* [Add a system model](../add-models/system-models.md)
+* [Add a system model](../connect/system-models.md)
 * [Review activity](../observe/activity.md)

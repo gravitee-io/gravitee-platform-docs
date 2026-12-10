@@ -12,19 +12,19 @@ Route Codex CLI through AI Gateway to see what it sends and what it costs, witho
 
 * **Outcome.** Codex CLI sends its requests through AI Gateway with its own key.
 * **Use this when.** You want to see what Codex sends and what it costs.
-* **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md) and [Set budgets](../manage-spend/budgets.md).
+* **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md) and [Set budgets](../spend/budgets.md).
 
 ## Prerequisites
 
 Before you begin, ensure you have the following:
 
 * [Codex CLI](https://developers.openai.com/codex) installed.
-* An OpenAI model [connected in AI Gateway](../add-models/connected-models.md).
+* An OpenAI model [connected in AI Gateway](../connect/connected-models.md).
 * A user in AI Gateway with access to that model.
 
 ## Create a key for Codex
 
-Give Codex its own key, so that you can revoke it without affecting your other apps. [Create an API key](../control-access/api-keys.md#create-a-key) named `codex`, and then copy it.
+Give Codex its own key, so that you can revoke it without affecting your other apps. [Create an API key](../control/api-keys.md#create-a-key) named `codex`, and then copy it.
 
 ## Point Codex at AI Gateway
 
@@ -79,7 +79,7 @@ Codex might warn that it didn't find metadata for your model. Your requests stil
 {% hint style="info" %}
 * **``Missing environment variable: `AI_HUB_API_KEY` ``.** Set the variable in the same terminal, and then start Codex again.
 * **`401 Unauthorized: This hub only accepts API keys` or `Unknown API key`.** AI Gateway doesn't accept the key. Use your AI Gateway key, not your provider key. AI Gateway keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
-* **`401 Unauthorized: Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control-access/api-keys.md).
+* **`401 Unauthorized: Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control/api-keys.md).
 {% endhint %}
 
 ## Verification
@@ -91,4 +91,4 @@ To verify that Codex uses AI Gateway, follow these steps:
 
 ## Next steps
 
-* [Set a budget for your Codex key](../manage-spend/budgets.md)
+* [Set a budget for your Codex key](../spend/budgets.md)

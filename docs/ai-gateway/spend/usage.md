@@ -85,7 +85,7 @@ The following points explain how to read the numbers:
 
 ## If spend looks too low
 
-A model without both an input price and an output price costs $0. Set the prices in [Connected models](../add-models/connected-models.md#change-a-models-name-or-price).
+A model without both an input price and an output price costs $0. Set the prices in [Connected models](../connect/connected-models.md#change-a-models-name-or-price).
 
 ## Next steps
 

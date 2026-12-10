@@ -124,5 +124,5 @@ The following table defines the key concepts in AI Gateway:
 ## Next steps
 
 * [Send your first request](get-started/quickstart.md)
-* [Connect an app](connect/connect-an-app.md)
-* [Set a budget](manage-spend/budgets.md)
+* [Connect an app](get-started/connect-an-app.md)
+* [Set a budget](spend/budgets.md)

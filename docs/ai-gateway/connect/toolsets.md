@@ -12,7 +12,7 @@ A toolset is a named group of tools, taken from any of your [MCP servers](mcp-se
 
 * **Outcome.** A named group of tools that you give to access groups.
 * **Use this when.** Several access groups need the same tools.
-* **Not covered here.** For related tasks, see [Manage MCP servers](mcp-servers.md) and [Manage API keys](../control-access/api-keys.md).
+* **Not covered here.** For related tasks, see [Manage MCP servers](mcp-servers.md) and [Manage API keys](../control/api-keys.md).
 
 ## Prerequisites
 
@@ -96,4 +96,4 @@ To verify that the toolset works, follow these steps:
 ## Next steps
 
 * [Add an MCP server](mcp-servers.md)
-* [Create an API key](../control-access/api-keys.md)
+* [Create an API key](../control/api-keys.md)

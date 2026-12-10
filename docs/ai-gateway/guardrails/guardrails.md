@@ -14,7 +14,7 @@ A guardrail checks the requests that your apps send to models, or the answers th
 
 * **Outcome.** A deployed guardrail that checks prompts or model answers, and blocks or redacts what matches.
 * **Use this when.** You need to keep personal data, secrets, or other content out of your calls.
-* **Not covered here.** For related tasks, see [Manage system models](../add-models/system-models.md) and [Review decisions](../observe/decisions.md).
+* **Not covered here.** For related tasks, see [Manage system models](../connect/system-models.md) and [Review decisions](../observe/decisions.md).
 
 ## How guardrails work
 
@@ -63,7 +63,7 @@ The following table lists the types of checks:
     </tbody>
 </table>
 
-PII redaction and Decision need a [system model](../add-models/system-models.md).
+PII redaction and Decision need a [system model](../connect/system-models.md).
 
 {% hint style="warning" %}
 PII redaction, Decision, and HTTP evaluator send the content of the call to a system model or an external service. Choose a provider that you trust with that content.
@@ -162,4 +162,4 @@ Check the following causes:
 ## Next steps
 
 * [Review what guardrails did](../observe/decisions.md)
-* [Add a system model](../add-models/system-models.md)
+* [Add a system model](../connect/system-models.md)

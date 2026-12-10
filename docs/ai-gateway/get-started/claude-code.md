@@ -14,7 +14,7 @@ This guide uses Claude models. Anthropic doesn't support using Claude Code with 
 
 * **Outcome.** Claude Code sends its requests through AI Gateway with its own key.
 * **Use this when.** You want to see what Claude Code sends and what it costs.
-* **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md) and [Set budgets](../manage-spend/budgets.md).
+* **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md) and [Set budgets](../spend/budgets.md).
 
 ## Prerequisites
 
@@ -69,7 +69,7 @@ Don't put your key in a project's `.claude/settings.json` file. That file is sha
 **Key.**
 
 * **`API Error: 401 This hub only accepts API keys` or `Unknown API key`.** AI Gateway doesn't accept the key. In `ANTHROPIC_AUTH_TOKEN`, use your AI Gateway key, not your Anthropic key. AI Gateway keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
-* **`API Error: 401 Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control-access/api-keys.md).
+* **`API Error: 401 Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control/api-keys.md).
 {% endhint %}
 
 {% hint style="info" %}
@@ -100,6 +100,6 @@ A request with a wrong key doesn't appear on the **Activity** page.
 
 ## Next steps
 
-* [Set a budget for your Claude Code key](../manage-spend/budgets.md)
+* [Set a budget for your Claude Code key](../spend/budgets.md)
 * [Use Cursor with AI Gateway](cursor.md)
 * [Use Codex with AI Gateway](codex.md)
