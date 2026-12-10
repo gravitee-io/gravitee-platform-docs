@@ -92,6 +92,27 @@ docker run \
           graviteeio/am-management-api:4.13
 ```
 
+#### **Define an administrator user**
+
+Starting with AM 4.15, AM API doesn't create a default `admin` user. Pass an administrator with the `ORGANIZATION_OWNER` role as environment variables. `none` stores the password in plain text and is for local testing only. In production, use `BCrypt` and a BCrypt hash (`$2a$` prefix only) as the password.
+
+```sh
+docker run \
+          --publish 8093:8093 \
+          --name am-management-api \
+          --env GRAVITEE_SECURITY_DEFAULTADMIN=false \
+          --env GRAVITEE_SECURITY_PROVIDERS_0_TYPE=memory \
+          --env GRAVITEE_SECURITY_PROVIDERS_0_ENABLED=true \
+          --env GRAVITEE_SECURITY_PROVIDERS_0_PASSWORDENCODINGALGO=none \
+          --env GRAVITEE_SECURITY_PROVIDERS_0_USERS_0_USERNAME=admin \
+          --env GRAVITEE_SECURITY_PROVIDERS_0_USERS_0_FIRSTNAME=Administrator \
+          --env GRAVITEE_SECURITY_PROVIDERS_0_USERS_0_LASTNAME=Administrator \
+          --env GRAVITEE_SECURITY_PROVIDERS_0_USERS_0_PASSWORD=<your-password> \
+          --env GRAVITEE_SECURITY_PROVIDERS_0_USERS_0_ROLE=ORGANIZATION_OWNER \
+          --detach  \
+          graviteeio/am-management-api:4.13
+```
+
 #### **Configure the container**
 
 If you want to override the default configuration for MongoDB and any other properties included in the `gravitee.yml` file, you need to use environment variables. For more information, see the [AM API configuration section.](../../configuration/configure-am-api/README.md)

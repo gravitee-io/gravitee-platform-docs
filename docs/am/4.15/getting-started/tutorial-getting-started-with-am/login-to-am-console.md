@@ -16,9 +16,15 @@ You access AM Console using the `GRAVITEEIO-AM-UI-HOST` URL created during insta
 If you are running AM with [Docker Compose](../install-and-upgrade-guides/run-in-docker/docker-compose-install.md), the `GRAVITEEIO-AM-UI-HOST` URL is `https://localhost/am/ui`.
 {% endhint %}
 
-During the AM installation process, a default administrator account is created. You can use this account to perform all the management tasks provided by AM, such as creating applications and identity providers, registering users, and configuring security.
+Starting with AM 4.15, AM doesn't create a default administrator account. Before you can log in, you must define at least one administrator user with the `ORGANIZATION_OWNER` role in the `security` section of the AM API configuration. Use a plain-text password (`password-encoding-algo: none`) for local testing only, and a BCrypt hash in production. See [Define an administrator user](../install-and-upgrade-guides/quick-install.md#define-an-administrator-user).
 
-By default, the login details for the AM Console administrator account are `admin / adminadmin`. You can change this default account in the AM Console by going to **Organization settings > Settings > Providers**. The default account is created with the `Inline` identity provider.
+You can use this account to perform all the management tasks provided by AM, such as creating applications and identity providers, registering users, and configuring security.
+
+{% hint style="info" %}
+If you upgraded from an earlier version and kept `security.defaultAdmin: true`, the login details are still `admin / adminadmin`. Change this password.
+{% endhint %}
+
+You can manage administrators in the AM Console by going to **Organization settings > Settings > Providers**.
 
 To log in:
 

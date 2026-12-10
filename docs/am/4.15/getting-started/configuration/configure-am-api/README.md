@@ -178,7 +178,7 @@ jetty:
 
 ### Security
 
-Since AM 3.10, the security section allows you to define the users available to authenticate to the Management Console after the first start. Until AM 3.9, there was only one user `admin` created in a inline identity provider. In 3.10, this behaviour is preserve by enabling the `security.defaultAdmin` option (default value).
+Since AM 3.10, the security section allows you to define the users available to authenticate to the Management Console after the first start. Until AM 3.9, there was only one user `admin` created in a inline identity provider. In 3.10, this behaviour is preserved by enabling the `security.defaultAdmin` option. Since AM 4.15, `security.defaultAdmin` defaults to `false`: no `admin` user is created, so you must define at least one administrator in the `providers` section to log in to AM Console.
 
 This section introduce a providers section to define a set of identity providers instantiated on startup. These providers are not visible from the Management Console.
 
@@ -194,7 +194,7 @@ If a user role or a user password is updated, new values are applied on restart.
 security:
   # If true create on AM bootstrap an inline identity provider with an admin user (login: admin)
   # this is the legacy mode
-  defaultAdmin: true
+  defaultAdmin: false
   ## authentication providers
   ## currently, only "in memory" provider is supported
   providers:

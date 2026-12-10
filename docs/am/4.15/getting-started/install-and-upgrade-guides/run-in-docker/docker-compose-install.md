@@ -40,6 +40,24 @@ $ docker-compose pull
 $ docker-compose up
 ```
 
+## Define an administrator user
+
+Starting with AM 4.15, AM doesn't create a default `admin` user. Before you log in to AM Console, define an administrator for the AM API with the `ORGANIZATION_OWNER` role. For example, add the following environment variables to the `management` service in `docker-compose.yml`:
+
+```sh
+GRAVITEE_SECURITY_DEFAULTADMIN=false
+GRAVITEE_SECURITY_PROVIDERS_0_TYPE=memory
+GRAVITEE_SECURITY_PROVIDERS_0_ENABLED=true
+GRAVITEE_SECURITY_PROVIDERS_0_PASSWORDENCODINGALGO=none
+GRAVITEE_SECURITY_PROVIDERS_0_USERS_0_USERNAME=admin
+GRAVITEE_SECURITY_PROVIDERS_0_USERS_0_FIRSTNAME=Administrator
+GRAVITEE_SECURITY_PROVIDERS_0_USERS_0_LASTNAME=Administrator
+GRAVITEE_SECURITY_PROVIDERS_0_USERS_0_PASSWORD=<your-password>
+GRAVITEE_SECURITY_PROVIDERS_0_USERS_0_ROLE=ORGANIZATION_OWNER
+```
+
+`PASSWORDENCODINGALGO=none` stores the password in plain text and is for local testing only. In production, remove it (the default is `BCrypt`) and set the password to a BCrypt hash (`$2a$` prefix only).
+
 ## EE deployment
 
 To turn on the enterprise edition mode of Access Management, you must provide a license key to the containers and additional plugins.
@@ -111,3 +129,7 @@ curl -L https://raw.githubusercontent.com/gravitee-io/graviteeio-access-manageme
 {% endcode %}
 
 The validation steps are the same as in the previous section.
+
+{% hint style="warning" %}
+The launch script doesn't define an administrator user. See [Define an administrator user](#define-an-administrator-user).
+{% endhint %}
