@@ -18,28 +18,31 @@ Connect Cursor to AI Gateway to see what its chat and agent requests send and wh
 
 Before you begin, ensure you have the following:
 
-* Cursor installed, on a plan that lets you use your own API key.
-* A connected model in AI Gateway. If you don't have one yet, complete the [Send your first request](quickstart.md).
+* Cursor installed, on a plan that accepts your own API key.
+* A connected model in AI Gateway. If you don't have one yet, complete [Send your first request](quickstart.md).
 * A user in AI Gateway with access to that model.
 
 ## Create a key for Cursor
 
-Give Cursor its own key, so that you can revoke it without affecting your other apps.
+Give Cursor its own key, to revoke it without affecting your other apps.
 
-1. In AI Gateway, click **Connect an app**.
-
-    <figure><img src="../.gitbook/assets/connect-an-app.png" alt="Connect an app page with the model, sign-in method, and user fields and a sample request."><figcaption></figcaption></figure>
-
-2. In the **For** field, select the user who runs Cursor.
-3. Click **Create one for** followed by their name.
-
+1. Click **Access**.
+2. Click **Access keys**.
+3. Click **Create key**.
 4. In the **Name** field, enter `cursor`.
-5. Click **Create key**.
-6. Copy the key. AI Gateway shows it only once.
+5. In the **User or agent** field, select the user who runs Cursor.
+6. Click **Create key**.
+7. In the **Key created** dialog, click **Copy**.
+
+{% hint style="warning" %}
+AI Gateway shows a key only once. Copy it before you close the dialog.
+{% endhint %}
 
 ## Point Cursor at AI Gateway
 
 Add the key, the address, and the model, in that order.
+
+Before you start, copy the address. In AI Gateway, click **Overview**, and then copy the address in the **Models** row of the **Connect an app** card.
 
 ### Add your key
 
@@ -48,35 +51,36 @@ Add the key, the address, and the model, in that order.
 3. In the **OpenAI API Key** field, paste your AI Gateway key.
 
 {% hint style="info" %}
-* **`401` `This hub only accepts API keys` or `Unknown API key`.** AI Gateway doesn't accept the key. In the **OpenAI API Key** field, use your AI Gateway key, not your provider key. AI Gateway keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
-* **`401` `Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control/api-keys.md).
+* **`401` `Unknown API key`.** AI Gateway has no such key. Check that you copied the whole key, or create a new key.
+* **`401` `This hub only accepts API keys`.** The value in the **OpenAI API Key** field doesn't start with `aih_`, so it isn't an AI Gateway key. Paste your AI Gateway key, not your provider key.
+* **`401` `Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [Manage API keys](../control/api-keys.md).
 * **You can't type in the API key or address fields.** Update Cursor to version 3.15.20 or later.
 {% endhint %}
 
 ### Set the address
 
 1. Turn on **Override OpenAI Base URL**.
-2. Enter `<AI_HUB_BASE_URL>` as the base URL.
+2. Enter `<AI_GATEWAY_URL>` as the base URL.
 
-Replace `<AI_HUB_BASE_URL>` with the address under **Endpoint** on the **Connect an app** page in AI Gateway. Use it as it is, without adding `/v1`.
+Replace `<AI_GATEWAY_URL>` with the address that you copied from the **Models** row. Use it as it is, without adding `/v1`.
 
 {% hint style="warning" %}
 While **Override OpenAI Base URL** is on, Cursor sends requests for all OpenAI models to AI Gateway, including Cursor's built-in ones. To use the built-in models again, turn off the setting.
 {% endhint %}
 
 {% hint style="info" %}
-**`404` `The AI Gateway serves no call on this method and path`.** Check the address in **Override OpenAI Base URL**. Remove any `/v1` that you added to the end.
+**`404` `The AI Hub serves no call on this method and path: check the URL, and the client's base URL`.** Check the address in **Override OpenAI Base URL**. Remove any `/v1` that you added to the end.
 {% endhint %}
 
 ### Add the model
 
-1. Under **Custom Models**, add `<MODEL_NAME>`.
+1. In the **Custom Models** list, add `<MODEL_NAME>`.
 
-Replace `<MODEL_NAME>` with the name of your model, as it appears in AI Gateway.
+Replace `<MODEL_NAME>` with the name of your model, as it appears on the **Connected models** page.
 
 {% hint style="info" %}
 * **`403` `Your access groups do not include this model`.** Select a model that the user can call. If you selected a built-in OpenAI model, turn off **Override OpenAI Base URL**.
-* **Cursor says that the model is already available.** Your model has the same name as a built-in Cursor model. In AI Gateway, offer the model under a different public name, and then add that name to Cursor.
+* **Cursor says that the model is already available.** Your model has the same name as a built-in Cursor model. In AI Gateway, change the **Name callers use** for the model, and then add that name to Cursor.
 {% endhint %}
 
 ## Verification
@@ -85,9 +89,10 @@ To verify that Cursor uses AI Gateway, follow these steps:
 
 1. In a Cursor chat, select the model that you added.
 2. Send a prompt, such as `Say hello`. Cursor answers. If Cursor shows an error instead, use the notes in [Point Cursor at AI Gateway](#point-cursor-at-ai-gateway).
-3. In AI Gateway, click **Activity**. Your request appears with the user, the model, and the status `200`.
+3. In AI Gateway, click **Observability**.
+4. Click **Activity**. Your request appears with your user in the **Who** column and the model in the **Asked for** column.
 
-    <figure><img src="../.gitbook/assets/claude-code-activity.png" alt="Activity page listing successful requests with the user, the requested model, and the status."><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/claude-code-activity.png" alt="Activity page listing three successful requests with the Who, Asked for, Answered by, and Status columns."><figcaption></figcaption></figure>
 
 ## Next steps
 

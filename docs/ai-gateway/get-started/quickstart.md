@@ -1,16 +1,16 @@
 ---
 hidden: true
 noIndex: true
-description: Configure AI Gateway and send your first model request. Connect a provider, choose models, create your API key, and run a sample call from your terminal.
+description: Configure AI Gateway and send your first model request. Connect a provider, choose default controls, copy your API key, and run a sample request from your terminal.
 ---
 
 # Send your first request
 
-This guide takes you from a new AI Gateway account to your first model request. The AI Gateway setup has four steps: **Provider**, **Models**, **Access**, and **First call**.
+This guide takes you from a new AI Gateway account to your first model request. The setup connects a provider, chooses default controls, and creates your API key. You then send a request from your terminal.
 
 ## Overview
 
-* **Outcome.** You send a model request through AI Gateway and see it counted.
+* **Outcome.** You send a model request through AI Gateway and receive an answer.
 * **Use this when.** You're new to AI Gateway and want to confirm that it works.
 * **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md) and [Set budgets](../spend/budgets.md).
 
@@ -19,7 +19,7 @@ This guide takes you from a new AI Gateway account to your first model request. 
 Before you begin, ensure you have the following:
 
 * An API key from a model provider, such as OpenAI, Anthropic, or Mistral. The provider bills you for the requests that you send.
-* A terminal that can run `curl`.
+* A terminal that runs `curl`.
 
 ## Sign up
 
@@ -36,113 +36,106 @@ If you already have an account, click **Sign in** instead.
 
 1. Open AI Gateway. The **Overview** page shows **Make your first model call**.
 
-    <figure><img src="../.gitbook/assets/quickstart-start-setup.png" alt="Overview page with the four setup steps and the Start setup button."><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/quickstart-start-setup.png" alt="Overview page with the three setup steps and the Start setup button."><figcaption></figcaption></figure>
 
 2. Click **Start setup**.
 
-To stop partway and return later, click **Finish later**. AI Gateway keeps what you've already created.
+To stop partway, click **Finish later**. Until you click **Create API key**, AI Gateway hasn't saved your provider, so you start again when you return.
 
 ## Connect a provider
 
-1. On the **Connect a provider** page, select your provider. To see more providers, click **Show all**.
+1. On the **Connect your first provider** page, click the tile for your provider.
+2. In the key field, paste your provider API key. For OpenAI, the field is **Your OpenAI API key**. For another provider, the field shows that provider's name.
 
-    <figure><img src="../.gitbook/assets/quickstart-connect-provider.png" alt="Connect a provider page with OpenAI selected and the New credential button."><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/quickstart-connect-provider.png" alt="Connect your first provider page with the OpenAI tile selected and the API key field."><figcaption></figcaption></figure>
 
-2. If you haven't saved a credential for this provider, click **New credential**. If you have, select it, and then skip to step 6.
-3. In the **Name** field, enter a name for the credential.
+3. Click **Test key**. AI Gateway shows **Key works** when the provider accepts the key.
+4. In the model list, check the models that you want to offer. The latest models start checked. To see more models, click **Show all**.
+5. Click **Next: Controls**.
 
-    <figure><img src="../.gitbook/assets/quickstart-new-credential.png" alt="New credential dialog with the Name and Token fields."><figcaption></figcaption></figure>
+{% hint style="info" %}
+* **`Pick a provider`.** Click the tile for your provider.
+* **`Test the key to continue.`** Click **Test key**.
+* **`Pick at least 1 model`.** Check at least one model.
+{% endhint %}
 
-4. In the **Token** or **Key** field, paste your provider API key.
-5. Click **Create credential**.
-6. Click **Next: models**.
+### Connect a custom endpoint
 
-If the page shows **Some fields need fixing**, check that you selected a provider and a credential.
+If you choose **Custom or local** instead of a provider tile, the setup has three steps: **Provider**, **Models**, and **API key**. It has no **Choose default controls** step. To continue, follow these steps:
 
-## Choose models
+1. Click the **Custom or local** tile.
+2. In the **Name** field, enter a name for the connection.
+3. In the **URL** field, enter the address of the endpoint, without `/chat/completions`.
+4. In the **Credential** field, select a credential. To create one, click **New credential**, enter a **Name** and a **Token**, and then click **Create credential**.
+5. Click **Next: models**.
+6. In the **Model** field, enter the name of a model that the endpoint serves. To add more, click **Add another**.
+7. Click **Next: access**.
 
-Your model list starts empty. Add at least one model.
+AI Gateway then shows **Your API key**. Continue with [Copy your API key](#copy-your-api-key).
 
-1. In the **Add a model** field, select a model. Repeat this step for each model that you want to offer.
+## Choose default controls
 
-    <figure><img src="../.gitbook/assets/quickstart-choose-models.png" alt="Choose models page with one model added to the list."><figcaption></figcaption></figure>
+1. On the **Choose default controls for your gateway** page, review the **Monthly budget**, **Sensitive data**, and **Prompt injection** cards.
+2. To change a control, click **Change** on its card. To turn a control off, clear its checkbox.
+3. Click **Create API key**.
 
-2. Click **Next: access**.
+## Copy your API key
 
-To remove a model from the list, click the delete icon for that model.
+1. In the **Your API key** dialog, click **Copy**.
 
-AI Gateway fills in each model's price, limits, and capabilities from its model catalog. If a model isn't listed, click **Add one that isn't listed**.
+    <figure><img src="../.gitbook/assets/quickstart-api-key.png" alt="Your API key dialog with the key name, the key, and the Copy button."><figcaption></figcaption></figure>
 
-## Give yourself access
-
-AI Gateway creates the following items for your first request:
-
-* An access group with your models.
-* A user record for you.
-* An API key named `default-key`.
-
-1. Review the three items. To change one, click **Change** for that item. The API key expires in 90 days unless you choose another option.
-
-    <figure><img src="../.gitbook/assets/quickstart-give-access.png" alt="Give yourself access page listing the access group, your user, and the API key."><figcaption></figcaption></figure>
-
-2. If the **Your name** field is empty, enter your name.
-3. Click **Create and get my key**.
-
-If the step fails, click **Try again**. AI Gateway keeps what it already created.
-
-## Make your first call
-
-1. Under **Your key**, click **Copy**.
-
-    <figure><img src="../.gitbook/assets/quickstart-first-call.png" alt="Make your first call page with the API key, the sample request, and refusal help."><figcaption></figcaption></figure>
-
-   {% hint style="warning" %}
-   AI Gateway shows your key only once. If you lose it, click **Get a new secret**. The old secret stops working.
-   {% endhint %}
-
-   This is your AI Gateway API key, not your provider API key. Your apps use the AI Gateway key.
 2. Store the key somewhere safe.
-3. Under **Call it from your code**, click **Copy request**. AI Gateway fills in your key and a model. The sample uses `curl`. For another language, use the **Language** list.
-4. Run the request in your terminal. The `curl` request has the following form:
+3. Click **Test in Playground**.
 
-   ```bash
-   curl <AI_HUB_BASE_URL>/chat/completions \
-     -H "Authorization: Bearer <AI_HUB_API_KEY>" \
-     -H "Content-Type: application/json" \
-     -d '{"model":"<MODEL_NAME>","messages":[{"role":"user","content":"Say hello in one sentence."}]}'
-   ```
+{% hint style="warning" %}
+Copy it now. It isn't shown again. If you lose it, create a new one on the **Access keys** page.
+{% endhint %}
 
-   Replace the following placeholders:
+This is your AI Gateway API key, not your provider API key. Your apps use the AI Gateway key.
 
-   * `<AI_HUB_BASE_URL>`. This is your AI Gateway endpoint.
-   * `<AI_HUB_API_KEY>`. This is the key that you copied.
-   * `<MODEL_NAME>`. This is the name of a model that you offered.
+## Send a request from your terminal
 
-If the page shows **AI Gateway isn't live yet**, wait about a minute before you run the request.
+1. Click **Overview**.
+2. In the **Connect an app** card, click **Copy request**. The request contains your AI Gateway address and a model name.
+
+    <figure><img src="../.gitbook/assets/quickstart-copy-request.png" alt="Connect an app card on the Overview page with the Models address and the Copy request button."><figcaption></figcaption></figure>
+
+3. Paste the request into your terminal.
+4. Replace `YOUR_KEY` with the key that you copied.
+5. Run the request.
+
+The `curl` request has the following form:
+
+```bash
+curl <AI_GATEWAY_URL>/chat/completions \
+  -H "Authorization: Bearer YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"<MODEL_NAME>","messages":[{"role":"user","content":"Say hello in one sentence."}]}'
+```
+
+The console fills in the following values:
+
+* `<AI_GATEWAY_URL>`. This is your AI Gateway address.
+* `<MODEL_NAME>`. This is the name of a model that you offered.
+
+{% hint style="info" %}
+* **`401` `Send an API key, or a token from the hub's identity provider`.** The request has no key. Send your AI Gateway key as `Authorization: Bearer`.
+* **`401` `Unknown API key`.** AI Gateway has no such key. Check that you copied the whole key, or create a new key.
+* **`401` `This hub only accepts API keys`.** The value that you sent doesn't start with `aih_`, so it isn't an AI Gateway key. Send your AI Gateway key, not your provider key.
+* **`401` `Your API key has expired`.** The key passed its expiry date. Create a new key on the **Access keys** page.
+* **`401` with your provider's own message, such as `Incorrect API key provided`.** The provider rejected the API key that you saved during setup. Click **Models**, click **Connected models**, click your connection, and then click **Change credential**.
+* **`403` `Your access groups do not include this model`.** Use the name of a model that you added during setup.
+{% endhint %}
 
 A successful response contains the model's answer.
 
-{% hint style="info" %}
-* **`401` `This hub only accepts API keys` or `Unknown API key`.** AI Gateway doesn't accept your key. Send your AI Gateway key, not your provider key, as `Authorization: Bearer`. AI Gateway keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
-* **`401` with your provider's own message, such as `Incorrect API key provided`.** The provider rejected the API key that you saved during setup. Open **Connected models**, click your connection, and then click **Change credential**.
-* **`403` `Your access groups do not include this model`.** Use the name of a model that you added during setup.
-* **`400` `This request names no model: name the model to call in its body`.** The request body has no `model` field, or AI Gateway can't read the body as JSON. Check that the body is valid JSON and that `model` is the name of a model in AI Gateway.
-{% endhint %}
-
 ## Verification
 
-To verify that your first call worked, follow these steps:
+To verify that your first request worked, follow these steps:
 
-1. Check that your terminal shows an answer from the model. If it shows an error instead, use the notes in [Make your first call](#make-your-first-call).
-2. Open the setup page. After your request arrives, the page shows **AI Gateway is set up**, with the number of calls, tokens, and cost for your key.
-
-<figure><img src="../.gitbook/assets/quickstart-setup-done.png" alt="AI Gateway is set up page showing calls, tokens, cost, and the key name."><figcaption>The setup page after your first request arrives.</figcaption></figure>
-
-{% hint style="info" %}
-A failed request also counts as a call, so this page can appear even if your request failed. Check that **Tokens** is above zero.
-{% endhint %}
-
-If the page still shows **Waiting for your first call**, check that you sent the request with the key from this setup.
+1. Check that your terminal shows an answer from the model. If it shows an error instead, use the notes in [Send a request from your terminal](#send-a-request-from-your-terminal).
+2. In AI Gateway, click **Observability**, and then click **Activity**. Your request appears with your user in the **Who** column and the model in the **Asked for** column. Calls that AI Gateway refuses before it lets the caller in, such as a call with a wrong or expired key, aren't listed.
 
 ## Next steps
 
