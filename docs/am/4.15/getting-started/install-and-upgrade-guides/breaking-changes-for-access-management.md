@@ -14,6 +14,10 @@ Here are the breaking changes from versions 4.X of Gravitee.
 
 ### 4.15.0
 
+**Groovy policy**
+
+Scripts that read object field with `obj["key"]` may fail. The fix is to use `obj.get("key")`.
+
 **Client URI fetching blocks non-public addresses**
 
 The AM Gateway no longer fetches `jwks_uri`, `request_uri`, or `sector_identifier_uri` documents that resolve to non-public addresses, such as loopback, private, and link-local addresses. It doesn't follow redirects for these requests. The gateway returns an error without making the request. It returns `invalid_client` on the token endpoint, `invalid_request_uri` on the authorization endpoint, and `invalid_client_metadata` on dynamic client registration. For example, a `private_key_jwt` client whose `jwks_uri` points to an internal Kubernetes service fails with `invalid_client`.

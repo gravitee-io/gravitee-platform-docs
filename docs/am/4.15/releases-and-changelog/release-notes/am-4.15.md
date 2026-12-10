@@ -8,6 +8,10 @@ description: Release notes for Gravitee Access Management 4.15.
 
 Check these changes before you upgrade to AM 4.15.
 
+### Groovy policy
+
+Scripts that read object field with `obj["key"]` may fail. The fix is to use `obj.get("key")`.
+
 ### The default administrator account is disabled by default
 
 Starting with AM 4.15, the built-in `admin` user is no longer created at bootstrap. The management API property `security.defaultAdmin` now defaults to `false` (it was `true`). Fresh installations no longer ship with a well-known `admin` / `adminadmin` login.
