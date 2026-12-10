@@ -132,6 +132,10 @@ To verify that the server works, follow these steps:
 3. Connect a client to the **MCP endpoint** shown on the page, with an AI Hub key.
 4. Check that the client lists the tools that its access groups give it.
 
+{% hint style="info" %}
+**`404` `This hub only accepts API keys`.** The hub has no identity provider, so it takes only API keys. Connect the client with an AI Hub key in the `Authorization` header.
+{% endhint %}
+
 ## Next steps
 
 * [Group tools into a toolset](toolsets.md)

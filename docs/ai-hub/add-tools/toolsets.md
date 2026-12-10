@@ -44,8 +44,7 @@ Callers get the tools of a toolset only through an access group.
 A later change to the toolset reaches every access group that uses it.
 
 {% hint style="info" %}
-* **`AIHUB_TOOL_FORBIDDEN`.** The caller's access groups don't give this tool. Change the access group.
-* **`403` `No access group matches your key or token`.** Give the caller an access group.
+**`403` `No access group matches your key or token`.** Give the caller an access group.
 {% endhint %}
 
 ## Use a toolset's address
@@ -64,8 +63,8 @@ Replace the following placeholders:
 At this address, a caller sees only the tools that are in the toolset and that their access groups give them. A client signs in with an AI Hub key, in the `Authorization` header.
 
 {% hint style="info" %}
-* **`AIHUB_TOOL_NOT_IN_TOOLSET`.** The tool isn't in this toolset. Add it, or use the main MCP endpoint.
-* **`404`.** The toolset's path is wrong, or the toolset was deleted or renamed.
+* **`Call tool '<TOOL_NAME>' is not authorized.`** The tool named in the message isn't in the toolset, or none of the caller's access groups gives it. Add the tool to the toolset, or change the access group.
+* **`404` `This hub has no toolset at this URL`.** The toolset's path is wrong, or the toolset was deleted or renamed.
 {% endhint %}
 
 ## Change a toolset
