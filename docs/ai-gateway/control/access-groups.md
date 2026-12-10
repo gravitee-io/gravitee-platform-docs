@@ -1,12 +1,12 @@
 ---
 hidden: true
 noIndex: true
-description: Create AI Hub access groups to choose the models and tools that users, agents, and teams use. Give a group to people, change it, or delete it.
+description: Create AI Gateway access groups to choose the models and tools that users, agents, and teams use. Give a group to people, change it, or delete it.
 ---
 
 # Manage access groups
 
-An access group is a list of models and tools. Give it to users, agents, or teams. They use what the lists give them, and AI Hub refuses everything else.
+An access group is a list of models and tools. Give it to users, agents, or teams. They use what the lists give them, and AI Gateway refuses everything else.
 
 <figure><img src="../.gitbook/assets/access-groups.png" alt="Access groups page listing an access group with its models, tools, and who it is given to."><figcaption>Each row is one access group.</figcaption></figure>
 
@@ -27,7 +27,7 @@ Before you begin, ensure you have the following:
 The following points describe how access groups work:
 
 * A user or agent has the groups that you give them, plus the groups of their team. They get everything that those groups give together.
-* A user or agent with no access group has no access. AI Hub refuses every call.
+* A user or agent with no access group has no access. AI Gateway refuses every call.
 * A key limited to some access groups uses only those. See [Manage API keys](api-keys.md).
 * A group gives nothing until you add models or tools.
 * A virtual model that you give doesn't give the models behind it by name.
@@ -63,7 +63,7 @@ Prefer virtual models. When a provider drops a model, the virtual model changes 
 A group that gives no models and no tools gives nothing. Every call from someone with only that group is refused. Add models and tools later.
 {% endhint %}
 
-AI Hub then opens **Who has access**, to give the group out.
+AI Gateway then opens **Who has access**, to give the group out.
 
 ## Give an access group to people
 
@@ -76,7 +76,7 @@ AI Hub then opens **Who has access**, to give the group out.
    * To give it to users and agents, click **Add people**, select them, and confirm.
    * To give it to a team, click **Give to a team**, select the teams, and confirm. Its members get it, and so do people who join later.
 
-To give a group at the same time, choose it when you [add a user or agent](users-and-agents.md#add-a-user-or-agent) or [create a team](teams.md#create-a-team). AI Hub applies the change on the next call.
+To give a group at the same time, choose it when you [add a user or agent](users-and-agents.md#add-a-user-or-agent) or [create a team](teams.md#create-a-team). AI Gateway applies the change on the next call.
 
 {% hint style="info" %}
 * **`403` `Your access groups do not include this model`.** The caller has no access group that gives the model. Give the caller a group that includes it.
@@ -100,18 +100,18 @@ The confirmation lists the models and tools that they lose. If they have the gro
 4. Make your changes. In **Models**, click **Edit** first.
 5. Click **Save**.
 
-AI Hub applies the change on the next call, for everyone who has the group.
+AI Gateway applies the change on the next call, for everyone who has the group.
 
 ## Delete an access group
 
-AI Hub deletes a group only when nobody has it. Take it from its teams, users, agents, keys, and rules first. Its models and tools stay.
+AI Gateway deletes a group only when nobody has it. Take it from its teams, users, agents, keys, and rules first. Its models and tools stay.
 
 1. Click **Access groups**.
 2. Open the access group's menu.
 3. Click **Delete…**.
 4. Click **Delete access group**.
 
-If the group is in use, AI Hub lists who has it and doesn't delete it.
+If the group is in use, AI Gateway lists who has it and doesn't delete it.
 
 ## Verification
 
