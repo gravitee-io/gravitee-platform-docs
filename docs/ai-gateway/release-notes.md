@@ -1,0 +1,102 @@
+---
+hidden: true
+noIndex: true
+description: What the AI Gateway launch adds across connecting models, access, spend, guardrails, routing, and observability. Browse the new features.
+---
+
+# Release Notes
+
+## Highlights
+
+* **Connect**: Offer the models of your providers from one endpoint, and serve the tools of your Model Context Protocol (MCP) servers from one MCP endpoint.
+* **Control**: Give each person and agent an API key that expires on a schedule you choose.
+* **Spend**: Set a budget that limits what an account or a caller spends. AI Gateway refuses the calls of a caller that is over budget.
+* **Guardrails**: Block or redact content in prompts and responses.
+* **Routing**: Give an app one model name that stands for an ordered list of models.
+* **Observe**: Review activity, dashboards, traces, and decisions for your calls.
+
+## New features
+
+### Get started
+
+AI Gateway adds the following at launch:
+
+* **Quickstart**: Send your first request through AI Gateway. See [Send your first request](get-started/quickstart.md).
+* **Coding agents**: Follow a guide to route Claude Code, Cursor, or Codex through AI Gateway. See [Connect an app](get-started/connect-an-app.md).
+
+### Connect
+
+AI Gateway adds the following at launch:
+
+* **Connected models**: Add your account at a model provider, and offer its models to your callers. Callers send requests to the `/chat/completions`, `/responses`, and `/messages` paths. Your provider API key stays in AI Gateway.
+* **Virtual models**: Give an app one model name that stands for an ordered list of models.
+* **MCP servers and toolsets**: Connect your MCP servers, and group their tools into toolsets.
+
+#### Manage connected models
+
+* The **Connected models** page lists every model that you offer.
+* See [Manage connected models](connect/connected-models.md).
+
+#### Manage virtual models
+
+* A virtual model is one name that stands for an ordered list of models.
+* See [Manage virtual models](connect/virtual-models.md).
+
+#### Manage MCP servers and toolsets
+
+* Connect your MCP servers to AI Gateway, and group their tools into toolsets.
+* See [Manage MCP servers](connect/mcp-servers.md) and [Manage toolsets](connect/toolsets.md).
+
+### Control
+
+AI Gateway adds the following at launch:
+
+* **API keys**: Create API keys for people and agents. Each key expires after 30 days, 90 days, a year, or on a date that you choose.
+* **Caller authentication**: Callers send their key in the `Authorization`, `x-api-key`, or `X-Gravitee-Api-Key` header.
+
+#### Manage API keys
+
+* Create, review, and revoke the API keys of your callers.
+* See [Manage API keys](control/api-keys.md).
+
+### Spend
+
+AI Gateway adds the following at launch:
+
+* **Budgets**: Limit what an account or a caller spends. AI Gateway refuses the calls of a caller that is over budget.
+* **Usage**: Review what your callers spend.
+
+#### Set budgets
+
+* Set a spending limit for your account or for a caller.
+* See [Set budgets](spend/budgets.md).
+
+### Guardrails
+
+AI Gateway adds the following at launch:
+
+* **Guardrails**: Create guardrails that block or redact content before it goes further.
+
+#### Manage guardrails
+
+* See [Manage guardrails](guardrails/guardrails.md).
+
+### Routing
+
+AI Gateway adds the following at launch:
+
+* **Routing strategies**: Choose how AI Gateway routes requests.
+
+#### Manage routing strategies
+
+* See [Manage routing strategies](routing/routing-strategies.md).
+
+### Observe
+
+AI Gateway adds the following at launch:
+
+* **Activity, dashboards, traces, and decisions**: Review the calls that pass through AI Gateway, and what guardrails and routing strategies did to them.
+
+#### Review activity
+
+* See [Review activity](observe/activity.md), [View dashboards](observe/dashboards.md), [Review traces](observe/traces.md), and [Review decisions](observe/decisions.md).
