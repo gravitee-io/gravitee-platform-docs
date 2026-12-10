@@ -1,5 +1,28 @@
 # APIM 4.11.x
  
+## Gravitee API Management 4.11.46 - December 10, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* Hide the rollback action in API deployment history for read-only (automation-managed) APIs [#11903](https://github.com/gravitee-io/issues/issues/11903)
+* APIM Console / Management API fails with large API definition: Cannot read properties of null (reading 'pagination') [#12123](https://github.com/gravitee-io/issues/issues/12123)
+* v2 API Logs: HTTP Status filter has no 499, and shows empty when opened from Overview with a 499 filter [#12139](https://github.com/gravitee-io/issues/issues/12139)
+* Tracing: a policy without a condition reports another instance's condition and "executed" flag
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.11.45 - December 9, 2026
 <details>
 
