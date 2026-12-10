@@ -1,6 +1,7 @@
 # Table of contents
 
 * [AI Gateway overview](README.md)
+* [Release Notes](release-notes.md)
 
 ## Get started
 
