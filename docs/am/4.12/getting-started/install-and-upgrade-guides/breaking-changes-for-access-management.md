@@ -12,6 +12,12 @@ metaLinks:
 
 Here are the breaking changes from versions 4.X of Gravitee.
 
+### 4.12.19
+
+**Groovy policy**
+
+Scripts that read object field with obj["key"] may fail. The fix is to use obj.get("key")
+
 ### 4.12.18
 
 **Client URI fetching blocks non-public addresses**

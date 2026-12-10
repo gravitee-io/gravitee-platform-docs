@@ -10,32 +10,22 @@ description: >-
 
 <details>
 
-<summary>Bug fixes</summary>
+<summary>Security</summary>
 
-
-
-
-
-
-
-
+* Security Improvements
 
 </details>
 
 
+
 ## Gravitee Access Management 4.6.36 - November 20, 2026
+
 
 <details>
 
-<summary>Bug fixes</summary>
+<summary>Security</summary>
 
-
-
-
-
-
-
-
+* Security Improvements
 
 </details>
 

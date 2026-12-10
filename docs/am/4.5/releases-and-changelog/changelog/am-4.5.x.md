@@ -13,17 +13,12 @@ When managing deployments using Helm, please note that the default startup, live
 
 ## Gravitee Access Management 4.5.30 - November 17, 2026
 
+
 <details>
 
-<summary>Bug fixes</summary>
+<summary>Security</summary>
 
-
-
-
-
-
-
-
+* Security Improvements
 
 </details>
 
