@@ -20,7 +20,7 @@ An access group is a list of models and tools. Give it to users, agents, or team
 
 Before you begin, ensure you have the following:
 
-* At least one [connected model](../add-models/connected-models.md). To give tools, add an [MCP server](../add-tools/mcp-servers.md).
+* At least one [connected model](../connect/connected-models.md). To give tools, add an [MCP server](../connect/mcp-servers.md).
 
 ## How access groups work
 
