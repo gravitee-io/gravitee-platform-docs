@@ -18,7 +18,7 @@ An MCP server is a remote server that offers tools to apps and agents. When you 
 
 Before you begin, ensure you have the following:
 
-* A remote MCP server that supports Streamable HTTP, with a public HTTPS address. AI Gateway doesn't support plain HTTP, private or local addresses, or redirects.
+* A remote MCP server that supports Streamable HTTP. AI Gateway doesn't support private or local addresses, or redirects.
 * For a server that needs authentication, a credential of a matching type, such as a bearer token, an API key, or basic authentication.
 
 ## Add an MCP server

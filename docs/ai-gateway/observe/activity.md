@@ -50,7 +50,7 @@ The following table describes the details that each row shows:
         </tr>
         <tr>
             <td><strong>Error</strong></td>
-            <td>A code for what went wrong, such as <code>AIHUB_MODEL_FORBIDDEN</code>.</td>
+            <td>A code for what went wrong.</td>
         </tr>
         <tr>
             <td><strong>Response Time</strong></td>

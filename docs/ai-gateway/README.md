@@ -60,7 +60,7 @@ The following table lists what AI Gateway supports:
         </tr>
         <tr>
             <td>Tool servers</td>
-            <td>Remote MCP servers that support Streamable HTTP and have a public HTTPS address.</td>
+            <td>Remote MCP servers that support Streamable HTTP.</td>
         </tr>
         <tr>
             <td>Caller authentication</td>
