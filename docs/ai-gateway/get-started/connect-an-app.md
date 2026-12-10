@@ -1,7 +1,7 @@
 ---
 hidden: true
 noIndex: true
-description: Connect your app to AI Gateway. Build a request for your model, use it with curl, Python, or JavaScript, and share the setup with a teammate.
+description: Connect your app to AI Gateway. Get an API key and the address, use them with curl, Python, or JavaScript, and share the setup with a teammate.
 ---
 
 # Connect an app
@@ -20,43 +20,39 @@ If your code already uses an OpenAI SDK, change only the base URL, the API key, 
 
 Before you begin, ensure you have the following:
 
-* A connected model. If you don't have one yet, complete the [Send your first request](quickstart.md).
+* A connected model. If you don't have one yet, complete [Send your first request](quickstart.md).
 * A user or agent with access to the model.
 
-## Build the request
+## Get an API key
 
-1. Click **Connect an app**.
+1. Click **Access**.
+2. Click **Access keys**.
+3. Click **Create key**.
 
-    <figure><img src="../.gitbook/assets/connect-an-app.png" alt="Connect an app page with the model, sign-in method, and user fields and a sample request."><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/connect-an-app-create-key.png" alt="Create key panel with the Name, User or agent, Key budget, and Expires fields."><figcaption></figcaption></figure>
 
-2. In the **Model** field, select the model that your app calls.
-3. In the **How the app signs in** field, select **API key**.
-4. In the **For** field, select the user or agent that the app calls as. AI Gateway shows whether they have access to the model.
-5. If you don't have a key for this user or agent, create one:
-   1. Click **Create one for** followed by their name.
-   2. In the **Name** field, enter the app or device that uses the key.
-   3. In the **Expires** field, choose when the key expires. The default is 90 days.
-   4. Click **Create key**.
+4. In the **Name** field, enter the app or device that uses the key.
+5. In the **User or agent** field, select the user or agent that the app calls as.
+6. In the **Expires** field, select when the key expires. The default is 90 days, unless your administrator changed it.
+7. Click **Create key**.
+8. In the **Key created** dialog, click **Copy**.
 
-   AI Gateway fills the new key into the sample request.
-
-   {% hint style="warning" %}
-   AI Gateway shows a key only once. Copy it before you leave the page.
-   {% endhint %}
-
-Before you send a request, check the message under the **For** field. If AI Gateway would refuse the call, the message explains why.
-
-{% hint style="info" %}
-* **The user or agent is deactivated.** Click the button next to the message, and then activate them.
-* **The model isn't in any of their access groups.** Click the button next to the message to change their access.
-* **A budget is used up.** Wait until the budget resets, or click **Set budget** and raise the limit.
+{% hint style="warning" %}
+AI Gateway shows a key only once. Copy it before you close the dialog.
 {% endhint %}
+
+## Find the address
+
+1. Click **Overview**.
+2. In the **Connect an app** card, copy the address in the **Models** row.
+
+    <figure><img src="../.gitbook/assets/connect-an-app-address.png" alt="Connect an app card on the Overview page with the Models address and the Copy request button."><figcaption></figcaption></figure>
 
 ## Use the request in your code
 
-1. In the **Language** field, select **curl**, **Python (OpenAI SDK)**, or **JavaScript (OpenAI SDK)**.
-2. Click **Copy request**.
-3. Add the request to your app.
+1. To copy a `curl` request, click **Copy request** in the **Connect an app** card on the **Overview** page. For Python or JavaScript, use one of the following samples.
+2. Add the request to your app.
+3. Replace `YOUR_KEY` with your AI Gateway API key.
 4. Run your app.
 
 The request has the following form:
@@ -64,8 +60,8 @@ The request has the following form:
 {% tabs %}
 {% tab title="curl" %}
 ```bash
-curl <AI_HUB_BASE_URL>/chat/completions \
-  -H "Authorization: Bearer <AI_HUB_API_KEY>" \
+curl <AI_GATEWAY_URL>/chat/completions \
+  -H "Authorization: Bearer YOUR_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model":"<MODEL_NAME>","messages":[{"role":"user","content":"Say hello in one sentence."}]}'
 ```
@@ -77,7 +73,7 @@ Install the OpenAI SDK with `pip install openai`.
 ```python
 from openai import OpenAI
 
-client = OpenAI(base_url="<AI_HUB_BASE_URL>", api_key="<AI_HUB_API_KEY>")
+client = OpenAI(base_url="<AI_GATEWAY_URL>", api_key="YOUR_KEY")
 
 answer = client.chat.completions.create(
     model="<MODEL_NAME>",
@@ -93,7 +89,7 @@ Install the OpenAI SDK with `npm install openai`.
 ```javascript
 import OpenAI from "openai";
 
-const client = new OpenAI({ baseURL: "<AI_HUB_BASE_URL>", apiKey: "<AI_HUB_API_KEY>" });
+const client = new OpenAI({ baseURL: "<AI_GATEWAY_URL>", apiKey: "YOUR_KEY" });
 
 const answer = await client.chat.completions.create({
   model: "<MODEL_NAME>",
@@ -106,30 +102,35 @@ console.log(answer.choices[0].message.content);
 
 Replace the following placeholders:
 
-* `<AI_HUB_BASE_URL>`. This is the address under **Endpoint** on the **Connect an app** page. Use it as it is, without adding `/v1`.
-* `<AI_HUB_API_KEY>`. This is your AI Gateway API key, not your provider API key.
-* `<MODEL_NAME>`. This is the name of the model that you selected.
+* `<AI_GATEWAY_URL>`. This is the address in the **Models** row of the **Connect an app** card. Use it as it is, without adding `/v1`.
+* `YOUR_KEY`. This is your AI Gateway API key, not your provider API key.
+* `<MODEL_NAME>`. This is the name of a model, as it appears on the **Connected models** page.
 
 {% hint style="info" %}
 Keep your API key out of your source code. Store it in an environment variable or a secrets manager.
 {% endhint %}
 
+If your app receives an error, check the following:
+
 {% hint style="info" %}
 * **`401` `Send an API key, or a token from the hub's identity provider`.** Your request carries no key. Send your AI Gateway key as `Authorization: Bearer`. AI Gateway also reads the `x-api-key` and `X-Gravitee-Api-Key` headers.
-* **`401` `This hub only accepts API keys` or `Unknown API key`.** AI Gateway doesn't accept the key. Send your AI Gateway key, not your provider key, as `Authorization: Bearer`. AI Gateway keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
-* **`401` `Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control/api-keys.md).
-* **`401` with your provider's own message, such as `Incorrect API key provided`.** The provider rejected your saved credential. Open **Connected models**, click your connection, and then click **Change credential**.
+* **`401` `Unknown API key`.** AI Gateway has no such key. Check that you copied the whole key, or create a new key.
+* **`401` `This hub only accepts API keys`.** The value that you sent doesn't start with `aih_`, so it isn't an AI Gateway key. Send your AI Gateway key, not your provider key.
+* **`401` `Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [Manage API keys](../control/api-keys.md).
+* **`401` with your provider's own message, such as `Incorrect API key provided`.** The provider rejected your saved credential. Click **Models**, click **Connected models**, click your connection, and then click **Change credential**.
 * **`403` `Your access groups do not include this model`.** Use a model that the user or agent can call.
-* **`404` `The AI Gateway serves no call on this method and path`.** Check your base URL. Remove any `/v1` that you added to the end.
-* **`400` `This request names no model: name the model to call in its body`.** The request body has no `model` field, or AI Gateway can't read the body as JSON. Check that the body is valid JSON and that `model` is the name of a model in AI Gateway.
+* **`400` `the request body carries no model`.** Add a `model` field to the request body.
+* **`404` `The AI Hub serves no call on this method and path: check the URL, and the client's base URL`.** Check your base URL. Remove any `/v1` that you added to the end.
 {% endhint %}
 
 ## Share the setup with a teammate
 
-1. On the **Connect an app** page, click **Copy setup for a teammate**.
-2. Send the copied text to your teammate.
+1. Click **Playground**.
+2. Click **Show the code**.
+3. Click **Copy setup for a teammate**.
+4. Send the copied text to your teammate.
 
-The text contains the endpoint, the model name, and a sample `curl` request. It doesn't contain an API key. Your teammate replaces `YOUR_KEY` with their own key.
+The text contains the Models address, the Tools address when AI Gateway has MCP servers, the model name, and a sample `curl` request. It doesn't contain an API key. Your teammate replaces `YOUR_KEY` with their own key.
 
 ## Verification
 

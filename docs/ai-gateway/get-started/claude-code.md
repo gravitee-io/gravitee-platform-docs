@@ -8,8 +8,6 @@ description: Route Claude Code through AI Gateway. Add your AI Gateway address, 
 
 Route Claude Code through AI Gateway to see what it sends and what it costs, without giving it your Anthropic API key.
 
-This guide uses Claude models. Anthropic doesn't support using Claude Code with other models through a gateway.
-
 ## Overview
 
 * **Outcome.** Claude Code sends its requests through AI Gateway with its own key.
@@ -21,30 +19,37 @@ This guide uses Claude models. Anthropic doesn't support using Claude Code with 
 Before you begin, ensure you have the following:
 
 * [Claude Code](https://code.claude.com/docs/en/setup) installed.
-* An Anthropic connection in AI Gateway that offers at least one Sonnet or Opus model and one Haiku model. Claude Code uses the Haiku model for background tasks.
+* A connected model in AI Gateway for Claude Code to use, and one for its background tasks.
 * A user in AI Gateway with access to those models.
 
 ## Create a key for Claude Code
 
-Give Claude Code its own key, so that you can revoke it without affecting your other apps.
+Give Claude Code its own key, to revoke it without affecting your other apps.
 
-1. Click **Connect an app**.
-2. In the **For** field, select the user who runs Claude Code.
-3. Click **Create one for** followed by their name.
-4. In the **Name** field, enter `claude-code`.
-5. Click **Create key**.
-6. Copy the key. AI Gateway shows it only once.
+1. Click **Access**.
+2. Click **Access keys**.
+3. Click **Create key**.
+4. In the **Name** field, enter `claude-code-key`.
+5. In the **User or agent** field, select the user who runs Claude Code.
+6. Click **Create key**.
+7. In the **Key created** dialog, click **Copy**.
+
+{% hint style="warning" %}
+AI Gateway shows a key only once. Copy it before you close the dialog.
+{% endhint %}
 
 ## Point Claude Code at AI Gateway
 
-1. Open `~/.claude/settings.json`. If the file doesn't exist, create it.
-2. Add the following values to the `env` object. Keep any settings that the file already has.
+1. In AI Gateway, click **Overview**.
+2. In the **Connect an app** card, copy the address in the **Models** row.
+3. Open `~/.claude/settings.json`. If the file doesn't exist, create it.
+4. Add the following values to the `env` object. Keep any settings that the file already has.
 
    ```json
    {
      "env": {
-       "ANTHROPIC_BASE_URL": "<AI_HUB_BASE_URL>",
-       "ANTHROPIC_AUTH_TOKEN": "<AI_HUB_API_KEY>",
+       "ANTHROPIC_BASE_URL": "<AI_GATEWAY_URL>",
+       "ANTHROPIC_AUTH_TOKEN": "YOUR_KEY",
        "ANTHROPIC_MODEL": "<MODEL_NAME>",
        "ANTHROPIC_DEFAULT_HAIKU_MODEL": "<HAIKU_MODEL_NAME>"
      }
@@ -53,50 +58,39 @@ Give Claude Code its own key, so that you can revoke it without affecting your o
 
    Replace the following placeholders:
 
-   * `<AI_HUB_BASE_URL>`. This is the address under **Endpoint** on the **Connect an app** page. Use it as it is, without adding `/v1`.
-   * `<AI_HUB_API_KEY>`. This is the key that you created for Claude Code.
-   * `<MODEL_NAME>`. This is the name of your Sonnet or Opus model, as it appears in AI Gateway. For example, `claude-sonnet-5`.
-   * `<HAIKU_MODEL_NAME>`. This is the name of your Haiku model. For example, `claude-haiku-4-5`.
+   * `<AI_GATEWAY_URL>`. This is the address that you copied from the **Models** row. Use it as it is, without adding `/v1`.
+   * `YOUR_KEY`. This is the key that you created for Claude Code.
+   * `<MODEL_NAME>`. This is the name of the model for Claude Code's main work, as it appears on the **Connected models** page.
+   * `<HAIKU_MODEL_NAME>`. This is the name of the model for background tasks, as it appears on the **Connected models** page.
 
-3. Save the file.
-4. Restart Claude Code.
+5. Save the file.
+6. Restart Claude Code.
 
 {% hint style="warning" %}
 Don't put your key in a project's `.claude/settings.json` file. That file is shared with everyone who clones the project.
 {% endhint %}
 
-{% hint style="info" %}
-**Key.**
-
-* **`API Error: 401 This hub only accepts API keys` or `Unknown API key`.** AI Gateway doesn't accept the key. In `ANTHROPIC_AUTH_TOKEN`, use your AI Gateway key, not your Anthropic key. AI Gateway keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
-* **`API Error: 401 Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control/api-keys.md).
-{% endhint %}
+If Claude Code shows an error, check the following:
 
 {% hint style="info" %}
-**Address.**
-
-* **`404` `The AI Gateway serves no call on this method and path` or `There's an issue with the selected model`.** Check `ANTHROPIC_BASE_URL`. Remove any `/v1` that you added to the end.
-{% endhint %}
-
-Set both model names. If you don't, Claude Code asks for its default model, and AI Gateway refuses the request unless you offer that exact model.
-
-{% hint style="info" %}
-**Model names.**
-
-* **`API Error: 403 Your access groups do not include this model`.** Check that both model names are set and match names in AI Gateway. If you switched models with `/model`, switch to a model that the user can call.
+* **`401` `Unknown API key`.** AI Gateway has no such key. Check that you copied the whole key, or create a new key.
+* **`401` `This hub only accepts API keys`.** The value in `ANTHROPIC_AUTH_TOKEN` doesn't start with `aih_`, so it isn't an AI Gateway key. Use the key that you created for Claude Code.
+* **`401` `Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [Manage API keys](../control/api-keys.md).
+* **`404` `The AI Hub serves no call on this method and path: check the URL, and the client's base URL`.** Check `ANTHROPIC_BASE_URL`. Remove any `/v1` that you added to the end.
+* **`403` `Your access groups do not include this model`.** Set `ANTHROPIC_MODEL` and `ANTHROPIC_DEFAULT_HAIKU_MODEL` to models that the user's access groups include. If you switched models with `/model`, switch to a model that the user can call.
+* **`403` `No connection offers this model`.** Set the model names to models that appear on the **Connected models** page.
 {% endhint %}
 
 ## Verification
 
 To verify that Claude Code uses AI Gateway, follow these steps:
 
-1. In Claude Code, enter `/status`. The **Status** tab shows your AI Gateway address next to **Anthropic base URL**.
+1. In Claude Code, enter `/status`. The **Status** tab shows your AI Gateway address as the **Anthropic base URL**.
 2. Send a prompt, such as `Say hello`. Claude Code answers. If Claude Code shows an error instead, use the notes in [Point Claude Code at AI Gateway](#point-claude-code-at-ai-gateway).
-3. In AI Gateway, click **Activity**. Your request appears with the user, the model, and the status `200`.
+3. In AI Gateway, click **Observability**.
+4. Click **Activity**. Your request appears with your user in the **Who** column and the model in the **Asked for** column. Calls that AI Gateway refuses before it lets the caller in, such as a call with a wrong or expired key, aren't listed.
 
-    <figure><img src="../.gitbook/assets/claude-code-activity.png" alt="Activity page listing successful requests with the user, the requested model, and the status."><figcaption></figcaption></figure>
-
-A request with a wrong key doesn't appear on the **Activity** page.
+    <figure><img src="../.gitbook/assets/claude-code-activity.png" alt="Activity page listing three successful requests with the Who, Asked for, Answered by, and Status columns."><figcaption></figcaption></figure>
 
 ## Next steps
 
