@@ -14,16 +14,10 @@ description: >-
 
 <summary>Bug fixes</summary>
 
-
-
-
-
-
-
 **Other**
 
-* ForceResetPassword doesn't work with HTTPProvider  [#12084](https://github.com/gravitee-io/issues/issues/12084)
-* User authentication on MongoDB IDP no longer works since the upgrade to version 4.12.18 [#12167](https://github.com/gravitee-io/issues/issues/12167)
+* Resolved issue where ForceResetPassword was not working with HTTPProvider [#12084](https://github.com/gravitee-io/issues/issues/12084)
+* Resolved issue where user authentication on MongoDB IDP was no longer working since the upgrading to version 4.12.18 [#12167](https://github.com/gravitee-io/issues/issues/12167)
 
 </details>
 
