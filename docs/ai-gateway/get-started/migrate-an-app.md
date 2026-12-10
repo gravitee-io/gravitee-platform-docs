@@ -20,8 +20,8 @@ If your app calls a model provider directly, you move it to AI Gateway by changi
 
 Before you begin, ensure you have the following:
 
-* A connected model. If you don't have one yet, complete the [Send your first request](../get-started/quickstart.md).
-* An AI Gateway API key for a user or agent with access to the model. See [Manage API keys](../control-access/api-keys.md).
+* A connected model. If you don't have one yet, complete the [Send your first request](quickstart.md).
+* An AI Gateway API key for a user or agent with access to the model. See [Manage API keys](../control/api-keys.md).
 
 ## What changes
 
@@ -157,5 +157,5 @@ To verify that your app uses AI Gateway, follow these steps:
 
 ## Next steps
 
-* [Set a budget for your key](../manage-spend/budgets.md)
+* [Set a budget for your key](../spend/budgets.md)
 * [Review activity](../observe/activity.md)
