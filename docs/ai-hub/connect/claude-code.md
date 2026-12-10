@@ -65,44 +65,38 @@ Give Claude Code its own key, so that you can revoke it without affecting your o
 Don't put your key in a project's `.claude/settings.json` file. That file is shared with everyone who clones the project.
 {% endhint %}
 
+{% hint style="info" %}
+**Key.**
+
+* **`API Error: 401 Send an API key, or a token from the hub's identity provider`.** AI Hub received no key. Check that `ANTHROPIC_AUTH_TOKEN` is set to your AI Hub key.
+* **`API Error: 401 Unknown API key`.** Check `ANTHROPIC_AUTH_TOKEN`. Use your AI Hub key, not your Anthropic key.
+* **`API Error: 401 Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control-access/api-keys.md).
+{% endhint %}
+
+{% hint style="info" %}
+**Address.**
+
+* **`404` `The AI Hub serves no call on this method and path`.** Check `ANTHROPIC_BASE_URL`. Remove any `/v1` that you added to the end.
+* **`There's an issue with the selected model`.** Check `ANTHROPIC_BASE_URL`. Remove any `/v1` that you added to the end.
+{% endhint %}
+
 Set both model names. If you don't, Claude Code asks for its default model, and AI Hub refuses the request unless you offer that exact model.
+
+{% hint style="info" %}
+**Model names.**
+
+* **`API Error: 403 Your access groups do not include this model`.** Check that both model names are set and match names in AI Hub. If you switched models with `/model`, switch to a model that the user can call.
+{% endhint %}
 
 ## Verification
 
 To verify that Claude Code uses AI Hub, follow these steps:
 
 1. In Claude Code, enter `/status`. The **Status** tab shows your AI Hub address next to **Anthropic base URL**.
-2. Send a prompt, such as `Say hello`. Claude Code answers.
+2. Send a prompt, such as `Say hello`. Claude Code answers. If Claude Code shows an error instead, use the notes in [Point Claude Code at AI Hub](#point-claude-code-at-ai-hub).
 3. In AI Hub, click **Activity**. Your request appears with the user, the model, and the status `200`.
 
     <figure><img src="../.gitbook/assets/claude-code-activity.png" alt="Activity page listing successful requests with the user, the requested model, and the status."><figcaption></figcaption></figure>
-
-## If Claude Code shows an error
-
-The following table lists each error and what to do about it:
-
-<table>
-    <thead>
-        <tr>
-            <th width="320">Message</th>
-            <th>What to do</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>API Error: 401 Unknown API key</code></td>
-            <td>Check <code>ANTHROPIC_AUTH_TOKEN</code>. Use your AI Hub key, not your Anthropic key.</td>
-        </tr>
-        <tr>
-            <td><code>API Error: 403 Your access groups do not include this model</code></td>
-            <td>Check that both model names are set and match names in AI Hub. If you switched models with <code>/model</code>, switch to a model that the user can call.</td>
-        </tr>
-        <tr>
-            <td><code>There's an issue with the selected model</code></td>
-            <td>Check <code>ANTHROPIC_BASE_URL</code>. Remove any <code>/v1</code> that you added to the end.</td>
-        </tr>
-    </tbody>
-</table>
 
 A request with a wrong key doesn't appear on the **Activity** page.
 

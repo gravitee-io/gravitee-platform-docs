@@ -37,6 +37,17 @@ Before you begin, ensure you have the following:
 
 When you add the server, AI Hub connects to it and lists its tools. If AI Hub can't connect, or a tool name is already taken, nothing is saved. Correct the fields and try again.
 
+{% hint style="info" %}
+* **`url must be an https URL`.** Use an `https://` address.
+* **`Endpoint must not point to a private or loopback address`.** Use a public address. AI Hub can't reach a server on a private network or on `localhost`.
+* **`Cannot resolve endpoint host`.** Check the address for typos.
+* **The server refused the credentials.** Check the authentication and the credential.
+* **A tool name is already taken.** Turn on the prefix, or give the other tool an alias.
+* **Found 0 tools.** The server doesn't offer tools over this connection. Check that it supports Streamable HTTP.
+{% endhint %}
+
+If the server redirects to another address, use the final address.
+
 ## Authentication
 
 The following table lists the ways that AI Hub can sign in to the server:
@@ -120,47 +131,6 @@ To verify that the server works, follow these steps:
 2. Check that the server appears with the number of tools that it serves.
 3. Connect a client to the **MCP endpoint** shown on the page, with an AI Hub key.
 4. Check that the client lists the tools that its access groups give it.
-
-## If AI Hub can't add the server
-
-The following table lists each message and what to do about it:
-
-<table>
-    <thead>
-        <tr>
-            <th width="360">Message</th>
-            <th>What to do</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>url must be an https URL</code></td>
-            <td>Use an <code>https://</code> address.</td>
-        </tr>
-        <tr>
-            <td><code>Endpoint must not point to a private or loopback address</code></td>
-            <td>Use a public address. AI Hub can't reach a server on a private network or on <code>localhost</code>.</td>
-        </tr>
-        <tr>
-            <td><code>Cannot resolve endpoint host</code></td>
-            <td>Check the address for typos.</td>
-        </tr>
-        <tr>
-            <td>The server refused the credentials</td>
-            <td>Check the authentication and the credential.</td>
-        </tr>
-        <tr>
-            <td>A tool name is already taken</td>
-            <td>Turn on the prefix, or give the other tool an alias.</td>
-        </tr>
-        <tr>
-            <td>Found 0 tools</td>
-            <td>The server doesn't offer tools over this connection. Check that it supports Streamable HTTP.</td>
-        </tr>
-    </tbody>
-</table>
-
-If the server redirects to another address, use the final address.
 
 ## Next steps
 

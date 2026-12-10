@@ -43,6 +43,11 @@ Callers get the tools of a toolset only through an access group.
 
 A later change to the toolset reaches every access group that uses it.
 
+{% hint style="info" %}
+* **`AIHUB_TOOL_FORBIDDEN`.** The caller's access groups don't give this tool. Change the access group.
+* **`403` `No access group matches your key or token`.** Give the caller an access group.
+{% endhint %}
+
 ## Use a toolset's address
 
 A toolset is served at the MCP endpoint, followed by its path:
@@ -57,6 +62,11 @@ Replace the following placeholders:
 * `<TOOLSET_PATH>`. This is the toolset's path, shown as **MCP URL** on its page.
 
 At this address, a caller sees only the tools that are in the toolset and that their access groups give them. A client signs in with an AI Hub key, in the `Authorization` header.
+
+{% hint style="info" %}
+* **`AIHUB_TOOL_NOT_IN_TOOLSET`.** The tool isn't in this toolset. Add it, or use the main MCP endpoint.
+* **`404`.** The toolset's path is wrong, or the toolset was deleted or renamed.
+{% endhint %}
 
 ## Change a toolset
 
@@ -83,37 +93,6 @@ To verify that the toolset works, follow these steps:
 
 1. Connect a client to the toolset's address with a key from an access group that has the toolset.
 2. Check that the client lists only the tools in the toolset.
-
-## If a call is refused
-
-The following table lists each message and what to do about it:
-
-<table>
-    <thead>
-        <tr>
-            <th width="360">Error</th>
-            <th>What to do</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>AIHUB_TOOL_NOT_IN_TOOLSET</code></td>
-            <td>The tool isn't in this toolset. Add it, or use the main MCP endpoint.</td>
-        </tr>
-        <tr>
-            <td><code>AIHUB_TOOL_FORBIDDEN</code></td>
-            <td>The caller's access groups don't give this tool. Change the access group.</td>
-        </tr>
-        <tr>
-            <td><code>404</code></td>
-            <td>The toolset's path is wrong, or the toolset was deleted or renamed.</td>
-        </tr>
-        <tr>
-            <td><code>403</code> <code>You have no access group</code></td>
-            <td>Give the caller an access group.</td>
-        </tr>
-    </tbody>
-</table>
 
 ## Next steps
 

@@ -44,6 +44,14 @@ Before you begin, ensure you have the following:
    AI Hub shows a key only once. Copy it before you leave the page.
    {% endhint %}
 
+Before you send a request, check the message under the **For** field. If AI Hub would refuse the call, the message explains why.
+
+{% hint style="info" %}
+* **The user or agent is deactivated.** Click the button next to the message, and then activate them.
+* **The model isn't in any of their access groups.** Click the button next to the message to change their access.
+* **A budget is used up.** Wait until the budget resets, or click **Set budget** and raise the limit.
+{% endhint %}
+
 ## Use the request in your code
 
 1. In the **Language** field, select **curl**, **Python (OpenAI SDK)**, or **JavaScript (OpenAI SDK)**.
@@ -106,6 +114,15 @@ Replace the following placeholders:
 Keep your API key out of your source code. Store it in an environment variable or a secrets manager.
 {% endhint %}
 
+{% hint style="info" %}
+* **`401` `Send an API key, or a token from the hub's identity provider`.** Your request carries no key. Send your AI Hub key as `Authorization: Bearer`. AI Hub also reads the `x-api-key` and `X-Gravitee-Api-Key` headers.
+* **`401` `Unknown API key`.** Send your AI Hub key, not your provider key, as `Authorization: Bearer`.
+* **`401` `Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [API keys](../control-access/api-keys.md).
+* **`401` with your provider's own message, such as `Incorrect API key provided`.** The provider rejected your saved credential. Open **Connected models**, click your connection, and then click **Change credential**.
+* **`403` `Your access groups do not include this model`.** Use a model that the user or agent can call.
+* **`404` `The AI Hub serves no call on this method and path`.** Check your base URL. Remove any `/v1` that you added to the end.
+{% endhint %}
+
 ## Share the setup with a teammate
 
 1. On the **Connect an app** page, click **Copy setup for a teammate**.
@@ -118,63 +135,7 @@ The text contains the endpoint, the model name, and a sample `curl` request. It 
 To verify that your app is connected, follow these steps:
 
 1. Run your app.
-2. Check that your app receives an answer from the model.
-
-## If the request fails
-
-Before you send a request, check the message under the **For** field. If AI Hub would refuse the call, the message explains why. The following table lists each message and what to do about it:
-
-<table>
-    <thead>
-        <tr>
-            <th width="320">Message</th>
-            <th>What to do</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>The user or agent is deactivated.</td>
-            <td>Click the button next to the message, and then activate them.</td>
-        </tr>
-        <tr>
-            <td>The model isn't in any of their access groups.</td>
-            <td>Click the button next to the message to change their access.</td>
-        </tr>
-        <tr>
-            <td>A budget is used up.</td>
-            <td>Wait until the budget resets, or click <strong>Set budget</strong> and raise the limit.</td>
-        </tr>
-    </tbody>
-</table>
-
-If your app receives an error, the following table lists each error and what to do about it:
-
-<table>
-    <thead>
-        <tr>
-            <th width="320">Status and message</th>
-            <th>What to do</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>401</code> <code>Unknown API key</code></td>
-            <td>Send your AI Hub key, not your provider key, as <code>Authorization: Bearer</code>.</td>
-        </tr>
-        <tr>
-            <td><code>401</code> with your provider's own message, such as <code>Incorrect API key provided</code></td>
-            <td>The provider rejected your saved credential. Open <strong>Connected models</strong>, click your connection, and then click <strong>Change credential</strong>.</td>
-        </tr>
-        <tr>
-            <td><code>403</code> <code>Your access groups do not include this model</code></td>
-            <td>Use a model that the user or agent can call.</td>
-        </tr>
-        <tr>
-            <td><code>404</code> <code>The AI Hub serves no call on this method and path</code></td>
-            <td>Check your base URL. Remove any <code>/v1</code> that you added to the end.</td>
-        </tr>
-    </tbody>
-</table>
+2. Check that your app receives an answer from the model. If it receives an error, use the notes in [Use the request in your code](#use-the-request-in-your-code).
 
 ## Next steps
 

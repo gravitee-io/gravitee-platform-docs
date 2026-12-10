@@ -122,38 +122,17 @@ If the page shows **AI Hub isn't live yet**, wait about a minute before you run 
 
 A successful response contains the model's answer.
 
-### If the request fails
-
-The following table lists each status and what to do about it:
-
-<table>
-    <thead>
-        <tr>
-            <th width="320">Status and message</th>
-            <th>What to do</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>401</code> <code>Unknown API key</code></td>
-            <td>AI Hub doesn't recognize your key. Send your AI Hub key, not your provider key, as <code>Authorization: Bearer</code>.</td>
-        </tr>
-        <tr>
-            <td><code>401</code> with your provider's own message, such as <code>Incorrect API key provided</code></td>
-            <td>The provider rejected the API key that you saved during setup. Open <strong>Connected models</strong>, click your connection, and then click <strong>Change credential</strong>.</td>
-        </tr>
-        <tr>
-            <td><code>403</code> <code>Your access groups do not include this model</code></td>
-            <td>Use the name of a model that you added during setup.</td>
-        </tr>
-    </tbody>
-</table>
+{% hint style="info" %}
+* **`401` `Unknown API key`.** AI Hub doesn't recognize your key. Send your AI Hub key, not your provider key, as `Authorization: Bearer`.
+* **`401` with your provider's own message, such as `Incorrect API key provided`.** The provider rejected the API key that you saved during setup. Open **Connected models**, click your connection, and then click **Change credential**.
+* **`403` `Your access groups do not include this model`.** Use the name of a model that you added during setup.
+{% endhint %}
 
 ## Verification
 
 To verify that your first call worked, follow these steps:
 
-1. Check that your terminal shows an answer from the model.
+1. Check that your terminal shows an answer from the model. If it shows an error instead, use the notes in [Make your first call](#make-your-first-call).
 2. Open the setup page. After your request arrives, the page shows **AI Hub is set up**, with the number of calls, tokens, and cost for your key.
 
 <figure><img src="../.gitbook/assets/quickstart-setup-done.png" alt="AI Hub is set up page showing calls, tokens, cost, and the key name."><figcaption>The setup page after your first request arrives.</figcaption></figure>

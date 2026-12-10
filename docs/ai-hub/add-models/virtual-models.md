@@ -38,6 +38,11 @@ Before you begin, ensure you have the following:
 
 Members of the selected access groups can call the virtual model by its name. They don't need separate access to the models behind it.
 
+{% hint style="info" %}
+* **`403` `Your access groups do not include this model`.** Give the caller an access group that includes the virtual model.
+* **`403` `No connection offers this model`.** Edit the virtual model, and select models that a provider connection still offers.
+{% endhint %}
+
 ## Failover
 
 Failover is enabled by default. A request moves to the next model when the current one times out, is rate limited, or returns a `5xx` error. Other errors go back to your app.
@@ -53,6 +58,8 @@ A model that can't handle a request, such as a text-only model that receives an 
 {% hint style="info" %}
 Models from different providers can answer differently or support different tools.
 {% endhint %}
+
+If every model fails, your app receives the answer from the last attempt.
 
 ## Change or delete a virtual model
 
@@ -83,31 +90,6 @@ To verify that the virtual model works, follow these steps:
     * `<AI_HUB_API_KEY>`. This is your AI Hub key.
 
 2. Check that the `X-AIHub-Model` response header names the model that answered.
-
-## If a request is refused
-
-The following table lists each message and what to do about it:
-
-<table>
-    <thead>
-        <tr>
-            <th width="360">Status and message</th>
-            <th>What to do</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>403</code> <code>Your access groups do not include this model</code></td>
-            <td>Give the caller an access group that includes the virtual model.</td>
-        </tr>
-        <tr>
-            <td><code>403</code> <code>No connection offers this model</code></td>
-            <td>Edit the virtual model, and select models that a provider connection still offers.</td>
-        </tr>
-    </tbody>
-</table>
-
-If every model fails, your app receives the answer from the last attempt.
 
 ## Next steps
 

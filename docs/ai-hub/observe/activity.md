@@ -89,7 +89,7 @@ To verify that Activity records your calls, follow these steps:
 Check the following causes:
 
 * The time range is too short. Select a longer one.
-* AI Hub refused the call before it let the caller in. Calls with a wrong, disabled, or expired key, or from a caller with no access group, aren't listed. Check the status and message that your app received. See [API keys](../control-access/api-keys.md#if-a-request-is-refused).
+* AI Hub refused the call before it let the caller in. Calls with a wrong, disabled, or expired key, or from a caller with no access group, aren't listed. Check the status and message that your app received. See [API keys](../control-access/api-keys.md#send-the-key).
 * A filter hides it. Remove your filters.
 
 ## Next steps
