@@ -92,6 +92,10 @@ services:
         version: 3.10
 ```
 
+{% hint style="warning" %}
+`naming.version: 3.10` is deprecated and is removed in 4.15.0. From 4.15.0, the metrics keep their current names whatever the setting is: dashboards and alerts that use the Vert.x 3 names stop receiving data. Update them to the current names before you upgrade, and then remove the setting. For more information, see [Breaking changes and deprecations](../../release-information/breaking-changes-and-deprecations.md).
+{% endhint %}
+
 ## Kafka active connections
 
 `kafka_active_connections` is a gauge reporting how many downstream connections are active per client identity: plan, application, the Kafka `client.id`, and the client library name and version the client advertises at the handshake ([KIP-511](https://cwiki.apache.org/confluence/display/KAFKA/KIP-511%3A+Collect+and+Expose+Client%27s+Name+and+Version+in+the+Brokers)).
