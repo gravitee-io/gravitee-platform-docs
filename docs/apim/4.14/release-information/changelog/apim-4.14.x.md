@@ -6,6 +6,31 @@ description: The API Management 4.14 changelog lists the bug fixes in each patch
 
 # APIM 4.14.x
  
+## Gravitee API Management 4.14.8 - December 10, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* Hide the rollback action in API deployment history for read-only (automation-managed) APIs [#11903](https://github.com/gravitee-io/issues/issues/11903)
+* SQL Server Hard Limit on Total APIs in an Environment [#12057](https://github.com/gravitee-io/issues/issues/12057)
+* APIM Console / Management API fails with large API definition: Cannot read properties of null (reading 'pagination') [#12123](https://github.com/gravitee-io/issues/issues/12123)
+* Skill upload with an existing name returns HTTP 500 with the raw MongoDB error and leaves an orphaned package [#12131](https://github.com/gravitee-io/issues/issues/12131)
+* v2 API Logs: HTTP Status filter has no 499, and shows empty when opened from Overview with a 499 filter [#12139](https://github.com/gravitee-io/issues/issues/12139)
+* Tracing: a policy without a condition reports another instance's condition and "executed" flag
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.14.7 - December 9, 2026
 <details>
 
