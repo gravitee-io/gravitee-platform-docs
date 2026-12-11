@@ -101,6 +101,8 @@ APIM 4.12.0 and later also bundle version 6.x. For the full resolution order, se
 
 The A2A proxy architecture introduces the `A2A_PROXY` API type. With this change, you must create your A2A Proxy APIs again to avoid any issues and to align with the new architecture.
 
+APIs that use the Agent to Agent entrypoint and endpoint don't work in 4.11.0 and later: they return `503 Service Unavailable` for every request. Gravitee no longer supports these plugins. Recreate these APIs as A2A Proxy APIs.
+
 **Next-Gen Developer Portal APIs and documentation pages must be published again**
 
 When you upgrade to APIM 4.11, any APIs and documentation pages that you published to the New Developer Portal are no longer published. After you upgrade to 4.11, publish your APIs and documentation pages again through the **Navigation items** section of the New Developer Portal settings.

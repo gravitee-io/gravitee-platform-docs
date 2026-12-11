@@ -85,8 +85,8 @@ Govern and manage the communication protocols required for building and securing
 | Category   | Feature        | Description                                                                                                        |
 | ---------- | -------------- | ------------------------------------------------------------------------------------------------------------------ |
 | Reactor    | A2A Proxy      | Dedicated V4 API type that enables agent-to-agent communication through the Gravitee API Management platform.      |
-| Entrypoint | Agent to Agent | Support Google's Agent-to-Agent (A2A) protocol using SSE, HTTP GET, or HTTP POST methods for client consumption.   |
-| Endpoint   | Agent to Agent | Support Google's Agent-to-Agent (A2A) protocol using SSE, HTTP GET, or HTTP POST methods for backend connectivity. |
+| Entrypoint | Agent to Agent | No longer supported: doesn't work in APIM 4.11 and later. Use the A2A Proxy instead. |
+| Endpoint   | Agent to Agent | No longer supported: doesn't work in APIM 4.11 and later. Use the A2A Proxy instead. |
 | Entrypoint | MCP Tool Server | Expose a v4 HTTP proxy API as a Model Context Protocol (MCP) Tool Server so that AI agents can call its operations as tools. |
 
 ## Alert Engine
