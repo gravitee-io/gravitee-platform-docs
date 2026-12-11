@@ -37,6 +37,7 @@
     * [Manage entrypoints and sharding tags](manage-entrypoints-and-sharding-tags.md)
   * [Design](organization/design/README.md)
     * [Manage platform policies](manage-platform-policies.md)
+    * [Manage custom plugins](manage-custom-plugins.md)
   * [System & Security](organization/system-and-security/README.md)
     * [Configure console authentication](configure-console-authentication.md)
     * [Configure console management and schedulers](configure-console-management-and-schedulers.md)

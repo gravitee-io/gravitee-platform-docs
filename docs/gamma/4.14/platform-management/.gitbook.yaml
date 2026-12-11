@@ -19,6 +19,7 @@ redirects:
  configure-smtp: configure-smtp.md
  customize-notification-templates: customize-notification-templates.md
  manage-applications: manage-applications.md
+ manage-custom-plugins: manage-custom-plugins.md
  manage-dictionaries: manage-dictionaries.md
  manage-entrypoints-and-sharding-tags: manage-entrypoints-and-sharding-tags.md
  manage-environment-metadata: manage-environment-metadata.md
