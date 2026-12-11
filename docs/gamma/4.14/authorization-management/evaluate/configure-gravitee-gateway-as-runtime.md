@@ -93,12 +93,16 @@ Deleting a PDP gateway doesn't disable its policies. A policy or an entity whose
 
 ## Audit trail
 
-Gravitee records the registration and deletion of a PDP gateway in the audit trail of the environment. To read it, see [Review organization and environment audit logs](../../platform-management/review-audit-logs.md). The **Target** of an event holds the internal ID of the PDP gateway, not its **Target PDP ID**. The event type and type filters of the **Audit** page don't offer these events, so narrow the trail with the time filter instead.
+Gravitee records the registration, update, and deletion of a PDP gateway in the audit trail of the environment. To read it, see [Review organization and environment audit logs](../../platform-management/review-audit-logs.md). The **Target** of an event holds the internal ID of the PDP gateway, not its **Target PDP ID**. To list only these events, select one of them in the event type filter of the **Audit** page. The events are recorded with the type `ENVIRONMENT`, so the type filter narrows them on the **Organization** page only.
 
 | Change | Event |
 |--------|-------|
 | Register a gateway | `PDP_CREATED` |
+| Turn strict mode on or off | `PDP_UPDATED` |
+| Rename a gateway managed as code | `PDP_UPDATED` |
 | Delete a gateway | `PDP_DELETED` |
+
+Turning strict mode on or off changes every PDP gateway that shares the **Target PDP ID**, so one `PDP_UPDATED` event is recorded for each of them.
 
 ## Next steps
 
