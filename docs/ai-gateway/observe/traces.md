@@ -10,9 +10,7 @@ A trace shows the steps of one call, in order, from AI Gateway's own checks to t
 
 ## Overview
 
-* **Outcome.** You see the steps of one call, in order.
-* **Use this when.** You want to find where a slow or failed call spent its time.
-* **Not covered here.** For related tasks, see [Review activity](activity.md) and [View dashboards](dashboards.md).
+Use this page when you want to find where a slow or failed call spent its time. A trace shows the steps of one call, in order. To find the call first, see [Review activity](activity.md). For trends across many calls, see [View dashboards](dashboards.md).
 
 ## Prerequisites
 

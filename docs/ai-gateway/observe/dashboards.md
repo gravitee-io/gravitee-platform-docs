@@ -12,9 +12,7 @@ Dashboards show how your AI Gateway is used over time: tokens, spend, speed and 
 
 ## Overview
 
-* **Outcome.** You see how models and tools are used over time.
-* **Use this when.** You want trends instead of individual calls.
-* **Not covered here.** For related tasks, see [Review activity](activity.md) and [Review usage](../spend/usage.md).
+Use this page when you want trends instead of individual calls. The dashboards show how models and tools are used over time. To look at single calls, see [Review activity](activity.md). To see who is spending, see [Review usage](../spend/usage.md).
 
 ## Built-in dashboards
 

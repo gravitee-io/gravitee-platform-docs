@@ -12,9 +12,7 @@ The **Activity** page lists calls to models and tools: who made each one, what t
 
 ## Overview
 
-* **Outcome.** You find individual calls and see how each one ended.
-* **Use this when.** You confirm that an app is connected, or investigate a failed request.
-* **Not covered here.** For related tasks, see [Review decisions](decisions.md), [Review traces](traces.md), and [View dashboards](dashboards.md).
+Use this page when you confirm that an app is connected, or investigate a failed request. It lists individual calls and shows how each one ended. To see what a guardrail or routing strategy did to a call, see [Review decisions](decisions.md). To follow the steps of one call, see [Review traces](traces.md). For trends instead of single calls, see [View dashboards](dashboards.md).
 
 ## What each row shows
 

@@ -15,9 +15,7 @@ You configure the following two items:
 
 ## Overview
 
-* **Outcome.** A webhook receives a message when a budget crosses a threshold.
-* **Use this when.** You want to know before a budget runs out.
-* **Not covered here.** For related tasks, see [Set budgets](budgets.md) and [Review usage](usage.md).
+An alert tells you that a budget is running low before AI Gateway starts refusing requests. Use this page when you want to know before a budget runs out. The alert goes to a webhook when the budget crosses the threshold that you set. To set the limits themselves, see [Set budgets](budgets.md). To see who is spending, see [Review usage](usage.md).
 
 ## Prerequisites
 

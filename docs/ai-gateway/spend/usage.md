@@ -12,9 +12,7 @@ The **Usage** page shows who is spending, on which provider, and which budgets a
 
 ## Overview
 
-* **Outcome.** You see who is spending, on which provider, and which budgets are close to their limit.
-* **Use this when.** You check spend or look for what drives it.
-* **Not covered here.** For related tasks, see [Set budgets](budgets.md) and [Configure budget alerts](alerts.md).
+Use this page when you check spend or look for what drives it. It shows which teams, people, keys, and providers cost the most, and which budgets are close to their limit. To act on what you find, see [Set budgets](budgets.md). To hear about it before a limit is reached, see [Configure budget alerts](alerts.md).
 
 ## Summary cards
 

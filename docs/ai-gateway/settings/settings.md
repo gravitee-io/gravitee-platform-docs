@@ -14,9 +14,7 @@ All settings share one **Save** bar. Changes apply when you save. To drop your c
 
 ## Overview
 
-* **Outcome.** The path prefix, model catalog, provider timeouts, key lifetime, and tracing are set for your AI Gateway.
-* **Use this when.** You set up AI Gateway, or change how it reaches providers.
-* **Not covered here.** For related tasks, see [Review traces](../observe/traces.md) and [Manage connected models](../connect/connected-models.md).
+Use this page when you set up AI Gateway or change how it reaches providers. It holds the options that you set once: the path prefix, the model catalog, provider timeouts, key lifetime, and tracing. To see the traces that tracing produces, see [Review traces](../observe/traces.md). To add the providers themselves, see [Manage connected models](../connect/connected-models.md).
 
 ## Path prefix
 

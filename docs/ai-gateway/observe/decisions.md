@@ -12,9 +12,7 @@ The **Decisions** page lists what [guardrails](../guardrails/guardrails.md) and 
 
 ## Overview
 
-* **Outcome.** You see what guardrails and routing strategies did to your calls, and why.
-* **Use this when.** You want to know why a call was blocked or sent to another model.
-* **Not covered here.** For related tasks, see [Review activity](activity.md) and [Manage guardrails](../guardrails/guardrails.md).
+Use this page when you want to know why a call was blocked or sent to another model. It shows what guardrails and routing strategies did to your calls, and why. To see the calls themselves, see [Review activity](activity.md). To change a guardrail, see [Manage guardrails](../guardrails/guardrails.md).
 
 ## What each row shows
 
