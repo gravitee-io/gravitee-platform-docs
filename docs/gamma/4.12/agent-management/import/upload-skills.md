@@ -6,7 +6,7 @@ description: Upload a skill package so agents can consume it as an MCP resource 
 
 # Upload skills
 
-Skills are reusable packages that agents consume as structured capabilities. Cataloging skills in Gamma makes them governable — you can reference them in authorization policies and compose them into Composite MCP Servers through MCP Studio.
+Skills are reusable packages that agents consume as structured capabilities. Cataloging skills in Gamma makes them governable — you can reference them in authorization policies.
 
 ## What a skill is
 
@@ -33,9 +33,5 @@ skill-name/
 4. Under **Skill zip**, upload a `.zip` file containing your `SKILL.md` manifest and supporting files.
 5. Select **Add skill to catalog**.
 
-The skill is extracted, analyzed, and added to the Catalog. It becomes available in MCP Studio's palette as an MCP resource.
-
-## Next steps
-
-* **Compose into a Studio** — Include skills as resources in a Composite MCP Server. See [Create an MCP Studio](../build/create-an-mcp-studio.md).
+The skill is extracted, analyzed, and added to the Catalog.
 

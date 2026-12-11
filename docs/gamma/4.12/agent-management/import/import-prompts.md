@@ -6,7 +6,7 @@ description: Prompts are reusable, parameterized templates discovered from regis
 
 # Import prompts
 
-Prompts in the Catalog are reusable, parameterized templates with declared arguments. Promoting prompts to a catalog primitive — rather than embedding them in tool definitions or agent configurations — makes prompt governance possible. You can version prompts, reference them in authorization policies, and compose them into MCP Studios.
+Prompts in the Catalog are reusable, parameterized templates with declared arguments. Promoting prompts to a catalog primitive — rather than embedding them in tool definitions or agent configurations — makes prompt governance possible. You can version prompts and reference them in authorization policies.
 
 ## How prompts are discovered
 
@@ -31,8 +31,4 @@ To review cataloged prompts:
 1. From the Gamma console sidebar, select **Agent Management**.
 2. Navigate to the **Catalog** → **Prompts** list.
 3. Select any prompt to view its Entity ID, source details, and description.
-
-## Next steps
-
-* **Compose into a Studio** — Include cataloged prompts in a Composite MCP Server. See [Create an MCP Studio](../build/create-an-mcp-studio.md).
 

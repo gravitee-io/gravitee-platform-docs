@@ -26,7 +26,7 @@ For release and end-of-life dates, see [Support Model](https://documentation.gra
 * Provides a unified runtime for LLM, MCP, and A2A traffic. All three proxy types share a common authentication chain, policy chain, observability chain, and Authorization Management integration point.
 * **LLM Proxy**: Routes model traffic to Anthropic, OpenAI, Bedrock, Gemini Enterprise Agent Platform (formerly Vertex AI), and Azure with guardrails, PII filtering, token-based rate limiting, and structured output enforcement.
 * **MCP Proxy**: Governs tool invocations on upstream MCP servers (HubSpot, GitHub, Salesforce, Jira) with authentication, fine-grained policies, and protocol-native JSON-RPC 2.0. Supports both transparent proxy mode and Studio mode.
-* **MCP Studio**: Compose tools, resources, prompts, and skills from multiple sources into a Composite MCP Server without writing code.
+* **MCP Studio**: Compose tools from multiple sources into a Composite MCP Server without writing code.
 * **A2A Proxy**: Secures agent-to-agent delegations with skill discovery via `/.well-known/agent.json`, per-skill authorization, and agent identity verification across trust boundaries.
 * **Stop this agent** cuts off an agent's traffic, and **Start this agent** restores it.
 * A2A Proxies carry a **Consumer Access** group with **Plans**, **Consumers**, and **Broadcasts**, and an agent that publishes an A2A address can be offered to consumers in the Developer Portal.
