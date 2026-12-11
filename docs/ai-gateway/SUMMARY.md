@@ -11,6 +11,10 @@
   * [Connect Cursor](get-started/cursor.md)
   * [Connect Codex](get-started/codex.md)
 
+## Test
+
+* [Try models in the Playground](test/playground.md)
+
 ## Connect
 
 * [Manage connected models](connect/connected-models.md)

@@ -84,7 +84,7 @@ AI Gateway then shows **Your API key**. Continue with [Copy your API key](#copy-
     <figure><img src="../.gitbook/assets/quickstart-api-key.png" alt="Your API key dialog with the key name, the key, and the Copy button."><figcaption></figcaption></figure>
 
 2. Store the key somewhere safe.
-3. Click **Test in Playground**.
+3. To try the key straight away without a terminal, click **Test in Playground**. The Playground opens with your key ready. For what it does, see [Try models in the Playground](../test/playground.md). To send the request from a terminal instead, continue with the next section.
 
 {% hint style="warning" %}
 Copy it now. It isn't shown again. If you lose it, create a new one on the **Access keys** page.
@@ -137,5 +137,6 @@ To verify that your first request worked, follow these steps:
 
 ## Next steps
 
+* [Try models in the Playground](../test/playground.md)
 * [Connect an app](connect-an-app.md)
 * [Set a budget](../spend/budgets.md)
