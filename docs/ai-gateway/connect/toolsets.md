@@ -22,14 +22,15 @@ Before you begin, ensure you have the following:
 
 ## Create a toolset
 
-1. Click **Toolsets**.
-2. Click **Create toolset**.
-3. In the **Name** field, enter a name, such as `GitHub read-only`.
-4. Optional: Enter a description.
-5. Under **Tools**, select the tools.
-6. Optional: To include every tool of a server, select the server.
-7. Optional: To also include the tools that the server adds later, select the **Whole server** option.
-8. Click **Create toolset**.
+1. Click **Tools**.
+2. Click **Toolsets**.
+3. Click **Create toolset**.
+4. In the **Name** field, enter a name, such as `GitHub read-only`.
+5. Optional: Enter a description.
+6. In the **Tools** section, select the tools.
+7. Optional: To include every tool of a server, select the server.
+8. Optional: To also include the tools that the server adds later, select the **Whole server** option, which reads **Whole server: also take the tools** followed by the server's name and **adds later**.
+9. Click **Create toolset**.
 
 Select at least one tool. A tool that is **Gone** or **Disabled** can't be called until it's listed or enabled again.
 
@@ -37,54 +38,46 @@ Select at least one tool. A tool that is **Gone** or **Disabled** can't be calle
 
 Callers get the tools of a toolset only through an access group.
 
-1. Open the access group's tools.
-2. Click **Start from a toolset**.
-3. Select the toolsets.
+1. Click **Access**.
+2. Click **Access groups**.
+3. Click the group.
+4. Click the **Tools** tab.
+5. Click **Start from a toolset**.
+6. Select the toolsets.
+7. Click **Use**, followed by the number of toolsets.
+8. Click **Save**.
 
 A later change to the toolset reaches every access group that uses it.
-
-{% hint style="info" %}
-**`403` `No access group matches your key or token`.** Give the caller an access group.
-{% endhint %}
 
 ## Use a toolset's address
 
 A toolset is served at the MCP endpoint, followed by its path:
 
 ```text
-<AI_HUB_MCP_ENDPOINT>/<TOOLSET_PATH>
+<MCP_ENDPOINT>/<TOOLSET_PATH>
 ```
 
-Replace the following placeholders:
-
-* `<AI_HUB_MCP_ENDPOINT>`. This is the MCP endpoint, shown on the **MCP servers** page.
-* `<TOOLSET_PATH>`. This is the toolset's path, shown as **MCP URL** on its page.
+To find the full address, open the toolset. The **Details** card shows it as **MCP URL**.
 
 At this address, a caller sees only the tools that are in the toolset and that their access groups give them. A client signs in with an AI Gateway key, in the `Authorization` header.
 
-{% hint style="info" %}
-* **`Call tool '<TOOL_NAME>' is not authorized.`** The tool named in the message isn't in the toolset, or none of the caller's access groups gives it. Add the tool to the toolset, or change the access group.
-* **`404` `This hub has no toolset at this URL`.** The toolset's path is wrong, or the toolset was deleted or renamed.
-{% endhint %}
-
 ## Change a toolset
 
-1. Click **Toolsets**.
-2. Click the toolset.
-3. To change the tools, click **Choose tools**.
-4. Make your changes.
-5. Click **Save**.
-6. To change its name, description, or path, click **Edit**.
+Choose one of the following actions:
+
+* To change the tools, click **Tools**, click **Toolsets**, click the toolset, click **Choose tools**, make your changes, and then click **Save**.
+* To change its name, description, or path, click **Edit** on the toolset page, make your changes, and then click **Save**.
 
 If you change the path, the clients that use the current address stop working. A path uses lowercase letters, digits, and dashes.
 
 ## Delete a toolset
 
-1. Open the toolset's menu.
-2. Click **Delete**.
-3. Click **Delete toolset**.
+1. Click **Tools**.
+2. Click **Toolsets**.
+3. Click **Actions for** the toolset, and then click **Delete**.
+4. Click **Delete toolset**.
 
-You can't delete a toolset that an access group uses. Take it off those groups first. The tools stay on their servers.
+Deletion is refused while an access group uses the toolset. Take it off those groups first. The tools stay on their servers.
 
 ## Verification
 
@@ -93,7 +86,16 @@ To verify that the toolset works, follow these steps:
 1. Connect a client to the toolset's address with a key from an access group that has the toolset.
 2. Check that the client lists only the tools in the toolset.
 
+{% hint style="info" %}
+* **`Call tool '<TOOL_NAME>' is not authorized.`** The message gives the reason. Add the tool to the toolset, or change the access group.
+* **`This hub has no toolset at this URL`.** The toolset's path is wrong, or the toolset was deleted.
+* **`You have no access group: ask an admin to give you one`.** Give the caller an access group.
+* **`Your key is limited to access groups you no longer have`.** Give the key's user or agent an access group again, or create a new key.
+{% endhint %}
+
 ## Next steps
+
+Continue with one of the following tasks:
 
 * [Add an MCP server](mcp-servers.md)
 * [Create an API key](../control/api-keys.md)
