@@ -18,8 +18,9 @@ AI Gateway provides the following features:
 
 * **Connect your model providers.** Add a provider API key once. The people and agents who call AI Gateway never see it.
 * **Give each caller their own key.** Create API keys for people and agents.
-* **Set budgets.** Limit what your account or an individual key spends. AI Gateway refuses a request when a budget that applies to it is used up.
-* **See what each call costs.** Review requests with their tokens and cost.
+* **Control access.** Give users, agents, and teams the models and tools that they need with access groups. AI Gateway refuses everything else.
+* **Set budgets.** Limit what your account, a team, a person or agent, or an individual key spends. AI Gateway refuses a request when a budget that applies to it is used up.
+* **See what is spent.** Review spend by team, person, key, and provider, and follow tokens and cost over time on dashboards.
 * **Apply guardrails.** Check prompts and responses before they go further.
 * **Connect tool servers.** Put your Model Context Protocol (MCP) servers behind one MCP endpoint.
 
@@ -27,7 +28,7 @@ AI Gateway provides the following features:
 
 AI Gateway suits the following situations:
 
-* **You want to see what your coding agents cost.** Route Claude Code, Cursor, or Codex through AI Gateway to see each request with its tokens and cost.
+* **You want to see what your coding agents cost.** Route Claude Code, Cursor, or Codex through AI Gateway to see what each caller spends.
 * **You want each person and agent to have a key and a budget.** Revoke one key without affecting the others, and cap what each key spends.
 * **You want to keep provider keys out of your apps.** Your provider API key stays in AI Gateway, and callers use AI Gateway keys.
 * **You use more than one model provider.** Your apps change only the base URL, the API key, and the model name. A virtual model gives an app a backup when a model fails.
@@ -52,7 +53,7 @@ The following table lists what AI Gateway supports:
         </tr>
         <tr>
             <td>Request paths</td>
-            <td><code>/chat/completions</code>, <code>/responses</code>, and <code>/messages</code>.</td>
+            <td><code>/chat/completions</code>, <code>/responses</code>, and <code>/messages</code>. The <code>/models</code> path lists the models that a caller can use.</td>
         </tr>
         <tr>
             <td>Apps with a guide</td>
@@ -74,7 +75,7 @@ The following table lists what AI Gateway supports:
 A request follows these steps:
 
 1. Your app or coding agent sends a request to AI Gateway with its AI Gateway API key.
-2. AI Gateway identifies the caller and checks the budgets that apply.
+2. AI Gateway identifies the caller, checks what their access groups give them, and checks the budgets that apply.
 3. AI Gateway forwards the request to the model provider with your provider API key.
 4. The response returns to the caller, and AI Gateway records the tokens and cost.
 
@@ -105,6 +106,10 @@ The following table defines the key concepts in AI Gateway:
         <tr>
             <td>User or agent</td>
             <td>Whoever calls AI Gateway.</td>
+        </tr>
+        <tr>
+            <td>Access group</td>
+            <td>A list of models and tools that you give to users, agents, and teams.</td>
         </tr>
         <tr>
             <td>API key</td>
