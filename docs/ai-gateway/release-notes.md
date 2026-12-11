@@ -10,6 +10,7 @@ description: What the AI Gateway launch adds across connecting models, access, s
 
 ## Highlights
 
+* **Test**: Chat with your models in the console, as the user or agent that a key belongs to, and see what AI Gateway did with each call.
 * **Connect**: Offer the models of your providers from one endpoint, give an app one model name that stands for an ordered list of models, and serve the tools of your Model Context Protocol (MCP) servers from one MCP endpoint.
 * **Control**: Give users, agents, and teams the models and tools that they need with access groups, and give each person and agent an API key that expires on a schedule you choose.
 * **Spend**: Set a budget that limits what an account, a team, or a caller spends, and get a webhook alert before a budget runs out. AI Gateway refuses the calls of a caller that is over budget.
@@ -25,6 +26,16 @@ AI Gateway adds the following at launch:
 
 * **Quickstart**: Send your first request through AI Gateway. See [Send your first request](get-started/quickstart.md).
 * **Coding agents**: Follow a guide to route Claude Code, Cursor, or Codex through AI Gateway. See [Connect an app](get-started/connect-an-app.md).
+
+### Test
+
+AI Gateway adds the following at launch:
+
+* **Playground**: Send a prompt to a model with an access key. The result shows what AI Gateway checked, which model answered, and what the call cost. You can copy the request as code.
+
+#### Try models in the Playground
+
+* See [Try models in the Playground](test/playground.md).
 
 ### Connect
 
