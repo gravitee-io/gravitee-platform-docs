@@ -10,9 +10,7 @@ This guide takes you from a new AI Gateway account to your first model request. 
 
 ## Overview
 
-* **Outcome.** You send a model request through AI Gateway and receive an answer.
-* **Use this when.** You're new to AI Gateway and want to confirm that it works.
-* **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md) and [Set budgets](../spend/budgets.md).
+Use this guide when you're new to AI Gateway and want to confirm that it works before you set up anything else. By the end, a model request has gone through AI Gateway and come back with an answer. To go further, see [Connect an app](connect-an-app.md) and [Set budgets](../spend/budgets.md).
 
 ## Prerequisites
 
