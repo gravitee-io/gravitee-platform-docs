@@ -239,6 +239,7 @@ Agent Management adds the following in 4.13:
 #### MCP and agent calls of HTTP Proxy APIs and Message APIs
 
 * The **Logs** and **Dashboards** pages of Agent Management include the calls an HTTP Proxy API receives on its `mcp` entrypoint, and the calls a Message API receives on its `agent-to-agent` entrypoint. The other calls of those APIs stay out of Agent Management.
+* The `agent-to-agent` entrypoint and endpoint are no longer supported and don't work in this version. To expose an agent, use an [A2A Proxy](../agent-management/build/expose-agent-with-a2a-proxy.md).
 * The same calls still appear in API Management or Event Stream Management, with every other call of the API.
 
 #### Workflow tools
