@@ -787,14 +787,16 @@ gateway:
 
 ### Update the default users
 
-By default, the Management API creates an admin user during the first service start-up. For security reasons, it is strongly recommended to disable this user definition and define your own users.
+Starting with AM 4.15, the Management API no longer creates a default `admin` user (`security.defaultAdmin` defaults to `false`). Before you can log in to AM Console, you must define at least one administrator user with the `ORGANIZATION_OWNER` role.
 
-Disable the default inline provider with user admin and create your own admin user:
+For local testing, set `gravitee_security_providers_0_passwordencodingalgo` to `none` and use a plain-text password. In production, use `BCrypt` and a BCrypt hash (`$2a$` prefix only).
+
+Create your own admin user:
 
 ```yaml
 api:
   env:
-		# Disable the default inline provider
+    # Don't create the default inline provider with the admin user
     - name: gravitee_security_defaultAdmin
       value: "false"
 		# Create your own admin user

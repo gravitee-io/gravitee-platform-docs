@@ -115,6 +115,12 @@ curl -L https://raw.githubusercontent.com/gravitee-io/scripts/master/am/4.x/inst
 ```
 {% endcode %}
 
+### Define an administrator user
+
+{% hint style="warning" %}
+Starting with AM 4.15, AM doesn't create a default `admin` user. Before you log in to AM Console, define an administrator with the `ORGANIZATION_OWNER` role in the `security` section of the AM API `gravitee.yml` file. Use `password-encoding-algo: none` for local testing only, and `BCrypt` in production. See [Define an administrator user](quick-install.md#define-an-administrator-user).
+{% endhint %}
+
 ### Run AM with `systemd`
 
 To start up the AM components, run the following commands:
@@ -222,6 +228,12 @@ To install the latest stable version of AM API, run the following command:
 ```sh
 sudo yum install -y graviteeio-am-management-api-4x
 ```
+
+### Define an administrator user
+
+{% hint style="warning" %}
+Starting with AM 4.15, AM doesn't create a default `admin` user. Before you log in to AM Console, define an administrator with the `ORGANIZATION_OWNER` role in the `security` section of the AM API `gravitee.yml` file. Use `password-encoding-algo: none` for local testing only, and `BCrypt` in production. See [Define an administrator user](quick-install.md#define-an-administrator-user).
+{% endhint %}
 
 ### Run AM API
 

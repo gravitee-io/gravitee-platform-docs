@@ -137,6 +137,12 @@ curl -L https://download.gravitee.io/graviteeio-am/components/gravitee-am-manage
 unzip gravitee-am-management-api-standalone-4.0.0.zip
 ```
 
+### Define an administrator user
+
+{% hint style="warning" %}
+Starting with AM 4.15, AM doesn't create a default `admin` user. Before you log in to AM Console, define an administrator with the `ORGANIZATION_OWNER` role in the `security` section of the AM API `gravitee.yml` file. Use `password-encoding-algo: none` for local testing only, and `BCrypt` in production. See [Define an administrator user](quick-install.md#define-an-administrator-user).
+{% endhint %}
+
 ### Check the installation
 
 Run AM API from the command line as follows:
