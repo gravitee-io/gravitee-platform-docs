@@ -169,6 +169,10 @@ This plugin allow Gravitee.io to fetch content from an URL. It's primarily used 
 
 **Plugin ID**: `gravitee-endpoint-agent-to-agent`
 
+{% hint style="danger" %}
+**No longer supported.** The Agent to Agent entrypoint and endpoint don't work in APIM 4.11 and later. An API that uses them returns `503 Service Unavailable` for every request. Gravitee no longer supports these plugins and removes them from the APIM distribution in 4.15. To expose an agent through the Gateway, use an [A2A Proxy](../ai-agent-management/create-an-a2a-proxy.md) instead.
+{% endhint %}
+
 **Agent to agent endpoint**
 
 \[label label-enterprise]#Enterprise feature#
@@ -179,7 +183,7 @@ Designed to support Google's Agent-to-Agent (A2A) protocol. It facilitates commu
 
 | Plugin version | APIM version     |
 | -------------- | ---------------- |
-| 2.x            | 4.11.0 and upper |
+| 2.x            | 4.11.0 to 4.14.x. Not supported, doesn't work |
 | 1.x            | 4.8.0 to 4.10.x  |
 
 **Configuration**
@@ -1157,6 +1161,10 @@ Bellow you will find a full Solace endpoint configuration example:
 
 **Plugin ID**: `gravitee-entrypoint-agent-to-agent`
 
+{% hint style="danger" %}
+**No longer supported.** The Agent to Agent entrypoint and endpoint don't work in APIM 4.11 and later. An API that uses them returns `503 Service Unavailable` for every request. Gravitee no longer supports these plugins and removes them from the APIM distribution in 4.15. To expose an agent through the Gateway, use an [A2A Proxy](../ai-agent-management/create-an-a2a-proxy.md) instead.
+{% endhint %}
+
 **Agent to agent entrypoint**
 
 \[label label-enterprise]#Enterprise feature#
@@ -1167,8 +1175,8 @@ Designed to support Google's Agent-to-Agent (A2A) protocol. It facilitates commu
 
 | Plugin version | APIM version     |
 | -------------- | ---------------- |
-| 2.x            | 4.11.0 and upper |
-| 1.x            | 4.8.0 and upper  |
+| 2.x            | 4.11.0 to 4.14.x. Not supported, doesn't work |
+| 1.x            | 4.8.0 to 4.10.x  |
 
 **Plugin identifier**
 
