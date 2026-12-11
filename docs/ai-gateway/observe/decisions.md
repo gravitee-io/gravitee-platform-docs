@@ -57,34 +57,42 @@ The following table describes the details that each row shows:
 
 ## Find a decision
 
-1. Click **Decisions**.
-2. Select a time range. The default is **Last 24 hours**.
-3. To narrow the list, search by request ID, or use the **Decided by** and **What it did** filters.
-4. Click a row to see everything that was decided on the same call.
+1. Click **Observability**.
+2. Click **Decisions**.
+3. Select a time range. The default is **Last 24 hours**. The other choices are **Last hour** and **Last 7 days**.
+4. To narrow the list, search by request ID, or use the **Decided by** and **What it did** filters. **What it did** offers **Blocked**, **Redacted**, **Error**, **Let through**, and **Any routing decision**.
+5. Click the arrow at the end of a row to see everything that was decided on the same call.
 
-By default, the list hides calls that a guardrail let through, and calls that a strategy didn't change. To show them, turn on **Calls left as they were**. To show follow-up calls in a tool conversation, turn on **Tool-loop calls**.
+By default, the list hides calls that a guardrail let through. To show them, turn on **Calls left as they were**. Routing decisions that only kept a conversation's model for its tool loop are hidden too. To show them, turn on **Tool-loop calls**. A strategy that only observed is shown in grey.
 
-Each guardrail also has a **Decisions** tab that lists only its own decisions.
+A search by request ID ignores both switches and the time range, and finds everything that was decided on its call. Guardrail decisions go back a week.
+
+Each guardrail and each routing strategy also has a **Decisions** tab that lists only its own decisions.
 
 ## Verification
 
 To verify that Decisions records a guardrail, follow these steps:
 
 1. Send a request that a deployed guardrail blocks.
-2. Click **Decisions**.
-3. Check that the call appears as **Blocked**, with the name of the check that matched.
-4. To find the same call, search for its request ID on the [Activity](activity.md) page.
+2. Click **Observability**.
+3. Click **Decisions**.
+4. Check that the call appears as **Blocked**, with the name of the check that matched.
+5. To find the same call, search for its request ID on the [Activity](activity.md) page.
 
 ## If a decision is missing
 
 Check the following causes:
 
-* The call was let through, or a strategy didn't change it. Turn on **Calls left as they were**.
-* The time range is too short. Select a longer one.
+* A guardrail let the call through. Turn on **Calls left as they were**.
+* A strategy kept the model for a tool loop. Turn on **Tool-loop calls**.
+* The time range is too short. Select a longer one, or search by request ID.
 * The guardrail or strategy isn't deployed or active.
-* A call that AI Gateway refused before it let the caller in has no decision. Check the [Activity](activity.md) page for the reason.
+* You can't see one kind of decision. A message tells you when guardrail decisions or routing decisions aren't shown.
+* To find a call that AI Gateway refused, check the [Activity](activity.md) page.
 
 ## Next steps
+
+Continue with one of the following tasks:
 
 * [Create a guardrail](../guardrails/guardrails.md)
 * [Create a routing strategy](../routing/routing-strategies.md)

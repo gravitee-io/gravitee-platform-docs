@@ -1,20 +1,20 @@
 ---
 hidden: true
 noIndex: true
-description: Change the AI Gateway path, refresh the model catalog, set provider timeouts, and turn tracing on or off, from one page of settings.
+description: Change the AI Gateway path, refresh the model catalog, set provider timeouts and key lifetimes, and turn tracing on or off, from one page of settings.
 ---
 
 # Configure AI Gateway settings
 
-The **Settings** page holds the options that you set once: the path that your apps call, how models stay current, how AI Gateway reaches providers, and what it traces.
+The **Settings** page holds the options that you set once. They cover the path that your apps call, how models stay current, and how AI Gateway reaches providers. They also cover how long keys live and what AI Gateway traces.
 
 <figure><img src="../.gitbook/assets/settings.png" alt="Settings page with the path prefix, model catalog, updates, and provider timeouts."><figcaption>The page groups the settings that you set once.</figcaption></figure>
 
-All settings share one **Save** bar. Changes apply when you save.
+All settings share one **Save** bar. Changes apply when you save. To drop your changes, click **Discard**.
 
 ## Overview
 
-* **Outcome.** The path prefix, model catalog, provider timeouts, and tracing are set for your AI Gateway.
+* **Outcome.** The path prefix, model catalog, provider timeouts, key lifetime, and tracing are set for your AI Gateway.
 * **Use this when.** You set up AI Gateway, or change how it reaches providers.
 * **Not covered here.** For related tasks, see [Review traces](../observe/traces.md) and [Manage connected models](../connect/connected-models.md).
 
@@ -22,18 +22,18 @@ All settings share one **Save** bar. Changes apply when you save.
 
 The path prefix is the start of both addresses that your apps call. For the prefix `ai`, they are `/ai/llm` for models and `/ai/mcp` for tools.
 
-The path prefix locks when you add a connection or an MCP server, because apps use it. To change it, first remove all connections and MCP servers. Use lowercase letters, digits, and single dashes.
+The path prefix locks when you add a connection or an MCP server, because apps use it. To change it, first remove all connections and MCP servers. Use lowercase letters, digits, and single dashes. The field previews both addresses as you type.
 
 ## Model catalog
 
 The catalog is where model names, limits, and prices come from. When you add a model from the catalog, AI Gateway copies those details. The catalog has the following options:
 
-* **Keep catalog models up to date**. When enabled, AI Gateway updates the limits and prices of models that you added from the catalog whenever the catalog changes. Values that you changed stay as they are. When disabled, your models stay the same until you refresh them.
-* **Refresh now**. This option updates your catalog models immediately. AI Gateway shows how many models it updated and how many new models you can add.
+* **Keep catalog models up to date**. When enabled, AI Gateway updates the limits and prices of models that you added from the catalog at startup and whenever the catalog changes. Values that you changed stay as they are. When disabled, your models stay the same until you refresh them.
+* **Refresh now**. This option updates your catalog models immediately. AI Gateway shows **What this refresh changed**: how many models were **Updated**, **Unchanged**, and **Deprecated**, and how many are **New to add from a connection**.
 
 A model that the catalog removes stays in AI Gateway and is marked as deprecated. New models in the catalog aren't added to your AI Gateway for you. Add them from a connection. Models that you added by hand never change.
 
-The **Source** card is read-only. It shows where the catalog comes from, when it was last read, and how many models it holds.
+The **Source** card is read-only. It shows whether the registry was read or a bundled copy is in use. It also shows the source, when the catalog was fetched, read, and changed, and how many models and providers it holds. An administrator sets the source for the installation.
 
 ## Provider timeouts
 
@@ -57,7 +57,7 @@ These limits apply to every provider connection. Leave a field empty to keep the
         </tr>
         <tr>
             <td><strong>Idle timeout</strong></td>
-            <td>How long an unused connection stays open.</td>
+            <td>How long an unused connection stays open. The default is 0, which never closes it.</td>
         </tr>
         <tr>
             <td><strong>Connections per provider</strong></td>
@@ -66,11 +66,21 @@ These limits apply to every provider connection. Leave a field empty to keep the
     </tbody>
 </table>
 
-Enter a number above zero. When you save a timeout, AI Gateway redeploys the models endpoint.
+Enter a number above zero. The timeouts are in seconds. The longest timeout is one hour. When you save a timeout and a provider connection exists, AI Gateway redeploys the LLM proxy.
+
+## Key lifetime
+
+Every new access key expires. The following settings are in days, from 1 to 3650:
+
+* **Default expiry**. This is what a key gets when its creator picks no day.
+* **Maximum lifetime**. This is the latest that any key may expire, counted from when it is set.
+* **Extend keys in place**. When off, a key's end only moves earlier, and extending a key gives it a new secret. When on, a key's end can move later, within the maximum from the day it is changed, and the secret stays.
+
+Keys that you made before this policy keep their expiry until you replace their secret. See [API keys](../control/api-keys.md).
 
 ## Tracing
 
-Tracing records each step of a call, so that you can follow a slow or failed one. Turn on **Trace AI Gateway's calls** to trace both models and tools. To see the traces, click **Open traces**. See [Traces](../observe/traces.md).
+Tracing records each step of a call, so that you can follow a slow or failed one. Turn on **Trace AI Gateway's calls** to trace both models and tools. The setting applies once their APIs are redeployed. Turning it off stops new traces, and the traces already recorded stay. To see the traces, click **Open traces**. See [Traces](../observe/traces.md).
 
 ## Change a setting
 
@@ -81,8 +91,8 @@ Tracing records each step of a call, so that you can follow a slow or failed one
 {% hint style="info" %}
 If a setting isn't saved, check the following causes:
 
-* **Use lower-case letters, digits and single dashes**. The path prefix isn't valid.
-* **Enter a number above zero, or leave it empty**. A timeout or the connection limit isn't valid. A timeout can be up to one hour.
+* **Use lower-case letters, digits and single dashes.** The path prefix isn't valid.
+* **Enter a number above zero, or leave it empty.** A timeout or the connection limit isn't valid. A timeout can be up to one hour.
 * The path prefix is locked. You can change it only while you have no connection and no MCP server.
 
 If one change fails, the changes after it aren't saved. Fix the field and save again.
@@ -93,9 +103,11 @@ If one change fails, the changes after it aren't saved. Fix the field and save a
 To verify that your settings are saved, follow these steps:
 
 1. Click **Save**.
-2. Check that AI Gateway shows **Settings saved**.
+2. Check that AI Gateway shows **Settings saved**. If a timeout changed and a provider connection exists, the message adds that the LLM proxy is redeployed.
 
 ## Next steps
+
+Continue with one of the following tasks:
 
 * [Connect a model provider](../connect/connected-models.md)
 * [Review traces](../observe/traces.md)
