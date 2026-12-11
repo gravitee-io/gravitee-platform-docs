@@ -12,9 +12,7 @@ A budget is a limit in US dollars on what model requests can cost over a period.
 
 ## Overview
 
-* **Outcome.** A spending limit on AI Gateway, a team, a user or agent, or an API key.
-* **Use this when.** You need to cap what model requests cost.
-* **Not covered here.** For related tasks, see [Review usage](usage.md) and [Configure budget alerts](alerts.md).
+Use this page when you need to cap what model requests cost. A budget applies to AI Gateway as a whole, a team, a user or agent, or an API key. When any one budget that applies to a request is used up, AI Gateway refuses the request. To see who is spending, see [Review usage](usage.md). To hear about a budget before it runs out, see [Configure budget alerts](alerts.md).
 
 ## How budgets work
 

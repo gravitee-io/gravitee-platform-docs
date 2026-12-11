@@ -12,9 +12,7 @@ A guardrail checks the requests that your apps send to models, or the answers th
 
 ## Overview
 
-* **Outcome.** A deployed guardrail that checks prompts or model answers, and blocks or redacts what matches.
-* **Use this when.** You need to keep personal data, secrets, or other content out of your calls.
-* **Not covered here.** For related tasks, see [Manage system models](../connect/system-models.md) and [Review decisions](../observe/decisions.md).
+Use this page when you need to keep personal data, secrets, or other content out of your calls. A guardrail checks prompts or model answers, and blocks or redacts what matches. For the models that some checks use, see [Manage system models](../connect/system-models.md). To see what a guardrail did to a call, see [Review decisions](../observe/decisions.md).
 
 ## How guardrails work
 

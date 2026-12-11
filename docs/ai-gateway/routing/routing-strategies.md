@@ -14,9 +14,7 @@ If you only need a backup when a model fails, create a [virtual model](../connec
 
 ## Overview
 
-* **Outcome.** A strategy that sends requests to a model other than the one that the app asked for.
-* **Use this when.** You want to route by who calls, which model they ask for, or what the message says.
-* **Not covered here.** For related tasks, see [Manage virtual models](../connect/virtual-models.md) and [Manage system models](../connect/system-models.md).
+Use this page when you want to route requests by who calls, which model they ask for, or what the message says. A strategy sends matching requests to a different model, and your apps keep asking for the model they already use. For a simple backup when a model fails, see [Manage virtual models](../connect/virtual-models.md). For the models that routing by message content uses, see [Manage system models](../connect/system-models.md).
 
 ## How strategies work
 
