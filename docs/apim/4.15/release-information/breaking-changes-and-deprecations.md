@@ -15,6 +15,12 @@ Here are the breaking changes for versions 4.X of Gravitee and versions 3.X of G
 
 Here are the breaking changes from versions 4.X of Gravitee.
 
+# 4.15.0
+
+## Agent to Agent entrypoint and endpoint: Removed from the distribution
+
+The Agent to Agent entrypoint (`gravitee-entrypoint-agent-to-agent`) and endpoint (`gravitee-endpoint-agent-to-agent`) are no longer in the APIM distribution. Gravitee no longer supports them, and they don't work since 4.11.0. Before you upgrade, recreate the APIs that use them as A2A Proxy APIs. For more information, see [Set up an AI Agent (A2A) Proxy](../ai-agent-management/create-an-a2a-proxy.md).
+
 # 4.14.0
 
 ## Elasticsearch: The Gateway and the Management API verify the cluster certificate
@@ -596,6 +602,8 @@ APIM 4.12.0 and later also bundle version 6.x. For the full resolution order, se
 ## A2A Proxy APIs architecture
 
 The A2A proxy architecture introduces the `A2A_PROXY` API type. With this change, you must create your A2A Proxy APIs again to avoid any issues and to align with the new architecture.
+
+APIs that use the Agent to Agent entrypoint and endpoint don't work in 4.11.0 and later: they return `503 Service Unavailable` for every request. Gravitee no longer supports these plugins. Recreate these APIs as A2A Proxy APIs.
 
 ## Next-Gen Developer Portal APIs and documentation pages must be published again
 

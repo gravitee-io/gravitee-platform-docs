@@ -30,7 +30,7 @@ From 4.12.0, the V1 API schemas are also removed from the Management API v2 Open
 
 The A2A proxy architecture introduces the `A2A_PROXY` API type. With this change, you must create your A2A Proxy APIs again to avoid any issues and to align with the new architecture.
 
-Existing A2A proxy APIs continue to work but they are no longer supported.
+APIs that use the Agent to Agent entrypoint and endpoint don't work in 4.11 and later: they return `503 Service Unavailable` for every request. Gravitee no longer supports these plugins. Recreate these APIs as A2A Proxy APIs.
 
 #### **New Developer Portal APIs and documentation pages must be republished**
 
