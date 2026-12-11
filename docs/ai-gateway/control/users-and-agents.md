@@ -23,71 +23,85 @@ Adding a person doesn't send them an invitation or let them sign in to the conso
 
 ## Add a user or agent
 
-1. Click **Users and agents**.
-2. Click **Add user or agent**.
-3. Select **Person** or **Agent**.
-4. In the **Name** field, enter a name.
-5. Optional: Enter an email address.
-6. Optional: Select a team.
-7. Optional: Choose access groups.
+1. Click **Access**.
+2. Click **Users and agents**.
+3. Click **Add user or agent**.
+4. Select **Person** or **Agent**.
+5. In the **Name** field, enter a name.
+6. Optional: In the **Email (optional)** field, enter an email address.
+7. Optional: In the **Team (optional)** field, select a team.
+8. Optional: In the **Give access to (optional)** field, choose access groups. When the team already gives groups, the field reads **Also give access to (optional)**.
 
     <figure><img src="../.gitbook/assets/add-agent.png" alt="Add a user or agent panel with Agent selected and a name entered."><figcaption></figcaption></figure>
 
-8. Click **Add and open**. The button also shows the name that you entered.
+9. Click **Add and open**. The button also shows the name that you entered.
 
 {% hint style="info" %}
-**The email is already used by someone else.** Use a different email address, or open the existing user.
+**`<NAME> already has the email <EMAIL>`.** Use a different email address, or open the existing user.
 {% endhint %}
 
 ## Let them make calls
 
-A user or agent can't call anything until they have access and a way to identify themselves.
+A user or agent can't call anything until they have access and a way to identify themselves. The **Overview** tab of a new user or agent lists the steps.
 
-1. On their **Overview** tab, click **Choose access groups**.
+1. Click **Choose access groups**.
 2. Select what they can use.
 3. Click **Create key**. See [API keys](api-keys.md).
 4. Optional: Click **Set budget**. See [Budgets](../spend/budgets.md).
 
-Their access combines the groups of their team and the groups that you give them directly. To remove a group that you gave directly, open their **Access** tab, and then click **Take away** for that group.
+Their access combines the groups of their team and the groups that you give them directly. To remove a group that you gave directly, complete the following steps:
+
+1. Open their **Access** tab.
+2. Open the group's menu.
+3. Click **Take away from** followed by their name.
+4. Click **Take away**.
 
 ## Deactivate a user or agent
 
 To stop their calls but keep their keys, settings, and history, deactivate them.
 
-1. Open their menu.
-2. Click **Deactivate**.
-3. Confirm.
+1. Click **Access**.
+2. Click **Users and agents**.
+3. Open the **Actions for** menu of the user or agent.
+4. Click **Deactivate…**.
+5. Click **Deactivate**, followed by their name.
 
-To let them call again, open their menu, and then click **Reactivate**. Either change applies within a few seconds.
+To let them call again, open the same menu, and then click **Reactivate**. AI Gateway applies either change from the gateway's next sync.
 
 {% hint style="info" %}
-**`403` `Your access to the AI Gateway was deactivated`.** Reactivate the user or agent.
+**`Your access to the AI Hub was deactivated`.** Reactivate the user or agent.
 {% endhint %}
 
 ## Delete a user or agent
 
-You can't delete a user or agent who still holds API keys. [Revoke their keys](api-keys.md#revoke-a-key) first.
+Deleting a user or agent revokes their API keys. The keys stay listed as revoked. To keep their history, deactivate them instead.
 
-1. Open their menu.
-2. Click **Delete**.
-3. In the confirmation dialog, click **Delete**.
+1. Click **Access**.
+2. Click **Users and agents**.
+3. Open the **Actions for** menu of the user or agent.
+4. Click **Delete…**.
+5. In the confirmation dialog, click **Delete**.
 
-AI Gateway refuses their calls immediately, and they no longer appear on the **Usage** page. To keep their history, deactivate them instead.
+AI Gateway refuses their calls immediately, and they no longer appear on the **Usage** page. To stop their calls but keep their history, click **Deactivate instead** in the dialog.
 
 {% hint style="info" %}
-* **Delete is blocked because they hold keys.** Revoke their keys, and then delete them.
-* **Delete is refused for another reason.** Check whether a [routing strategy](../routing/routing-strategies.md) names them.
+* **A rule may still admit them.** If an identity provider rule admits the person, deleting doesn't stop their calls, because the rule adds them back on their next call. Deactivate them instead.
+* **Your role can't revoke their keys.** Ask an administrator to delete them.
+* **The delete is refused.** Check whether a [routing strategy](../routing/routing-strategies.md) names them.
 {% endhint %}
 
 ## Verification
 
 To verify that the user or agent is added, follow these steps:
 
-1. Click **Users and agents**.
-2. Check that the user or agent appears in the list.
-3. Check that the **Can use** column shows what they can call.
+1. Click **Access**.
+2. Click **Users and agents**.
+3. Check that the user or agent appears in the list.
+4. Check that the **Can use** column shows what they can call.
 
 ## Next steps
+
+Continue with one of the following tasks:
 
 * [Create an API key](api-keys.md)
 * [Group users into teams](teams.md)

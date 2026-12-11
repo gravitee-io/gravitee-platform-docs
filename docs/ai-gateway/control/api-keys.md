@@ -33,22 +33,23 @@ To create a key, complete the following steps:
 
 Complete the following steps:
 
-1. Click **API keys**.
-2. Click **Create key**.
-3. In the **Name** field, enter the app or device that uses the key.
-4. In the **User or agent** field, select who the key belongs to.
-5. Under **Can use**, choose one of the following options:
-   * Everything the user or agent can use. The key follows their access as it changes.
+1. Click **Access**.
+2. Click **Access keys**.
+3. Click **Create key**.
+4. In the **Name** field, enter the app or device that uses the key.
+5. In the **User or agent** field, select who the key belongs to.
+6. In the **Can use** section, choose one of the following options:
+   * **Everything** followed by the owner's name **can use**. The key follows their access as it changes.
    * **Only some of them**, and then select the access groups.
-6. Optional: Next to **Key budget**, click **Set** to [limit what the key spends](../spend/budgets.md).
-7. In the **Expires** field, choose when the key expires. The default is 90 days. A key expires at the end of that day, in UTC.
+7. Optional: In the **Key budget (optional)** field, click **Set** to [limit what the key spends](../spend/budgets.md).
+8. In the **Expires** field, choose when the key expires, or select **On a date you choose**. The default is 90 days, unless an administrator changed it. A key expires at the end of that day, in UTC.
 
 ### Copy the key
 
 Complete the following steps:
 
 1. Click **Create key**.
-2. Click **Copy**.
+2. In the **Key created** dialog, click **Copy**.
 3. Store the key somewhere safe.
 4. Click **Done**.
 
@@ -61,28 +62,32 @@ AI Gateway shows a key only once. If you lose it, replace it.
 Send the key in the `Authorization` header:
 
 ```text
-Authorization: Bearer <AI_HUB_API_KEY>
+Authorization: Bearer YOUR_KEY
 ```
 
-Replace the following placeholder:
-
-* `<AI_HUB_API_KEY>`. This is your AI Gateway key.
+Replace `YOUR_KEY` with your AI Gateway key.
 
 AI Gateway also accepts the key in the `x-api-key` or `X-Gravitee-Api-Key` header.
 
 {% hint style="info" %}
-* **`401` `This hub only accepts API keys` or `Unknown API key`.** AI Gateway doesn't accept the key. Use your AI Gateway key, not your provider key. AI Gateway keys start with `aih_`. If your key starts with `aih_`, it's mistyped, replaced, or revoked. Use a current key.
-* **`401` `Your API key has expired`.** Edit the key's expiry date, or create a new key.
-* **`403` `Your access to the AI Gateway was deactivated`.** Reactivate the user or agent.
+* **`401` `Send an API key, or a token from the hub's identity provider`.** The request has no key. Send the key in one of the headers above.
+* **`401` `This hub only accepts API keys`.** The key doesn't start with `aih_`. Use your AI Gateway key, not your provider key.
+* **`401` `Unknown API key`.** The key starts with `aih_`, but AI Gateway doesn't know it. It's mistyped or replaced. Use a current key.
+* **`401` `Your API key has expired`.** Replace the key, or create a new key.
+* **`Your access to the AI Hub was deactivated`.** Reactivate the user or agent.
 * **`403` `Your access groups do not include this model`.** Use a model that the key can call, or change its access.
 {% endhint %}
 
 ## Change a key
 
-1. Open the key's menu.
-2. Click **Edit**.
-3. Change the name, the owner, the access limit, or the expiry date.
-4. Click **Save**.
+1. Click **Access**.
+2. Click **Access keys**.
+3. Open the key's **Actions for** menu.
+4. Click **Edit…**.
+5. Change the name, the owner, the access limit, or the expiry date. To change the owner, click **Change**.
+6. Click **Save**.
+
+An expiry date moves only earlier, unless an administrator allows keys to be extended. To give a key a later expiry date, replace it.
 
 {% hint style="warning" %}
 If a key is limited to access groups that its owner no longer has, saving the key can remove the limit. The key can then use everything that its owner can. AI Gateway warns you before you save.
@@ -96,21 +101,27 @@ If a key is limited to access groups that its owner no longer has, saving the ke
 
 Replace a key when it's lost or exposed, but you want to keep its name, access, budget, and expiry.
 
-1. Open the key's menu.
-2. Click **Replace key**.
-3. Confirm.
-4. Copy the new key.
-5. Update your apps with the new key. The old key stops working within a few seconds.
+1. Click **Access**.
+2. Click **Access keys**.
+3. Open the key's **Actions for** menu.
+4. Click **Replace key…**.
+5. In **The old secret keeps working for**, choose **No time: it leaked**, **1 hour**, **24 hours**, or **7 days**. The default is 24 hours.
+6. Choose the expiry date for the new secret.
+7. Click **Replace key**.
+8. Copy the new key.
+9. Update your apps with the new key.
 
-Replacing an expired key doesn't extend it. To extend it, edit the expiry date.
+Apps that still use the old key receive a `401` error when it stops working. If the key is expired or has no end, the new secret defaults to 90 days.
 
 ## Revoke a key
 
-1. Open the key's menu.
-2. Click **Revoke**.
-3. Click **Revoke key**.
+1. Click **Access**.
+2. Click **Access keys**.
+3. Open the key's **Actions for** menu.
+4. Click **Revoke…**.
+5. Click **Revoke key**.
 
-You can't undo this. You also need to revoke a user's or agent's keys before you can delete them. To stop all their keys without deleting anything, deactivate them instead.
+Apps that use the key receive a `401` error from the next call. The key stays listed as revoked. You can't undo this. Deleting a user or agent also revokes their keys. To stop all their keys without deleting anything, deactivate them instead.
 
 ## Verification
 
@@ -118,10 +129,13 @@ To verify that the key works, follow these steps:
 
 1. Send a request with the key.
 2. Check that the response contains an answer. If it contains an error instead, use the notes in [Send the key](#send-the-key).
-3. Click **Activity**.
-4. Check that the request appears in the list.
+3. Click **Observability**.
+4. Click **Activity**.
+5. Check that the request appears in the list.
 
 ## Next steps
+
+Continue with one of the following tasks:
 
 * [Set a budget](../spend/budgets.md)
 * [Connect an app](../get-started/connect-an-app.md)
