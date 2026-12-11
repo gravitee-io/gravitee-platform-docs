@@ -8,7 +8,9 @@ description: AI Gateway is a hosted service that puts your model providers behin
 
 ## Overview
 
-AI Gateway is a service that Gravitee hosts for you. It puts your model providers, such as OpenAI, Anthropic, and Mistral, behind one OpenAI-compatible endpoint. Each person and agent calls that endpoint with their own API key, which lets you control who spends what.
+AI Gateway is a service that Gravitee hosts for you. Your apps and coding agents call one OpenAI-compatible endpoint, and AI Gateway sends each request on to your model providers, such as OpenAI, Anthropic, and Mistral. Your provider API keys stay in AI Gateway.
+
+Each person and agent calls with their own API key, which lets you control who spends what. Access groups decide which models and tools each caller gets, and budgets limit what AI Gateway as a whole, a team, a person or agent, or a key spends. Guardrails check prompts and responses. One MCP endpoint serves the tools of your Model Context Protocol (MCP) servers.
 
 There's nothing to install. You sign up and bring your own provider API key.
 
@@ -22,7 +24,7 @@ AI Gateway provides the following features:
 * **Set budgets.** Limit what your account, a team, a person or agent, or an individual key spends. AI Gateway refuses a request when a budget that applies to it is used up.
 * **See what is spent.** Review spend by team, person, key, and provider, and follow tokens and cost over time on dashboards.
 * **Apply guardrails.** Check prompts and responses before they go further.
-* **Connect tool servers.** Put your Model Context Protocol (MCP) servers behind one MCP endpoint.
+* **Connect tool servers.** Put your MCP servers behind one MCP endpoint.
 
 ## When to use AI Gateway
 
