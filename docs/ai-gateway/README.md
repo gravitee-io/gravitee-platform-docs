@@ -22,6 +22,7 @@ AI Gateway provides the following features:
 * **Set budgets.** Limit what your account, a team, a person or agent, or an individual key spends. AI Gateway refuses a request when a budget that applies to it is used up.
 * **See what is spent.** Review spend by team, person, key, and provider, and follow tokens and cost over time on dashboards.
 * **Apply guardrails.** Check prompts and responses before they go further.
+* **Try it in the console.** Chat with your models in the Playground, as the user or agent that a key belongs to, and see what AI Gateway did with each call.
 * **Connect tool servers.** Put your Model Context Protocol (MCP) servers behind one MCP endpoint.
 
 ## When to use AI Gateway
@@ -129,5 +130,6 @@ The following table defines the key concepts in AI Gateway:
 ## Next steps
 
 * [Send your first request](get-started/quickstart.md)
+* [Try models in the Playground](test/playground.md)
 * [Connect an app](get-started/connect-an-app.md)
 * [Set a budget](spend/budgets.md)
