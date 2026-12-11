@@ -22,36 +22,35 @@ Before you begin, ensure you have the following:
 
 ## Create a virtual model
 
-1. Click **Virtual models**.
-2. Click **New virtual model**.
-3. In the **Name** field, enter the name that your apps send as the model, such as `support-assistant`.
-4. Click **Next: models**.
-5. Select the first model. To add backups, click **Add model**. The order is the order of priority.
+1. Click **Models**.
+2. Click **Virtual models**.
+3. Click **New virtual model**.
+4. In the **Name** field, enter the name that your apps send as the model, such as `support-assistant`.
+5. Optional: In the **Description** field, enter a description.
+6. Click **Next: models**.
+7. Select the first model.
+8. To add backups, click **Add model**, and then select the model. The order is the order of priority.
 
     <figure><img src="../.gitbook/assets/virtual-model-models.png" alt="Models step with priority selected, two models in order, and failover turned on."><figcaption></figcaption></figure>
 
-6. Click **Next: access**.
-7. Select the access groups to give access to the virtual model. An access group that includes every model includes it too.
-8. Click **Create virtual model**.
+9. Click **Next: access**.
+10. Select the access groups to give access to the virtual model. An access group that includes every model includes it too.
+11. Click **Create virtual model**.
 
 **Priority** is the only way to choose a model. The other options are marked **Coming later**.
 
 Members of the selected access groups can call the virtual model by its name. They don't need separate access to the models behind it.
 
-{% hint style="info" %}
-* **`403` `Your access groups do not include this model`.** Give the caller an access group that includes the virtual model.
-* **`403` `No connection offers this model`.** Edit the virtual model, and select models that a provider connection still offers.
-{% endhint %}
-
 ## Failover
 
-Failover is enabled by default. A request moves to the next model when the current one times out, is rate limited, or returns a `5xx` error. Other errors go back to your app.
+Failover is on by default. A request moves to the next model when the current one fails in a way that you choose. Other errors go back to your app.
 
-To change this behavior, open **Advanced** and use the following settings:
+To change this behavior, use the **Failover** section. Open **Advanced** for the timeout and retries. The settings are:
 
-* **Timeout (ms)**. This setting sets how long to wait for an answer. By default, the provider connection's timeout applies.
-* **Retries per model**. This setting sets how many times to retry a model before moving on, from 0 to 5.
-* **Fails over on**. This setting selects which failures move the request to the next model.
+* **Fail over to the next model**. This switch turns failover on or off.
+* **Fails over on**. This setting selects which failures move the request to the next model: **Timeout, 429 and 5xx** (default), **Timeout and 5xx**, or **429 only**.
+* **Timeout (ms)**. This setting sets how long to wait for an answer, from 100. By default, the provider connection's timeout applies. You can't set a timeout when **Fails over on** is **429 only**.
+* **Retries per model**. This setting sets how many times to retry a model before moving on, from 0 to 5. The default is 0.
 
 A model that can't handle a request, such as a text-only model that receives an image, is skipped.
 
@@ -61,36 +60,42 @@ Models from different providers can answer differently or support different tool
 
 If every model fails, your app receives the answer from the last attempt.
 
-## Change or delete a virtual model
+## Change a virtual model
 
 Choose one of the following actions:
 
-* To change the models or failover, open the virtual model, click **Edit**, and then click **Save**.
-* To rename it, open **General**. Apps that send the old name are refused, so update them.
-* To delete it, open its menu, click **Delete**, and then confirm. If an access group gives it, you also need to type its name. Requests that name it are then refused.
+* To change the models or failover, open the virtual model, click **Edit** on the **Models** or **Failover** card, and then click **Save**.
+* To rename it, open the virtual model, click **General**, change the name, and then save. Apps that send the old name are refused, so update them.
 
-You can't delete a virtual model that a [routing strategy](../routing/routing-strategies.md) uses. Change the strategy first.
+## Delete a virtual model
+
+1. Open the virtual model's menu, and then click **Delete**. Alternatively, open the virtual model, click **General**, and then click **Delete virtual model**.
+2. If an access group gives it, type its name.
+3. Confirm.
+
+Requests that name it are then refused.
+
+{% hint style="info" %}
+A [routing strategy](../routing/routing-strategies.md) or a guardrail that uses the virtual model blocks the deletion. Change it first.
+{% endhint %}
 
 ## Verification
 
 To verify that the virtual model works, follow these steps:
 
-1. Send a request with the virtual model's name as the model:
+1. Click **Overview**.
+2. In the **Connect an app** card, click **Copy request**.
+3. Paste the request in a terminal. Replace the model name with the virtual model's name, such as `support-assistant`, and replace `YOUR_KEY` with an AI Gateway key.
+4. Send the request.
+5. Check that the `X-AIHub-Model` response header names the model that answered.
 
-    ```bash
-    curl -i <AI_HUB_BASE_URL>/chat/completions \
-      -H "Authorization: Bearer <AI_HUB_API_KEY>" \
-      -H "Content-Type: application/json" \
-      -d '{"model": "support-assistant", "messages": [{"role": "user", "content": "Hello"}]}'
-    ```
-
-    Replace the following placeholders:
-
-    * `<AI_HUB_BASE_URL>`. This is the address under **Endpoint** on the **Connect an app** page.
-    * `<AI_HUB_API_KEY>`. This is your AI Gateway key.
-
-2. Check that the `X-AIHub-Model` response header names the model that answered.
+{% hint style="info" %}
+* **`Your access groups do not include this model`.** Give the caller an access group that includes the virtual model.
+* **`No connection offers this model`.** Edit the virtual model, and select models that a provider connection still offers.
+{% endhint %}
 
 ## Next steps
+
+Continue with the following task:
 
 * [Choose models by who calls or what they ask](../routing/routing-strategies.md)

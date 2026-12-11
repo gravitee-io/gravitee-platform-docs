@@ -6,12 +6,12 @@ description: Add the system models that AI Gateway asks when it routes or checks
 
 # Manage system models
 
-System models are models that AI Gateway asks when it routes or checks a request. Your apps can't call them, and access groups can't give access to them.
+System models are models that AI Gateway asks when it routes or checks a request. Your apps don't call them, and access groups don't give access to them.
 
 You need one only if a [routing strategy](../routing/routing-strategies.md) or a [guardrail](../guardrails/guardrails.md) reads the content of messages.
 
 {% hint style="warning" %}
-AI Gateway sends message content to a system model when a rule asks it. Choose a provider that you trust with that content.
+When a system model runs on a remote provider, AI Gateway sends message content to that provider when a rule asks it. Choose a provider that you trust with that content.
 {% endhint %}
 
 ## Overview
@@ -43,41 +43,44 @@ The following table lists the model types:
     </tbody>
 </table>
 
-The console also offers **Text classifier** and **Embedding model**. Routing strategies and guardrails don't use them.
-
 ## Add a system model
 
-1. Click **System models**.
-2. Click **Add model**.
-3. Select the type. You can't change it later.
+1. Click **Models**.
+2. Click **System models**.
+3. Click **Add model**.
+4. Select the type. You can't change it later.
 
-    <figure><img src="../.gitbook/assets/system-model-type.png" alt="Add model wizard showing the four model types."><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/system-model-type.png" alt="Add model wizard showing the model types."><figcaption></figcaption></figure>
 
-4. Click **Next: where it runs**.
-5. Select an existing remote provider, or **A new remote provider**. For a new one, choose the vendor, enter a name, and select a credential if the vendor needs one. You can't change where a model runs later.
-6. Click **Next: model**.
-7. Fill in the model's settings and a name. For a token classifier, also match its labels to categories.
-8. Continue to the review.
-9. Click **Add model**.
+5. Click **Next: where it runs**.
+6. Select where the model runs, such as **On the gateway**, an existing remote provider, or **A new remote provider**. For a new provider, choose the vendor, enter a name, and select a credential if the vendor needs one. You can't change where a model runs later.
+7. Click **Next: model**.
+8. Fill in the model's settings and a name. For a token classifier, also match its labels to categories.
+9. Click **Next: review**.
+10. Click **Add model**.
 
-Alternatively, add a system model from the routing rule that needs it.
+Alternatively, add a system model from the routing rule or guardrail that needs it.
 
 ## Delete a system model
 
-1. Open the model's menu.
-2. Click **Delete**.
-3. Confirm.
+1. Click **Models**.
+2. Click **System models**.
+3. Open **Actions for** the model, and then click **Delete**.
+4. Click **Delete**, followed by the model's name.
 
-You can't delete a model that a routing strategy or guardrail uses. Remove it from those rules first.
+Deletion is unavailable while a routing strategy or guardrail uses the model. Remove it from those rules first.
 
 ## Verification
 
 To verify that the system model is available, follow these steps:
 
-1. Click **System models**.
-2. Check that the model appears in the list.
-3. After a rule uses the model, check the **Used by** column to see where.
+1. Click **Models**.
+2. Click **System models**.
+3. Check that the model appears in the list.
+4. After a rule uses the model, check the **Used by** column to see where.
 
 ## Next steps
+
+Continue with the following task:
 
 * [Create a routing strategy](../routing/routing-strategies.md)

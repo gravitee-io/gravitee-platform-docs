@@ -24,19 +24,20 @@ Before you begin, ensure you have the following:
 
 ## Add a connection
 
-1. Click **Connected models**.
-2. Click **Add connection**.
-3. Select your provider. For a provider that isn't listed, select **Other**.
+1. Click **Models**.
+2. Click **Connected models**.
+3. Click **Add connection**.
+4. Select your provider. For a provider that isn't listed, select **Other**.
 
     <figure><img src="../.gitbook/assets/add-connection.png" alt="Add a connection page with the provider list, the name field, and the credential field."><figcaption></figcaption></figure>
 
-4. In the **Credential** field, select a saved credential, or click **New credential** and paste your provider API key.
 5. Optional: In the **Name** field, enter a name. Callers never see it.
-6. For **Azure OpenAI**, enter a **Name** and your **Resource URL**. For **Other**, enter a **Name** and the **URL**, which is the part before `/chat/completions`.
-7. Click **Next: models**.
-8. Select the models to offer. For Azure OpenAI and other endpoints, enter each model name yourself.
-9. Click **Next: review**.
-10. Click **Add connection**.
+6. In the **Credential** field, select a saved credential, or click **New credential**. Enter a name and your provider API key, and then click **Create credential**.
+7. For **Azure OpenAI**, enter a **Name** and your **Resource URL**. For **Other**, enter a **Name** and the **URL**, which is the part before `/chat/completions`.
+8. Click **Next: models**.
+9. Select the models to offer. For Azure OpenAI and other endpoints, enter each model name yourself.
+10. Click **Next: review**.
+11. Click **Add connection**.
 
 {% hint style="info" %}
 New models can't be called until an access group gives them, unless a group already gives every model.
@@ -44,11 +45,12 @@ New models can't be called until an access group gives them, unless a group alre
 
 ## Give people access to new models
 
-1. Click **Access groups**.
-2. Click the group.
-3. Next to **Models**, click **Edit**.
-4. Select the models.
-5. Click **Save**.
+1. Click **Access**.
+2. Click **Access groups**.
+3. Click the group.
+4. In the **Models** section, click **Edit**.
+5. Select the models.
+6. Click **Save**.
 
 ## Add or remove models
 
@@ -58,15 +60,21 @@ Click a connection to open it.
 
 Choose one of the following actions:
 
-* To add a model from the provider's catalog, click **Add from catalog**, select the models, and then confirm.
-* To add a model that isn't in the catalog, click **Add manually**.
-* To remove a model, open its menu, click **Remove**, and then click **Save**. Confirm the change.
+* To add a model from the provider's catalog, click **Add from catalog**, select the models, and then click **Add models**.
+* To add a model that isn't in the catalog, click **Add manually**, enter the model's details, and then click **Add model**. On an **Other** or **Azure OpenAI** connection, the button reads **Add a model**.
+* To remove a model, open its menu, click **Remove**, and then click **Save**. In the dialog, click **Save and remove**, followed by the number of models.
+
+AI Gateway shows which access groups and virtual models are affected before you confirm.
 
 {% hint style="warning" %}
-A removed model leaves your endpoint immediately. Apps that still use its name receive a `403` error. AI Gateway shows which access groups and virtual models are affected before you confirm.
+A removed model leaves your endpoint immediately. Apps that still use its name are refused.
 {% endhint %}
 
-A connection needs at least one model. If a routing strategy uses a model, change the strategy before you remove the model.
+{% hint style="info" %}
+* **A connection offers at least one model.** Keep a model, or remove the connection instead.
+* **Change the routing strategies first.** A routing strategy still routes to the model. Change the strategy, and then remove the model.
+* **Change the Guardians first.** A guardrail still uses the model. Change the guardrail, and then remove the model.
+{% endhint %}
 
 ## Change a model's name or price
 
@@ -79,8 +87,6 @@ If you rename a model, apps that use the old name are refused. Access groups and
 
 AI Gateway keeps catalog models up to date. It doesn't overwrite a value that you changed. To go back to the catalog's values, click **Use catalog values**.
 
-A model without both an input price and an output price costs $0 against your budgets. Add the prices if you want budgets to count it.
-
 ## Change the provider credential
 
 1. Open the connection.
@@ -88,7 +94,7 @@ A model without both an input price and an output price costs $0 against your bu
 3. Select or create a credential.
 4. Click **Save**.
 
-Your apps don't change, because they use AI Gateway keys.
+Your apps keep working, because they call AI Gateway with their access keys.
 
 ## Remove a connection
 
@@ -97,17 +103,20 @@ Your apps don't change, because they use AI Gateway keys.
 3. Review what's affected.
 4. Click **Remove connection**.
 
-All of its models leave your endpoint immediately.
+All its models leave your endpoint immediately.
 
 ## Verification
 
 To verify that the connection works, follow these steps:
 
-1. Click **Connected models**.
-2. Check that the model appears with its connection marked **Deployed**.
-3. To test the model, [connect an app](../get-started/connect-an-app.md).
+1. Click **Models**.
+2. Click **Connected models**.
+3. Check that the model appears with its connection marked **Deployed**.
+4. To test the model, click **Playground**, select the model, and send a message.
 
 ## Next steps
+
+Continue with one of the following tasks:
 
 * [Create an API key](../control/api-keys.md)
 * [Set a budget](../spend/budgets.md)
