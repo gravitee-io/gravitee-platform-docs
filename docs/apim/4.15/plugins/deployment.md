@@ -15,6 +15,10 @@ Deploying a plugin is as easy as copying the plugin archive (zip) into the dedic
 You must restart APIM nodes when applying new or updated plugins.
 {% endhint %}
 
+{% hint style="info" %}
+With Gamma, the Management API doesn't need the archive of your own policy or resource plugins. Declare them as [custom plugins](https://documentation.gravitee.io/platform-management/manage-custom-plugins) from the Gamma console, and deploy the archive on your Gateways only. The Management API reads the plugin's manifest, schemas, and documentation without loading its code.
+{% endhint %}
+
 ## Plugins directory
 
 The plugins directory can be configured via either local installation or Helm.
