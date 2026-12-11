@@ -465,6 +465,10 @@ Keep the defaults unless the warning appears under your usual load. With the Hel
 
 ### Close connections whose access is withdrawn
 
+{% hint style="info" %}
+Available from APIM 4.14.3. The Helm chart keys are available from APIM 4.14.4.
+{% endhint %}
+
 The Gateway re-checks the open client connections of every plan that has a subscription. It closes a connection when its API key is revoked, expired, or deleted, or when its subscription is closed, paused, or past its end date. Without this check, an open connection keeps working until the client disconnects, because an API Key plan never re-authenticates. For more information, see [When access changes take effect](plans.md#when-access-changes-take-effect).
 
 The following keys control the check in `gravitee.yml`:

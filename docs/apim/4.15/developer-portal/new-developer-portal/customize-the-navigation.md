@@ -6,7 +6,6 @@ description: Customize New Developer Portal 4.13 navigation and manage which API
 
 ## Overview
 
-
 In the New Developer Portal, you can customize the navigation of your Developer Portal by using the **Navigation items** section of the New Developer Portal settings.
 
 You can create the following elements for your navigation:
@@ -216,6 +215,8 @@ A page, folder, or link that you add under an API item belongs to the API rather
 When you move an item onto an API item, or into one of its folders, the item and everything inside it pass to that API. When you move the item to a portal folder, it passes back to the portal. The move is refused when the item, or something inside it, is managed by the Automation API, or when the move places an API or API Product item inside an API's documentation.
 
 An API item inside an API Product shows only the items added under it there, never the API's own documentation.
+
+When you delete an API, its API items are deleted from the portal navigation, including the API items inside API Products, together with everything stored under them, even the items that belong to the portal.
 
 **Add an API**
 
