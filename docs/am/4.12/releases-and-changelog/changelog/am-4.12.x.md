@@ -6,6 +6,28 @@ description: >-
 
 # AM 4.12.x
 
+## Gravitee Access Management 4.12.20 - December 9, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+**Other**
+
+* Resolved issue where ForceResetPassword was not working with HTTPProvider [#12084](https://github.com/gravitee-io/issues/issues/12084)
+* Resolved issue where user authentication on MongoDB IDP was no longer working since the upgrading to version 4.12.18 [#12167](https://github.com/gravitee-io/issues/issues/12167)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
+
 ## Gravitee Access Management 4.12.19 - December 8, 2026
 
 <details>

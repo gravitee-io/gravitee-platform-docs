@@ -5,6 +5,55 @@ noIndex: false
 
 # APIM 4.12.x
  
+## Gravitee API Management 4.12.40 - December 10, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* Hide the rollback action in API deployment history for read-only (automation-managed) APIs [#11903](https://github.com/gravitee-io/issues/issues/11903)
+* \[Gamma] 4.13.0-alpha.6: API Management / Platform Management modules never load ("isn't ready yet") — bundled modules 4.13.2 are built on React 18 (ReactCurrentOwner TypeError) [#11978](https://github.com/gravitee-io/issues/issues/11978)
+* SQL Server Hard Limit on Total APIs in an Environment [#12057](https://github.com/gravitee-io/issues/issues/12057)
+* APIM Console / Management API fails with large API definition: Cannot read properties of null (reading 'pagination') [#12123](https://github.com/gravitee-io/issues/issues/12123)
+* Skill upload with an existing name returns HTTP 500 with the raw MongoDB error and leaves an orphaned package [#12131](https://github.com/gravitee-io/issues/issues/12131)
+* v2 API Logs: HTTP Status filter has no 499, and shows empty when opened from Overview with a 499 filter [#12139](https://github.com/gravitee-io/issues/issues/12139)
+* Tracing: a policy without a condition reports another instance's condition and "executed" flag
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.12.39 - December 9, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* \[JDBC] Alerts list causes OutOfMemoryError on the Management API when an alert has a large event history [#11943](https://github.com/gravitee-io/issues/issues/11943)
+* OAS Validation (OAS 3.1) rejects valid multipart/form-data and binary request bodies [#12073](https://github.com/gravitee-io/issues/issues/12073)
+* Logs Plan filter returns only the first 10 plans, so closed plans hide published and deprecated ones. [#12127](https://github.com/gravitee-io/issues/issues/12127)
+* SSE entrypoint blocks the event loop with large multi-line messages since 4.11.32 [#12149](https://github.com/gravitee-io/issues/issues/12149)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.12.38 - December 8, 2026
 <details>
 
