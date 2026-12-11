@@ -209,6 +209,7 @@
   * [AM 4.1](https://documentation.gravitee.io/am/4.1/releases-and-changelog/release-notes/am-4.1)
   * [AM 4.0](https://documentation.gravitee.io/am/4.0/releases-and-changelog/release-notes/am-4.0)
 * [Changelog](releases-and-changelog/changelog/README.md)
+  * [AM 4.15.x](releases-and-changelog/changelog/am-4.15.x.md)
   * [AM 4.14.x](https://documentation.gravitee.io/am/4.14/releases-and-changelog/changelog/am-4.14.x)
   * [AM 4.13.x](https://documentation.gravitee.io/am/4.13/releases-and-changelog/changelog/am-4.13.x)
   * [AM 4.12.x](https://documentation.gravitee.io/am/4.12/releases-and-changelog/changelog/am-4.12.x)
