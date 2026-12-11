@@ -6,6 +6,7 @@
 ## Get started
 
 * [Send your first request](get-started/quickstart.md)
+* [Try models in the Playground](get-started/playground.md)
 * [Connect an app](get-started/connect-an-app.md)
   * [Connect Claude Code](get-started/claude-code.md)
   * [Connect Cursor](get-started/cursor.md)
