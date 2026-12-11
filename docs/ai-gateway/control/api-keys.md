@@ -12,9 +12,7 @@ Apps and agents call AI Gateway with an API key. Each key belongs to a user or a
 
 ## Overview
 
-* **Outcome.** An API key that an app or agent uses to call AI Gateway.
-* **Use this when.** You connect a new app, or you replace or revoke a key.
-* **Not covered here.** For related tasks, see [Manage users and agents](users-and-agents.md), [Set budgets](../spend/budgets.md), and [Connect an app](../get-started/connect-an-app.md).
+An API key is what an app or agent sends to call AI Gateway. Use this page when you connect a new app, or when you replace or revoke a key. To manage the owner of a key, see [Manage users and agents](users-and-agents.md). To limit spend, see [Set budgets](../spend/budgets.md). To use a key in an app, see [Connect an app](../get-started/connect-an-app.md).
 
 ## Prerequisites
 

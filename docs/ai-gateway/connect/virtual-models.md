@@ -10,9 +10,7 @@ A virtual model is one model name that your apps use, backed by one or more conn
 
 ## Overview
 
-* **Outcome.** One model name that moves a request to the next connected model when the first one fails.
-* **Use this when.** You want a backup for a model without changing your apps.
-* **Not covered here.** For related tasks, see [Manage routing strategies](../routing/routing-strategies.md) and [Manage connected models](connected-models.md).
+A virtual model gives you a backup for a model without changing your apps. They keep calling one name, and AI Gateway moves the request to the next connected model when the first one fails. For rules that choose between models, see [Manage routing strategies](../routing/routing-strategies.md). To add the models themselves, see [Manage connected models](connected-models.md).
 
 ## Prerequisites
 
