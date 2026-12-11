@@ -16,6 +16,7 @@ For release and end-of-life dates, see [Support Model](https://documentation.gra
 * **Edge Management**: Choose how Edge Daemons authenticate to the Edge Reactor, apply OAuth2 plans to intercepted routes, edit gateway addresses after the guided setup, and install the Edge Daemon on Windows devices.
 * **Event Stream Management**: Use registered Clusters in Message APIs, bound the metadata requests that the gateway sends to its brokers, disable broker hostname verification over SSL, and encrypt the dynamic properties of Kafka Services and Message APIs.
 * **Platform Management**: Encrypt the sensitive values of environment dictionaries, renew the shared API key of an application with a value you choose, label, describe, and hide the additional and custom metrics of an environment, and manage reusable credentials and encrypted environment secrets.
+* With `DELEGATE_TO_BROKER`, the Cluster's connection form shows **OAUTHBEARER principal claim**, and you enter the token claim that names the principal so the broker alone checks the credentials.
 
 ## Breaking changes and deprecations
 
@@ -315,7 +316,7 @@ Edge Management adds the following in 4.14:
 
 ### Event Stream Management
 
-Event Stream Management adds the following in 4.14:
+Event Stream Management adds the following in 4.14: With `DELEGATE_TO_BROKER`, the Cluster's connection form shows **OAUTHBEARER principal claim**, and you enter the token claim that names the principal so the broker alone checks the credentials.
 
 * **Backend metadata max age**: a Standalone endpoint group, a Cluster, or a Virtual Cluster bounds the metadata requests that the gateway sends to its brokers on its own.
 * **Kafka connections**: you can disable the broker hostname verification of a Kafka connection over SSL.
@@ -355,6 +356,12 @@ Event Stream Management adds the following in 4.14:
 * An encrypted dynamic property shows **Encrypted** next to **Dynamic**, and later polls keep it encrypted. A dynamic property that you remove comes back at the next poll, unencrypted unless **Encrypt on fetch** is on.
 * The **Dynamic properties** form has a new **Encrypt on fetch** switch, off by default, which stores every fetched value encrypted.
 * See Configure API properties for [Kafka Services](../event-stream-management/apis/kafka-services/configure-api-properties.md#change-a-property) and for [Message APIs](../event-stream-management/apis/message-apis/configure-api-properties.md#change-a-property).
+
+#### Set the principal claim on a Cluster that delegates authentication to the broker
+
+* The gateway relays each client's SASL exchange to the broker, so the broker alone checks the credentials.
+* Enter the token claim that names the principal in the **OAUTHBEARER principal claim** field, or leave it empty to use the broker's default claim.
+* The setting isn't applied on a Virtual Cluster, which supports the `PLAIN` mechanism only.
 
 ### Platform Management
 

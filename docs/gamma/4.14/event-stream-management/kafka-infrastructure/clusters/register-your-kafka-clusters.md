@@ -54,6 +54,8 @@ A Cluster needs at least one connection. Each connection carries the following f
 
 The `SASL_PLAINTEXT` and `SASL_SSL` protocols add a **SASL Configuration** section, where **Select SASL mechanism** offers `NONE`, `AWS_MSK_IAM`, `GSSAPI`, `OAUTHBEARER`, `OAUTHBEARER_TOKEN`, `PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`, and `DELEGATE_TO_BROKER`. With `OAUTHBEARER`, the gateway calls the **OAuth token url** of the connection to get a token, so the gateway must reach that URL. The `SASL_SSL` and `SSL` protocols add the SSL options, with the truststore and the key store.
 
+With `DELEGATE_TO_BROKER`, the gateway relays each client's SASL exchange to the broker, so the broker alone checks the credentials. The connection form then shows **OAUTHBEARER principal claim**. Enter the token claim that names the principal in that field. Leave it empty to use the broker's default claim. The setting isn't applied on a Virtual Cluster, which supports the `PLAIN` mechanism only.
+
 Kafka Services, Message APIs, and Virtual Clusters authenticate with every mechanism that the form offers, and with the JKS, PKCS12, and PEM stores, given by path or by content. Message APIs can't use every connection: see [Connect a Kafka group to a registered cluster](../../apis/message-apis/configure-endpoints-and-failover.md#connect-a-kafka-group-to-a-registered-cluster). Saving a connection is refused in the following cases, with a message that names the connection:
 
 * The **SASL JAAS Config** of `GSSAPI` doesn't use the `com.sun.security.auth.module.Krb5LoginModule` login module, or the one of `AWS_MSK_IAM` doesn't use `software.amazon.msk.auth.iam.IAMLoginModule`.
