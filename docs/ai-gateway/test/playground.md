@@ -14,7 +14,7 @@ The Playground is a chat in the AI Gateway console. You paste an access key, pic
 
 **Use this when:** You want to check that a model, a key, or a control behaves as you expect, without writing a request yourself. Examples are a new connection, a guardrail, or a key that a teammate says doesn't work.
 
-**Not covered here:** Creating keys, see [Manage API keys](../control/api-keys.md). Connecting apps, see [Connect an app](connect-an-app.md).
+**Not covered here:** Creating keys, see [Manage API keys](../control/api-keys.md). Connecting apps, see [Connect an app](../get-started/connect-an-app.md).
 
 ## Prerequisites
 
