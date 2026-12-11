@@ -26,15 +26,16 @@ Before you begin, ensure you have the following:
 2. In the **Tracing** section, turn on **Trace AI Gateway's calls**.
 3. Click **Save**.
 
-The setting applies to both models and tools, after their APIs are redeployed. If you turn it off, AI Gateway stops recording new traces. The traces already recorded stay. If tracing is off, the **Traces** page says so.
+The setting applies to both models and tools, once their APIs are redeployed. If you turn it off, AI Gateway stops recording new traces. The traces already recorded stay. If tracing is off, the **Traces** page says `Tracing is off: new calls leave no trace.`
 
 ## Find a trace
 
-1. Click **Traces**.
-2. In the **API** field, select **LLM proxy**.
-3. Select a time range. The default is **Last 5 minutes**.
-4. To narrow the list, click **Add filter**.
-5. Click a trace to see its steps.
+1. Click **Observability**.
+2. Click **Traces**.
+3. In the **API** field, select **LLM proxy** for calls to models. For calls to tools, select **Tools**. **Tools** appears once you add an MCP server.
+4. Select a time range. The default is **Last 5 minutes**.
+5. To narrow the list, click **Add filter**.
+6. Click a trace to see its steps.
 
 The list shows the start time, status, service, operation, and duration of each trace.
 
@@ -45,9 +46,10 @@ To change the setting from this page, click **Tracing settings**.
 To verify that tracing works, follow these steps:
 
 1. Send a request.
-2. Click **Traces**.
-3. In the **API** field, select **LLM proxy**.
-4. Check that the call appears in the list.
+2. Click **Observability**.
+3. Click **Traces**.
+4. In the **API** field, select **LLM proxy**.
+5. Check that the call appears in the list.
 
 ## If no traces appear
 
@@ -60,6 +62,8 @@ Check the following causes:
 To find a call without traces, use the [Activity](activity.md) page.
 
 ## Next steps
+
+Continue with one of the following tasks:
 
 * [See individual calls](activity.md)
 * [Review dashboards](dashboards.md)

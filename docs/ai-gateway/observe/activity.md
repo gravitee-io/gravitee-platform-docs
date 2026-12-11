@@ -38,7 +38,7 @@ The following table describes the details that each row shows:
         </tr>
         <tr>
             <td><strong>Asked for</strong></td>
-            <td>The model or tool that the app requested.</td>
+            <td>The model that the app requested. For a call to a tool, it can show the tool method.</td>
         </tr>
         <tr>
             <td><strong>Answered by</strong></td>
@@ -59,30 +59,32 @@ The following table describes the details that each row shows:
     </tbody>
 </table>
 
-To add columns such as the method, URI, or request ID, click **View**.
+To add columns such as the method, URI, or transaction ID, click **View**.
 
 ## Find a call
 
-1. Click **Activity**.
-2. Select a time range. The default is **Last 5 minutes**.
-3. To narrow the list, click **Add filter**.
-4. Choose what to filter by, such as **Caller**, **LLM Model**, **MCP Tool**, or **Status Code**.
-5. Choose an operator.
-6. Enter a value.
-7. Click **Apply**.
-8. Click a row to see the details of the request and the response.
+1. Click **Observability**.
+2. Click **Activity**.
+3. Select a time range. The default is **Last 5 minutes**. The choices run from **Last 5 minutes** to **Last 365 days**, plus the current and previous week, month, and quarter.
+4. To narrow the list, click **Add filter**.
+5. Choose what to filter by, such as **Caller**, **LLM Model**, **MCP Tool**, or **Status Code**.
+6. Choose an operator.
+7. Enter a value.
+8. Click **Apply**.
+9. Click a row to see the details of the request and the response.
 
-AI Gateway doesn't record prompts or responses by default, so a call's details can show no body.
+If a call's body wasn't captured, its details say **No body captured**.
 
-While **Live** is on, the list refreshes every minute.
+**Live** is on by default. While it is on, the list refreshes every minute. Click **Live** to pause it.
 
 ## Verification
 
 To verify that Activity records your calls, follow these steps:
 
 1. Send a request from your app.
-2. Click **Activity**.
-3. Check that the request appears in the list after a short delay.
+2. Click **Observability**.
+3. Click **Activity**.
+4. Check that the request appears in the list after a short delay.
 
 ## If a call is missing
 
@@ -93,5 +95,7 @@ Check the following causes:
 * A filter hides it. Remove your filters.
 
 ## Next steps
+
+Continue with the following task:
 
 * [Review usage](../spend/usage.md)

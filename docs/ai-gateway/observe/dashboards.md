@@ -30,7 +30,7 @@ The following table lists the built-in dashboards:
     <tbody>
         <tr>
             <td><strong>Models — Consumption</strong></td>
-            <td>Which models are used, how many tokens they consume, through which connection, and for whom.</td>
+            <td>Which models AI Gateway serves, how many tokens they consume, through which connection, and for whom.</td>
         </tr>
         <tr>
             <td><strong>Models — Spend &#x26; budgets</strong></td>
@@ -42,15 +42,15 @@ The following table lists the built-in dashboards:
         </tr>
         <tr>
             <td><strong>Models — Prompt cache</strong></td>
-            <td>How much of the input the provider's prompt cache serves, and what writing to it costs.</td>
+            <td>How much of the input the providers' prompt caches serve, and what writing to them costs, for each model, connection, and caller.</td>
         </tr>
         <tr>
             <td><strong>Tools — Usage</strong></td>
-            <td>Which tools are used the most, and who makes the calls.</td>
+            <td>Which tools AI Gateway serves the most, how calls split between tool calls and listings, and who makes them.</td>
         </tr>
         <tr>
             <td><strong>Tools — Performance &#x26; reliability</strong></td>
-            <td>Time spent in tool servers, and errors for each tool.</td>
+            <td>How fast and how reliably tools answer: time spent in the tool servers, gateway time, and errors for each tool.</td>
         </tr>
         <tr>
             <td><strong>Tools — Consumers</strong></td>
@@ -61,10 +61,11 @@ The following table lists the built-in dashboards:
 
 ## Open a dashboard
 
-1. Click **Dashboards**.
-2. Click the dashboard that you want.
-3. Select a time range. The default is **Last 7 days**.
-4. To narrow the data, use the filters, such as **LLM Model**, **Connection**, or **Caller**.
+1. Click **Observability**.
+2. Click **Dashboards**.
+3. Click the dashboard that you want.
+4. Select a time range. The default is **Last 7 days**.
+5. To narrow the data, use the filters of the dashboard. The model dashboards offer filters such as **LLM Model**, **Connection**, **Caller**, and **Aihub team**. The tool dashboards offer a filter for the tool, **MCP Method**, **Caller**, and **Aihub team**.
 
 <figure><img src="../.gitbook/assets/dashboard-consumption.png" alt="Models — Consumption dashboard with key metrics, tokens by model, and tokens by connection."><figcaption>Click a table row to limit the dashboard to that row.</figcaption></figure>
 
@@ -74,7 +75,8 @@ In a table, click a row to limit the whole dashboard to it. For example, click a
 
 Keep the following points in mind:
 
-* A dashboard shows only calls that AI Gateway let in. Calls refused before that, such as calls with a wrong or expired key, aren't counted.
+* A dashboard shows only calls that AI Gateway let in. Calls refused before that, such as calls with a wrong, disabled, or expired key, or from a caller with no access group, aren't counted.
+* Model figures and tool figures are never mixed. Each dashboard covers one of them.
 * Spend uses the prices of your [connected models](../connect/connected-models.md#change-a-models-name-or-price). A model without prices counts as $0.
 * A dashboard doesn't show prompts or responses.
 
@@ -83,8 +85,10 @@ Keep the following points in mind:
 To verify that dashboards record your calls, follow these steps:
 
 1. Send a request.
-2. Open **Models — Consumption**.
-3. Check that the request count and tokens increase after a short delay.
+2. Click **Observability**.
+3. Click **Dashboards**.
+4. Open **Models — Consumption**.
+5. Check that the request count and tokens increase after a short delay.
 
 ## If a dashboard is empty
 
@@ -95,6 +99,8 @@ Check the following causes:
 * The calls were refused before AI Gateway let the caller in. Check [Activity](activity.md).
 
 ## Next steps
+
+Continue with one of the following tasks:
 
 * [Review usage and budgets](../spend/usage.md)
 * [See individual calls](activity.md)
