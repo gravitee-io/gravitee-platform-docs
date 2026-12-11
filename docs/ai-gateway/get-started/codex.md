@@ -10,9 +10,7 @@ Route Codex CLI through AI Gateway to see what it sends and what it costs, witho
 
 ## Overview
 
-* **Outcome.** Codex CLI sends its requests through AI Gateway with its own key.
-* **Use this when.** You want to see what Codex sends and what it costs.
-* **Not covered here.** For related tasks, see [Connect an app](connect-an-app.md) and [Set budgets](../spend/budgets.md).
+Codex CLI sends its requests through AI Gateway with its own key, without your provider API key. Use this page when you want to see what Codex sends and what it costs. For other apps, see [Connect an app](connect-an-app.md). To limit spend, see [Set budgets](../spend/budgets.md).
 
 ## Prerequisites
 

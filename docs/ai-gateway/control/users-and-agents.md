@@ -17,9 +17,7 @@ Adding a person doesn't send them an invitation or let them sign in to the conso
 
 ## Overview
 
-* **Outcome.** A user or agent that has access to models and tools, keys, and a budget.
-* **Use this when.** A person, bot, or app needs to call AI Gateway.
-* **Not covered here.** For related tasks, see [Manage teams](teams.md), [Manage API keys](api-keys.md), and [Set budgets](../spend/budgets.md).
+Everyone and everything that calls AI Gateway is a user or an agent. Use this page when a person, bot, or app needs to call AI Gateway. Once you add one, you give them access to models and tools, keys, and a budget. To group callers, see [Manage teams](teams.md). To issue keys, see [Manage API keys](api-keys.md). To limit spend, see [Set budgets](../spend/budgets.md).
 
 ## Add a user or agent
 

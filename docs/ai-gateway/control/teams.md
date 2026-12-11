@@ -12,9 +12,7 @@ A team gives several users and agents the same access at once. It also has one b
 
 ## Overview
 
-* **Outcome.** A team whose members share access and budgets.
-* **Use this when.** Several users and agents need the same access.
-* **Not covered here.** For related tasks, see [Manage users and agents](users-and-agents.md) and [Set budgets](../spend/budgets.md).
+A team gives several users and agents the same access at once. Members share the team's access and budget, and each member also has a budget of their own. Use this page when several users and agents need the same access. To add the members, see [Manage users and agents](users-and-agents.md). To limit spend, see [Set budgets](../spend/budgets.md).
 
 ## Create a team
 

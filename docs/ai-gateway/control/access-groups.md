@@ -12,9 +12,7 @@ An access group is a list of models and tools. Give it to users, agents, or team
 
 ## Overview
 
-* **Outcome.** An access group that gives chosen models and tools to chosen users, agents, or teams.
-* **Use this when.** Someone needs a model or a tool, or you want to limit what they use.
-* **Not covered here.** For related tasks, see [Manage users and agents](users-and-agents.md), [Manage teams](teams.md), and [Manage API keys](api-keys.md).
+An access group is the only way anyone gets a model or a tool. Use this page when someone needs a model or a tool, or when you want to limit what they use. To add the people and bots that receive a group, see [Manage users and agents](users-and-agents.md) and [Manage teams](teams.md). For the keys that apps send, see [Manage API keys](api-keys.md).
 
 ## Prerequisites
 

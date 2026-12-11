@@ -16,9 +16,7 @@ When a system model runs on a remote provider, AI Gateway sends message content 
 
 ## Overview
 
-* **Outcome.** A system model that a routing strategy or guardrail can ask about a message.
-* **Use this when.** A routing rule or guardrail reads the content of messages.
-* **Not covered here.** For related tasks, see [Manage routing strategies](../routing/routing-strategies.md) and [Manage guardrails](../guardrails/guardrails.md).
+Use this page when a routing rule or guardrail needs to read the content of messages. A system model answers the rule's question about a message. For the rules that ask system models, see [Manage routing strategies](../routing/routing-strategies.md) and [Manage guardrails](../guardrails/guardrails.md).
 
 ## Model types
 
