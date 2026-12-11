@@ -6,6 +6,35 @@ description: The API Management 4.13 changelog lists the bug fixes in each patch
 
 # APIM 4.13.x
  
+## Gravitee API Management 4.13.20 - December 11, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**AI Agent Management**
+
+* LLM Proxy: Anthropic prompt-cache usage lost - cache tokens missing from cost analytics (ANTHROPIC) or billed as input (BEDROCK) [#11989](https://github.com/gravitee-io/issues/issues/11989)
+* LLM proxy reasoning summary not being returned [#12141](https://github.com/gravitee-io/issues/issues/12141)
+* LLM Proxy: OpenAI-format usage from an Anthropic upstream leaves prompt-cache tokens out of input_tokens / prompt_tokens [#12158](https://github.com/gravitee-io/issues/issues/12158)
+
+**Other**
+
+* API score rulesets UI horizontal scroll bug [#11795](https://github.com/gravitee-io/issues/issues/11795)
+* Environment-level documentation import with auto-fetch creates a new copy of all imported pages on every auto-fetch run, leading to Management API OutOfMemoryError [#12117](https://github.com/gravitee-io/issues/issues/12117)
+* Legacy v2 engine logs "Stream reset: 0" and "IllegalStateException: Response head already sent" at ERROR [#12134](https://github.com/gravitee-io/issues/issues/12134)
+* DCR OAuth2 requests not using the configured HTTP proxy in Gravitee APIM Management API [#12157](https://github.com/gravitee-io/issues/issues/12157)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.13.19 - December 10, 2026
 <details>
 
