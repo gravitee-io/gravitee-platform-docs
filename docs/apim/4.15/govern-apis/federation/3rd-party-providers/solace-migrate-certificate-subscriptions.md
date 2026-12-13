@@ -58,7 +58,7 @@ The migration is complete when the subscription's Solace access status shows **G
 
 ## Check client usernames before every CN that reaches Solace
 
-The broker administrator's check is the only protection against a take-over. Repeat it each time Gravitee sends a CN to Solace, not only during a migration:
+The broker administrator's check is the only protection against a take-over. Repeat it each time Gravitee sends a CN to Solace, not only during a migration. For the full setup, see [Set up federated mTLS for Solace](solace-federated-mtls-setup.md).
 
 * **Before a subscription is approved.** On a plan with manual validation, the API owners are notified of the CN and its Message VPNs when the subscription is created. The Management API also returns both on the pending subscription, since the console's approval screen shows neither. The API owner passes them to the broker administrator and approves only after the check.
 * **Before a Recreate in Solace.** In API Management 4.15, Recreate in Solace is a Management API action. It sends the subscription's CN again, with no approval step and no notification. It sends it to the Message VPNs of the product as they are at that time, including Message VPNs added to the product since the approval. A client username equal to the CN on one of those Message VPNs is taken over in the same way.
