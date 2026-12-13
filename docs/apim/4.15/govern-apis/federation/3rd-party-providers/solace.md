@@ -405,3 +405,7 @@ apim_event_api_product:get:*
 application_domain:get:*
 event_designer:access
 ```
+
+## Migrate hand-managed certificate access
+
+If your consumers already connect to a Solace broker with a client certificate, through client usernames created by hand, see [Migrate hand-managed certificate access to Solace federated mTLS](solace-migrate-certificate-subscriptions.md) before they subscribe to a federated mTLS plan.

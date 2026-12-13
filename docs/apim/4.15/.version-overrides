@@ -13,3 +13,5 @@ release-information/changelog/apim-4.15.x.md
 kafka-gateway/create-and-configure-kafka-apis/configure-kafka-apis/endpoints.md
 kafka-gateway/create-and-configure-kafka-apis/create-kafka-apis.md
 kafka-gateway/troubleshoot-kafka-client-connections.md
+govern-apis/federation/3rd-party-providers/solace.md
+govern-apis/federation/3rd-party-providers/solace-migrate-certificate-subscriptions.md

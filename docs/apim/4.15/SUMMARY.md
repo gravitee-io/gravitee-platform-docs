@@ -414,6 +414,7 @@
       * [IBM API Connect](govern-apis/federation/3rd-party-providers/ibm-api-connect.md)
       * [Mulesoft Anypoint](govern-apis/federation/3rd-party-providers/mulesoft-anypoint.md)
       * [Federate APIs from Solace](govern-apis/federation/3rd-party-providers/solace.md)
+        * [Migrate hand-managed certificate access to Solace federated mTLS](govern-apis/federation/3rd-party-providers/solace-migrate-certificate-subscriptions.md)
       * [Edge Stack](govern-apis/federation/3rd-party-providers/edge-stack.md)
       * [SAP Business Technology Platform](govern-apis/federation/3rd-party-providers/sap-api-management.md)
   * [API Score](govern-apis/api-score/README.md)
