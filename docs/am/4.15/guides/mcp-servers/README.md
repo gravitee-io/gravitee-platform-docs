@@ -100,7 +100,7 @@ New domains start with the setting off. An upgrade turns the setting on for exis
 
 AM Console asks for confirmation before it turns the setting on. The toggle is disabled when the domain has no MCP server. A PATCH request that sends `allowAllToolScopes: null` turns the setting off. An Automation API PUT request on the domain that doesn't include `allowAllToolScopes` in the `oidc` block also turns the setting off.
 
-When the setting is off, the setting also applies to `authorization_details`:
+When the setting is off, it also applies to `authorization_details` in the following ways:
 
 * The `client_credentials` grant accepts only the `authorization_details` types that the application enables. A type that only an MCP tool lists gets the `invalid_authorization_details` error.
 * On the authorization endpoint, the consent page shows these types even when the application skips consent, unless the user approved them before.

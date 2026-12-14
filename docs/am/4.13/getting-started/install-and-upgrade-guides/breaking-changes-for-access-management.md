@@ -26,7 +26,7 @@ Action Required: If an application sends an ID token issued to another applicati
 
 The SAML 2.0 identity provider checks the status, the destination, the recipient, and the audience of the SAML response. It still checks the signature and the dates. The maximum date validation tolerance is 300 seconds. For the full list of checks, see [Add a SAML 2.0 identity provider](../../guides/identity-providers/enterprise-identity-providers/saml-2.0.md#validation-of-the-saml-response).
 
-Action Required: If a reverse proxy is in front of the AM Gateway, make sure that it forwards the `X-Forwarded-*` headers. The `Recipient` and the `Destination` of the response must match the callback URL that AM resolves from the request. If the proxy drops these headers, SAML logins fail. If you set **Date Validation Tolerance** above 300 seconds, AM uses 300 seconds.
+Action Required: If a reverse proxy is in front of the AM Gateway, ensure that it forwards the `X-Forwarded-*` headers. The `Recipient` and the `Destination` of the response must match the callback URL that AM resolves from the request. If the proxy drops these headers, SAML logins fail. If you set **Date Validation Tolerance** above 300 seconds, AM uses 300 seconds.
 
 **Groovy policy**
 

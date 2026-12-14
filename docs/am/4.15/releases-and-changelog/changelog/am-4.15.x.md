@@ -27,6 +27,6 @@ description: >-
 
 <summary>Improvements</summary>
 
-* New domain setting **Allow applications to grant all tool scopes** (`oidc.allowAllToolScopes`) controls how the AM Gateway grants MCP tool scopes. Upgraded domains get the setting on, and new domains start with it off. Gravitee recommends that you turn it off. For more information, see [MCP Servers](../../guides/mcp-servers/README.md#tool-scope-handling).
+* New domain setting **Allow applications to grant all tool scopes** controls how the AM Gateway grants MCP tool scopes. In the Management API, the field is `oidc.allowAllToolScopes`. Upgraded domains get the setting on, and new domains start with it off. Gravitee recommends that you turn it off. For more information, see [MCP Servers](../../guides/mcp-servers/README.md#tool-scope-handling).
 
 </details>

@@ -19,7 +19,7 @@ description: Upgrading Access Management 4.14 creates application table indexes 
 
 Read the 4.15.0 section of [Breaking Changes for Access Management](breaking-changes-for-access-management.md).
 
-Check that your resource servers accept access tokens with the `at+jwt` type. To keep the `JWT` type, see the Gateway `gravitee.yml` section below.
+Check that your resource servers accept access tokens with the `at+jwt` type. To keep the `JWT` type, see [Gateway gravitee.yml](#gateway-gravitee.yml).
 
 If a reverse proxy is in front of the AM Gateway, check that it forwards the `X-Forwarded-*` headers. Without them, SAML 2.0 logins fail.
 
