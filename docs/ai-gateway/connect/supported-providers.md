@@ -9,11 +9,11 @@ noIndex: true
 
 AI Gateway connects to the model providers in the following table. A connection is your account at a provider. Each connection offers the models that you choose, and your apps call them by name.
 
-This page lists the providers and where their models come from. To add a connection, see [Manage connected models](connected-models.md).
+This page lists the providers, how AI Gateway sends your key to each one, and where the models of each provider come from. To add a connection, see [Manage connected models](connected-models.md).
 
 ## Supported providers
 
-<table><thead><tr><th width="180">Provider</th><th width="240">How AI Gateway sends your key</th><th>Where the models come from</th></tr></thead><tbody><tr><td>OpenAI</td><td>As a Bearer token</td><td>The model catalog</td></tr><tr><td>Anthropic</td><td>In the <code>x-api-key</code> header</td><td>The model catalog</td></tr><tr><td>Amazon Bedrock</td><td>As a Bearer token</td><td>The models that Amazon Bedrock lists for your AWS region</td></tr><tr><td>Azure OpenAI</td><td>In the <code>api-key</code> header</td><td>None. You enter your Azure deployment names.</td></tr><tr><td>Google Gemini</td><td>In the <code>x-goog-api-key</code> header</td><td>The model catalog</td></tr><tr><td>Mistral AI</td><td>As a Bearer token</td><td>The model catalog</td></tr><tr><td>DeepSeek</td><td>As a Bearer token</td><td>The model catalog</td></tr><tr><td>Groq</td><td>As a Bearer token</td><td>The model catalog</td></tr><tr><td>xAI</td><td>As a Bearer token</td><td>The model catalog</td></tr><tr><td>Together AI</td><td>As a Bearer token</td><td>The model catalog</td></tr><tr><td>Fireworks AI</td><td>As a Bearer token</td><td>The model catalog</td></tr><tr><td>Other</td><td>As you choose</td><td>None. You add the models yourself.</td></tr></tbody></table>
+<table><thead><tr><th width="180">Provider</th><th>How AI Gateway sends your key</th></tr></thead><tbody><tr><td>OpenAI</td><td>As a Bearer token</td></tr><tr><td>Anthropic</td><td>In the <code>x-api-key</code> header</td></tr><tr><td>Amazon Bedrock</td><td>As a Bearer token</td></tr><tr><td>Azure OpenAI</td><td>In the <code>api-key</code> header</td></tr><tr><td>Google Gemini</td><td>In the <code>x-goog-api-key</code> header</td></tr><tr><td>Mistral AI</td><td>As a Bearer token</td></tr><tr><td>DeepSeek</td><td>As a Bearer token</td></tr><tr><td>Groq</td><td>As a Bearer token</td></tr><tr><td>xAI</td><td>As a Bearer token</td></tr><tr><td>Together AI</td><td>As a Bearer token</td></tr><tr><td>Fireworks AI</td><td>As a Bearer token</td></tr><tr><td>Other</td><td>As you choose</td></tr></tbody></table>
 
 ## Where models come from
 
