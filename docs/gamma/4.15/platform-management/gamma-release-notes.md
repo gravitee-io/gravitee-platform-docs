@@ -14,6 +14,8 @@ The 4.15 release adds the following capabilities.
 
 The end user setting now controls whether the end user can be used in Observability.
 
+If you upgrade from a version earlier than 4.14.9, you can also upload your own policy and resource plugins as custom plugins, which 4.14.9 introduced. See [Custom policy and resource plugins](../../4.14/platform-management/gamma-release-notes.md#custom-policy-and-resource-plugins) in the 4.14 release notes and [Manage custom plugins](manage-custom-plugins.md).
+
 #### Disabling the end user setting hides it from Observability and masks saved dashboards
 
 * With the end user setting off, it's hidden from the filter and facet catalogs, and Observability queries that name it are refused with an error.
