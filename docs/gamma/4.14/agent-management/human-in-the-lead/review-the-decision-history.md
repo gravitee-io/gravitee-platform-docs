@@ -10,32 +10,35 @@ The History page lists approval requests and how they ended. Use it to check wha
 
 ## Open the history
 
-Go to **Human In the Lead > History**.
+1. Open **Human In the Lead**.
+2. Click **History**.
 
-<figure><img src="../.gitbook/assets/gamma-hitl-history.png" alt="The History page with the table of decisions"><figcaption><p>The History page</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/gamma-hitl-history.png" alt="The History page with the table of decisions"><figcaption><p>The History page lists each approval request and how it ended.</p></figcaption></figure>
+
+The following table describes the columns of the history table:
 
 | Column | Shows |
 | --- | --- |
-| Decision | Approved, Rejected, Expired, or Pending. |
-| Tool | The tool the agent called. |
-| Proxy | The proxy that held the call. |
-| Rule | The rule that held the call. |
-| Grant | Once, or the length of a time-based approval. |
-| Decided by | The approver. |
-| Decided | When the decision was made. |
-| Tool result | What happened to the call after the decision. |
+| **Decision** | Approved, Rejected, Expired, or Pending. |
+| **Tool** | The tool the agent called. |
+| **Proxy** | The proxy that held the call. |
+| **Rule** | The rule that held the call. |
+| **Grant** | Once, or the length of a time-based approval. |
+| **Decided by** | The approver. |
+| **Decided** | When the decision was made. |
+| **Tool result** | What happened to the call after the decision. |
 
-**Tool result** shows one of these values:
+The **Tool result** column shows one of the following values:
 
 | Value | Meaning |
 | --- | --- |
-| Waiting | Approved, but the call has not started yet. |
-| Running | The call is running. |
-| Ran | The call ran. |
-| Tool error | The call ran and the tool returned an error. |
-| Time-based | A time-based approval is in use. |
-| Not run | The call was rejected or expired, so it did not run. |
-| Unknown | The gateway could not tell how the call ended. |
+| **Waiting** | Approved, but the call has not started yet. |
+| **Running** | The call is running. |
+| **Ran** | The call ran. |
+| **Tool error** | The call ran and the tool returned an error. |
+| **Time-based** | A time-based approval is in use. |
+| **Not run** | The call was rejected or expired, so it did not run. |
+| **Unknown** | The gateway could not tell how the call ended. |
 
 ## Find an approval
 

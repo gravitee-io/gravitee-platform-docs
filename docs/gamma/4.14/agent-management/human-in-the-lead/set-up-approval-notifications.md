@@ -10,22 +10,27 @@ A notification sends an email or a webhook to approvers when a call is held, so 
 
 ## Create a notification
 
-1. Go to **Human In the Lead > Notifications** and select **Add notification**.
-2. Enter a name.
-3. Choose the notifier: **Default Email Notifier** or **Default Webhook Notifier**.
-4. Choose the events that send a notice. Select at least one.
-5. Enter the destination: up to 20 email addresses, or one webhook URL (http or https).
-6. Select **Add notification**.
+1. Open **Human In the Lead**.
+2. Click **Notifications**.
+3. Click **Add notification**.
 
-<figure><img src="../.gitbook/assets/gamma-hitl-notification-form.png" alt="The Add notification panel with Name, Notifier, Email list, Events, and Enabled"><figcaption><p>The Add notification panel</p></figcaption></figure>
+    <figure><img src="../.gitbook/assets/gamma-hitl-notification-form.png" alt="The Add notification panel with Name, Notifier, Email list, Events, and Enabled"><figcaption></figcaption></figure>
+
+4. Enter a name.
+5. Choose the notifier, either **Default Email Notifier** or **Default Webhook Notifier**.
+6. Choose the events that send a notice. Select at least one.
+7. Enter the destination, either up to 20 email addresses or one webhook URL that uses http or https.
+8. Click **Add notification**.
+
+The following table lists the events that send a notice:
 
 | Event | Sent when |
 | --- | --- |
-| Approval required | A call is held. |
-| Reminder | The request is still waiting after the interval set on the rule. See below. |
-| Approved | An approver approved the request. |
-| Rejected | An approver rejected the request. |
-| Expired | The time to decide ran out. |
+| **Approval required** | A call is held. |
+| **Reminder** | The request is still waiting after the interval set on the rule. See [Attach notifications to a rule](#attach-notifications-to-a-rule). |
+| **Approved** | An approver approved the request. |
+| **Rejected** | An approver rejected the request. |
+| **Expired** | The time to decide ran out. |
 
 A disabled notification keeps its settings and sends nothing.
 
@@ -33,7 +38,7 @@ To change the text of the emails, see [Customize notification templates](../../p
 
 ## Attach notifications to a rule
 
-Open the rule and go to its **Notifications** section. Choose one option:
+Open the rule, and then go to its **Notifications** section. Choose one of the following options:
 
 | Option | Use it to |
 | --- | --- |
@@ -41,11 +46,11 @@ Open the rule and go to its **Notifications** section. Choose one option:
 | **Create one on this rule** | Add a destination that only this rule needs. Add up to 10 per rule. |
 | **Disable notifications** | Hold the call without sending a notice. |
 
-Under **Schedule**, the default is **Notify once**, when the request is created. To send reminders, choose **Remind until someone decides** and set **Every** a number of minutes. The field starts at 10. A request gets at most 10 reminders, and only notifications with the **Reminder** event send them.
+Under **Schedule**, the default is **Notify once**, when the request is created. To send reminders, choose **Remind until someone decides**, and then set **Every** a number of minutes. The field starts at 10. A request gets at most 10 reminders, and only notifications with the **Reminder** event send them.
 
 ## Verification
 
-Make sure human approval is on for the proxy, then call a tool that the rule matches. The destination receives an **Approval required** notice.
+Ensure human approval is on for the proxy, then call a tool that the rule matches. The destination receives an **Approval required** notice.
 
 ## Next steps
 

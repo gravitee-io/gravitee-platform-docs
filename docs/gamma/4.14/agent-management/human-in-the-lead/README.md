@@ -12,12 +12,16 @@ An approval rule names the tools to hold, optional conditions on the call's argu
 
 ## What it does
 
+Human In the Lead does the following:
+
 - Holds a tool call that matches an approval rule.
 - Lets an approver approve the call once, approve matching calls for a set time, or reject it with a reason.
 - Tells the agent whether the call is waiting, approved, rejected, or expired.
 - Notifies approvers by email or webhook, and keeps a history of every decision.
 
 ## How it works
+
+The following table shows what happens when an agent calls a tool:
 
 | Step | What happens |
 | --- | --- |
@@ -29,11 +33,13 @@ An approval rule names the tools to hold, optional conditions on the call's argu
 
 ## Before you start
 
-You need:
+You need the following:
 
 - The Gravitee Gamma console, with Agent Management.
 - APIM 4.14 or later, and a gateway that runs MCP proxy reactor 5.1.0 or later.
 - An MCP Proxy or MCP Studio that has a plan.
+
+This page uses the following terms:
 
 | Term | Meaning |
 | --- | --- |

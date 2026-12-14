@@ -10,15 +10,16 @@ The Inbox is where approvers decide on the tool calls that approval rules hold. 
 
 ## Open the Inbox
 
-Go to **Human In the Lead > Inbox**.
+1. Open **Human In the Lead**.
+2. Click **Inbox**.
 
 The Inbox lists the requests waiting for a decision, most urgent first. Requests that expire within 10 minutes are grouped together.
 
-<figure><img src="../.gitbook/assets/gamma-hitl-inbox.png" alt="The Inbox with a queue of three requests and the selected request with its countdown, This call only, Later calls too, Reject, and Approve this call"><figcaption><p>The Inbox with the queue and a selected request</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/gamma-hitl-inbox.png" alt="The Inbox with a queue of three requests and the selected request with its countdown, This call only, Later calls too, Reject, and Approve this call"><figcaption><p>The Inbox lists the waiting requests and shows the selected request with its decision options.</p></figcaption></figure>
 
 ## Read a request
 
-Select a request to see:
+Select a request to see the following:
 
 - The agent, the MCP Proxy, and the tool.
 - The arguments, exactly as the agent will send them.
@@ -29,7 +30,7 @@ If someone changed the rule after the call was held, the request says so.
 
 ## Approve or reject a call
 
-Choose one of these decisions:
+Choose one of the following decisions:
 
 | Decision | What happens |
 | --- | --- |
@@ -41,7 +42,7 @@ A later call is approved only if the tool, arguments, agent, user, proxy, and ru
 
 ## End a time-based approval early
 
-When no request is waiting, the Inbox shows **Approvals still covering later calls**. Select **End now** next to the approval and confirm. You need permission to update decisions. The agent's next matching call needs a new approval. You can't restore an ended approval.
+When no request is waiting, the Inbox shows **Approvals still covering later calls**. Select **End now** next to the approval, and then confirm. You need permission to update decisions. The agent's next matching call needs a new approval. You can't restore an ended approval.
 
 ## If nobody decides
 

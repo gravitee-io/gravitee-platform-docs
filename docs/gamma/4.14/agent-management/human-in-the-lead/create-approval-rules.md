@@ -10,31 +10,37 @@ An approval rule decides which MCP tool calls need a person's approval. It names
 
 ## Create a rule
 
-1. Go to **Human In the Lead > Rules** and select **Add rule**.
-2. Fill in the form.
-3. Select **Create rule**.
+1. Open **Human In the Lead**.
+2. Click **Rules**.
+3. Click **Add rule**.
 
-<figure><img src="../.gitbook/assets/gamma-hitl-rule-form.png" alt="The New approval rule form with Name, Description, Tools, Argument conditions, Rule access, Approval ownership, Notifications, Time to decide, Priority, and Enabled"><figcaption><p>The New approval rule form</p></figcaption></figure>
+    <!-- TODO: one screenshot per task — see style-guide/05-formatting-and-document-structure/images-and-figures.md -->
+    <figure><img src="../.gitbook/assets/gamma-hitl-rule-form.png" alt="The New approval rule form with Name, Description, Tools, Argument conditions, Rule access, Approval ownership, Notifications, Time to decide, Priority, and Enabled"><figcaption></figcaption></figure>
+
+4. Complete the form.
+5. Click **Create rule**.
+
+The following table describes the fields of the form:
 
 | Field | What to enter |
 | --- | --- |
-| Name | Required. A short name, such as `Large transfers`. |
-| Description | Optional. Why the rule exists. |
-| Tools | Required. Choose **Catalog tools**, which are the tools your MCP Proxies expose, or **Name pattern**. |
-| Conditions | Optional. One row per test: an argument, an operator, and a value. Example: `amount` **greater than** `1000`. All rows must hold. |
-| Rule access | Required. Only these people see this rule and can edit, enable, or delete it. A group includes every member. |
-| Approval ownership | Required. Only these people see the request in the Inbox and can approve or reject it. Add yourself to decide your own test requests. |
-| Time to decide (seconds) | How long approvers have before the request expires. Default 900. Minimum 30. |
-| Time to run after approval (seconds) | How long the agent has to run an approved call. Default 3600. Minimum 60. |
-| Priority | Administrators only. Rules with a lower number are checked first. Other users get 100. |
-| Notifications | Optional. See [Set up approval notifications](set-up-approval-notifications.md). |
-| Enabled | On by default. A disabled rule is kept but holds nothing. |
+| **Name** | Required. A short name, such as `Large transfers`. |
+| **Description** | Optional. Why the rule exists. |
+| **Tools** | Required. Choose **Catalog tools**, which are the tools your MCP Proxies expose, or **Name pattern**. |
+| **Conditions** | Optional. One row per test: an argument, an operator, and a value. Example: `amount` **greater than** `1000`. All rows must hold. |
+| **Rule access** | Required. Only these people see this rule and can edit, enable, or delete it. A group includes every member. |
+| **Approval ownership** | Required. Only these people see the request in the Inbox and can approve or reject it. Add yourself to decide your own test requests. |
+| **Time to decide (seconds)** | How long approvers have before the request expires. Default 900. Minimum 30. |
+| **Time to run after approval (seconds)** | How long the agent has to run an approved call. Default 3600. Minimum 60. |
+| **Priority** | Administrators only. Rules with a lower number are checked first. Other users get 100. |
+| **Notifications** | Optional. See [Set up approval notifications](set-up-approval-notifications.md). |
+| **Enabled** | On by default. A disabled rule is kept but holds nothing. |
 
 ## Match tools by name
 
 With **Name pattern**, enter an exact tool name, such as `refund_order`. Only administrators can use `*` as a wildcard, such as `refund_*`, or `|` between alternatives:
 
-```
+```text
 refund_order|issue_credit
 ```
 
@@ -48,11 +54,11 @@ If a condition can't be evaluated, for example a number test on a text value, th
 
 ## Verification
 
-Check that the rule is listed in **Human In the Lead > Rules** and that **Enabled** is on.
+Check that the rule is listed on the **Rules** page of **Human In the Lead** and that **Enabled** is on.
 
-<figure><img src="../.gitbook/assets/gamma-hitl-rules.png" alt="The Rules page with the list of approval rules"><figcaption><p>The Rules page</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/gamma-hitl-rules.png" alt="The Rules page with the list of approval rules"><figcaption><p>The Rules page lists the approval rules, including the one you created.</p></figcaption></figure>
 
 ## Next steps
 
-- [Require human approval for MCP tool calls](../govern/require-human-approval-for-mcp-tool-calls.md): a rule holds calls only once this is on.
+- [Require human approval for MCP tool calls](../govern/require-human-approval-for-mcp-tool-calls.md). A rule holds calls only once this is on.
 - [Set up approval notifications](set-up-approval-notifications.md)
