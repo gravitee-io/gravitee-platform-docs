@@ -126,7 +126,7 @@ You can obscure the value of this API key by using [configuration-level secrets]
 | Datadog Reporter Plugin version | Gravitee APIM version |
 | ------------------------------- | --------------------- |
 | 9.x                             | 4.13.x and later      |
-| 8.x                             | 4.12.x                |
+| 8.x                             | 4.12.x and later      |
 | 7.x                             | 4.10.x to 4.11.x      |
 | 6.x                             | 4.9.x and later       |
 | 5.x                             | 4.8.x and later       |
@@ -154,7 +154,7 @@ The reporter sends metrics to Datadog with the prefix `gravitee.apim`. Metrics i
 
 ## Authorization decisions
 
-From APIM 4.13 and Datadog Reporter 9.x, the Gateway reports each authorization decision of the AuthZEN endpoints and the PEP policy. The reporter sends decisions as logs, with the decision JSON as the log message. Datadog parses the message, so you can filter on any decision field in the Log Explorer, for example `@decisionPointType:authz @enforced:DENY`.
+From APIM 4.13 and Datadog Reporter 9.x, the Gateway reports each authorization decision of the AuthZEN endpoints, the AuthZEN policy and the PEP policy. The reporter sends decisions as logs, with the decision JSON as the log message. Datadog parses the message, so you can filter on any decision field in the Log Explorer, for example `@decisionPointType:authz @enforced:DENY`.
 
 Datadog takes the log status from the decision `status`:
 
