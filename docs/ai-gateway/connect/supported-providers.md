@@ -9,19 +9,15 @@ noIndex: true
 
 AI Gateway connects to the model providers in the following table. A connection is your account at a provider. Each connection offers the models that you choose, and your apps call them by name.
 
-This page lists the providers, how AI Gateway sends your key to each one, and where the models of each provider come from. To add a connection, see [Manage connected models](connected-models.md).
+This page lists the providers, how AI Gateway sends your key to each one, and what to know about Amazon Bedrock, Azure OpenAI, and your own endpoint. To add a connection, see [Manage connected models](connected-models.md).
 
 ## Supported providers
 
 <table><thead><tr><th width="180">Provider</th><th>How AI Gateway sends your key</th></tr></thead><tbody><tr><td>OpenAI</td><td>As a Bearer token</td></tr><tr><td>Anthropic</td><td>In the <code>x-api-key</code> header</td></tr><tr><td>Amazon Bedrock</td><td>As a Bearer token</td></tr><tr><td>Azure OpenAI</td><td>In the <code>api-key</code> header</td></tr><tr><td>Google Gemini</td><td>In the <code>x-goog-api-key</code> header</td></tr><tr><td>Mistral AI</td><td>As a Bearer token</td></tr><tr><td>DeepSeek</td><td>As a Bearer token</td></tr><tr><td>Groq</td><td>As a Bearer token</td></tr><tr><td>xAI</td><td>As a Bearer token</td></tr><tr><td>Together AI</td><td>As a Bearer token</td></tr><tr><td>Fireworks AI</td><td>As a Bearer token</td></tr><tr><td>Other</td><td>As you choose</td></tr></tbody></table>
 
-## Where models come from
+## Provider notes
 
-### Providers with a model catalog
-
-For OpenAI, Anthropic, Google Gemini, Mistral AI, DeepSeek, Groq, xAI, Together AI, and Fireworks AI, AI Gateway has a model catalog. You select which of the catalog's models the connection offers, and AI Gateway fills in each model's price, limits, and capabilities.
-
-The catalog is a curated list, not every model that a provider has. To add a model that the catalog doesn't list, see [Add or remove models](connected-models.md#add-or-remove-models).
+Most providers in the table have a curated model catalog. The catalog isn't every model that a provider has. To add a model that it doesn't list, see [Add or remove models](connected-models.md#add-or-remove-models).
 
 ### Amazon Bedrock
 
