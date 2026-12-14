@@ -1,7 +1,8 @@
 ---
-hidden: true
+description: >-
+  Add the people, bots, and apps that call AI Gateway, give them access to
+  models and tools, and deactivate or delete them when they no longer need it.
 noIndex: true
-description: Add the people, bots, and apps that call AI Gateway, give them access to models and tools, and deactivate or delete them when they no longer need it.
 ---
 
 # Manage users and agents
@@ -11,7 +12,7 @@ AI Gateway has the following two kinds of caller:
 * **Person**. A person calls with an API key or a company sign-in.
 * **Agent**. An agent is a bot or app that calls with an API key.
 
-<figure><img src="../.gitbook/assets/users-and-agents.png" alt="Users and agents page listing each one with their team, access, spend, and budget."><figcaption>Each row is one person or agent.</figcaption></figure>
+<figure><img src="../.gitbook/assets/users-and-agents.png" alt="Users and agents page listing each one with their team, access, spend, and budget."><figcaption><p>Each row is one person or agent.</p></figcaption></figure>
 
 Adding a person doesn't send them an invitation or let them sign in to the console. It lets you give them access, keys, and a budget.
 
@@ -28,10 +29,9 @@ Everyone and everything that calls AI Gateway is a user or an agent. Use this pa
 5. In the **Name** field, enter a name.
 6. Optional: In the **Email (optional)** field, enter an email address.
 7. Optional: In the **Team (optional)** field, select a team.
-8. Optional: In the **Give access to (optional)** field, choose access groups. When the team already gives groups, the field reads **Also give access to (optional)**.
+8.  Optional: In the **Give access to (optional)** field, choose access groups. When the team already gives groups, the field reads **Also give access to (optional)**.
 
     <figure><img src="../.gitbook/assets/add-agent.png" alt="Add a user or agent panel with Agent selected and a name entered."><figcaption></figcaption></figure>
-
 9. Click **Add and open**. The button also shows the name that you entered.
 
 {% hint style="info" %}

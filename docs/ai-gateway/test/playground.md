@@ -1,7 +1,9 @@
 ---
-hidden: true
+description: >-
+  Chat with your AI Gateway models in the console. Use an access key to call as
+  a user or agent, see what the gateway let through and what it cost, and copy
+  the call as code.
 noIndex: true
-description: Chat with your AI Gateway models in the console. Use an access key to call as a user or agent, see what the gateway let through and what it cost, and copy the call as code.
 ---
 
 # Try models in the Playground
@@ -26,10 +28,9 @@ Before you begin, ensure you have the following:
 
 ## Send a prompt
 
-1. Click **Playground**.
+1.  Click **Playground**.
 
     <figure><img src="../.gitbook/assets/playground-empty.png" alt="Playground page before a key is in use, with the model field, the Use a key button, and four suggested prompts."><figcaption></figcaption></figure>
-
 2. Click **Use a key**.
 3. In the **Key** field, paste your access key.
 4. Click **Validate**.

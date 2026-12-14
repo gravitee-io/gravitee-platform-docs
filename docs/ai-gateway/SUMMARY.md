@@ -18,6 +18,7 @@
 ## Connect
 
 * [Manage connected models](connect/connected-models.md)
+* [Supported model providers](connect/supported-providers.md)
 * [Manage virtual models](connect/virtual-models.md)
 * [Manage system models](connect/system-models.md)
 * [Manage MCP servers](connect/mcp-servers.md)

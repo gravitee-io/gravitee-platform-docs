@@ -1,10 +1,11 @@
 ---
-hidden: true
+description: >-
+  AI Gateway is a hosted service that puts your model providers behind one
+  endpoint, with a key and a budget for each caller. Learn how it works.
 noIndex: true
-description: AI Gateway is a hosted service that puts your model providers behind one endpoint, with a key and a budget for each caller. Learn how it works.
 ---
 
-# What is AI Gateway
+# AI Gateway overview
 
 ## Overview
 
@@ -42,36 +43,7 @@ AI Gateway suits the following situations:
 
 The following table lists what AI Gateway supports:
 
-<table>
-    <thead>
-        <tr>
-            <th width="220">Area</th>
-            <th>Support</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Model providers</td>
-            <td>OpenAI, Anthropic, Mistral AI, Google Gemini, DeepSeek, Groq, xAI, Together AI, Fireworks AI, and Azure OpenAI. You can also connect any endpoint that is OpenAI-compatible.</td>
-        </tr>
-        <tr>
-            <td>Request paths</td>
-            <td><code>/chat/completions</code>, <code>/responses</code>, and <code>/messages</code>. The <code>/models</code> path lists the models that a caller can use.</td>
-        </tr>
-        <tr>
-            <td>Apps with a guide</td>
-            <td>Claude Code, Cursor, and Codex. Any app or SDK that uses an OpenAI-compatible endpoint also works, such as the OpenAI SDK for Python and JavaScript.</td>
-        </tr>
-        <tr>
-            <td>Tool servers</td>
-            <td>Remote MCP servers that support Streamable HTTP.</td>
-        </tr>
-        <tr>
-            <td>Caller authentication</td>
-            <td>An AI Gateway API key, sent in the <code>Authorization</code>, <code>x-api-key</code>, or <code>X-Gravitee-Api-Key</code> header.</td>
-        </tr>
-    </tbody>
-</table>
+<table><thead><tr><th width="220">Area</th><th>Support</th></tr></thead><tbody><tr><td>Model providers</td><td>OpenAI, Anthropic, Mistral AI, Google Gemini, DeepSeek, Groq, xAI, Together AI, Fireworks AI, and Azure OpenAI. You can also connect any endpoint that is OpenAI-compatible.</td></tr><tr><td>Request paths</td><td><code>/chat/completions</code>, <code>/responses</code>, and <code>/messages</code>. The <code>/models</code> path lists the models that a caller can use.</td></tr><tr><td>Apps with a guide</td><td>Claude Code, Cursor, and Codex. Any app or SDK that uses an OpenAI-compatible endpoint also works, such as the OpenAI SDK for Python and JavaScript.</td></tr><tr><td>Tool servers</td><td>Remote MCP servers that support Streamable HTTP.</td></tr><tr><td>Caller authentication</td><td>An AI Gateway API key, sent in the <code>Authorization</code>, <code>x-api-key</code>, or <code>X-Gravitee-Api-Key</code> header.</td></tr></tbody></table>
 
 ## How a request works
 
@@ -86,48 +58,7 @@ A request follows these steps:
 
 The following table defines the key concepts in AI Gateway:
 
-<table>
-    <thead>
-        <tr>
-            <th width="180">Concept</th>
-            <th>Description</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Connection</td>
-            <td>Your account at a model provider, including its API key.</td>
-        </tr>
-        <tr>
-            <td>Model</td>
-            <td>A model that a connection offers, under the name that callers use.</td>
-        </tr>
-        <tr>
-            <td>Virtual model</td>
-            <td>One name that stands for an ordered list of models.</td>
-        </tr>
-        <tr>
-            <td>User or agent</td>
-            <td>Whoever calls AI Gateway.</td>
-        </tr>
-        <tr>
-            <td>Access group</td>
-            <td>A list of models and tools that you give to users, agents, and teams.</td>
-        </tr>
-        <tr>
-            <td>API key</td>
-            <td>The secret a caller uses to call AI Gateway. It isn't your provider API key.</td>
-        </tr>
-        <tr>
-            <td>Budget</td>
-            <td>A spending limit in dollars over a period of time.</td>
-        </tr>
-        <tr>
-            <td>Guardrail</td>
-            <td>A check that runs on a prompt or a response.</td>
-        </tr>
-    </tbody>
-</table>
+<table><thead><tr><th width="180">Concept</th><th>Description</th></tr></thead><tbody><tr><td>Connection</td><td>Your account at a model provider, including its API key.</td></tr><tr><td>Model</td><td>A model that a connection offers, under the name that callers use.</td></tr><tr><td>Virtual model</td><td>One name that stands for an ordered list of models.</td></tr><tr><td>User or agent</td><td>Whoever calls AI Gateway.</td></tr><tr><td>Access group</td><td>A list of models and tools that you give to users, agents, and teams.</td></tr><tr><td>API key</td><td>The secret a caller uses to call AI Gateway. It isn't your provider API key.</td></tr><tr><td>Budget</td><td>A spending limit in dollars over a period of time.</td></tr><tr><td>Guardrail</td><td>A check that runs on a prompt or a response.</td></tr></tbody></table>
 
 ## Next steps
 

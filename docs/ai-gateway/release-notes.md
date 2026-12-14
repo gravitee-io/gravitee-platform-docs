@@ -1,7 +1,8 @@
 ---
-hidden: true
+description: >-
+  What the AI Gateway launch adds across connecting models, access, spend,
+  guardrails, routing, and observability. Browse the new features.
 noIndex: true
-description: What the AI Gateway launch adds across connecting models, access, spend, guardrails, routing, and observability. Browse the new features.
 ---
 
 # Release Notes

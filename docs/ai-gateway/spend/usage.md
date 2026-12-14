@@ -1,14 +1,16 @@
 ---
-hidden: true
+description: >-
+  Track what AI Gateway model requests cost this month, which teams, people,
+  keys, and providers spend the most, and which budgets are close to their
+  limit.
 noIndex: true
-description: Track what AI Gateway model requests cost this month, which teams, people, keys, and providers spend the most, and which budgets are close to their limit.
 ---
 
 # Review usage
 
 The **Usage** page shows who is spending, on which provider, and which budgets are close to their limit.
 
-<figure><img src="../.gitbook/assets/usage.png" alt="Usage page with spend summary cards, a table of keys and people, and spend by provider."><figcaption>The page shows spend by team, person, key, and provider.</figcaption></figure>
+<figure><img src="../.gitbook/assets/usage.png" alt="Usage page with spend summary cards, a table of keys and people, and spend by provider."><figcaption><p>The page shows spend by team, person, key, and provider.</p></figcaption></figure>
 
 ## Overview
 
@@ -18,32 +20,7 @@ Use this page when you check spend or look for what drives it. It shows which te
 
 The following table describes the summary cards:
 
-<table>
-    <thead>
-        <tr>
-            <th width="240">Card</th>
-            <th>What it shows</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><strong>Spent this month</strong></td>
-            <td>The cost of model requests so far, compared with the AI Gateway budget if you have one. If the budget's period isn't a month, the card follows that period.</td>
-        </tr>
-        <tr>
-            <td><strong>Heading for</strong></td>
-            <td>The expected total if you keep spending at the same pace.</td>
-        </tr>
-        <tr>
-            <td><strong>Over 80% of a budget</strong></td>
-            <td>How many budgets are close to their limit or used up. Select the card to filter the table by **Used**.</td>
-        </tr>
-        <tr>
-            <td><strong>Calls</strong></td>
-            <td>The number of calls and tokens.</td>
-        </tr>
-    </tbody>
-</table>
+<table><thead><tr><th width="240">Card</th><th>What it shows</th></tr></thead><tbody><tr><td><strong>Spent this month</strong></td><td>The cost of model requests so far, compared with the AI Gateway budget if you have one. If the budget's period isn't a month, the card follows that period.</td></tr><tr><td><strong>Heading for</strong></td><td>The expected total if you keep spending at the same pace.</td></tr><tr><td><strong>Over 80% of a budget</strong></td><td>How many budgets are close to their limit or used up. Select the card to filter the table by **Used**.</td></tr><tr><td><strong>Calls</strong></td><td>The number of calls and tokens.</td></tr></tbody></table>
 
 ## Teams, people, and keys
 

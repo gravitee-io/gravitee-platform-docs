@@ -1,14 +1,15 @@
 ---
-hidden: true
+description: >-
+  Change the AI Gateway path, refresh the model catalog, set provider timeouts
+  and key lifetimes, and turn tracing on or off, from one page of settings.
 noIndex: true
-description: Change the AI Gateway path, refresh the model catalog, set provider timeouts and key lifetimes, and turn tracing on or off, from one page of settings.
 ---
 
 # Configure AI Gateway settings
 
 The **Settings** page holds the options that you set once. They cover the path that your apps call, how models stay current, and how AI Gateway reaches providers. They also cover how long keys live and what AI Gateway traces.
 
-<figure><img src="../.gitbook/assets/settings.png" alt="Settings page with the path prefix, model catalog, updates, and provider timeouts."><figcaption>The page groups the settings that you set once.</figcaption></figure>
+<figure><img src="../.gitbook/assets/settings.png" alt="Settings page with the path prefix, model catalog, updates, and provider timeouts."><figcaption><p>The page groups the settings that you set once.</p></figcaption></figure>
 
 All settings share one **Save** bar. Changes apply when you save. To drop your changes, click **Discard**.
 
@@ -37,32 +38,7 @@ The **Source** card is read-only. It shows whether the registry was read or a bu
 
 These limits apply to every provider connection. Leave a field empty to keep the default. The following table lists the provider timeouts:
 
-<table>
-    <thead>
-        <tr>
-            <th width="240">Setting</th>
-            <th>What it limits</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><strong>Read timeout</strong></td>
-            <td>The longest a provider can go without sending anything. A long prompt answered without streaming sends nothing until it's done. The default is 10 seconds.</td>
-        </tr>
-        <tr>
-            <td><strong>Connect timeout</strong></td>
-            <td>The longest that opening a connection to a provider can take. The default is 3 seconds.</td>
-        </tr>
-        <tr>
-            <td><strong>Idle timeout</strong></td>
-            <td>How long an unused connection stays open. The default is 0, which never closes it.</td>
-        </tr>
-        <tr>
-            <td><strong>Connections per provider</strong></td>
-            <td>How many connections AI Gateway opens to each provider. Calls beyond that wait for a free connection. The default is 20.</td>
-        </tr>
-    </tbody>
-</table>
+<table><thead><tr><th width="240">Setting</th><th>What it limits</th></tr></thead><tbody><tr><td><strong>Read timeout</strong></td><td>The longest a provider can go without sending anything. A long prompt answered without streaming sends nothing until it's done. The default is 10 seconds.</td></tr><tr><td><strong>Connect timeout</strong></td><td>The longest that opening a connection to a provider can take. The default is 3 seconds.</td></tr><tr><td><strong>Idle timeout</strong></td><td>How long an unused connection stays open. The default is 0, which never closes it.</td></tr><tr><td><strong>Connections per provider</strong></td><td>How many connections AI Gateway opens to each provider. Calls beyond that wait for a free connection. The default is 20.</td></tr></tbody></table>
 
 Enter a number above zero. The timeouts are in seconds. The longest timeout is one hour. When you save a timeout and a provider connection exists, AI Gateway redeploys the LLM proxy.
 
