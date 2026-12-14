@@ -24,8 +24,8 @@ Action Required: If your clients use internal URLs, set `security.oidc.http.clie
 
 AM 4.15 ships version 3.0.0 of the certificate-based authentication (CBA) plugin. The plugin has two changes:
 
-* The gateway accepts the CBA login callback only when the callback host is a domain virtual host, or a host listed in `auth.cba.trustedCallbackHosts`. If a domain has no virtual host and no trusted host, the gateway rejects every CBA login for that domain with "Invalid callback URL". At startup, the gateway logs `CBA callbacks for domain <name> will be rejected` for each such domain.
-* The CBA login form must send a CSRF token. If a custom `cba_login` template doesn't include the token field, the gateway rejects the login and shows "Your session expired, please try again."
+* The gateway accepts the CBA login callback only when the callback host is a domain virtual host, or a host listed in `auth.cba.trustedCallbackHosts`. If a domain has no virtual host and no trusted host, the gateway rejects every CBA login for that domain with `Invalid callback URL`. At startup, the gateway logs `CBA callbacks for domain <name> will be rejected` for each such domain.
+* The CBA login form must send a CSRF token. If a custom `cba_login` template doesn't include the token field, the gateway rejects the login and shows `Your session expired, please try again.`
 
 Action Required:
 
@@ -66,7 +66,7 @@ Action Required: If an application sends an ID token issued to another applicati
 
 **SAML 2.0 identity provider checks more of the SAML response**
 
-The SAML 2.0 identity provider checks the status, the destination, the recipient, the audience, and the issuer of the SAML response, in addition to the signature and the dates. The maximum date validation tolerance is 300 seconds. For the full list of checks, see [Add a SAML 2.0 identity provider](../../guides/identity-providers/enterprise-identity-providers/saml-2.0.md#validation-of-the-saml-response).
+The SAML 2.0 identity provider checks the status, the destination, the recipient, the audience, and the issuer of the SAML response. It still checks the signature and the dates. The maximum date validation tolerance is 300 seconds. For the full list of checks, see [Add a SAML 2.0 identity provider](../../guides/identity-providers/enterprise-identity-providers/saml-2.0.md#validation-of-the-saml-response).
 
 Action Required: If a reverse proxy is in front of the AM Gateway, make sure that it forwards the `X-Forwarded-*` headers. The `Recipient` and the `Destination` of the response must match the callback URL that AM resolves from the request. If the proxy drops these headers, SAML logins fail. If you set **Date Validation Tolerance** above 300 seconds, AM uses 300 seconds.
 

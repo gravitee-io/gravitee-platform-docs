@@ -53,7 +53,7 @@ From SAML IdP plugin v1.4.0, encrypted assertion responses can be handled and de
 
 ## Validation of the SAML response
 
-From AM 4.10.35, AM checks these items of the SAML response, in addition to the signature and the dates:
+From AM 4.10.35, AM checks the signature and the dates of the SAML response. AM also checks these items:
 
 * The status is `Success`.
 * If the response has a `Destination`, it matches the AM callback URL.

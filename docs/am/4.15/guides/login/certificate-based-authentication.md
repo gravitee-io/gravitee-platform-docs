@@ -35,7 +35,7 @@ INFO  i.g.a.g.h.v.VertxSecurityDomainHandler - 	 Authenticator cba-authenticator
 
 `auth.cba.trustedCallbackHosts` - A comma-separated list of hosts that the gateway accepts as the CBA login callback host. Default is empty. Use the host that users use to reach the AM login page. To match one port only, add the port to the entry, for example `auth.example.com:8443`.
 
-The gateway accepts the callback only when its host is a virtual host of the domain, or a host in `auth.cba.trustedCallbackHosts`. If a domain has no virtual host and the list is empty, every CBA login for that domain fails with "Invalid callback URL". At startup, the gateway logs `CBA callbacks for domain <name> will be rejected` for each such domain.
+The gateway accepts the callback only when its host is a virtual host of the domain, or a host in `auth.cba.trustedCallbackHosts`. If a domain has no virtual host and the list is empty, every CBA login for that domain fails with `Invalid callback URL`. At startup, the gateway logs `CBA callbacks for domain <name> will be rejected` for each such domain.
 
 {% tabs %}
 {% tab title="gravitee.yml" %}
@@ -112,7 +112,7 @@ The `cba_login` template renders the CBA login page. The login form must send a 
 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
 ```
 
-If the field is missing, the gateway rejects the login and shows "Your session expired, please try again."
+If the field is missing, the gateway rejects the login and shows `Your session expired, please try again.`
 
 ## Caveats
 

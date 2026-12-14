@@ -47,7 +47,7 @@ handlers:
         enabled: false
 ```
 
-If a domain uses certificate-based authentication (CBA) and has no virtual host, add the host that users use to reach the AM login page to `auth.cba.trustedCallbackHosts`. Without this setting, every CBA login for that domain fails with "Invalid callback URL". For more information, see [Certificate Based Authentication](../../guides/login/certificate-based-authentication.md#gateway-settings).
+If a domain uses certificate-based authentication (CBA) and has no virtual host, add the host that users use to reach the AM login page to `auth.cba.trustedCallbackHosts`. Without this setting, every CBA login for that domain fails with `Invalid callback URL`. For more information, see [Certificate Based Authentication](../../guides/login/certificate-based-authentication.md#gateway-settings).
 
 ```yaml
 auth:
