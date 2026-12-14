@@ -183,7 +183,7 @@ Designed to support Google's Agent-to-Agent (A2A) protocol. It facilitates commu
 
 | Plugin version | APIM version     |
 | -------------- | ---------------- |
-| 2.x            | 4.11.0 to 4.14.x. Not supported, doesn't work |
+| 2.x            | 4.11.0 to 4.14.x. Not supported. |
 | 1.x            | 4.8.0 to 4.10.x  |
 
 **Configuration**
@@ -1175,7 +1175,7 @@ Designed to support Google's Agent-to-Agent (A2A) protocol. It facilitates commu
 
 | Plugin version | APIM version     |
 | -------------- | ---------------- |
-| 2.x            | 4.11.0 to 4.14.x. Not supported, doesn't work |
+| 2.x            | 4.11.0 to 4.14.x. Not supported. |
 | 1.x            | 4.8.0 to 4.10.x  |
 
 **Plugin identifier**

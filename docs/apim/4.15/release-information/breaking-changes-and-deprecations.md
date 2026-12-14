@@ -19,7 +19,7 @@ Here are the breaking changes from versions 4.X of Gravitee.
 
 ## Agent to Agent entrypoint and endpoint: Removed from the distribution
 
-The Agent to Agent entrypoint (`gravitee-entrypoint-agent-to-agent`) and endpoint (`gravitee-endpoint-agent-to-agent`) are no longer in the APIM distribution. Gravitee no longer supports them, and they don't work since 4.11.0. Before you upgrade, recreate the APIs that use them as A2A Proxy APIs. For more information, see [Set up an AI Agent (A2A) Proxy](../ai-agent-management/create-an-a2a-proxy.md).
+The Agent to Agent entrypoint (`gravitee-entrypoint-agent-to-agent`) and endpoint (`gravitee-endpoint-agent-to-agent`) are no longer in the APIM distribution. Gravitee no longer supports them, and they haven't worked since 4.11.0. Before you upgrade, recreate the APIs that use them as A2A Proxy APIs. For more information, see [Set up an AI Agent (A2A) Proxy](../ai-agent-management/create-an-a2a-proxy.md).
 
 # 4.14.0
 
