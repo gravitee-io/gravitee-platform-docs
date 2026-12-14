@@ -20,6 +20,24 @@ The AM Gateway no longer fetches `jwks_uri`, `request_uri`, or `sector_identifie
 
 Action Required: If your clients use internal URLs, set `security.oidc.http.client.allowPrivateIpAddress` to `true` in `gravitee.yml`. For `jwks_uri`, you can instead configure the client's keys inline as a JSON Web Key Set (JWKS). See [Configure client URI fetching](../configuration/configure-am-gateway/README.md#configure-client-uri-fetching).
 
+**Certificate-based authentication needs a trusted callback host and a CSRF token**
+
+AM 4.15 ships version 3.0.0 of the certificate-based authentication (CBA) plugin. The plugin has two changes:
+
+* The gateway accepts the CBA login callback only when the callback host is a domain virtual host, or a host listed in `auth.cba.trustedCallbackHosts`. If a domain has no virtual host and no trusted host, the gateway rejects every CBA login for that domain with "Invalid callback URL". At startup, the gateway logs `CBA callbacks for domain <name> will be rejected` for each such domain.
+* The CBA login form must send a CSRF token. If a custom `cba_login` template doesn't include the token field, the gateway rejects the login and shows "Your session expired, please try again."
+
+Action Required:
+
+* If a domain uses CBA without virtual hosts, add the host that users use to reach the AM login page to `auth.cba.trustedCallbackHosts` in the gateway `gravitee.yml`. For more information, see [Certificate Based Authentication](../../guides/login/certificate-based-authentication.md#gateway-settings).
+* If you customized the `cba_login` template on a domain, on an application, or in a theme, add this field inside the form:
+
+```html
+<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+```
+
+The default `cba_login` template already contains the field.
+
 ### 4.14.0
 
 Check these changes before you upgrade to AM 4.14.0.
