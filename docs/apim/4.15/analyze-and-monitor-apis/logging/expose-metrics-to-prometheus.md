@@ -82,15 +82,9 @@ services:
 
 Default values are `local`, `http_method` and `http_code`. For a full list of labels, see [Enum Label](https://vertx.io/docs/apidocs/io/vertx/micrometer/Label.html).
 
-Vert.x 4 is used by default. We have introduced a new field in the Prometheus configuration to enable the use of Vert.x 3 label names. To use old labels, set `version` to `3.10`:
-
-```yaml
-services:
-  metrics:
-    prometheus:
-      naming:
-        version: 3.10
-```
+{% hint style="warning" %}
+From 4.15.0, the Vert.x 3 metric names are no longer available. The Gateway and the Management API ignore `services.metrics.prometheus.naming.version: 3.10`, log a warning at startup, and expose the metrics under their current names. If you set `naming.version` to `3.10`, update the dashboards and alerts that use the Vert.x 3 names, and then remove the setting. For more information, see [Breaking changes and deprecations](../../release-information/breaking-changes-and-deprecations.md).
+{% endhint %}
 
 ## Kafka active connections
 
