@@ -14,6 +14,7 @@ description: >-
 
 <summary>Breaking changes</summary>
 
+* The AM Gateway no longer fetches `jwks_uri`, `request_uri`, or `sector_identifier_uri` documents that resolve to non-public addresses. Set `security.oidc.http.client.allowPrivateIpAddress` to `true` to allow them.
 * Certificate-based authentication (CBA) accepts the login callback only when its host is a domain virtual host or is listed in the new gateway setting `auth.cba.trustedCallbackHosts`. A custom `cba_login` template must include the CSRF token field. For the required actions, see [Breaking Changes for Access Management](../../getting-started/install-and-upgrade-guides/breaking-changes-for-access-management.md).
 * The Management API and the AM Gateway refuse to start when `jwt.secret` is missing, is the former default value, or is shorter than 32 bytes.
 * Access tokens use the `at+jwt` type. Set `handlers.oauth2.accessToken.atJwt.enabled` to `false` to keep `JWT`.

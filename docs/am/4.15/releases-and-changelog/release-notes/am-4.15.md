@@ -8,6 +8,11 @@ description: Release notes for Gravitee Access Management 4.15.
 
 Check these changes before you upgrade to AM 4.15. For the required actions, see [Breaking Changes for Access Management](../../getting-started/install-and-upgrade-guides/breaking-changes-for-access-management.md).
 
+#### **Client URI fetching blocks non-public addresses**
+
+* The AM Gateway no longer fetches `jwks_uri`, `request_uri`, or `sector_identifier_uri` documents that resolve to non-public addresses, such as loopback, private, and link-local addresses. It doesn't follow redirects for these requests.
+* If your clients use internal URLs, set `security.oidc.http.client.allowPrivateIpAddress` to `true` in `gravitee.yml`. For `jwks_uri`, you can instead configure the client's keys inline as a JSON Web Key Set (JWKS). See [Configure client URI fetching](../../getting-started/configuration/configure-am-gateway/README.md#configure-client-uri-fetching).
+
 #### **Certificate-based authentication needs a trusted callback host and a CSRF token**
 
 * AM 4.15 ships version 3.0.0 of the certificate-based authentication (CBA) plugin.
