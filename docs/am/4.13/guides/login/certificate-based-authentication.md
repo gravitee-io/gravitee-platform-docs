@@ -33,7 +33,7 @@ INFO  i.g.a.g.h.v.VertxSecurityDomainHandler - 	 Authenticator cba-authenticator
 
 `http.ssl.certificateHeader` - Header where the peer certificate is read if there are no sslSession (default is null)
 
-`auth.cba.trustedCallbackHosts` - A comma-separated list of hosts that the gateway accepts as the CBA login callback host. Default is empty. Use the host that users use to reach the AM login page. To match one port only, add the port to the entry, for example `auth.example.com:8443`. Available from AM 4.13.13.
+`auth.cba.trustedCallbackHosts` - A comma-separated list of hosts that the gateway accepts as the CBA login callback host. Default is empty. Use the host that users use to reach the AM login page. To match one port only, add the port to the entry, for example `auth.example.com:8443`. Available from AM 4.13.14.
 
 The gateway checks the callback host against the virtual hosts of the domain and the hosts in `auth.cba.trustedCallbackHosts`. If the domain has no virtual host and the list is empty, the gateway accepts the callback and logs a warning that the callback host is not verified. Set `auth.cba.trustedCallbackHosts` for each domain that has no virtual host.
 

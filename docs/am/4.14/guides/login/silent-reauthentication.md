@@ -17,7 +17,7 @@ To trigger the silent re-authentication, your application must call the [authori
 
 If the ID token is valid, the end user will be (re)connected and AM will respond with an authorization code, otherwise `login_required` error will be sent to your application.
 
-From AM 4.14.4, the ID token must be issued to the application that sends the request. Its `aud` claim must contain the `client_id` of the request. If the ID token is issued to another application, AM ignores the hint, and a request without a session gets the `login_required` error.
+From AM 4.14.5, the ID token must be issued to the application that sends the request. Its `aud` claim must contain the `client_id` of the request. If the ID token is issued to another application, AM ignores the hint, and a request without a session gets the `login_required` error.
 
 To enable silent re-authentication feature :
 

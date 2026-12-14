@@ -12,7 +12,7 @@ metaLinks:
 
 Here are the breaking changes from versions 4.X of Gravitee.
 
-### 4.14.4
+### 4.14.5
 
 **Silent re-authentication accepts only an ID token issued to the requesting application**
 
