@@ -1,7 +1,7 @@
 ---
 hidden: false
 noIndex: false
-description: Check what approvers decided and whether the approved calls ran. Follow the steps to find, open, and export decisions.
+description: Check what approvers decided and whether approved calls ran. Use this reference to find, open, and export decisions in History.
 ---
 
 # Review the decision history
@@ -23,10 +23,10 @@ The following table describes the columns of the history table:
 | **Tool** | The tool the agent called. |
 | **Proxy** | The proxy that held the call. |
 | **Rule** | The rule that held the call. |
-| **Grant** | Once, or the length of a time-based approval. |
-| **Decided by** | The approver. |
-| **Decided** | When the decision was made. |
-| **Tool result** | What happened to the call after the decision. |
+| **Grant** | **None** when the request was not approved, **Once**, or the length of a time-based approval. |
+| **Decided by** | The approver. A dash when nobody decided. |
+| **Decided** | When the decision was made, or the deadline when the request expired. A dash for a pending request. |
+| **Tool result** | What happened to the call after the decision. Empty for a pending request. |
 
 The **Tool result** column shows one of the following values:
 
@@ -46,7 +46,7 @@ Search by tool, proxy, agent, or rule name. Filter by proxy or decision. By defa
 
 ## Open an approval
 
-Select a row to see the status, the arguments, the decision details, and the rule that held the call. A pending approval also shows the time left before the call is denied.
+Select the tool name in a row to see the status, the arguments, the decision details, and the rule that held the call. A pending approval also shows the time left before the call is denied.
 
 ## Export
 

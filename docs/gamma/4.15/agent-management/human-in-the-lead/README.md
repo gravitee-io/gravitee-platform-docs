@@ -1,7 +1,7 @@
 ---
 hidden: false
 noIndex: false
-description: Hold an agent's MCP tool call until a person approves it. Learn what Human In the Lead does and how to set it up.
+description: Human In the Lead holds an agent's MCP tool call until a person approves it. Learn how it works and when to use it in Gravitee Gamma.
 ---
 
 # Human In the Lead
@@ -10,7 +10,7 @@ Hold an agent's MCP tool call until a person approves it. Human In the Lead (HIT
 
 An approval rule names the tools to hold, optional conditions on the call's arguments, and the people who can approve. When a call matches a rule, the gateway holds it instead of sending it to the tool. An approver approves or rejects it in the Inbox. Calls that match no rule run as usual.
 
-## What it does
+## Overview
 
 Human In the Lead does the following:
 
@@ -18,6 +18,15 @@ Human In the Lead does the following:
 - Lets an approver approve the call once, approve matching calls for a set time, or reject it with a reason.
 - Tells the agent whether the call is waiting, approved, rejected, or expired.
 - Notifies approvers by email or webhook, and keeps a history of every decision.
+
+In the Gravitee Gamma console, the **Human In the Lead** section has the following pages:
+
+- **Inbox.** Approvers decide on held calls in the Inbox.
+- **Rules.** You create and manage approval rules on this page.
+- **Notifications.** You save email and webhook destinations on this page.
+- **History.** You review every decision on this page.
+
+Use Human In the Lead when a tool call needs a person's approval before it runs. Without an approval rule, every call goes straight through.
 
 ## How it works
 
@@ -30,6 +39,15 @@ The following table shows what happens when an agent calls a tool:
 | 3 | If a rule matches, the gateway holds the call. The agent is told the call is waiting and checks back. See [While the call waits](../govern/require-human-approval-for-mcp-tool-calls.md#while-the-call-waits). |
 | 4 | An approver approves or rejects the call in the Inbox. |
 | 5 | If approved, the call runs and the agent gets the tool's result. If rejected or expired, the call does not run and the agent is told why. |
+
+## Use cases
+
+Human In the Lead fits the following scenarios:
+
+- **Hold a tool by name.** Hold every call to a tool such as `refund_order` until an approver decides.
+- **Hold a call by its arguments.** Hold only the calls whose arguments match a condition, such as an `amount` greater than `1000`.
+- **Approve repeated calls for a set time.** Approve the same call for a set time, so the approver isn't asked again.
+- **Keep a record of decisions.** Review who decided each call, and whether the approved call ran.
 
 ## Before you start
 

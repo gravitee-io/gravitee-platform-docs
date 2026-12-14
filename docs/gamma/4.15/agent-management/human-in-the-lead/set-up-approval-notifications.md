@@ -6,9 +6,28 @@ description: Send an email or webhook to approvers when a call is held. Follow t
 
 # Set up approval notifications
 
-A notification sends an email or a webhook to approvers when a call is held, so they don't have to watch the Inbox. You save a notification once, then attach it to rules.
+## Overview
 
-## Create a notification
+* **Outcome.** Approvers receive an email or a webhook when a call is held, so they don't have to watch the Inbox. You save a notification once, and then attach it to rules. A rule sends to a saved notification only when that rule selects it.
+* **Use this when.** You want approvers to learn about a held call without watching the Inbox.
+* **Not covered here.** To create the rules that hold calls, see [Create approval rules](create-approval-rules.md). To approve or reject a held call, see [Decide on held tool calls](decide-on-held-tool-calls.md). To change the text of the emails, see [Customize notification templates](../../platform-management/customize-notification-templates.md).
+
+## Prerequisites
+
+Before you begin, ensure you have met the following requirements:
+
+* The requirements in [Human In the Lead](README.md#before-you-start).
+* An approval rule to attach the notification to. See [Create approval rules](create-approval-rules.md).
+* The permission to view and create notifications. To edit a notification, or to add destinations on a rule, you also need the permission to update notifications.
+
+## Set up approval notifications
+
+To configure approval notifications, complete the following steps:
+
+1. [Create a notification](#create-a-notification)
+2. [Attach notifications to a rule](#attach-notifications-to-a-rule)
+
+### Create a notification
 
 1. Open **Human In the Lead**.
 2. Click **Notifications**.
@@ -34,23 +53,48 @@ The following table lists the events that send a notice:
 
 A disabled notification keeps its settings and sends nothing.
 
-To change the text of the emails, see [Customize notification templates](../../platform-management/customize-notification-templates.md).
+#### Verification
 
-## Attach notifications to a rule
+To confirm that the notification was saved, complete the following steps:
 
-Open the rule, and then go to its **Notifications** section. Choose one of the following options:
+1. Check that the **Notification created** message appears.
+2. Check that the notification is listed under **Saved notifications**, with the notifier, number of events, and target you entered.
+3. Check that its **Enabled** switch is on.
 
-| Option | Use it to |
-| --- | --- |
-| **Use a saved notification** | Reuse a notification on many rules. Pick up to 20 per rule. |
-| **Create one on this rule** | Add a destination that only this rule needs. Add up to 10 per rule. |
-| **Disable notifications** | Hold the call without sending a notice. |
+### Attach notifications to a rule
 
-Under **Schedule**, the default is **Notify once**, when the request is created. To send reminders, choose **Remind until someone decides**, and then set **Every** a number of minutes. The field starts at 10. A request gets at most 10 reminders, and only notifications with the **Reminder** event send them.
+1. Open the rule.
+2. Go to its **Notifications** section.
+3. Choose one of the options described in the following table:
+
+    | Option | Use it to |
+    | --- | --- |
+    | **Use a saved notification** | Reuse a notification on many rules. Pick up to 20 per rule. |
+    | **Create one on this rule** | Add a destination that only this rule needs. Add up to 10 per rule. |
+    | **Disable notifications** | Hold the call without sending a notice. |
+
+4. If you chose **Use a saved notification**, select the destinations this rule uses under **Saved notifications**.
+5. If you chose **Create one on this rule**, click **Add**, and then complete the form.
+6. To send reminders, under **Schedule**, choose **Remind until someone decides**, and then set **Every** a number of minutes.
+7. Click **Save changes**.
+
+By default, **Schedule** is **Notify once**, which sends one notice when the request is created. The **Every** field starts at 10. A request gets at most 10 reminders, and only notifications with the **Reminder** event send them.
+
+#### Verification
+
+To confirm that the notification is attached, complete the following steps:
+
+1. Check that the **Rule updated** message appears.
+2. On the **Rules** page, check the **Reminder** column for the rule. It shows **Off**, **Once**, or **Every** followed by the number of minutes.
+3. Open the rule again, and check that your notification is selected under **Saved notifications** or listed under **Rule destinations**.
 
 ## Verification
 
-Ensure human approval is on for the proxy, then call a tool that the rule matches. The destination receives an **Approval required** notice.
+To confirm that the task succeeded, complete the following steps:
+
+1. Ensure human approval is on for the proxy. See [Require human approval for MCP tool calls](../govern/require-human-approval-for-mcp-tool-calls.md).
+2. Call a tool that the rule matches.
+3. Check that the destination receives an **Approval required** notice.
 
 ## Next steps
 
