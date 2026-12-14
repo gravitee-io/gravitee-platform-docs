@@ -13,6 +13,28 @@ description: Upgrading Access Management 4.14 creates application table indexes 
 **Run scripts on the correct database:** `gravitee` is not always the default database. Run `show dbs` to return your database name.
 {% endhint %}
 
+## 4.15 Upgrade guide
+
+### Configuration to adapt
+
+#### Gateway gravitee.yml
+
+If a domain uses certificate-based authentication (CBA) and has no virtual host, add the host that users use to reach the AM login page to `auth.cba.trustedCallbackHosts`. Without this setting, every CBA login for that domain fails with "Invalid callback URL". For more information, see [Certificate Based Authentication](../../guides/login/certificate-based-authentication.md#gateway-settings).
+
+```yaml
+auth:
+  cba:
+    trustedCallbackHosts: auth.example.com
+```
+
+#### Custom templates
+
+If you customized the `cba_login` template on a domain, on an application, or in a theme, add the CSRF token field inside the form. Without this field, the gateway rejects the CBA login.
+
+```html
+<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+```
+
 ## 4.13 Upgrade guide
 
 ### Before the upgrade
