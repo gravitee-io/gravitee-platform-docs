@@ -5,6 +5,27 @@ noIndex: false
 
 # APIM 4.12.x
  
+## Gravitee API Management 4.12.42 - December 14, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* JS file missing from portal UI container image [#12055](https://github.com/gravitee-io/issues/issues/12055)
+* The New Developer Portal drops the logo and favicon, and the Console theme editor stays blank, when a portal theme sets only the primary color. [#12079](https://github.com/gravitee-io/issues/issues/12079)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.12.41 - December 11, 2026
 <details>
 
