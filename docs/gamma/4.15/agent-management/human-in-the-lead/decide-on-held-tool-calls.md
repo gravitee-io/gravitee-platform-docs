@@ -8,9 +8,7 @@ description: Approve or reject the MCP tool calls that wait for your decision. F
 
 ## Overview
 
-* **Outcome.** A held tool call is approved or rejected. The Inbox is where approvers decide on the tool calls that approval rules hold. A held call waits there until an approver approves or rejects it, or until it expires.
-* **Use this when.** An approval rule holds a tool call, and you are an approver for that rule.
-* **Not covered here.** To create the rules that hold calls, see [Create approval rules](create-approval-rules.md). To turn on human approval for a proxy, see [Require human approval for MCP tool calls](../govern/require-human-approval-for-mcp-tool-calls.md). To notify approvers, see [Set up approval notifications](set-up-approval-notifications.md).
+The Inbox is where approvers decide on the tool calls that approval rules hold. A held call waits there until an approver approves or rejects it, or until it expires. Use this page when an approval rule holds a tool call and you are an approver for that rule. To create the rules that hold calls, see [Create approval rules](create-approval-rules.md). To turn on human approval for a proxy, see [Require human approval for MCP tool calls](../govern/require-human-approval-for-mcp-tool-calls.md). To notify approvers, see [Set up approval notifications](set-up-approval-notifications.md).
 
 ## Prerequisites
 

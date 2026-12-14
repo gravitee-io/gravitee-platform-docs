@@ -6,9 +6,7 @@ description: Turn on human approval for an MCP Proxy or MCP Studio, and see how 
 
 ## Overview
 
-* **Outcome.** Human approval is on for an MCP Proxy or MCP Studio, so that your approval rules can hold its tool calls. A call is held when an enabled approval rule matches it and human approval is on for the proxy that serves it.
-* **Use this when.** You have approval rules, and you want them to hold the tool calls of a proxy.
-* **Not covered here.** To create the rules, see [Create approval rules](../human-in-the-lead/create-approval-rules.md). To approve or reject a held call, see [Decide on held tool calls](../human-in-the-lead/decide-on-held-tool-calls.md). To notify approvers, see [Set up approval notifications](../human-in-the-lead/set-up-approval-notifications.md).
+Turning on human approval for an MCP Proxy or MCP Studio lets your approval rules hold its tool calls. A call is held when an enabled approval rule matches it and human approval is on for the proxy that serves it. Use this page when you have approval rules and you want them to hold the tool calls of a proxy. To create the rules, see [Create approval rules](../human-in-the-lead/create-approval-rules.md). To approve or reject a held call, see [Decide on held tool calls](../human-in-the-lead/decide-on-held-tool-calls.md). To notify approvers, see [Set up approval notifications](../human-in-the-lead/set-up-approval-notifications.md).
 
 ## Prerequisites
 

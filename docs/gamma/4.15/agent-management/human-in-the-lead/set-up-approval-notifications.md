@@ -8,9 +8,7 @@ description: Send an email or webhook to approvers when a call is held. Follow t
 
 ## Overview
 
-* **Outcome.** Approvers receive an email or a webhook when a call is held, so they don't have to watch the Inbox. You save a notification once, and then attach it to rules. A rule sends to a saved notification only when that rule selects it.
-* **Use this when.** You want approvers to learn about a held call without watching the Inbox.
-* **Not covered here.** To create the rules that hold calls, see [Create approval rules](create-approval-rules.md). To approve or reject a held call, see [Decide on held tool calls](decide-on-held-tool-calls.md). To change the text of the emails, see [Customize notification templates](../../platform-management/customize-notification-templates.md).
+Approvers can receive an email or a webhook when a call is held, so they don't have to watch the Inbox. You save a notification once, and then attach it to rules. A rule sends to a saved notification only when that rule selects it. Use this page when you want approvers to learn about a held call without watching the Inbox. To create the rules that hold calls, see [Create approval rules](create-approval-rules.md). To approve or reject a held call, see [Decide on held tool calls](decide-on-held-tool-calls.md). To change the text of the emails, see [Customize notification templates](../../platform-management/customize-notification-templates.md).
 
 ## Prerequisites
 
