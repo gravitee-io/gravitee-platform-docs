@@ -8,9 +8,7 @@ description: Create approval rules that hold matching MCP tool calls until an ap
 
 ## Overview
 
-* **Outcome.** An approval rule that decides which MCP tool calls need a person's approval. It names the tools to hold, optional conditions on their arguments, and the people who can approve.
-* **Use this when.** You want an approver to decide on certain tool calls before they run.
-* **Not covered here.** A rule holds calls only once human approval is on for the proxy. See [Require human approval for MCP tool calls](../govern/require-human-approval-for-mcp-tool-calls.md). To notify approvers, see [Set up approval notifications](set-up-approval-notifications.md). To approve or reject a held call, see [Decide on held tool calls](decide-on-held-tool-calls.md).
+An approval rule decides which MCP tool calls need a person's approval before they run. It names the tools to hold, optional conditions on their arguments, and the people who can approve. Use this page when you want an approver to decide on certain tool calls. A rule holds calls only once human approval is on for the proxy, which [Require human approval for MCP tool calls](../govern/require-human-approval-for-mcp-tool-calls.md) describes. To notify approvers, see [Set up approval notifications](set-up-approval-notifications.md). To approve or reject a held call, see [Decide on held tool calls](decide-on-held-tool-calls.md).
 
 ## Prerequisites
 
