@@ -1,7 +1,7 @@
 ---
 hidden: false
 noIndex: false
-description: Custom plugins add your own policies and resources to an organization's catalog, without the Management API loading their code. Upload, inspect, replace, and delete them from the Gamma console.
+description: Custom plugins add your own policies and resources to the Gravitee platform catalog. Follow the steps to upload, inspect, replace, and delete them.
 ---
 
 # Manage custom plugins
@@ -16,13 +16,13 @@ Custom plugins are available from Gamma 4.14.9.
 
 ## Understand how custom plugins work
 
-Custom plugins follow these rules:
+The following rules apply to custom plugins:
 
 * **Policies and resources only.** An archive that declares any other plugin type, such as an endpoint, an entrypoint, or a reporter, is refused.
-* **Per organization.** A custom plugin belongs to the organization that uploaded it. Every environment of the organization sees it, and other organizations don't. Deleting an organization deletes its custom plugins.
-* **One plugin per ID.** Uploading an archive whose plugin ID the organization already uses replaces that plugin. This is how you install a new version.
+* **Per organization.** A custom plugin belongs to the organization that uploaded it. Every environment of the organization sees it, and other organizations don't. If you delete an organization, its custom plugins are deleted with it.
+* **One plugin per ID.** An archive whose plugin ID the organization already uses replaces that plugin. This is how you install a new version.
 * **Installed plugins come first.** An archive whose plugin ID belongs to a plugin installed on the Management API is refused, because the installed plugin would hide it everywhere.
-* **The gateways are unchanged.** Uploading a custom plugin doesn't send the archive to any gateway. A gateway runs only the plugins installed in its own plugins directory. To install a plugin on a gateway, see [Deploy plugins](https://documentation.gravitee.io/apim/plugins/deployment).
+* **The gateways are unchanged.** When you upload a custom plugin, the archive isn't sent to any gateway. A gateway runs only the plugins installed in its own plugins directory. To install a plugin on a gateway, see [Deploy plugins](https://documentation.gravitee.io/apim/plugins/deployment).
 
 {% hint style="warning" %}
 Install the archive on your gateways before you deploy an API that uses the plugin. A gateway that doesn't have the plugin can't run the policy or the resource.
@@ -40,11 +40,11 @@ To open it, complete the following steps:
 
 The page is listed only for a role that reads the organization's policies. The **Upload plugin** button appears only for a role that creates them, and the delete action only for a role that deletes them.
 
-A banner at the top of the page reads: "Custom plugins are never executed by the Management API. Install the same plugin on your gateways."
+The page shows a banner that reads: "Custom plugins are never executed by the Management API. Install the same plugin on your gateways."
 
 When the organization has no custom plugin yet, the page shows **No custom plugins yet**.
 
-<figure><img src=".gitbook/assets/gamma-platform-custom-plugins-empty.png" alt="The Custom plugins page under Organization, Design, with the banner, the All, Policies, and Resources filter, and the No custom plugins yet message"><figcaption><p>The <strong>Custom plugins</strong> page of an organization that has no custom plugin yet</p></figcaption></figure>
+<figure><img src=".gitbook/assets/gamma-platform-custom-plugins-empty.png" alt="The Custom plugins page with no custom plugins yet."><figcaption><p>The page shows this message until the organization uploads its first custom plugin.</p></figcaption></figure>
 
 ## Prepare the plugin archive
 
@@ -63,7 +63,7 @@ The Management API ignores every other file, including the classes and the libra
 
 A `.zip` must hold exactly one `.jar` at its root. This is the layout of the archives that the Gravitee plugin build produces, for example:
 
-```
+```text
 request-origin-header-policy-1.0.0.zip
 ├── request-origin-header-policy-1.0.0.jar   (holds plugin.properties)
 ├── request-origin-header.png
@@ -95,7 +95,7 @@ The icon must be a PNG or JPEG image, and the Management API checks the file con
 
 ### Schemas
 
-The Management API validates the configurations of the organization's APIs against the schemas of a custom plugin. It therefore refuses schemas that could slow it down or make it fetch content:
+The Management API validates the configurations of the organization's APIs against the schemas of a custom plugin. It therefore refuses schemas that could slow it down or make it fetch content. A schema must meet the following requirements:
 
 * Each schema file must be a valid JSON object.
 * Every `pattern` and `patternProperties` key must be a valid regular expression of 512 characters or fewer.
@@ -104,6 +104,8 @@ The Management API validates the configurations of the organization's APIs again
 * `$schema` must name a standard `json-schema.org` meta-schema.
 
 ### Size limits
+
+The following limits apply to an archive and the files in it:
 
 | Limit | Value |
 | ----- | ----- |
@@ -124,13 +126,13 @@ To upload a custom plugin, complete the following steps:
 2. In the **Upload plugin** dialog, drag and drop the archive, or select **Choose file** to browse for it.
 3. Select **Upload**.
 
-<figure><img src=".gitbook/assets/gamma-platform-custom-plugins-upload.png" alt="The Upload plugin dialog with a policy archive selected and the Upload button enabled"><figcaption><p>The <strong>Upload plugin</strong> dialog with an archive selected</p></figcaption></figure>
+<figure><img src=".gitbook/assets/gamma-platform-custom-plugins-upload.png" alt="The Upload plugin dialog with a policy archive selected."><figcaption><p>The dialog takes the same archive that you install on your gateways, up to 50 MB.</p></figcaption></figure>
 
 The console confirms with the plugin's name and version, for example `Request Origin Header 1.0.0 installed`, and the plugin appears in the list.
 
 When the archive is refused, the dialog keeps it selected and shows the reason under it. See [Troubleshoot an upload](#troubleshoot-an-upload).
 
-<figure><img src=".gitbook/assets/gamma-platform-custom-plugins-upload-error.png" alt="The Upload plugin dialog showing the error: A policy plugin with id [rate-limit] is already installed on the Management API: a custom plugin cannot replace it."><figcaption><p>An archive refused because its plugin ID belongs to a policy installed on the Management API</p></figcaption></figure>
+<figure><img src=".gitbook/assets/gamma-platform-custom-plugins-upload-error.png" alt="The Upload plugin dialog showing an error message under the selected archive."><figcaption><p>An archive is refused when its plugin ID already belongs to a plugin installed on the Management API.</p></figcaption></figure>
 
 ## Read the list of custom plugins
 
@@ -146,9 +148,9 @@ The table lists the organization's custom plugins, with the following columns:
 | **Category** | The `category` of the manifest, or **&#x2014;** when it has none. |
 | **Updated** | When the plugin was last uploaded. |
 
-The **All**, **Policies**, and **Resources** buttons above the table filter the list by type.
+The **All**, **Policies**, and **Resources** buttons filter the list by type.
 
-<figure><img src=".gitbook/assets/gamma-platform-custom-plugins-list.png" alt="The Custom plugins page listing a policy, Request Origin Header, and a resource, Partner Directory, with their plugin ID, type, version, category, and update date"><figcaption><p>The <strong>Custom plugins</strong> page with a custom policy and a custom resource</p></figcaption></figure>
+<figure><img src=".gitbook/assets/gamma-platform-custom-plugins-list.png" alt="The Custom plugins list with a custom policy and a custom resource."><figcaption><p>The filter buttons narrow the list to policies or to resources.</p></figcaption></figure>
 
 ## Inspect a custom plugin
 
@@ -158,7 +160,7 @@ Select a plugin's name to open its details panel. The header shows the plugin's 
 * **Schemas**. Each schema file of the archive, by name.
 * **Documentation**. Each documentation file of the archive, by name.
 
-<figure><img src=".gitbook/assets/gamma-platform-custom-plugin-details.png" alt="The details panel of the Request Origin Header policy, with its manifest keys and the content of its schema-form.json schema"><figcaption><p>The details panel of a custom policy</p></figcaption></figure>
+<figure><img src=".gitbook/assets/gamma-platform-custom-plugin-details.png" alt="The details panel of the Request Origin Header policy."><figcaption><p>The panel lists the manifest keys, the schemas, and the documentation files of the archive.</p></figcaption></figure>
 
 ## Install a new version of a custom plugin
 
@@ -170,14 +172,14 @@ Install the new version on your gateways too. The console doesn't know which ver
 
 ## Use a custom plugin in an API
 
-A custom plugin appears wherever the Gamma console lists the plugins of its type:
+A custom plugin appears wherever the Gamma console lists the plugins of its type, as in the following cases:
 
 * A custom policy appears in the policy catalog of the Policy Studio, under its category, together with the policies installed on the platform. This covers the organization's [platform policies](manage-platform-policies.md) and the flows of its APIs.
 * A custom resource appears in the list of resources you can add to an API.
 
 The console builds the configuration form of a custom plugin from its schema, as it does for an installed plugin.
 
-<figure><img src=".gitbook/assets/gamma-platform-custom-policy-in-studio.png" alt="The organization's Policy Studio with the Request Origin Header custom policy added to the Request Phase, and its configuration form built from the plugin schema: Header name, Header value, and Override an existing header"><figcaption><p>A custom policy in the Policy Studio. The <strong>Header name</strong>, <strong>Header value</strong>, and <strong>Override an existing header</strong> fields come from the plugin's schema.</p></figcaption></figure>
+<figure><img src=".gitbook/assets/gamma-platform-custom-policy-in-studio.png" alt="The Policy Studio with the Request Origin Header policy and its configuration form."><figcaption><p>The Header name, Header value, and Override an existing header fields come from the plugin's schema.</p></figcaption></figure>
 
 A custom policy runs on the phases that its manifest declares, as an installed policy does. When the manifest names a license feature in its `feature` key, the policy is subject to the same license checks as an installed policy that names this feature.
 
@@ -188,7 +190,7 @@ To delete a custom plugin, complete the following steps:
 1. On the **Custom plugins** page, select the delete icon at the end of the plugin's row.
 2. In the **Delete a custom plugin** dialog, select **Delete**.
 
-<figure><img src=".gitbook/assets/gamma-platform-custom-plugin-delete.png" alt="The Delete a custom plugin dialog asking to confirm the deletion of Partner Directory"><figcaption><p>The confirmation dialog of a deletion</p></figcaption></figure>
+<figure><img src=".gitbook/assets/gamma-platform-custom-plugin-delete.png" alt="The Delete a custom plugin dialog for the Partner Directory plugin."><figcaption><p>The console asks you to confirm before it deletes the plugin.</p></figcaption></figure>
 
 The console confirms with `Custom plugin deleted`.
 
@@ -208,7 +210,7 @@ Each upload and deletion records an event in the audit trail of the organization
 
 The **Target** column shows the plugin ID, for example `CUSTOM_PLUGIN: request-origin-header`. The event records the plugin's type, ID, name, and version, and the SHA-256 checksum of the uploaded archive. Compare the checksum with the archive installed on your gateways to check that they run the same file. The JSON Patch of a `CUSTOM_PLUGIN_UPDATED` event shows what the new upload changed.
 
-<figure><img src=".gitbook/assets/gamma-platform-custom-plugin-audit-event.png" alt="The Audit event panel of a CUSTOM_PLUGIN_UPDATED event, with a JSON Patch that replaces the checksum and the version 1.1.0"><figcaption><p>A <code>CUSTOM_PLUGIN_UPDATED</code> event. The <strong>User</strong> field is obscured in this example.</p></figcaption></figure>
+<figure><img src=".gitbook/assets/gamma-platform-custom-plugin-audit-event.png" alt="The Audit event panel of a CUSTOM_PLUGIN_UPDATED event."><figcaption><p>The JSON Patch replaces the checksum and the version, and the User field is obscured in this example.</p></figcaption></figure>
 
 These events appear on the Audit page of the **Organization** section. The event type filter of that page doesn't list them, so look them up by their **Event** or **Target** column. For more information, see [Review organization and environment audit logs](review-audit-logs.md).
 

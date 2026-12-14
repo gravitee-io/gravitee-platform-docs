@@ -22,7 +22,7 @@ The end user setting now controls whether the end user can be used in Observabil
 
 #### Custom policy and resource plugins
 
-* Upload a policy or resource plugin archive from **Organization** > **Design** > **Custom plugins**, and use it in the Policy Studio and in the resources of the organization's APIs.
+* Upload a policy or resource plugin archive on the **Custom plugins** page, in the **Design** group of the **Organization** section, and use it in the Policy Studio and in the resources of the organization's APIs.
 * The Management API never loads the plugin's code. It reads only its manifest, schemas, documentation, and icon. Install the same archive on your gateways.
 * Uploading an archive with the same plugin ID installs a new version. A plugin ID used by a plugin installed on the Management API is refused.
 * Uploads, replacements, and deletions are recorded in the organization's audit trail, with the SHA-256 checksum of the archive.
