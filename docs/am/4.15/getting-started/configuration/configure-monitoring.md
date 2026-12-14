@@ -66,17 +66,9 @@ Enabling labels may result in a high cardinality in values, which can cause issu
 
 Default values are `local`, `http_method` and `http_code`.
 
-{% hint style="info" %}
-Starting from the version 3.10.0, Gravitee AM uses Vert.x 4 and the metrics labels have been renamed. We have introduced a new field in prometheus configuration that you can configure to use old Vert.x 3 label names. Set it to 3.10, to use old labels.
+{% hint style="warning" %}
+From AM 4.15.0, the Vert.x 3 metric names are no longer available. The AM Gateway and the AM Management API ignore `services.metrics.prometheus.naming.version: 3.10`, log a warning at startup, and expose the metrics under their current names. If you set `naming.version` to `3.10`, update the dashboards and alerts that use the Vert.x 3 names, and then remove the setting. For more information, see [Breaking Changes for Access Management](../install-and-upgrade-guides/breaking-changes-for-access-management.md).
 {% endhint %}
-
-```yaml
-services:
-  metrics:
-    prometheus:
-      naming:
-        version: 3.10
-```
 
 ### Prometheus configuration
 
