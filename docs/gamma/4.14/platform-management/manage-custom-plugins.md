@@ -10,9 +10,13 @@ A custom plugin is a policy or a resource that your organization adds to the cat
 
 The Management API never runs the code of a custom plugin. It reads only the files that describe the plugin: its manifest, its configuration schemas, its documentation, and its icon. It uses them to list the plugin, to render its configuration form, and to validate the configurations that use it. The gateways run the plugin, so you install the archive on each gateway that serves the APIs using it, as for any other plugin.
 
-{% hint style="info" %}
-Custom plugins are available from Gamma 4.14.9.
-{% endhint %}
+## Prerequisites
+
+Before you begin, ensure you have met the following requirements:
+
+* Your platform runs version 4.14.9 or later.
+* You have a role that reads the organization's policies, to open the **Custom plugins** page. To upload a plugin, you need a role that creates them. To delete one, you need a role that deletes them. See [Manage roles](manage-roles.md).
+* You have the plugin archive, a `.zip` or `.jar` file of 50 MB or less. See [Prepare the plugin archive](#prepare-the-plugin-archive).
 
 ## Understand how custom plugins work
 
@@ -34,7 +38,7 @@ The page sits in the **Design** group of the **Organization** section, next to t
 
 To open it, complete the following steps:
 
-1. From the Gamma console sidebar, select **Platform Management**.
+1. From the Gravitee platform console sidebar, select **Platform Management**.
 2. Open the **Organization** section.
 3. Under **Design**, select **Custom plugins**.
 
@@ -172,7 +176,7 @@ Install the new version on your gateways too. The console doesn't know which ver
 
 ## Use a custom plugin in an API
 
-A custom plugin appears wherever the Gamma console lists the plugins of its type, as in the following cases:
+A custom plugin appears wherever the Gravitee platform console lists the plugins of its type, as in the following cases:
 
 * A custom policy appears in the policy catalog of the Policy Studio, under its category, together with the policies installed on the platform. This covers the organization's [platform policies](manage-platform-policies.md) and the flows of its APIs.
 * A custom resource appears in the list of resources you can add to an API.
@@ -233,6 +237,16 @@ The following table lists the most common reasons for refusing an archive, with 
 | `Plugin schema <file> has a pattern longer than 512 characters` or `has a pattern that does not compile` | Fix the regular expression. |
 | `Plugin schema <file> has a $ref outside the schema itself: only '#...' references are allowed` | Inline the referenced schema, or move it under the root of the same schema. |
 | `Plugin archive exceeds the maximum size of <n> bytes` | The archive is larger than 50 MB. See [Size limits](#size-limits). |
+
+## Verification
+
+To verify that custom plugins work, complete the following steps:
+
+1. On the **Custom plugins** page, upload an archive as described in [Upload a custom plugin](#upload-a-custom-plugin).
+2. Confirm that the console reports the plugin's name and version followed by `installed`, and that the plugin appears in the list.
+3. Select the plugin's name, and confirm that the details panel shows its name, ID, version, and type.
+4. If the plugin is a policy, open the organization's Policy Studio, and confirm that the policy appears in the catalog under its category. See [Manage platform policies](manage-platform-policies.md).
+5. If you uploaded the archive only to test, select the delete icon at the end of the plugin's row, and select **Delete** in the dialog. Confirm that the console reports `Custom plugin deleted`.
 
 ## Next steps
 
