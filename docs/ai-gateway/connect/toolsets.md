@@ -1,7 +1,8 @@
 ---
-hidden: true
+description: >-
+  Group tools from any AI Gateway MCP server into a toolset, give it to several
+  access groups at once, and share it at its own MCP address.
 noIndex: true
-description: Group tools from any AI Gateway MCP server into a toolset, give it to several access groups at once, and share it at its own MCP address.
 ---
 
 # Manage toolsets
@@ -51,7 +52,7 @@ A later change to the toolset reaches every access group that uses it.
 
 A toolset is served at the MCP endpoint, followed by its path:
 
-```text
+```
 <MCP_ENDPOINT>/<TOOLSET_PATH>
 ```
 

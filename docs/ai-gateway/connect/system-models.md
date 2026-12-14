@@ -1,7 +1,8 @@
 ---
-hidden: true
+description: >-
+  Add the system models that AI Gateway asks when it routes or checks a request,
+  such as detecting personal data or judging how complex a message is.
 noIndex: true
-description: Add the system models that AI Gateway asks when it routes or checks a request, such as detecting personal data or judging how complex a message is.
 ---
 
 # Manage system models
@@ -22,34 +23,16 @@ Use this page when a routing rule or guardrail needs to read the content of mess
 
 The following table lists the model types:
 
-<table>
-    <thead>
-        <tr>
-            <th width="240">Type</th>
-            <th>What it does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><strong>Token classifier</strong></td>
-            <td>Labels parts of a text, for example to find personal data.</td>
-        </tr>
-        <tr>
-            <td><strong>Decision model</strong></td>
-            <td>Says whether a rule holds, or places a request on levels such as complexity.</td>
-        </tr>
-    </tbody>
-</table>
+<table><thead><tr><th width="240">Type</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Token classifier</strong></td><td>Labels parts of a text, for example to find personal data.</td></tr><tr><td><strong>Decision model</strong></td><td>Says whether a rule holds, or places a request on levels such as complexity.</td></tr></tbody></table>
 
 ## Add a system model
 
 1. Click **Models**.
 2. Click **System models**.
 3. Click **Add model**.
-4. Select the type. You can't change it later.
+4.  Select the type. You can't change it later.
 
     <figure><img src="../.gitbook/assets/system-model-type.png" alt="Add model wizard showing the model types."><figcaption></figcaption></figure>
-
 5. Click **Next: where it runs**.
 6. Select where the model runs, such as **On the gateway**, an existing remote provider, or **A new remote provider**. For a new provider, choose the vendor, enter a name, and select a credential if the vendor needs one. You can't change where a model runs later.
 7. Click **Next: model**.

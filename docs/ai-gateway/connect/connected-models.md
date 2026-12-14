@@ -1,14 +1,15 @@
 ---
-hidden: true
+description: >-
+  Connect model providers to AI Gateway, choose the models that you offer, give
+  people access to them, and keep names, prices, and credentials current.
 noIndex: true
-description: Connect model providers to AI Gateway, choose the models that you offer, give people access to them, and keep names, prices, and credentials current.
 ---
 
 # Manage connected models
 
 A connection is your account at a model provider. Its models join your one AI Gateway endpoint, and callers use them by name. The **Connected models** page lists every model that you offer.
 
-<figure><img src="../.gitbook/assets/connected-models.png" alt="Connected models page listing models by connection, with prices and access groups."><figcaption>Each connection groups the models that it offers.</figcaption></figure>
+<figure><img src="../.gitbook/assets/connected-models.png" alt="Connected models page listing models by connection, with prices and access groups."><figcaption><p>Each connection groups the models that it offers.</p></figcaption></figure>
 
 ## Overview
 
@@ -25,10 +26,9 @@ Before you begin, ensure you have the following:
 1. Click **Models**.
 2. Click **Connected models**.
 3. Click **Add connection**.
-4. Select your provider. For a provider that isn't listed, select **Other**.
+4.  Select your provider. For a provider that isn't listed, select **Other**.
 
     <figure><img src="../.gitbook/assets/add-connection.png" alt="Add a connection page with the provider list, the name field, and the credential field."><figcaption></figcaption></figure>
-
 5. Optional: In the **Name** field, enter a name. Callers never see it.
 6. In the **Credential** field, select a saved credential, or click **New credential**. Enter a name and your provider API key, and then click **Create credential**.
 7. For **Azure OpenAI**, enter a **Name** and your **Resource URL**. For **Other**, enter a **Name** and the **URL**, which is the part before `/chat/completions`.
@@ -54,7 +54,7 @@ New models can't be called until an access group gives them, unless a group alre
 
 Click a connection to open it.
 
-<figure><img src="../.gitbook/assets/connection-details.png" alt="Connection page with its settings, the models offered, and the access groups that use them."><figcaption>A connection shows its models and the access groups that use them.</figcaption></figure>
+<figure><img src="../.gitbook/assets/connection-details.png" alt="Connection page with its settings, the models offered, and the access groups that use them."><figcaption><p>A connection shows its models and the access groups that use them.</p></figcaption></figure>
 
 Choose one of the following actions:
 

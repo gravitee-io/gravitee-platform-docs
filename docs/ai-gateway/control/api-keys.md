@@ -1,7 +1,8 @@
 ---
-hidden: true
+description: >-
+  Create AI Gateway API keys for your people and agents. Limit what each key can
+  use, set when it expires, and replace or revoke a lost or leaked key.
 noIndex: true
-description: Create AI Gateway API keys for your people and agents. Limit what each key can use, set when it expires, and replace or revoke a lost or leaked key.
 ---
 
 # Manage API keys
@@ -24,8 +25,8 @@ Before you begin, ensure you have the following:
 
 To create a key, complete the following steps:
 
-1. [Set up the key](#set-up-the-key)
-2. [Copy the key](#copy-the-key)
+1. [Set up the key](api-keys.md#set-up-the-key)
+2. [Copy the key](api-keys.md#copy-the-key)
 
 ### Set up the key
 
@@ -59,7 +60,7 @@ AI Gateway shows a key only once. If you lose it, replace it.
 
 Send the key in the `Authorization` header:
 
-```text
+```
 Authorization: Bearer YOUR_KEY
 ```
 
@@ -68,12 +69,12 @@ Replace `YOUR_KEY` with your AI Gateway key.
 AI Gateway also accepts the key in the `x-api-key` or `X-Gravitee-Api-Key` header.
 
 {% hint style="info" %}
-* **`401` `Send an API key, or a token from the hub's identity provider`.** The request has no key. Send the key in one of the headers above.
-* **`401` `This hub only accepts API keys`.** The key doesn't start with `aih_`. Use your AI Gateway key, not your provider key.
-* **`401` `Unknown API key`.** The key starts with `aih_`, but AI Gateway doesn't know it. It's mistyped or replaced. Use a current key.
-* **`401` `Your API key has expired`.** Replace the key, or create a new key.
+* **`401`** **`Send an API key, or a token from the hub's identity provider`.** The request has no key. Send the key in one of the headers above.
+* **`401`** **`This hub only accepts API keys`.** The key doesn't start with `aih_`. Use your AI Gateway key, not your provider key.
+* **`401`** **`Unknown API key`.** The key starts with `aih_`, but AI Gateway doesn't know it. It's mistyped or replaced. Use a current key.
+* **`401`** **`Your API key has expired`.** Replace the key, or create a new key.
 * **`Your access to the AI Hub was deactivated`.** Reactivate the user or agent.
-* **`403` `Your access groups do not include this model`.** Use a model that the key can call, or change its access.
+* **`403`** **`Your access groups do not include this model`.** Use a model that the key can call, or change its access.
 {% endhint %}
 
 ## Change a key
@@ -92,7 +93,7 @@ If a key is limited to access groups that its owner no longer has, saving the ke
 {% endhint %}
 
 {% hint style="info" %}
-**`403` `Your key is limited to access groups you no longer have`.** Edit what the key is limited to.
+**`403`** **`Your key is limited to access groups you no longer have`.** Edit what the key is limited to.
 {% endhint %}
 
 ## Replace a key
@@ -126,7 +127,7 @@ Apps that use the key receive a `401` error from the next call. The key stays li
 To verify that the key works, follow these steps:
 
 1. Send a request with the key.
-2. Check that the response contains an answer. If it contains an error instead, use the notes in [Send the key](#send-the-key).
+2. Check that the response contains an answer. If it contains an error instead, use the notes in [Send the key](api-keys.md#send-the-key).
 3. Click **Observability**.
 4. Click **Activity**.
 5. Check that the request appears in the list.

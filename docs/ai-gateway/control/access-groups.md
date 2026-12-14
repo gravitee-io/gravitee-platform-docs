@@ -1,14 +1,15 @@
 ---
-hidden: true
+description: >-
+  Create AI Gateway access groups to choose the models and tools that users,
+  agents, and teams use. Give a group to people, change it, or delete it.
 noIndex: true
-description: Create AI Gateway access groups to choose the models and tools that users, agents, and teams use. Give a group to people, change it, or delete it.
 ---
 
 # Manage access groups
 
 An access group is a list of models and tools. Give it to users, agents, or teams. They use what the lists give them, and AI Gateway refuses everything else.
 
-<figure><img src="../.gitbook/assets/access-groups.png" alt="Access groups page listing an access group with its models, tools, and who it is given to."><figcaption>Each row is one access group.</figcaption></figure>
+<figure><img src="../.gitbook/assets/access-groups.png" alt="Access groups page listing an access group with its models, tools, and who it is given to."><figcaption><p>Each row is one access group.</p></figcaption></figure>
 
 ## Overview
 
@@ -35,9 +36,9 @@ The following points describe how access groups work:
 
 To create an access group, complete the following steps:
 
-1. [Name the group](#name-the-group)
-2. [Choose the models](#choose-the-models)
-3. [Choose the tools](#choose-the-tools)
+1. [Name the group](access-groups.md#name-the-group)
+2. [Choose the models](access-groups.md#choose-the-models)
+3. [Choose the tools](access-groups.md#choose-the-tools)
 
 ### Name the group
 
@@ -91,7 +92,7 @@ AI Gateway then opens **Who has access**, to give the group out.
 1. Click **Access**.
 2. Click **Access groups**.
 3. Open the access group's menu.
-4. Click **Who has access**.
+4.  Click **Who has access**.
 
     <figure><img src="../.gitbook/assets/access-group-members.png" alt="Who has access page of an access group, with the Add people and Give to a team buttons and a list of who has it."><figcaption></figcaption></figure>
 5. Choose how to give the group:

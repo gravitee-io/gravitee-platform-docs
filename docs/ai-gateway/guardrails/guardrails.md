@@ -1,14 +1,15 @@
 ---
-hidden: true
+description: >-
+  Check every prompt or model answer in AI Gateway for personal data, secrets,
+  or anything else you define, and block the request or redact what matches.
 noIndex: true
-description: Check every prompt or model answer in AI Gateway for personal data, secrets, or anything else you define, and block the request or redact what matches.
 ---
 
 # Manage guardrails
 
 A guardrail checks the requests that your apps send to models, or the answers that come back, before they move on. It runs a list of checks in order. A check lets the call continue, replaces sensitive text with `[REDACTED]`, or blocks the call.
 
-<figure><img src="../.gitbook/assets/guardrails.png" alt="Guardrails page listing one deployed guardrail that blocks calls and the number of calls it blocked."><figcaption>A guardrail that blocks calls shows how many it blocked.</figcaption></figure>
+<figure><img src="../.gitbook/assets/guardrails.png" alt="Guardrails page listing one deployed guardrail that blocks calls and the number of calls it blocked."><figcaption><p>A guardrail that blocks calls shows how many it blocked.</p></figcaption></figure>
 
 ## Overview
 
@@ -26,40 +27,11 @@ The following points describe how guardrails work:
 
 ## Types of checks
 
-<figure><img src="../.gitbook/assets/guardrail-types.png" alt="Guardrails step with the five types of check that you can add."><figcaption>The five types of check.</figcaption></figure>
+<figure><img src="../.gitbook/assets/guardrail-types.png" alt="Guardrails step with the five types of check that you can add."><figcaption><p>The five types of check.</p></figcaption></figure>
 
 The following table lists the types of checks:
 
-<table>
-    <thead>
-        <tr>
-            <th width="220">Check</th>
-            <th>What it does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><strong>Regex</strong></td>
-            <td>Matches an RE2 pattern, such as a recognisable credential format, and blocks the call or redacts the match.</td>
-        </tr>
-        <tr>
-            <td><strong>PII detection (patterns)</strong></td>
-            <td>Applies packs of built-in filters, such as personal identifiers or secrets, and redacts what they find or blocks the call. It needs no model.</td>
-        </tr>
-        <tr>
-            <td><strong>PII redaction</strong></td>
-            <td>Replaces the personal data that a system model finds, and continues with the redacted text.</td>
-        </tr>
-        <tr>
-            <td><strong>Generic decision</strong></td>
-            <td>Asks a system model a question about the call: yes or no, or where the call sits on levels that you name.</td>
-        </tr>
-        <tr>
-            <td><strong>HTTP evaluator</strong></td>
-            <td>Sends the prompt or answer to an external HTTP service, whose answer blocks the call or lets it through.</td>
-        </tr>
-    </tbody>
-</table>
+<table><thead><tr><th width="220">Check</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Regex</strong></td><td>Matches an RE2 pattern, such as a recognisable credential format, and blocks the call or redacts the match.</td></tr><tr><td><strong>PII detection (patterns)</strong></td><td>Applies packs of built-in filters, such as personal identifiers or secrets, and redacts what they find or blocks the call. It needs no model.</td></tr><tr><td><strong>PII redaction</strong></td><td>Replaces the personal data that a system model finds, and continues with the redacted text.</td></tr><tr><td><strong>Generic decision</strong></td><td>Asks a system model a question about the call: yes or no, or where the call sits on levels that you name.</td></tr><tr><td><strong>HTTP evaluator</strong></td><td>Sends the prompt or answer to an external HTTP service, whose answer blocks the call or lets it through.</td></tr></tbody></table>
 
 PII redaction and Generic decision need a [system model](../connect/system-models.md).
 
@@ -71,9 +43,9 @@ PII redaction, Generic decision, and HTTP evaluator send the content of the call
 
 This example blocks requests that contain a card number. To create the guardrail, complete the following steps:
 
-1. [Name the guardrail](#name-the-guardrail)
-2. [Add a pattern check](#add-a-pattern-check)
-3. [Set the activation and create the guardrail](#set-the-activation-and-create-the-guardrail)
+1. [Name the guardrail](guardrails.md#name-the-guardrail)
+2. [Add a pattern check](guardrails.md#add-a-pattern-check)
+3. [Set the activation and create the guardrail](guardrails.md#set-the-activation-and-create-the-guardrail)
 
 ### Name the guardrail
 
@@ -91,10 +63,9 @@ Complete the following steps:
 
 Complete the following steps:
 
-1. Click **Add a pattern**.
+1.  Click **Add a pattern**.
 
     <figure><img src="../.gitbook/assets/guardrail-pattern.png" alt="Add a pattern panel with the name, pattern, match mode, flags, and block or redact choice."><figcaption></figcaption></figure>
-
 2. In the **Guardrail name** field, enter a name, such as `Card number`.
 3. In the **Pattern** field, enter `\b(?:\d[ -]?){13,16}\b`. Use RE2 syntax, without slashes around it. Patterns can't refer back to earlier matches.
 4. Optional: In the **Match mode** field, select **Find a match anywhere** or **Match the entire text**. Optional: Select **Flags**, such as **Ignore case**.

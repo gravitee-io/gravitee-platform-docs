@@ -1,14 +1,15 @@
 ---
-hidden: true
+description: >-
+  Group people and agents into AI Gateway teams to give them the same access to
+  models and tools, share one budget, and set a spending limit per member.
 noIndex: true
-description: Group people and agents into AI Gateway teams to give them the same access to models and tools, share one budget, and set a spending limit per member.
 ---
 
 # Manage teams
 
 A team gives several users and agents the same access at once. It also has one budget that the team shares, and a budget for each member. A user or agent belongs to only one team.
 
-<figure><img src="../.gitbook/assets/teams.png" alt="Teams page listing a team with its members, access groups, and budgets."><figcaption>Each row is one team.</figcaption></figure>
+<figure><img src="../.gitbook/assets/teams.png" alt="Teams page listing a team with its members, access groups, and budgets."><figcaption><p>Each row is one team.</p></figcaption></figure>
 
 ## Overview
 
@@ -42,7 +43,7 @@ If you add someone who is in another team, they move to this one and lose the ac
 
 Open a team to see its members, access, budgets, and spend this month.
 
-<figure><img src="../.gitbook/assets/team-overview.png" alt="Team overview with requests, tokens, spend, budgets, access groups, and members."><figcaption>The team overview shows its members, access, budgets, and spend.</figcaption></figure>
+<figure><img src="../.gitbook/assets/team-overview.png" alt="Team overview with requests, tokens, spend, budgets, access groups, and members."><figcaption><p>The team overview shows its members, access, budgets, and spend.</p></figcaption></figure>
 
 A team sets the following for its members:
 

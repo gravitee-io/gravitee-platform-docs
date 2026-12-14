@@ -1,7 +1,8 @@
 ---
-hidden: true
+description: >-
+  Send AI Gateway requests to a different model based on who calls, which model
+  they ask for, or what the message says, without changing your apps.
 noIndex: true
-description: Send AI Gateway requests to a different model based on who calls, which model they ask for, or what the message says, without changing your apps.
 ---
 
 # Manage routing strategies
@@ -10,7 +11,7 @@ A routing strategy sends requests to a model other than the one your app asks fo
 
 If you only need a backup when a model fails, create a [virtual model](../connect/virtual-models.md) instead.
 
-<figure><img src="../.gitbook/assets/routing-strategies.png" alt="Routing strategies page with one enforcing strategy that sends every call to a virtual model."><figcaption>One strategy sends every call to a virtual model.</figcaption></figure>
+<figure><img src="../.gitbook/assets/routing-strategies.png" alt="Routing strategies page with one enforcing strategy that sends every call to a virtual model."><figcaption><p>One strategy sends every call to a virtual model.</p></figcaption></figure>
 
 ## Overview
 
@@ -31,9 +32,9 @@ The following points describe how strategies work:
 
 To create a strategy, complete the following steps:
 
-1. [Name the strategy and set when it is active](#name-the-strategy-and-set-when-it-is-active)
-2. [Choose where requests go](#choose-where-requests-go)
-3. [Review and create the strategy](#review-and-create-the-strategy)
+1. [Name the strategy and set when it is active](routing-strategies.md#name-the-strategy-and-set-when-it-is-active)
+2. [Choose where requests go](routing-strategies.md#choose-where-requests-go)
+3. [Review and create the strategy](routing-strategies.md#review-and-create-the-strategy)
 
 ### Name the strategy and set when it is active
 
@@ -55,7 +56,7 @@ Complete the following steps:
 Complete the following steps:
 
 1. Click **Next: routing rules**.
-2. Optional: Click **Add a rule**, and then choose **Match criteria** or **Map cases** to route by the content of the message. See [Routing rules](#routing-rules).
+2. Optional: Click **Add a rule**, and then choose **Match criteria** or **Map cases** to route by the content of the message. See [Routing rules](routing-strategies.md#routing-rules).
 3. In the **If no rule matches** section, choose where the remaining requests go.
 
 To send every request to one model, add no rules, and choose that model in **If no rule matches**.
@@ -66,12 +67,12 @@ Complete the following steps:
 
 1. Click **Next: review**.
 2. If other strategies take calls first, choose where the strategy goes in the order: **Above** followed by a strategy name, or **Last**. New strategies go last by default.
-3. Select **Observe** or **Enforce**:
-   * **Observe**. This mode records where requests would go, and who would be refused, without moving anything. It is recommended to start with.
-   * **Enforce**. This mode sends requests where the rules say, from the next request.
+3.  Select **Observe** or **Enforce**:
+
+    * **Observe**. This mode records where requests would go, and who would be refused, without moving anything. It is recommended to start with.
+    * **Enforce**. This mode sends requests where the rules say, from the next request.
 
     <figure><img src="../.gitbook/assets/routing-strategy-review.png" alt="Review step with the strategy summary and the Observe and Enforce choice."><figcaption></figcaption></figure>
-
 4. Click **Create strategy**.
 
 If some callers can't use the target model, the review step warns you. Give the model to their access group, or change the rule or the activation. In **Enforce** mode, AI Gateway also asks you to confirm: click **Create anyway**.
@@ -79,55 +80,15 @@ If some callers can't use the target model, the review step warns you. Give the 
 AI Gateway then opens the strategy's **Activation** page.
 
 {% hint style="info" %}
-* **`403` `Your access groups do not include the model this call is routed to`.** Give the caller access to the target model, or change the strategy.
-* **`503` `No connection offers a model this call can be sent to`.** No provider connection offers the target model. Choose another target.
+* **`403`** **`Your access groups do not include the model this call is routed to`.** Give the caller access to the target model, or change the strategy.
+* **`503`** **`No connection offers a model this call can be sent to`.** No provider connection offers the target model. Choose another target.
 {% endhint %}
 
 ## Routing rules
 
 Rules read the last user message, in order. The first rule that matches decides where the request goes. Each rule needs a [system model](../connect/system-models.md). The following table lists the criteria and the system model that each one uses:
 
-<table>
-    <thead>
-        <tr>
-            <th width="200">Criterion</th>
-            <th width="220">System model</th>
-            <th>What it checks</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><strong>Personal data</strong></td>
-            <td>Token classifier</td>
-            <td>Whether personal data is detected.</td>
-        </tr>
-        <tr>
-            <td><strong>Intent</strong></td>
-            <td>Decision model</td>
-            <td>Which of the intents that you describe fits.</td>
-        </tr>
-        <tr>
-            <td><strong>Complexity</strong></td>
-            <td>Decision model</td>
-            <td>Whether the message is easy, medium, or hard.</td>
-        </tr>
-        <tr>
-            <td><strong>Task type</strong></td>
-            <td>Decision model</td>
-            <td>Which of the tasks that you name fits.</td>
-        </tr>
-        <tr>
-            <td><strong>Question</strong></td>
-            <td>Decision model</td>
-            <td>Whether the answer to your yes or no question is yes.</td>
-        </tr>
-        <tr>
-            <td><strong>Choice</strong></td>
-            <td>Decision model</td>
-            <td>Which of your answers to a question applies.</td>
-        </tr>
-    </tbody>
-</table>
+<table><thead><tr><th width="200">Criterion</th><th width="220">System model</th><th>What it checks</th></tr></thead><tbody><tr><td><strong>Personal data</strong></td><td>Token classifier</td><td>Whether personal data is detected.</td></tr><tr><td><strong>Intent</strong></td><td>Decision model</td><td>Which of the intents that you describe fits.</td></tr><tr><td><strong>Complexity</strong></td><td>Decision model</td><td>Whether the message is easy, medium, or hard.</td></tr><tr><td><strong>Task type</strong></td><td>Decision model</td><td>Which of the tasks that you name fits.</td></tr><tr><td><strong>Question</strong></td><td>Decision model</td><td>Whether the answer to your yes or no question is yes.</td></tr><tr><td><strong>Choice</strong></td><td>Decision model</td><td>Which of your answers to a question applies.</td></tr></tbody></table>
 
 A rule that uses **Match criteria** routes to a model when its criteria match. A rule that uses **Map cases** routes each answer to its own model, and needs to be the last rule. Rules that route a message away stop later rules from reading it, so the order also decides which system model sees a message.
 

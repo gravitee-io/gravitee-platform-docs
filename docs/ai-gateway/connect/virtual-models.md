@@ -1,7 +1,9 @@
 ---
-hidden: true
+description: >-
+  Give your apps one model name in AI Gateway that is backed by several
+  connected models, so a request moves to the next model when the first one
+  fails.
 noIndex: true
-description: Give your apps one model name in AI Gateway that is backed by several connected models, so a request moves to the next model when the first one fails.
 ---
 
 # Manage virtual models
@@ -27,10 +29,9 @@ Before you begin, ensure you have the following:
 5. Optional: In the **Description** field, enter a description.
 6. Click **Next: models**.
 7. Select the first model.
-8. To add backups, click **Add model**, and then select the model. The order is the order of priority.
+8.  To add backups, click **Add model**, and then select the model. The order is the order of priority.
 
     <figure><img src="../.gitbook/assets/virtual-model-models.png" alt="Models step with priority selected, two models in order, and failover turned on."><figcaption></figcaption></figure>
-
 9. Click **Next: access**.
 10. Select the access groups to give access to the virtual model. An access group that includes every model includes it too.
 11. Click **Create virtual model**.

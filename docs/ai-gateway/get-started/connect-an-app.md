@@ -1,7 +1,8 @@
 ---
-hidden: true
+description: >-
+  Connect your app to AI Gateway. Get an API key and the address, use them with
+  curl, Python, or JavaScript, and share the setup with a teammate.
 noIndex: true
-description: Connect your app to AI Gateway. Get an API key and the address, use them with curl, Python, or JavaScript, and share the setup with a teammate.
 ---
 
 # Connect an app
@@ -25,10 +26,9 @@ Before you begin, ensure you have the following:
 
 1. Click **Access**.
 2. Click **Access keys**.
-3. Click **Create key**.
+3.  Click **Create key**.
 
     <figure><img src="../.gitbook/assets/connect-an-app-create-key.png" alt="Create key panel with the Name, User or agent, Key budget, and Expires fields."><figcaption></figcaption></figure>
-
 4. In the **Name** field, enter the app or device that uses the key.
 5. In the **User or agent** field, select the user or agent that the app calls as.
 6. In the **Expires** field, select when the key expires. The default is 90 days, unless your administrator changed it.
@@ -42,7 +42,7 @@ AI Gateway shows a key only once. Copy it before you close the dialog.
 ## Find the address
 
 1. Click **Overview**.
-2. In the **Connect an app** card, copy the address in the **Models** row.
+2.  In the **Connect an app** card, copy the address in the **Models** row.
 
     <figure><img src="../.gitbook/assets/connect-an-app-address.png" alt="Connect an app card on the Overview page with the Models address and the Copy request button."><figcaption></figcaption></figure>
 
@@ -111,14 +111,14 @@ Keep your API key out of your source code. Store it in an environment variable o
 If your app receives an error, check the following:
 
 {% hint style="info" %}
-* **`401` `Send an API key, or a token from the hub's identity provider`.** Your request carries no key. Send your AI Gateway key as `Authorization: Bearer`. AI Gateway also reads the `x-api-key` and `X-Gravitee-Api-Key` headers.
-* **`401` `Unknown API key`.** AI Gateway has no such key. Check that you copied the whole key, or create a new key.
-* **`401` `This hub only accepts API keys`.** The value that you sent doesn't start with `aih_`, so it isn't an AI Gateway key. Send your AI Gateway key, not your provider key.
-* **`401` `Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [Manage API keys](../control/api-keys.md).
+* **`401`** **`Send an API key, or a token from the hub's identity provider`.** Your request carries no key. Send your AI Gateway key as `Authorization: Bearer`. AI Gateway also reads the `x-api-key` and `X-Gravitee-Api-Key` headers.
+* **`401`** **`Unknown API key`.** AI Gateway has no such key. Check that you copied the whole key, or create a new key.
+* **`401`** **`This hub only accepts API keys`.** The value that you sent doesn't start with `aih_`, so it isn't an AI Gateway key. Send your AI Gateway key, not your provider key.
+* **`401`** **`Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [Manage API keys](../control/api-keys.md).
 * **`401` with your provider's own message, such as `Incorrect API key provided`.** The provider rejected your saved credential. Click **Models**, click **Connected models**, click your connection, and then click **Change credential**.
-* **`403` `Your access groups do not include this model`.** Use a model that the user or agent can call.
-* **`400` `the request body carries no model`.** Add a `model` field to the request body.
-* **`404` `The AI Hub serves no call on this method and path: check the URL, and the client's base URL`.** Check your base URL. Remove any `/v1` that you added to the end.
+* **`403`** **`Your access groups do not include this model`.** Use a model that the user or agent can call.
+* **`400`** **`the request body carries no model`.** Add a `model` field to the request body.
+* **`404`** **`The AI Hub serves no call on this method and path: check the URL, and the client's base URL`.** Check your base URL. Remove any `/v1` that you added to the end.
 {% endhint %}
 
 ## Share the setup with a teammate
@@ -135,7 +135,7 @@ The text contains the Models address, the Tools address when AI Gateway has MCP 
 To verify that your app is connected, follow these steps:
 
 1. Run your app.
-2. Check that your app receives an answer from the model. If it receives an error, use the notes in [Use the request in your code](#use-the-request-in-your-code).
+2. Check that your app receives an answer from the model. If it receives an error, use the notes in [Use the request in your code](connect-an-app.md#use-the-request-in-your-code).
 
 ## Next steps
 
