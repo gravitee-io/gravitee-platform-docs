@@ -6,6 +6,36 @@ description: >-
 
 # AM 4.11.x
 
+## Gravitee Access Management 4.11.31 - December 14, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+**Gateway**
+
+* Allow any loopback port in redirect_uri for native clients, USER_EMBEDDED agents and public clients with PKCE (RFC 8252 §7.3) [#12112](https://github.com/gravitee-io/issues/issues/12112)
+* OpenID Connect identity provider with tls_client_auth and a Well-Known Endpoint fails to deploy on the gateway [#12163](https://github.com/gravitee-io/issues/issues/12163)
+
+
+
+
+
+**Other**
+
+* NullPointerException "date must not be null" on first login when password policy has expiration and user is created during scime [#12169](https://github.com/gravitee-io/issues/issues/12169)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
+
 ## Gravitee Access Management 4.11.30 - December 9, 2026
 
 <details>
