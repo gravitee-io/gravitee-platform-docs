@@ -20,6 +20,62 @@ The AM Gateway no longer fetches `jwks_uri`, `request_uri`, or `sector_identifie
 
 Action Required: If your clients use internal URLs, set `security.oidc.http.client.allowPrivateIpAddress` to `true` in `gravitee.yml`. For `jwks_uri`, you can instead configure the client's keys inline as a JSON Web Key Set (JWKS). See [Configure client URI fetching](../configuration/configure-am-gateway/README.md#configure-client-uri-fetching).
 
+**Certificate-based authentication needs a trusted callback host and a CSRF token**
+
+AM 4.15 ships version 3.0.0 of the certificate-based authentication (CBA) plugin. The plugin has the following changes:
+
+* The gateway accepts the CBA login callback only when the callback host is a domain virtual host, or a host listed in `auth.cba.trustedCallbackHosts`. If a domain has no virtual host and no trusted host, the gateway rejects every CBA login for that domain with `Invalid callback URL`. At startup, the gateway logs `CBA callbacks for domain <name> will be rejected` for each such domain.
+* The CBA login form must send a CSRF token. If a custom `cba_login` template doesn't include the token field, the gateway rejects the login and shows `Your session expired, please try again.`
+
+Action Required: Complete the applicable actions in the following list:
+
+* If a domain uses CBA without virtual hosts, add the host that users use to reach the AM login page to `auth.cba.trustedCallbackHosts` in the gateway `gravitee.yml`. For more information, see [Certificate Based Authentication](../../guides/login/certificate-based-authentication.md#gateway-settings).
+* If you customized the `cba_login` template on a domain, on an application, or in a theme, add this field inside the form:
+
+    ```html
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+    ```
+
+The default `cba_login` template already contains the field.
+
+**`jwt.secret` must be a strong secret**
+
+The Management API and the AM Gateway refuse to start when `jwt.secret` is missing, is the former default value, or is shorter than 32 bytes. The error message names the rule that failed. The `gravitee.yml` files of the distribution and the Helm chart no longer contain a value for `jwt.secret`. The Helm chart fails to render when `api.jwt.secret` or `gateway.jwt.secret` is the former default value or is shorter than 32 bytes. The Docker Compose file requires the `GRAVITEE_JWT_SECRET` environment variable.
+
+AM signs user sessions with this secret. The AM Gateway also uses it as the key of its default HMAC certificate. This certificate signs the tokens of applications that don't select a certificate. When you change the value, all user sessions become invalid, and users must log in again. Tokens that the default certificate signed before the change also become invalid.
+
+Action Required: Before you upgrade, set `jwt.secret`, or the `GRAVITEE_JWT_SECRET` environment variable, to a random value of at least 32 bytes. Use the same value on the Management API and the AM Gateway. For example, run `openssl rand -hex 32` to create a value. For more information, see [Configure a Production-ready AM Environment](configure-a-production-ready-am-environment.md).
+
+**Access tokens use the `at+jwt` type**
+
+The AM Gateway signs access tokens with the `typ` header `at+jwt`, as defined in RFC 9068, instead of `JWT`. Access tokens issued before the upgrade keep `JWT` and stay valid. Some JWT libraries accept only `JWT` by default, for example the Nimbus `DefaultJWTProcessor`.
+
+Action Required: Before you upgrade, ensure that your resource servers accept `at+jwt`. To keep `JWT`, set `handlers.oauth2.accessToken.atJwt.enabled` to `false` in the AM Gateway `gravitee.yml`. With `JWT`, AM can't tell an access token from an ID token, so AM accepts an access token of the same application as an `id_token_hint`.
+
+**Silent re-authentication accepts only an ID token issued to the requesting application**
+
+When silent re-authentication is enabled, the AM Gateway accepts an `id_token_hint` only when the following conditions are true:
+
+* The `aud` claim contains the `client_id` of the request.
+* The `domain` claim, if present, names the security domain of the request.
+* The token isn't an access token with the `at+jwt` type.
+
+If a check fails, AM ignores the hint, and a `prompt=none` request without a session gets the `login_required` error. The CIBA authentication endpoint applies the same checks and returns `invalid_request`.
+
+Action Required: If an application sends an ID token issued to another application, or an access token, as `id_token_hint`, change it to send an ID token issued to itself.
+
+**SAML 2.0 identity provider checks more of the SAML response**
+
+The SAML 2.0 identity provider checks the status, the destination, the recipient, the audience, and the issuer of the SAML response. It still checks the signature and the dates. The maximum date validation tolerance is 300 seconds. For the full list of checks, see [Add a SAML 2.0 identity provider](../../guides/identity-providers/enterprise-identity-providers/saml-2.0.md#validation-of-the-saml-response).
+
+Action Required: If a reverse proxy is in front of the AM Gateway, ensure that it forwards the `X-Forwarded-*` headers. The `Recipient` and the `Destination` of the response must match the callback URL that AM resolves from the request. If the proxy drops these headers, SAML logins fail. If you set **Date Validation Tolerance** above 300 seconds, AM uses 300 seconds.
+
+**Automation API turns off the "Allow applications to grant all tool scopes" setting when it is missing**
+
+An Automation API PUT request on a domain that doesn't include `allowAllToolScopes` in the `oidc` block turns the setting off. With the setting off, MCP tool scopes follow the scope settings of the application and need user consent. For more information, see [MCP Servers](../../guides/mcp-servers/README.md#tool-scope-handling).
+
+Action Required: If you manage domains with the Automation API, for example with Terraform, and a domain must keep the setting on, add `allowAllToolScopes: true` to the `oidc` block.
+
 ### 4.14.0
 
 Check these changes before you upgrade to AM 4.14.0.
