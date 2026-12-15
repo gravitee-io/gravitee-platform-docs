@@ -110,7 +110,7 @@ To verify that the connection works, follow these steps:
 1. Click **Models**.
 2. Click **Connected models**.
 3. Check that the model appears with its connection marked **Deployed**.
-4. To test the model, click **Playground**, select the model, and send a message.
+4. To test the model, click the actions button of the model, then click **Try it**. The Playground opens with the model chosen. Paste an access key and send a message. For the steps, see [Try models in the Playground](../test/playground.md).
 
 ## Next steps
 
