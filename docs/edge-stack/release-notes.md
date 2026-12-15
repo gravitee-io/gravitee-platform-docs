@@ -5,6 +5,22 @@ noIndex: true
 
 # Release Notes
 
+### Version 3.15.2 (December 15, 2026) <a href="#id-3.15.2" id="id-3.15.2"></a>
+
+#### Envoy 1.38.9
+
+Ambassador Edge Stack now runs Envoy 1.38.9 plus later fixes from the upstream 1.38 release branch (up from 1.38.4). This includes the fix for CVE-2026-111497 in Envoy's built-in Brotli decoder. Ambassador Edge Stack never configures Envoy's Brotli decompressor, so it was not exploitable, but image scanners no longer report it for Envoy.
+
+#### Alpine 3.23 base image
+
+Ambassador Edge Stack images are now based on Alpine 3.23 (up from 3.22), which fixes CVEs that image scanners report for `curl`/`libcurl` and `brotli-libs` in the Alpine 3.22 packages. glibc (2.42) and Python (3.12) are unchanged.
+
+#### Go 1.26.12 and dependency updates
+
+Ambassador Edge Stack is now built with Go 1.26.12 (up from 1.26.10), which includes security fixes to `net/http` and `mime/multipart`. `go-jose` is upgraded to 4.1.9, `cel-go` to 0.29.0 and `golang.org/x/net` to 0.65.0, so image scanners no longer report CVE-2026-116585, CVE-2026-116586, CVE-2026-116587, GHSA-gcjh-h69q-9w9g, CVE-2026-97044 or CVE-2026-97047.
+
+**Before you upgrade:** rebuild custom `Plugin` Filters with Go 1.26.12.
+
 ### Version 3.15.1 (December 4, 2026) <a href="#id-3.15.1" id="id-3.15.1"></a>
 
 #### New v3 license keys
