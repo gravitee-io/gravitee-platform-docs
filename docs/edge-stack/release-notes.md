@@ -5,7 +5,7 @@ noIndex: true
 
 # Release Notes
 
-### Version 3.15.2 (December 15, 2026) <a href="#id-3.15.2" id="id-3.15.2"></a>
+### Version 3.15.2 (December 16, 2026) <a href="#id-3.15.2" id="id-3.15.2"></a>
 
 #### Envoy 1.38.9
 
