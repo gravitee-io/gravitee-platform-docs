@@ -17,6 +17,7 @@ description: >-
 * The Management API reference lists the Portal API once per Developer Portal: **Next Gen Portal** for the New Developer Portal, the entry to build a custom developer portal on, and **Classic Portal** for the Classic Developer Portal.
 * The Console and the Management API renew the shared API key of an application with a custom API key.
 * The **Entrypoints** menu of a v4 API that clients reach over HTTP has a **Path Mappings** tab, to group the API's analytics by path template, such as `/orders/:orderId`.
+* The subscription details card in the Console shows subscription information, including the subscriber, the application, owner details with copy buttons, application domain, and metadata key-value pairs.
 
 ## Breaking Changes and deprecations
 
@@ -162,3 +163,15 @@ APIM 4.14 adds the following features.
 * **TEXT** requires APIM 4.14.0 or later. Upgrade the Management API first: gateways that don't run APIM 4.14 yet keep sending binary frames until they're upgraded.
 * With Terraform provider 1.2.0 or earlier, set `subscriber.frameType` explicitly. Otherwise, once the 4.14 Management API saves the API, every `terraform plan` shows a change. Later versions of the provider need no change. For more information, see [Breaking changes and deprecations](../breaking-changes-and-deprecations.md#websocket-entrypoint-set-the-frame-type-in-terraform-configurations).
 * For more information, see [WebSocket](../../create-and-configure-apis/configure-v4-apis/entrypoints/websocket.md#text-frames).
+
+## Improvements
+
+APIM 4.14 adds the following improvements.
+
+#### **Subscription Details Card**
+
+* The subscription details card now shows rows for **Subscribed by**, **Application owner**, **Client ID**, **Application domain**, and **Metadata**, so you can review who subscribed, which application they used, and additional subscription context without leaving the card.
+* The **Plan** row shows a **Shared** badge when the API key mode is shared and the security type is API Key. The **Application owner** and **Client ID** rows each include a copy button, and the owner's email copies to the clipboard when it's present.
+* When the application is archived, the **Application owner** row shows a dash, while the application name and client ID are still displayed.
+* Date rows for **Starting at**, **Paused at**, and **Ending at** are hidden when the subscription status is REJECTED, and **Consumer status**, **Failure cause**, and **Metadata** appear only when a value is present.
+* Rows with no applicable value display a dash.
