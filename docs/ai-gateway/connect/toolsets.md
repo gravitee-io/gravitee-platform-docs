@@ -5,13 +5,13 @@ description: >-
 noIndex: true
 ---
 
-# Manage toolsets
+# Group tools into toolsets
 
 A toolset is a named group of tools, taken from any of your [MCP servers](mcp-servers.md). Give a toolset to several access groups at once, so that you don't pick the same tools for each group. Each toolset also has its own MCP address.
 
 ## Overview
 
-A toolset saves you from picking the same tools for each access group. Use this page when several access groups need the same tools. To add the servers that the tools come from, see [Manage MCP servers](mcp-servers.md). For the keys that apps send, see [Manage API keys](../control/api-keys.md).
+A toolset saves you from picking the same tools for each access group. Use this page when several access groups need the same tools. To add the servers that the tools come from, see [Register MCP servers](mcp-servers.md). For the keys that apps send, see [Issue API keys](../control/api-keys.md).
 
 ## Prerequisites
 

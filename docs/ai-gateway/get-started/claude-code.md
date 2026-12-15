@@ -73,7 +73,7 @@ If Claude Code shows an error, check the following:
 {% hint style="info" %}
 * **`401`** **`Unknown API key`.** AI Gateway has no such key. Check that you copied the whole key, or create a new key.
 * **`401`** **`This hub only accepts API keys`.** The value in `ANTHROPIC_AUTH_TOKEN` doesn't start with `aih_`, so it isn't an AI Gateway key. Use the key that you created for Claude Code.
-* **`401`** **`Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [Manage API keys](../control/api-keys.md).
+* **`401`** **`Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [Issue API keys](../control/api-keys.md).
 * **`404`** **`The AI Hub serves no call on this method and path: check the URL, and the client's base URL`.** Check `ANTHROPIC_BASE_URL`. Remove any `/v1` that you added to the end.
 * **`403`** **`Your access groups do not include this model`.** Set `ANTHROPIC_MODEL` and `ANTHROPIC_DEFAULT_HAIKU_MODEL` to models that the user's access groups include. If you switched models with `/model`, switch to a model that the user can call.
 * **`403`** **`No connection offers this model`.** Set the model names to models that appear on the **Connected models** page.

@@ -5,7 +5,7 @@ description: >-
 noIndex: true
 ---
 
-# Manage access groups
+# Set up access groups
 
 An access group is a list of models and tools. Give it to users, agents, or teams. They use what the lists give them, and AI Gateway refuses everything else.
 
@@ -13,7 +13,7 @@ An access group is a list of models and tools. Give it to users, agents, or team
 
 ## Overview
 
-An access group is the only way anyone gets a model or a tool. Use this page when someone needs a model or a tool, or when you want to limit what they use. To add the people and bots that receive a group, see [Manage users and agents](users-and-agents.md) and [Manage teams](teams.md). For the keys that apps send, see [Manage API keys](api-keys.md).
+An access group is the only way anyone gets a model or a tool. Use this page when someone needs a model or a tool, or when you want to limit what they use. To add the people and bots that receive a group, see [Add users and agents](users-and-agents.md) and [Organize teams](teams.md). For the keys that apps send, see [Issue API keys](api-keys.md).
 
 ## Prerequisites
 
@@ -27,7 +27,7 @@ The following points describe how access groups work:
 
 * A user or agent has the groups that you give them, plus the groups of their team. They get everything that those groups give together.
 * A user or agent with no access group has no access. AI Gateway refuses every call.
-* A key limited to some access groups uses only those. See [Manage API keys](api-keys.md).
+* A key limited to some access groups uses only those. See [Issue API keys](api-keys.md).
 * A group gives nothing until you add models or tools.
 * A virtual model that you give doesn't give the models behind it by name.
 * A model that you connect later isn't given to a group, unless the group gives **All models**.

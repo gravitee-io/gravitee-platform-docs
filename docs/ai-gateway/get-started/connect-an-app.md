@@ -13,7 +13,7 @@ If your code already uses an OpenAI SDK, change only the base URL, the API key, 
 
 ## Overview
 
-Your code needs the following three things to call a model through AI Gateway: the endpoint, an AI Gateway API key, and a model name. Use this page when you have a connected model and want your code to call it. For coding tools, see [Connect Claude Code](claude-code.md) and [Connect Cursor](cursor.md). To manage the key, see [Manage API keys](../control/api-keys.md).
+Your code needs the following three things to call a model through AI Gateway: the endpoint, an AI Gateway API key, and a model name. Use this page when you have a connected model and want your code to call it. For coding tools, see [Connect Claude Code](claude-code.md) and [Connect Cursor](cursor.md). To manage the key, see [Issue API keys](../control/api-keys.md).
 
 ## Prerequisites
 
@@ -114,7 +114,7 @@ If your app receives an error, check the following:
 * **`401`** **`Send an API key, or a token from the hub's identity provider`.** Your request carries no key. Send your AI Gateway key as `Authorization: Bearer`. AI Gateway also reads the `x-api-key` and `X-Gravitee-Api-Key` headers.
 * **`401`** **`Unknown API key`.** AI Gateway has no such key. Check that you copied the whole key, or create a new key.
 * **`401`** **`This hub only accepts API keys`.** The value that you sent doesn't start with `aih_`, so it isn't an AI Gateway key. Send your AI Gateway key, not your provider key.
-* **`401`** **`Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [Manage API keys](../control/api-keys.md).
+* **`401`** **`Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [Issue API keys](../control/api-keys.md).
 * **`401` with your provider's own message, such as `Incorrect API key provided`.** The provider rejected your saved credential. Click **Models**, click **Connected models**, click your connection, and then click **Change credential**.
 * **`403`** **`Your access groups do not include this model`.** Use a model that the user or agent can call.
 * **`400`** **`the request body carries no model`.** Add a `model` field to the request body.
