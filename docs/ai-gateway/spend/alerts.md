@@ -1,7 +1,8 @@
 ---
-hidden: true
+description: >-
+  Send AI Gateway budget alerts to Slack or another tool with a webhook, test
+  the delivery, and verify that each alert you receive comes from AI Gateway.
 noIndex: true
-description: Send AI Gateway budget alerts to Slack or another tool with a webhook, test the delivery, and verify that each alert you receive comes from AI Gateway.
 ---
 
 # Configure budget alerts
@@ -30,10 +31,9 @@ Before you begin, ensure you have the following:
 3. Click **Add webhook**.
 4. In the **Name** field, enter a name.
 5. In the **URL** field, enter the address that receives alerts.
-6. In the **Sends** section, keep **Budgets: a threshold crossed** selected. Select at least one option.
+6.  In the **Sends** section, keep **Budgets: a threshold crossed** selected. Select at least one option.
 
     <figure><img src="../.gitbook/assets/add-webhook.png" alt="Add webhook form with a name, a URL, and the optional signing and authentication credentials."><figcaption></figcaption></figure>
-
 7. Optional: In the **Signing credential (optional)** field, select a bearer token credential, or click **New credential**. AI Gateway signs each alert with the token.
 8. Optional: In the **Authentication (optional)** field, select the credential that your receiver requires: a bearer token, basic authentication, or an API key. It needs to be different from the signing credential.
 9. Click **Add webhook**.
@@ -99,7 +99,7 @@ If your receiver expects its own format, such as a Slack message, turn on **Cust
 
 When a webhook has a signing credential, each request has an `X-AIHub-Signature` header:
 
-```text
+```
 X-AIHub-Signature: t=<TIMESTAMP>,v1=<SIGNATURE>
 ```
 

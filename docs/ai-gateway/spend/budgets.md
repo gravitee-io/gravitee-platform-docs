@@ -1,14 +1,15 @@
 ---
-hidden: true
+description: >-
+  Set spending limits in AI Gateway for your whole account, a team, a user, an
+  agent, or a single API key, and learn what happens when one runs out.
 noIndex: true
-description: Set spending limits in AI Gateway for your whole account, a team, a user, an agent, or a single API key, and learn what happens when one runs out.
 ---
 
 # Set budgets
 
 A budget is a limit in US dollars on what model requests can cost over a period. When a budget is used up, AI Gateway refuses further requests until the budget resets or you raise it.
 
-<figure><img src="../.gitbook/assets/budgets.png" alt="Budgets page with the AI Gateway budget, team budgets, and presets."><figcaption>The page shows the AI Gateway budget, team budgets, and presets.</figcaption></figure>
+<figure><img src="../.gitbook/assets/budgets.png" alt="Budgets page with the AI Gateway budget, team budgets, and presets."><figcaption><p>The page shows the AI Gateway budget, team budgets, and presets.</p></figcaption></figure>
 
 ## Overview
 
@@ -27,8 +28,8 @@ The following points describe how budgets work:
 
 To set a budget, complete the following steps:
 
-1. [Open the budget panel](#open-the-budget-panel)
-2. [Enter the limits](#enter-the-limits)
+1. [Open the budget panel](budgets.md#open-the-budget-panel)
+2. [Enter the limits](budgets.md#enter-the-limits)
 
 ### Open the budget panel
 
@@ -45,10 +46,9 @@ Complete the following steps:
 
 1. Optional: In the **Start from a preset (optional)** field, select a preset. The field appears when presets exist.
 2. In the **Limit (USD)** field, enter the amount.
-3. In the **Every** field, select **Hour**, **Day**, **Week**, or **Month**.
+3.  In the **Every** field, select **Hour**, **Day**, **Week**, or **Month**.
 
     <figure><img src="../.gitbook/assets/set-budget.png" alt="Set budget panel with the limit, period, daily cap, and alert fields."><figcaption></figcaption></figure>
-
 4. Optional: For a weekly or monthly budget, enter a lower limit in the **Also at most, per day (USD, optional)** field. The lower limit needs to be above 0 and below the main limit.
 5. Optional: In the **Alert at (% of the limit, optional)** field, enter whole percentages from 1 to 100, such as `50, 80, 100`. AI Gateway sends alerts to the webhooks that you configure in [Alerts](alerts.md).
 6. Optional: Expand **More limits**, and then set **Calls per minute (optional)**. For a weekly or monthly budget, you can also set an hourly limit, and for a monthly budget a weekly limit.
@@ -59,7 +59,7 @@ The new limit applies from the gateway's next sync.
 {% hint style="info" %}
 A request over budget returns a `429` status with a message in the following form:
 
-```text
+```
 Cost budget exceeded! Limit is $<LIMIT> per <PERIOD>. Current spend: $<SPEND>.
 ```
 

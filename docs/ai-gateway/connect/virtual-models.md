@@ -1,16 +1,18 @@
 ---
-hidden: true
+description: >-
+  Give your apps one model name in AI Gateway that is backed by several
+  connected models, so a request moves to the next model when the first one
+  fails.
 noIndex: true
-description: Give your apps one model name in AI Gateway that is backed by several connected models, so a request moves to the next model when the first one fails.
 ---
 
-# Manage virtual models
+# Create virtual models
 
 A virtual model is one model name that your apps use, backed by one or more connected models. The first model in the list answers. If it fails, the request moves to the next one. Your apps keep the same name when you change the models.
 
 ## Overview
 
-A virtual model gives you a backup for a model without changing your apps. They keep calling one name, and AI Gateway moves the request to the next connected model when the first one fails. For rules that choose between models, see [Manage routing strategies](../routing/routing-strategies.md). To add the models themselves, see [Manage connected models](connected-models.md).
+A virtual model gives you a backup for a model without changing your apps. They keep calling one name, and AI Gateway moves the request to the next connected model when the first one fails. For rules that choose between models, see [Define routing strategies](../routing/routing-strategies.md). To add the models themselves, see [Connect models](connected-models.md).
 
 ## Prerequisites
 
@@ -27,10 +29,9 @@ Before you begin, ensure you have the following:
 5. Optional: In the **Description** field, enter a description.
 6. Click **Next: models**.
 7. Select the first model.
-8. To add backups, click **Add model**, and then select the model. The order is the order of priority.
+8.  To add backups, click **Add model**, and then select the model. The order is the order of priority.
 
     <figure><img src="../.gitbook/assets/virtual-model-models.png" alt="Models step with priority selected, two models in order, and failover turned on."><figcaption></figcaption></figure>
-
 9. Click **Next: access**.
 10. Select the access groups to give access to the virtual model. An access group that includes every model includes it too.
 11. Click **Create virtual model**.

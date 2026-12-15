@@ -1,14 +1,15 @@
 ---
-hidden: true
+description: >-
+  Add the system models that AI Gateway asks when it routes or checks a request,
+  such as detecting personal data or judging how complex a message is.
 noIndex: true
-description: Add the system models that AI Gateway asks when it routes or checks a request, such as detecting personal data or judging how complex a message is.
 ---
 
-# Manage system models
+# Add system models
 
 System models are models that AI Gateway asks when it routes or checks a request. Your apps don't call them, and access groups don't give access to them.
 
-You need one only if a [routing strategy](../routing/routing-strategies.md) or a [guardrail](../guardrails/guardrails.md) reads the content of messages.
+You need one only if a [routing strategy](../routing/routing-strategies.md) or a [guardrail](../guardrails/guardrails.md) reads the content of messages. AI Gateway comes with two, so you can use a rule that reads messages without adding a model first.
 
 {% hint style="warning" %}
 When a system model runs on a remote provider, AI Gateway sends message content to that provider when a rule asks it. Choose a provider that you trust with that content.
@@ -16,40 +17,32 @@ When a system model runs on a remote provider, AI Gateway sends message content 
 
 ## Overview
 
-Use this page when a routing rule or guardrail needs to read the content of messages. A system model answers the rule's question about a message. For the rules that ask system models, see [Manage routing strategies](../routing/routing-strategies.md) and [Manage guardrails](../guardrails/guardrails.md).
+Use this page to see the system models that come with AI Gateway, or when a routing rule or guardrail needs a model of your own. A system model answers the rule's question about a message. For the rules that ask system models, see [Define routing strategies](../routing/routing-strategies.md) and [Set up guardrails](../guardrails/guardrails.md).
+
+## System models that come with AI Gateway
+
+A new AI Gateway comes with a remote provider named **Singularitee Cloud**, which Gravitee hosts, and two system models that run on it. A routing strategy or guardrail can use them straight away. The following table lists the models:
+
+<table><thead><tr><th width="220">Model</th><th width="160">Type</th><th>What it does</th><th width="200">Languages</th><th width="140">Input limit</th></tr></thead><tbody><tr><td><strong>Kev 0.8B Decision</strong></td><td>Decision model</td><td>Checks a message against a rule in plain language. It answers yes or no, places the message on ordered levels, or scores it against criteria. Use it for decision guardrails and for routing by complexity or task type.</td><td>English, French, German, Spanish, Italian, Portuguese, and Polish</td><td>8,192 tokens</td></tr><tr><td><strong>BERT Small PII Detection</strong></td><td>Token classifier</td><td>Finds personal, financial, and identity details in a message, such as names, emails, payment cards, and government IDs, and says where each one is. Use it for PII redaction and for routing by personal data.</td><td>English</td><td>512 tokens</td></tr></tbody></table>
+
+Because these models run on a remote provider, AI Gateway sends message content to Singularitee Cloud when a rule asks them.
+
+You can add system models of your own alongside these. You can also delete either model, as described in [Delete a system model](system-models.md#delete-a-system-model).
 
 ## Model types
 
 The following table lists the model types:
 
-<table>
-    <thead>
-        <tr>
-            <th width="240">Type</th>
-            <th>What it does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><strong>Token classifier</strong></td>
-            <td>Labels parts of a text, for example to find personal data.</td>
-        </tr>
-        <tr>
-            <td><strong>Decision model</strong></td>
-            <td>Says whether a rule holds, or places a request on levels such as complexity.</td>
-        </tr>
-    </tbody>
-</table>
+<table><thead><tr><th width="240">Type</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Token classifier</strong></td><td>Labels parts of a text, for example to find personal data.</td></tr><tr><td><strong>Decision model</strong></td><td>Says whether a rule holds, or places a request on levels such as complexity.</td></tr></tbody></table>
 
 ## Add a system model
 
 1. Click **Models**.
 2. Click **System models**.
 3. Click **Add model**.
-4. Select the type. You can't change it later.
+4.  Select the type. You can't change it later.
 
     <figure><img src="../.gitbook/assets/system-model-type.png" alt="Add model wizard showing the model types."><figcaption></figcaption></figure>
-
 5. Click **Next: where it runs**.
 6. Select where the model runs, such as **On the gateway**, an existing remote provider, or **A new remote provider**. For a new provider, choose the vendor, enter a name, and select a credential if the vendor needs one. You can't change where a model runs later.
 7. Click **Next: model**.
@@ -74,7 +67,7 @@ To verify that the system model is available, follow these steps:
 
 1. Click **Models**.
 2. Click **System models**.
-3. Check that the model appears in the list.
+3. Check that the model appears in the list. A new AI Gateway already lists **Kev 0.8B Decision** and **BERT Small PII Detection**.
 4. After a rule uses the model, check the **Used by** column to see where.
 
 ## Next steps

@@ -1,7 +1,9 @@
 ---
-hidden: true
+description: >-
+  Chat with your AI Gateway models in the console. Use an access key to call as
+  a user or agent, see what the gateway let through and what it cost, and copy
+  the call as code.
 noIndex: true
-description: Chat with your AI Gateway models in the console. Use an access key to call as a user or agent, see what the gateway let through and what it cost, and copy the call as code.
 ---
 
 # Try models in the Playground
@@ -10,11 +12,9 @@ The Playground is a chat in the AI Gateway console. You paste an access key, pic
 
 ## Overview
 
-**Outcome:** You send a prompt through AI Gateway from the console, read the result of the call, and copy the same request as code for your app.
-
-**Use this when:** You want to check that a model, a key, or a control behaves as you expect, without writing a request yourself. Examples are a new connection, a guardrail, or a key that a teammate says doesn't work.
-
-**Not covered here:** Creating keys, see [Manage API keys](../control/api-keys.md). Connecting apps, see [Connect an app](../get-started/connect-an-app.md).
+* **Outcome:** You send a prompt through AI Gateway from the console, read the result of the call, and copy the same request as code for your app.
+* **Use this when:** You want to check that a model, a key, or a control behaves as you expect, without writing a request yourself. Examples are a new connection, a guardrail, or a key that a teammate says doesn't work.
+* **Not covered here:** Creating keys, see [Issue API keys](../control/api-keys.md). Connecting apps, see [Connect an app](../get-started/connect-an-app.md).
 
 ## Prerequisites
 
@@ -26,10 +26,9 @@ Before you begin, ensure you have the following:
 
 ## Send a prompt
 
-1. Click **Playground**.
+1.  Click **Playground**.
 
     <figure><img src="../.gitbook/assets/playground-empty.png" alt="Playground page before a key is in use, with the model field, the Use a key button, and four suggested prompts."><figcaption></figcaption></figure>
-
 2. Click **Use a key**.
 3. In the **Key** field, paste your access key.
 4. Click **Validate**.
@@ -50,6 +49,17 @@ The key stays in the page only. A reload forgets it, and a new key starts a new 
 {% endhint %}
 
 If you open the Playground from **Test in Playground** in the setup, or from **Try it in the Playground** after you create a key, the Playground already has the key. It checks the key, then fills the prompt box with **Say hello in one sentence.**
+
+### Open the Playground from a model
+
+You can also open the Playground from other pages in the console:
+
+* On the **Overview** page, click **Open the Playground**. The button appears once you offer at least one model.
+* On the **Connected models** page, click **Try it** next to the endpoint address.
+* On the **Connected models** page, click the actions button of a model, then click **Try it**.
+* On a connection, click the actions button of a model, then click **Try it**.
+
+The two **Try it** actions on a model open the Playground with that model already chosen in the **Model** field. You still paste a key before you can send.
 
 ## Read the result of a call
 
@@ -90,6 +100,8 @@ The Playground shows these reasons from the gateway:
 * **Your access groups do not include this model.** Add the model to one of the access groups of the user or agent, or choose another model.
 * **Your key is limited to access groups you no longer have.** Use another key, or change the access of the user or agent.
 
+The gateway also refuses a call when the user or agent is over a rate limit or a budget. The Playground shows the reason the gateway gave, and the **Call** card shows that the call never reached a provider. A button named **Open** followed by the name of the user or agent and **budget** opens their budget page. The button appears only when your role lets you open that page. A rate limit or budget that the provider reports isn't this refusal. The Playground shows it as a provider refusal, as described next.
+
 When a provider refuses or fails the call, the Playground shows **The provider refused the call.** or **The provider failed the call.**, the connection, the status the provider sent, and its message. For a 401 or 403, check the credential of the connection.
 
 {% hint style="info" %}
@@ -128,4 +140,4 @@ To send the setup to a teammate, click **Copy setup for a teammate**. The copied
 
 ## Next steps
 
-Continue with [Manage guardrails](../guardrails/guardrails.md) to add a guardrail and test it in the Playground. To review calls after the fact, see [Review activity](../observe/activity.md).
+Continue with [Set up guardrails](../guardrails/guardrails.md) to add a guardrail and test it in the Playground. To review calls after the fact, see [Review activity](../observe/activity.md).

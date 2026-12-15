@@ -1,57 +1,26 @@
 ---
-hidden: true
+description: >-
+  See what AI Gateway guardrails and routing strategies did to your calls, such
+  as blocking, redacting, or rerouting them, and why, without storing any
+  message.
 noIndex: true
-description: See what AI Gateway guardrails and routing strategies did to your calls, such as blocking, redacting, or rerouting them, and why, without storing any message.
 ---
 
 # Review decisions
 
 The **Decisions** page lists what [guardrails](../guardrails/guardrails.md) and [routing strategies](../routing/routing-strategies.md) did to your calls, and why. It never stores the messages themselves.
 
-<figure><img src="../.gitbook/assets/decisions.png" alt="Decisions page with a blocked call and a rerouted call, and the reason for each."><figcaption>Each row shows what AI Gateway did to a call and why.</figcaption></figure>
+<figure><img src="../.gitbook/assets/decisions.png" alt="Decisions page with a blocked call and a rerouted call, and the reason for each."><figcaption><p>Each row shows what AI Gateway did to a call and why.</p></figcaption></figure>
 
 ## Overview
 
-Use this page when you want to know why a call was blocked or sent to another model. It shows what guardrails and routing strategies did to your calls, and why. To see the calls themselves, see [Review activity](activity.md). To change a guardrail, see [Manage guardrails](../guardrails/guardrails.md).
+Use this page when you want to know why a call was blocked or sent to another model. It shows what guardrails and routing strategies did to your calls, and why. To see the calls themselves, see [Review activity](activity.md). To change a guardrail, see [Set up guardrails](../guardrails/guardrails.md).
 
 ## What each row shows
 
 The following table describes the details that each row shows:
 
-<table>
-    <thead>
-        <tr>
-            <th width="200">Column</th>
-            <th>What it shows</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><strong>Time</strong></td>
-            <td>When the decision was made.</td>
-        </tr>
-        <tr>
-            <td><strong>Who</strong></td>
-            <td>The user or agent that made the call.</td>
-        </tr>
-        <tr>
-            <td><strong>Model</strong></td>
-            <td>For a routing decision, the model that was asked for and the model that answered.</td>
-        </tr>
-        <tr>
-            <td><strong>Decided by</strong></td>
-            <td>The guardrail or routing strategy.</td>
-        </tr>
-        <tr>
-            <td><strong>What it did</strong></td>
-            <td>Blocked, Redacted, Error, Let through, Routed, Refused, or Observed.</td>
-        </tr>
-        <tr>
-            <td><strong>Why</strong></td>
-            <td>The check that matched, or the routing reason.</td>
-        </tr>
-    </tbody>
-</table>
+<table><thead><tr><th width="200">Column</th><th>What it shows</th></tr></thead><tbody><tr><td><strong>Time</strong></td><td>When the decision was made.</td></tr><tr><td><strong>Who</strong></td><td>The user or agent that made the call.</td></tr><tr><td><strong>Model</strong></td><td>For a routing decision, the model that was asked for and the model that answered.</td></tr><tr><td><strong>Decided by</strong></td><td>The guardrail or routing strategy.</td></tr><tr><td><strong>What it did</strong></td><td>Blocked, Redacted, Error, Let through, Routed, Refused, or Observed.</td></tr><tr><td><strong>Why</strong></td><td>The check that matched, or the routing reason.</td></tr></tbody></table>
 
 ## Find a decision
 
