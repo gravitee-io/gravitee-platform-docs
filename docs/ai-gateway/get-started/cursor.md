@@ -1,7 +1,8 @@
 ---
-hidden: true
+description: >-
+  Connect Cursor to AI Gateway. Add your AI Gateway API key, address, and model
+  to Cursor, and then check your chat and agent requests in Activity.
 noIndex: true
-description: Connect Cursor to AI Gateway. Add your AI Gateway API key, address, and model to Cursor, and then check your chat and agent requests in Activity.
 ---
 
 # Connect Cursor
@@ -49,9 +50,9 @@ Before you start, copy the address. In AI Gateway, click **Overview**, and then 
 3. In the **OpenAI API Key** field, paste your AI Gateway key.
 
 {% hint style="info" %}
-* **`401` `Unknown API key`.** AI Gateway has no such key. Check that you copied the whole key, or create a new key.
-* **`401` `This hub only accepts API keys`.** The value in the **OpenAI API Key** field doesn't start with `aih_`, so it isn't an AI Gateway key. Paste your AI Gateway key, not your provider key.
-* **`401` `Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [Manage API keys](../control/api-keys.md).
+* **`401`** **`Unknown API key`.** AI Gateway has no such key. Check that you copied the whole key, or create a new key.
+* **`401`** **`This hub only accepts API keys`.** The value in the **OpenAI API Key** field doesn't start with `aih_`, so it isn't an AI Gateway key. Paste your AI Gateway key, not your provider key.
+* **`401`** **`Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [Issue API keys](../control/api-keys.md).
 * **You can't type in the API key or address fields.** Update Cursor to version 3.15.20 or later.
 {% endhint %}
 
@@ -67,7 +68,7 @@ While **Override OpenAI Base URL** is on, Cursor sends requests for all OpenAI m
 {% endhint %}
 
 {% hint style="info" %}
-**`404` `The AI Hub serves no call on this method and path: check the URL, and the client's base URL`.** Check the address in **Override OpenAI Base URL**. Remove any `/v1` that you added to the end.
+**`404`** **`The AI Hub serves no call on this method and path: check the URL, and the client's base URL`.** Check the address in **Override OpenAI Base URL**. Remove any `/v1` that you added to the end.
 {% endhint %}
 
 ### Add the model
@@ -77,7 +78,7 @@ While **Override OpenAI Base URL** is on, Cursor sends requests for all OpenAI m
 Replace `<MODEL_NAME>` with the name of your model, as it appears on the **Connected models** page.
 
 {% hint style="info" %}
-* **`403` `Your access groups do not include this model`.** Select a model that the user can call. If you selected a built-in OpenAI model, turn off **Override OpenAI Base URL**.
+* **`403`** **`Your access groups do not include this model`.** Select a model that the user can call. If you selected a built-in OpenAI model, turn off **Override OpenAI Base URL**.
 * **Cursor says that the model is already available.** Your model has the same name as a built-in Cursor model. In AI Gateway, change the **Name callers use** for the model, and then add that name to Cursor.
 {% endhint %}
 
@@ -86,9 +87,9 @@ Replace `<MODEL_NAME>` with the name of your model, as it appears on the **Conne
 To verify that Cursor uses AI Gateway, follow these steps:
 
 1. In a Cursor chat, select the model that you added.
-2. Send a prompt, such as `Say hello`. Cursor answers. If Cursor shows an error instead, use the notes in [Point Cursor at AI Gateway](#point-cursor-at-ai-gateway).
+2. Send a prompt, such as `Say hello`. Cursor answers. If Cursor shows an error instead, use the notes in [Point Cursor at AI Gateway](cursor.md#point-cursor-at-ai-gateway).
 3. In AI Gateway, click **Observability**.
-4. Click **Activity**. Your request appears with your user in the **Who** column and the model in the **Asked for** column.
+4.  Click **Activity**. Your request appears with your user in the **Who** column and the model in the **Asked for** column.
 
     <figure><img src="../.gitbook/assets/claude-code-activity.png" alt="Activity page listing three successful requests with the Who, Asked for, Answered by, and Status columns."><figcaption></figcaption></figure>
 

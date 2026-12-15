@@ -1,16 +1,17 @@
 ---
-hidden: true
+description: >-
+  Add MCP servers to AI Gateway so that apps and agents get all their tools from
+  one endpoint, and control which tools each person can use.
 noIndex: true
-description: Add MCP servers to AI Gateway so that apps and agents get all their tools from one endpoint, and control which tools each person can use.
 ---
 
-# Manage MCP servers
+# Register MCP servers
 
 An MCP server is a remote server that offers tools to apps and agents. When you add one, AI Gateway lists its tools, and serves the tools of all your servers from one MCP endpoint. Each caller sees only the tools that their access groups give them.
 
 ## Overview
 
-Add a remote MCP server, and AI Gateway lists its tools. Apps and agents then get the tools of all your servers from one MCP endpoint. Use this page when you want apps and agents to use tools through AI Gateway. To share the same tools with several access groups, see [Manage toolsets](toolsets.md). For the keys that apps send, see [Manage API keys](../control/api-keys.md).
+Add a remote MCP server, and AI Gateway lists its tools. Apps and agents then get the tools of all your servers from one MCP endpoint. Use this page when you want apps and agents to use tools through AI Gateway. To share the same tools with several access groups, see [Group tools into toolsets](toolsets.md). For the keys that apps send, see [Issue API keys](../control/api-keys.md).
 
 ## Prerequisites
 
@@ -27,10 +28,9 @@ Before you begin, ensure you have the following:
 4. In the **Name** field, enter a name, such as `GitHub`.
 5. In the **Server URL** field, enter the server's address.
 6. In the **Authentication** field, select how AI Gateway signs in to the server.
-7. Select a credential, or create one. The credential field's label depends on the authentication that you selected.
+7.  Select a credential, or create one. The credential field's label depends on the authentication that you selected.
 
     <figure><img src="../.gitbook/assets/mcp-add-server.png" alt="Add an MCP server panel with the name, server URL, authentication, and tool name prefix."><figcaption></figcaption></figure>
-
 8. Optional: Turn off **Prefix its tool names with the server name**. When it's enabled, callers see `github_create_issue` instead of `create_issue`.
 9. Click **Add server**.
 
@@ -47,40 +47,7 @@ When you add the server, AI Gateway connects to it and lists its tools.
 
 The following table lists the ways that AI Gateway can sign in to the server:
 
-<table>
-    <thead>
-        <tr>
-            <th width="220">Option</th>
-            <th>What AI Gateway sends</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><strong>None</strong></td>
-            <td>No credentials.</td>
-        </tr>
-        <tr>
-            <td><strong>Bearer token</strong></td>
-            <td>The token of a credential, with each call.</td>
-        </tr>
-        <tr>
-            <td><strong>API key</strong></td>
-            <td>The key of a credential, in the header that the credential names.</td>
-        </tr>
-        <tr>
-            <td><strong>Basic</strong></td>
-            <td>The user name and password of a credential.</td>
-        </tr>
-        <tr>
-            <td><strong>Per-user OAuth</strong></td>
-            <td>A token for each user, who signs in to the server once.</td>
-        </tr>
-        <tr>
-            <td><strong>Token exchange</strong></td>
-            <td>A token that AI Gateway gets in exchange for the caller's sign-in token.</td>
-        </tr>
-    </tbody>
-</table>
+<table><thead><tr><th width="220">Option</th><th>What AI Gateway sends</th></tr></thead><tbody><tr><td><strong>None</strong></td><td>No credentials.</td></tr><tr><td><strong>Bearer token</strong></td><td>The token of a credential, with each call.</td></tr><tr><td><strong>API key</strong></td><td>The key of a credential, in the header that the credential names.</td></tr><tr><td><strong>Basic</strong></td><td>The user name and password of a credential.</td></tr><tr><td><strong>Per-user OAuth</strong></td><td>A token for each user, who signs in to the server once.</td></tr><tr><td><strong>Token exchange</strong></td><td>A token that AI Gateway gets in exchange for the caller's sign-in token.</td></tr></tbody></table>
 
 AI Gateway never shows a secret. To change the authentication later, open the server's menu in the list, and then click **Edit authentication**.
 
