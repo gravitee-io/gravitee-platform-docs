@@ -73,6 +73,14 @@ Deleting removes the certificate from APIM. A certificate that reaches its **Act
 
 If the application still has active mTLS subscriptions and you try to delete its last active certificate, Gravitee rejects the request to prevent leaving those subscriptions without a valid certificate. Upload a replacement first or delete the subscriptions, then retry.
 
+## Submit a certificate signing request
+
+If your administrator has enabled the **CSR upload** toggle in **Portal Settings**, you can submit a certificate signing request (CSR) when creating an application instead of providing a client certificate directly. The CSR is validated before the application is created. When the signing service issues the certificate, it's added to the application automatically.
+
+The **Certificate Signing Request (optional)** section appears under the **Security** section of the Create Application form. You can upload a `.csr`, `.req`, or `.pem` file, or paste a PEM-encoded request into the text area. Binary (DER) requests can't be pasted. Upload them as a file instead. A certificate isn't needed when you provide a CSR.
+
+CSR upload isn't available for applications managed by Kubernetes or for archived applications.
+
 ## Verification
 
 To verify mTLS certificate management is working as expected, follow these steps:

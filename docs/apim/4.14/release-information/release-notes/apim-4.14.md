@@ -17,6 +17,7 @@ description: >-
 * The Management API reference lists the Portal API once per Developer Portal: **Next Gen Portal** for the New Developer Portal, the entry to build a custom developer portal on, and **Classic Portal** for the Classic Developer Portal.
 * The Console and the Management API renew the shared API key of an application with a custom API key.
 * The **Entrypoints** menu of a v4 API that clients reach over HTTP has a **Path Mappings** tab, to group the API's analytics by path template, such as `/orders/:orderId`.
+* An application owner can submit a certificate signing request when creating an application instead of providing a client certificate, and download a certificate from the application's settings.
 
 ## Breaking Changes and deprecations
 
@@ -162,3 +163,10 @@ APIM 4.14 adds the following features.
 * **TEXT** requires APIM 4.14.0 or later. Upgrade the Management API first: gateways that don't run APIM 4.14 yet keep sending binary frames until they're upgraded.
 * With Terraform provider 1.2.0 or earlier, set `subscriber.frameType` explicitly. Otherwise, once the 4.14 Management API saves the API, every `terraform plan` shows a change. Later versions of the provider need no change. For more information, see [Breaking changes and deprecations](../breaking-changes-and-deprecations.md#websocket-entrypoint-set-the-frame-type-in-terraform-configurations).
 * For more information, see [WebSocket](../../create-and-configure-apis/configure-v4-apis/entrypoints/websocket.md#text-frames).
+
+#### **mTLS Certificate Signing Request Upload and Certificate Download**
+
+* With the **CSR upload** toggle enabled in **Portal Settings**, the **Certificate Signing Request (optional)** section of the Create Application form lets an application owner upload a `.csr`, `.req`, or `.pem` file, or paste a PEM-encoded request. The CSR is validated before the application is created, and the certificate is added to the application automatically when the signing service issues it. A certificate isn't needed when you provide a CSR.
+* The Management API exposes `POST /applications/{applicationId}/certificate-request`, which accepts a PEM-encoded PKCS#10 certificate signing request. A valid request is stored with a status of `PENDING`, and it replaces the previous request. An invalid request preserves the previous one. If a DER-encoded request is submitted, the stored value is converted to PEM. A `403` response with `application.certificate.request.disabled` is returned when CSR upload isn't enabled on the environment, the application is managed by Kubernetes, or the application is archived.
+* When certificate download is enabled, a **Download** button appears in the **Certificates** section of an application's settings page. The download returns the most recently created active certificate whose end date hasn't passed, or a scheduled certificate when no active certificate exists. If no certificate is available, a `404` response is returned with the message `The application has no certificate that is not revoked.`
+* CSR upload isn't available for applications managed by Kubernetes or for archived applications.

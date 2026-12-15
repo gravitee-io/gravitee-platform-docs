@@ -25,6 +25,7 @@ Base path: `/management/organizations/{orgId}/environments/{envId}/applications/
 | `GET` | `/applications/{applicationId}/certificates/{certId}` | Get a single certificate. | `APPLICATION_DEFINITION[READ]` |
 | `PUT` | `/applications/{applicationId}/certificates/{certId}` | Update the name or the activation window of a certificate. | `APPLICATION_DEFINITION[UPDATE]` |
 | `DELETE` | `/applications/{applicationId}/certificates/{certId}` | Delete a certificate. | `APPLICATION_DEFINITION[DELETE]` |
+| `POST` | `/applications/{applicationId}/certificate-request` | Submit a certificate signing request. The new request replaces the previous one for that application. | `APPLICATION_DEFINITION[UPDATE]` |
 
 ## Portal API
 
@@ -53,6 +54,8 @@ The `POST` body carries the following properties. The `PUT` body carries `name`,
 | `certificate` | PEM-encoded certificate body. Required on creation. When the PEM content contains a chain, only the first certificate is kept. | `-----BEGIN CERTIFICATE-----...` |
 | `startsAt` | ISO 8601 date from which the certificate is eligible to authenticate subscriptions. If null, the certificate is active immediately. | `2026-01-15T00:00:00Z` |
 | `endsAt` | ISO 8601 date from which the certificate is revoked by the scheduled job of the Management API. If null, the certificate stays active until you delete it. APIM doesn't revoke a certificate when the expiration date of the certificate itself passes. | `2027-01-15T00:00:00Z` |
+
+The `POST` body for the certificate-request endpoint carries a single `csr` property with a PEM-encoded PKCS#10 certificate signing request. When the CSR is valid, the previous request for that application is deleted and the new one is stored with a status of `PENDING`. When the CSR is invalid, the previous request is preserved. A successful response returns the stored CSR in PEM format and a status of `PENDING`. If a DER-encoded request was submitted, the stored value is converted to PEM with `-----BEGIN CERTIFICATE REQUEST-----` headers.
 
 ## Response properties
 
@@ -88,6 +91,8 @@ The `_validate` operation takes a body with a single `certificate` property and 
 | `404` | `application.certificate.notFound` | `Client certificate [<certId>] cannot be found.` | The certificate doesn't exist, or, on the Portal API, belongs to another application. |
 | `400` | `plan.notSubscribableWithoutClientCertificate` | `You cannot subscribe to a mTLS plan without a client_certificate configured at application level` | A subscription to an mTLS plan is created for an application with no active certificate. |
 | `400` | `plan.otherMtlsSubscribed` | `An other mTLS plan is already subscribed by the same application.` | The application already holds a subscription to an mTLS plan of the same API that isn't rejected or closed. |
+| `403` | `application.certificate.request.disabled` | | Certificate signing request upload is not enabled on the environment, the application is managed by Kubernetes, or the application is archived. |
+| `404` | `application.certificate.noneAvailable` | `The application has no certificate that is not revoked.` | No certificate is available for download for the application. |
 
 ## Certificates in the application endpoints
 
@@ -99,6 +104,22 @@ The application endpoints predate multiple certificates and keep the single `cli
 * `POST` on the applications endpoints: `settings.tls.client_certificates` creates one certificate per entry, and each entry needs a `name`. The deprecated `settings.tls.client_certificate` creates one certificate named after the application, with no start date and no end date.
 * `PUT` on an application, on the Management API and the Portal API: `settings.tls` doesn't create, update, or delete certificates. Use the certificates endpoints instead.
 * `PUT` on an application through the Automation API, which GKO and Terraform use: `settings.tls.clientCertificates` replaces the certificates of the application. Certificates that aren't in the list are deleted, certificates whose name or dates changed are updated, and the others are created. Starting with APIM 4.12.20 and 4.13.0, a certificate you send is matched with the stored one by its SHA-256 fingerprint. In earlier versions, it's matched by its exact PEM text, so a certificate whose PEM text differs from the stored copy, for example in its line breaks, is treated as a new certificate and rejected with `application.certificate.alreadyUsed`.
+
+## Download a certificate
+
+When certificate download is enabled, a **Download** button appears in the **Certificates** section of an application's settings page.
+
+1. Open the application's settings.
+2. Click **Certificates**.
+3. Click **Download**.
+
+The download returns the most recently created certificate for the application that meets the following conditions:
+
+* The certificate is active (not revoked).
+* The certificate's end date hasn't passed. A certificate past its end date is treated as inactive even if its stored status hasn't been updated yet.
+* If no active certificate exists, a scheduled certificate is returned instead.
+
+If the application has no certificate available for download, a `404` response is returned with the message: `The application has no certificate that is not revoked.`
 
 ## Related pages
 
