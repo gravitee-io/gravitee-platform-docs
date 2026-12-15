@@ -67,7 +67,7 @@ To verify that the system model is available, follow these steps:
 
 1. Click **Models**.
 2. Click **System models**.
-3. Check that the model appears in the list.
+3. Check that the model appears in the list. A new AI Gateway already lists **Kev 0.8B Decision** and **BERT Small PII Detection**.
 4. After a rule uses the model, check the **Used by** column to see where.
 
 ## Next steps

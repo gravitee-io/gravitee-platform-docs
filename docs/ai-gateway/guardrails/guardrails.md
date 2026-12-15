@@ -33,7 +33,7 @@ The following table lists the types of checks:
 
 <table><thead><tr><th width="220">Check</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Regex</strong></td><td>Matches an RE2 pattern, such as a recognisable credential format, and blocks the call or redacts the match.</td></tr><tr><td><strong>PII detection (patterns)</strong></td><td>Applies packs of built-in filters, such as personal identifiers or secrets, and redacts what they find or blocks the call. It needs no model.</td></tr><tr><td><strong>PII redaction</strong></td><td>Replaces the personal data that a system model finds, and continues with the redacted text.</td></tr><tr><td><strong>Generic decision</strong></td><td>Asks a system model a question about the call: yes or no, or where the call sits on levels that you name.</td></tr><tr><td><strong>HTTP evaluator</strong></td><td>Sends the prompt or answer to an external HTTP service, whose answer blocks the call or lets it through.</td></tr></tbody></table>
 
-PII redaction and Generic decision need a [system model](../connect/system-models.md).
+PII redaction and Generic decision need a [system model](../connect/system-models.md), and AI Gateway comes with [two that you can use](../connect/system-models.md#system-models-that-come-with-ai-gateway).
 
 {% hint style="warning" %}
 PII redaction, Generic decision, and HTTP evaluator send the content of the call to a system model or an external service. Choose a provider that you trust with that content.
