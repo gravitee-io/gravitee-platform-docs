@@ -113,8 +113,8 @@ To turn on token compression, follow these steps:
 
 1. Click **Models**.
 2. Click **Connected models**.
-3. In the **Token compression** card, turn on the switch. The card shows **Deploying…** while AI Gateway saves the setting.
-4. Optional: To choose a level other than the default, select it.
+3. In the **Token compression** card, turn on the switch. AI Gateway selects **Remove noise and minor details**, the recommended level.
+4. Optional: To choose another level, select it.
 
 AI Gateway applies the setting from the gateway's next sync. To change the level, select another one. To turn compression off, turn off the switch. AI Gateway keeps your level for the next time.
 
