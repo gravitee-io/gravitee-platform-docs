@@ -50,22 +50,22 @@ AI Gateway adds the following at launch:
 #### Manage connected models
 
 * The **Connected models** page lists every model that you offer.
-* See [Manage connected models](connect/connected-models.md).
+* See [Connect models](connect/connected-models.md).
 
 #### Manage virtual models
 
 * A virtual model is one name that stands for an ordered list of models.
-* See [Manage virtual models](connect/virtual-models.md).
+* See [Create virtual models](connect/virtual-models.md).
 
 #### Manage system models
 
 * Add the models that routing strategies and guardrails ask about a message.
-* See [Manage system models](connect/system-models.md).
+* See [Add system models](connect/system-models.md).
 
 #### Manage MCP servers and toolsets
 
 * Connect your MCP servers to AI Gateway, and group their tools into toolsets.
-* See [Manage MCP servers](connect/mcp-servers.md) and [Manage toolsets](connect/toolsets.md).
+* See [Register MCP servers](connect/mcp-servers.md) and [Group tools into toolsets](connect/toolsets.md).
 
 ### Control
 
@@ -79,12 +79,12 @@ AI Gateway adds the following at launch:
 #### Manage access
 
 * Create access groups, add users and agents, and group them into teams.
-* See [Manage access groups](control/access-groups.md), [Manage users and agents](control/users-and-agents.md), and [Manage teams](control/teams.md).
+* See [Set up access groups](control/access-groups.md), [Add users and agents](control/users-and-agents.md), and [Organize teams](control/teams.md).
 
 #### Manage API keys
 
 * Create, review, and revoke the API keys of your callers.
-* See [Manage API keys](control/api-keys.md).
+* See [Issue API keys](control/api-keys.md).
 
 ### Spend
 
@@ -111,7 +111,7 @@ AI Gateway adds the following at launch:
 
 #### Manage guardrails
 
-* See [Manage guardrails](guardrails/guardrails.md).
+* See [Set up guardrails](guardrails/guardrails.md).
 
 ### Routing
 
@@ -121,7 +121,7 @@ AI Gateway adds the following at launch:
 
 #### Manage routing strategies
 
-* See [Manage routing strategies](routing/routing-strategies.md).
+* See [Define routing strategies](routing/routing-strategies.md).
 
 ### Observe
 

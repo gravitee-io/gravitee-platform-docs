@@ -5,7 +5,7 @@ description: >-
 noIndex: true
 ---
 
-# Manage connected models
+# Connect models
 
 A connection is your account at a model provider. Its models join your one AI Gateway endpoint, and callers use them by name. The **Connected models** page lists every model that you offer.
 
@@ -13,7 +13,7 @@ A connection is your account at a model provider. Its models join your one AI Ga
 
 ## Overview
 
-A connection brings a provider's models to your AI Gateway endpoint. Your apps then call those models by the names and prices that you choose. Use this page when you add a model provider or change what a provider offers. To back one model name with several models, see [Manage virtual models](virtual-models.md). For the models that AI Gateway asks itself, see [Manage system models](system-models.md). For the keys that your apps send, see [Manage API keys](../control/api-keys.md). For the providers that you can connect, see [Supported model providers](supported-providers.md).
+A connection brings a provider's models to your AI Gateway endpoint. Your apps then call those models by the names and prices that you choose. Use this page when you add a model provider or change what a provider offers. To back one model name with several models, see [Create virtual models](virtual-models.md). For the models that AI Gateway asks itself, see [Add system models](system-models.md). For the keys that your apps send, see [Issue API keys](../control/api-keys.md). For the providers that you can connect, see [Supported model providers](supported-providers.md).
 
 ## Prerequisites
 

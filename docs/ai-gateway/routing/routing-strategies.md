@@ -5,7 +5,7 @@ description: >-
 noIndex: true
 ---
 
-# Manage routing strategies
+# Define routing strategies
 
 A routing strategy sends requests to a model other than the one your app asks for. You decide which requests it applies to and where they go. Your apps stay as they are.
 
@@ -15,7 +15,7 @@ If you only need a backup when a model fails, create a [virtual model](../connec
 
 ## Overview
 
-Use this page when you want to route requests by who calls, which model they ask for, or what the message says. A strategy sends matching requests to a different model, and your apps keep asking for the model they already use. For a simple backup when a model fails, see [Manage virtual models](../connect/virtual-models.md). For the models that routing by message content uses, see [Manage system models](../connect/system-models.md).
+Use this page when you want to route requests by who calls, which model they ask for, or what the message says. A strategy sends matching requests to a different model, and your apps keep asking for the model they already use. For a simple backup when a model fails, see [Create virtual models](../connect/virtual-models.md). For the models that routing by message content uses, see [Add system models](../connect/system-models.md).
 
 ## How strategies work
 

@@ -5,7 +5,7 @@ description: >-
 noIndex: true
 ---
 
-# Manage guardrails
+# Set up guardrails
 
 A guardrail checks the requests that your apps send to models, or the answers that come back, before they move on. It runs a list of checks in order. A check lets the call continue, replaces sensitive text with `[REDACTED]`, or blocks the call.
 
@@ -13,7 +13,7 @@ A guardrail checks the requests that your apps send to models, or the answers th
 
 ## Overview
 
-Use this page when you need to keep personal data, secrets, or other content out of your calls. A guardrail checks prompts or model answers, and blocks or redacts what matches. For the models that some checks use, see [Manage system models](../connect/system-models.md). To see what a guardrail did to a call, see [Review decisions](../observe/decisions.md).
+Use this page when you need to keep personal data, secrets, or other content out of your calls. A guardrail checks prompts or model answers, and blocks or redacts what matches. For the models that some checks use, see [Add system models](../connect/system-models.md). To see what a guardrail did to a call, see [Review decisions](../observe/decisions.md).
 
 ## How guardrails work
 

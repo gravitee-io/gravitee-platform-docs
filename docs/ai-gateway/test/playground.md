@@ -14,7 +14,7 @@ The Playground is a chat in the AI Gateway console. You paste an access key, pic
 
 * **Outcome:** You send a prompt through AI Gateway from the console, read the result of the call, and copy the same request as code for your app.
 * **Use this when:** You want to check that a model, a key, or a control behaves as you expect, without writing a request yourself. Examples are a new connection, a guardrail, or a key that a teammate says doesn't work.
-* **Not covered here:** Creating keys, see [Manage API keys](../control/api-keys.md). Connecting apps, see [Connect an app](../get-started/connect-an-app.md).
+* **Not covered here:** Creating keys, see [Issue API keys](../control/api-keys.md). Connecting apps, see [Connect an app](../get-started/connect-an-app.md).
 
 ## Prerequisites
 
@@ -140,4 +140,4 @@ To send the setup to a teammate, click **Copy setup for a teammate**. The copied
 
 ## Next steps
 
-Continue with [Manage guardrails](../guardrails/guardrails.md) to add a guardrail and test it in the Playground. To review calls after the fact, see [Review activity](../observe/activity.md).
+Continue with [Set up guardrails](../guardrails/guardrails.md) to add a guardrail and test it in the Playground. To review calls after the fact, see [Review activity](../observe/activity.md).
