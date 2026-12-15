@@ -103,6 +103,25 @@ Your apps keep working, because they call AI Gateway with their access keys.
 
 All its models leave your endpoint immediately.
 
+## Compress tool output
+
+The **Token compression** card, above the list of models, shrinks the tool output that agents send back to a model, such as logs and file listings. It is one setting for your whole AI Gateway, so it applies to every model request, after guardrails run. It is off until you turn it on.
+
+You need permission to update models. Without it, the card is read-only. If the card doesn't appear, your AI Gateway doesn't include the compression policy.
+
+To turn on token compression, follow these steps:
+
+1. Click **Models**.
+2. Click **Connected models**.
+3. In the **Token compression** card, turn on the switch. The card shows **Deploying…** while AI Gateway saves the setting.
+4. Optional: To choose a level other than the default, select it.
+
+AI Gateway applies the setting from the gateway's next sync. To change the level, select another one. To turn compression off, turn off the switch. AI Gateway keeps your level for the next time.
+
+AI Gateway shows the levels that the compression policy offers. The console describes them as follows:
+
+<table><thead><tr><th width="320">Level</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Remove noise</strong></td><td>Drops what the model never reads, such as progress bars, banners, and lines for tests that passed.</td></tr><tr><td><strong>Remove noise and minor details</strong></td><td>Also drops detail that the model rarely uses, such as sizes and dates in file listings, framework lines in stack traces, and linter messages grouped by rule. The console marks this level as recommended.</td></tr><tr><td><strong>Remove noise and minor details, and shorten content</strong></td><td>Also shortens content that the model sometimes needs, such as long result sets, web pages reduced to their text, and very long output. It saves the most, but the model sometimes misses something.</td></tr></tbody></table>
+
 ## Verification
 
 To verify that the connection works, follow these steps:
