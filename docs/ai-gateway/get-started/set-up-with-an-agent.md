@@ -5,7 +5,7 @@ description: >-
 noIndex: true
 ---
 
-# Set up with a script or a coding agent
+# Set up AI Gateway with an agent
 
 From an installation with no hub to a model answering through the gateway: one person with one key, allowed one model of one provider. Twelve steps after the opening block, each a command to run as written, in order, in bash or zsh. Every call to this API below is played against the code on every build (`FirstSetupGuideTest`); the two that are not this API's (step 3, the platform's, and step 11, the gateway's) are marked. The values a later step needs are `hubId`, `credentialId`, `model`, `groupId`, `principalId`, `gatewayUrl`, `llmPath` and the key's secret, `apiKey`.
 

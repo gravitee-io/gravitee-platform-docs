@@ -10,7 +10,7 @@
   * [Connect Claude Code](get-started/claude-code.md)
   * [Connect Cursor](get-started/cursor.md)
   * [Connect Codex](get-started/codex.md)
-* [Set up with a script or a coding agent](get-started/set-up-with-an-agent.md)
+* [Set up AI Gateway with an agent](get-started/set-up-with-an-agent.md)
 
 ## Test
 
