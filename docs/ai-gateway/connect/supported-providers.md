@@ -9,7 +9,7 @@ noIndex: true
 
 AI Gateway connects to the model providers in the following table. A connection is your account at a provider. Each connection offers the models that you choose, and your apps call them by name.
 
-This page lists the providers, how AI Gateway sends your key to each one, and what to know about Amazon Bedrock, Azure OpenAI, and your own endpoint. To add a connection, see [Manage connected models](connected-models.md).
+This page lists the providers, how AI Gateway sends your key to each one, and what to know about Amazon Bedrock, Azure OpenAI, and your own endpoint. To add a connection, see [Connect models](connected-models.md).
 
 ## Supported providers
 
@@ -51,5 +51,5 @@ AI Gateway has no model list for your own endpoint, so add each model yourself.
 
 Continue with one of the following tasks:
 
-* [Manage connected models](connected-models.md)
-* [Manage virtual models](virtual-models.md)
+* [Connect models](connected-models.md)
+* [Create virtual models](virtual-models.md)

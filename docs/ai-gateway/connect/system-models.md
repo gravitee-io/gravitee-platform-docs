@@ -5,7 +5,7 @@ description: >-
 noIndex: true
 ---
 
-# Manage system models
+# Add system models
 
 System models are models that AI Gateway asks when it routes or checks a request. Your apps don't call them, and access groups don't give access to them.
 
@@ -17,7 +17,7 @@ When a system model runs on a remote provider, AI Gateway sends message content 
 
 ## Overview
 
-Use this page when a routing rule or guardrail needs to read the content of messages. A system model answers the rule's question about a message. For the rules that ask system models, see [Manage routing strategies](../routing/routing-strategies.md) and [Manage guardrails](../guardrails/guardrails.md).
+Use this page when a routing rule or guardrail needs to read the content of messages. A system model answers the rule's question about a message. For the rules that ask system models, see [Define routing strategies](../routing/routing-strategies.md) and [Set up guardrails](../guardrails/guardrails.md).
 
 ## Model types
 

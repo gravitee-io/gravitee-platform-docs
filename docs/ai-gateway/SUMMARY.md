@@ -17,19 +17,19 @@
 
 ## Connect
 
-* [Manage connected models](connect/connected-models.md)
+* [Connect models](connect/connected-models.md)
 * [Supported model providers](connect/supported-providers.md)
-* [Manage virtual models](connect/virtual-models.md)
-* [Manage system models](connect/system-models.md)
-* [Manage MCP servers](connect/mcp-servers.md)
-* [Manage toolsets](connect/toolsets.md)
+* [Create virtual models](connect/virtual-models.md)
+* [Add system models](connect/system-models.md)
+* [Register MCP servers](connect/mcp-servers.md)
+* [Group tools into toolsets](connect/toolsets.md)
 
 ## Control
 
-* [Manage access groups](control/access-groups.md)
-* [Manage users and agents](control/users-and-agents.md)
-* [Manage teams](control/teams.md)
-* [Manage API keys](control/api-keys.md)
+* [Set up access groups](control/access-groups.md)
+* [Add users and agents](control/users-and-agents.md)
+* [Organize teams](control/teams.md)
+* [Issue API keys](control/api-keys.md)
 
 ## Spend
 
@@ -39,11 +39,11 @@
 
 ## Guardrails
 
-* [Manage guardrails](guardrails/guardrails.md)
+* [Set up guardrails](guardrails/guardrails.md)
 
 ## Routing
 
-* [Manage routing strategies](routing/routing-strategies.md)
+* [Define routing strategies](routing/routing-strategies.md)
 
 ## Observe
 
