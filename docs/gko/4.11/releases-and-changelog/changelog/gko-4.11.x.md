@@ -4,6 +4,18 @@ description: Every patch release in the Gravitee Kubernetes Operator 4.11 series
 
 # GKO 4.11.x
 
+## Gravitee Kubernetes Operator 4.11.44 - December 16, 2026
+    
+<details>
+<summary>Bug fixes</summary>
+
+  **Others**
+
+  * GKO admission slows with API count and OOMs on bulk apply [#12174](https://github.com/gravitee-io/issues/issues/12174)
+
+</details>
+
+
 ## Gravitee Kubernetes Operator 4.11.43 - December 8, 2026
 
 There is nothing new in versions 4.11.42 and 4.11.43.
