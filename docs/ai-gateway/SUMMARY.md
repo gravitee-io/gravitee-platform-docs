@@ -1,7 +1,10 @@
 # Table of contents
 
+## Overview
+
 * [AI Gateway overview](README.md)
 * [Release Notes](release-notes.md)
+* [Pricing](https://www.gravitee.io/pricing/ai-gateway)
 
 ## Get started
 

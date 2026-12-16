@@ -1,4 +1,5 @@
 ---
+hidden: true
 description: >-
   Connect Codex CLI to AI Gateway. Add AI Gateway as a model provider in your
   Codex configuration, and then check your requests in Activity.
@@ -11,7 +12,7 @@ Route Codex CLI through AI Gateway to see what it sends and what it costs, witho
 
 ## Overview
 
-Codex CLI sends its requests through AI Gateway with its own key, without your provider API key. Use this page when you want to see what Codex sends and what it costs. For other apps, see [Connect an app](connect-an-app.md). To limit spend, see [Set budgets](../spend/budgets.md).
+Codex CLI sends its requests through AI Gateway with its own key, without your provider API key. Use this page when you want to see what Codex sends and what it costs. To limit spend, see [Set budgets](../spend/budgets.md).
 
 ## Prerequisites
 

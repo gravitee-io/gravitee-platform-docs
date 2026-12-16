@@ -1,4 +1,5 @@
 ---
+hidden: true
 description: >-
   Connect Cursor to AI Gateway. Add your AI Gateway API key, address, and model
   to Cursor, and then check your chat and agent requests in Activity.
@@ -11,7 +12,7 @@ Connect Cursor to AI Gateway to see what its chat and agent requests send and wh
 
 ## Overview
 
-Cursor chat and agent requests go through AI Gateway with their own key. Use this page when you want to see what Cursor sends and what it costs. For other apps, see [Connect an app](connect-an-app.md). To limit spend, see [Set budgets](../spend/budgets.md).
+Cursor chat and agent requests go through AI Gateway with their own key. Use this page when you want to see what Cursor sends and what it costs. To limit spend, see [Set budgets](../spend/budgets.md).
 
 ## Prerequisites
 

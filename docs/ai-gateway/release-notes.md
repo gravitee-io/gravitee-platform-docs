@@ -26,7 +26,6 @@ noIndex: true
 AI Gateway adds the following at launch:
 
 * **Quickstart**: Send your first request through AI Gateway. See [Send your first request](get-started/quickstart.md).
-* **Coding agents**: Follow a guide to route Claude Code, Cursor, or Codex through AI Gateway. See [Connect an app](get-started/connect-an-app.md).
 
 ### Test
 

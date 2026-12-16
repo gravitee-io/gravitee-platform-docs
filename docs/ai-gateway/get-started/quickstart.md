@@ -12,7 +12,7 @@ This guide takes you from a new AI Gateway account to your first model request. 
 
 ## Overview
 
-Use this guide when you're new to AI Gateway and want to confirm that it works before you set up anything else. By the end, a model request has gone through AI Gateway and come back with an answer. To go further, see [Connect an app](connect-an-app.md) and [Set budgets](../spend/budgets.md).
+Use this guide when you're new to AI Gateway and want to confirm that it works before you set up anything else. By the end, a model request has gone through AI Gateway and come back with an answer. To go further, see [Set budgets](../spend/budgets.md).
 
 ## Prerequisites
 
@@ -140,5 +140,4 @@ To verify that your first request worked, follow these steps:
 ## Next steps
 
 * [Try models in the Playground](../test/playground.md)
-* [Connect an app](connect-an-app.md)
 * [Set a budget](../spend/budgets.md)
