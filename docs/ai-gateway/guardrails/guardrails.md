@@ -27,7 +27,7 @@ The following points describe how guardrails work:
 
 ## Types of checks
 
-<figure><img src="../.gitbook/assets/guardrail-types.png" alt="Guardrails step with the five types of check that you can add."><figcaption><p>The five types of check.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/guardrail-types.png" alt="Checks step with the five types of check that you can add."><figcaption><p>The five types of check.</p></figcaption></figure>
 
 The following table lists the types of checks:
 
@@ -57,7 +57,7 @@ Complete the following steps:
 4. In the **Name** field, enter a name, such as `Block card numbers`.
 5. Optional: In the **Description (optional)** field, enter a description.
 6. In the **Phase** section, select **Prompt**.
-7. Click **Next: guardrails**.
+7. Click **Next: checks**.
 
 ### Add a pattern check
 
@@ -66,11 +66,11 @@ Complete the following steps:
 1.  Click **Add a pattern**.
 
     <figure><img src="../.gitbook/assets/guardrail-pattern.png" alt="Add a pattern panel with the name, pattern, match mode, flags, and block or redact choice."><figcaption></figcaption></figure>
-2. In the **Guardrail name** field, enter a name, such as `Card number`.
+2. In the **Check name** field, enter a name, such as `Card number`.
 3. In the **Pattern** field, enter `\b(?:\d[ -]?){13,16}\b`. Use RE2 syntax, without slashes around it. Patterns can't refer back to earlier matches.
 4. Optional: In the **Match mode** field, select **Find a match anywhere** or **Match the entire text**. Optional: Select **Flags**, such as **Ignore case**.
 5. In the **On match** section, select **Block**. The caller then gets an error instead of an answer. **Redact** replaces each match with `[REDACTED]` and continues.
-6. Click **Add guardrail**.
+6. Click **Add check**.
 
 The pattern in this example also matches other long numbers.
 
