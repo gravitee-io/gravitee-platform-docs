@@ -12,7 +12,7 @@ This guide takes you from a new AI Gateway account to your first model request. 
 
 ## Overview
 
-Use this guide when you're new to AI Gateway and want to confirm that it works before you set up anything else. By the end, a model request has gone through AI Gateway and come back with an answer. To go further, see [Connect an app](connect-an-app.md) and [Set budgets](../spend/budgets.md).
+Use this guide when you're new to AI Gateway and want to confirm that it works before you set up anything else. By the end, a model request has gone through AI Gateway and come back with an answer. To go further, see [Set budgets](../spend/budgets.md).
 
 ## Prerequisites
 
@@ -58,6 +58,10 @@ To stop partway, click **Finish later**. Until you click **Create API key**, AI 
 {% endhint %}
 
 ### Connect a custom endpoint
+
+{% hint style="info" %}
+Connecting a private or self-hosted model is an Enterprise feature. It is not available in the Free tier. To get access, [see AI Gateway pricing](https://www.gravitee.io/pricing/ai-gateway).
+{% endhint %}
 
 If you choose **Custom or local** instead of a provider tile, the setup has three steps: **Provider**, **Models**, and **API key**. It has no **Choose default controls** step. To continue, follow these steps:
 
@@ -136,5 +140,4 @@ To verify that your first request worked, follow these steps:
 ## Next steps
 
 * [Try models in the Playground](../test/playground.md)
-* [Connect an app](connect-an-app.md)
 * [Set a budget](../spend/budgets.md)

@@ -6,6 +6,46 @@ description: The API Management 4.13 changelog lists the bug fixes in each patch
 
 # APIM 4.13.x
  
+## Gravitee API Management 4.13.22 - December 15, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* Nginx portal config difference with IPV4_ONLY (no /next) [#12080](https://github.com/gravitee-io/issues/issues/12080)
+
+**Event Stream Management**
+
+* Webhook entrypoint forwards the Kafka record Host header and overrides the callback URL host [#12144](https://github.com/gravitee-io/issues/issues/12144)
+
+**AI Agent Management**
+
+* \[APIM]\[llm-proxy 5.0.0-alpha.14] BEDROCK provider forwards the client file name verbatim as Converse `DocumentBlock.name`: any name with a dot ("report.pdf") is rejected by Bedrock with a 400 [#11965](https://github.com/gravitee-io/issues/issues/11965)
+* LLM Proxy VERTEX_AI: valid responseJsonSchema with a type list is converted into an invalid responseSchema (400 from Vertex) [#12070](https://github.com/gravitee-io/issues/issues/12070)
+* AIM MCP proxy upsert and dry run fail with HTTP 500 (NoSuchMethodError on VerifyApiPathsUseCase.Request) [#12184](https://github.com/gravitee-io/issues/issues/12184)
+
+**Other**
+
+* LLM Proxy connector logs NOT_IMPLEMENTED endpoint mismatches (e.g. count_tokens on Bedrock) as ERROR "Unable to connect to LLM" with full stack trace [#11808](https://github.com/gravitee-io/issues/issues/11808)
+* GitLab fetcher can’t fetch files whose path contains a space [#12004](https://github.com/gravitee-io/issues/issues/12004)
+* \[Gateway] Subscriptions of a deleted plan stay in the gateway memory and shared API keys get mapped to them, causing 401 “The subscription has expired” [#12093](https://github.com/gravitee-io/issues/issues/12093)
+* Gateway leaks Netty direct memory when a backend connection is closed while its response is paused (Vert.x 5.0.12, VertxConnection pending queue) [#12156](https://github.com/gravitee-io/issues/issues/12156)
+* JDBC - application Domain, picture and background are emptied when upgrading from 4.8.11 to 4.13.x [#12171](https://github.com/gravitee-io/issues/issues/12171)
+* Rejecting a promotion fails while parsing the API definition version [#12172](https://github.com/gravitee-io/issues/issues/12172)
+* Gateway loses an environment HTTP domain when the CP re-saves the same host; context-path APIs 404 until restart [#12173](https://github.com/gravitee-io/issues/issues/12173)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.13.21 - December 14, 2026
 <details>
 
