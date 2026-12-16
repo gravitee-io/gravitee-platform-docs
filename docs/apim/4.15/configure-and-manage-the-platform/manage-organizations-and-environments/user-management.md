@@ -273,7 +273,7 @@ To delete a user from your Organization, select the **Delete user** icon from th
 A user can only be deleted if they are not the Primary Owner of a Gravitee user group, application, or API. If the user is the Primary Owner of any of these Gravitee objects, the trash can icon does not appear until the object is transferred or deleted.
 
 {% hint style="info" %}
-When a user logs in for the first time, Gravitee creates a default application for them in each environment they can access where default application creation is on. See [Default application configuration](applications.md#default-application-configuration).
+When a user logs in for the first time, Gravitee creates a default application for them in each environment they can access where default application creation is on. See [Turn off default applications](applications.md#turn-off-default-applications).
 {% endhint %}
 
 #### Create and manage user groups
