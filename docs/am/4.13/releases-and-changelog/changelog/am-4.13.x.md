@@ -8,6 +8,33 @@ description: >-
 
 # AM 4.13.x
 
+## Gravitee Access Management 4.13.15 - December 16, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+
+
+
+
+**Console**
+
+* Console doesn't offer Refresh Token as an allowed actor token type for token exchange [#11967](https://github.com/gravitee-io/issues/issues/11967)
+
+
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
+
 ## Gravitee Access Management 4.13.12 - December 9, 2026
 
 <details>
