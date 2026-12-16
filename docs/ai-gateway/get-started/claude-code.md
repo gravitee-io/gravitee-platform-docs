@@ -1,4 +1,5 @@
 ---
+hidden: true
 description: >-
   Route Claude Code through AI Gateway. Add your AI Gateway address, API key,
   and model names to Claude Code, and then check the requests in Activity.
@@ -11,7 +12,7 @@ Route Claude Code through AI Gateway to see what it sends and what it costs, wit
 
 ## Overview
 
-Claude Code sends its requests through AI Gateway with its own key, without your Anthropic API key. Use this page when you want to see what Claude Code sends and what it costs. For other apps, see [Connect an app](connect-an-app.md). To limit spend, see [Set budgets](../spend/budgets.md).
+Claude Code sends its requests through AI Gateway with its own key, without your Anthropic API key. Use this page when you want to see what Claude Code sends and what it costs. To limit spend, see [Set budgets](../spend/budgets.md).
 
 ## Prerequisites
 

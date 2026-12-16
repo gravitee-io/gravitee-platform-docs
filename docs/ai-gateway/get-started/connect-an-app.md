@@ -1,4 +1,5 @@
 ---
+hidden: true
 description: >-
   Connect your app to AI Gateway. Get an API key and the address, use them with
   curl, Python, or JavaScript, and share the setup with a teammate.
