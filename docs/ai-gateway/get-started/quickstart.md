@@ -28,7 +28,7 @@ Before you begin, ensure you have the following:
    * To use an account at another service, click **Sign up with Google** or **Sign up with Microsoft**.
    * To use email, enter your address in the **Email** field. Then click **Sign up with email**.
 3. If you signed up with email, on the **Finish creating your account** page, enter your **First name**, **Last name**, **Password**, and **Confirm password**. Then click **Create account**.
-4. When **Check your email** appears, open the link in the confirmation email.
+4. If you signed up with email, when **Check your email** appears, open the link in the confirmation email.
 5. On the **Welcome to Gravitee** page, check the **Gravitee account name**, which is already filled in. Then click **Create account**.
 
 AI Gateway then shows **Setting up your AI Gateway** and opens the **Overview** page when it's ready.
@@ -103,7 +103,7 @@ AI Gateway then shows **Your API key**. Continue with [Copy your API key](quicks
 
     <figure><img src="../.gitbook/assets/quickstart-api-key.png" alt="Your API key dialog with the key name, the key, and the Copy button."><figcaption></figcaption></figure>
 2. Store the key somewhere safe.
-3. To try the key straight away without a terminal, click **Test in Playground**. It becomes available after you copy the key. The Playground opens with your key ready. For what it does, see [Try models in the Playground](../test/playground.md). To send the request from a terminal instead, continue with the next section.
+3. To try the key straight away without a terminal, click **Test in Playground**. It becomes available after you copy the key. The Playground opens with your key and a sample request ready. It doesn't keep the key when you leave the page. To use it again, click **Use a key** and paste the key. For what it does, see [Try models in the Playground](../test/playground.md). To send the request from a terminal instead, continue with the next section.
 
 {% hint style="warning" %}
 Copy it now. It isn't shown again. If you lose it, create a new one on the **Access keys** page.
