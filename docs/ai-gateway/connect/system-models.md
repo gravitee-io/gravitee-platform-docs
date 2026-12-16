@@ -21,11 +21,11 @@ Use this page to see the system models that come with AI Gateway, or when a rout
 
 ## System models that come with AI Gateway
 
-A new AI Gateway comes with a remote provider named **Singularitee Cloud**, which Gravitee hosts, and two system models that run on it. A routing strategy or guardrail can use them straight away. The following table lists the models:
+A new AI Gateway comes with a remote provider, which Gravitee hosts, and two system models that run on it. A routing strategy or guardrail can use them straight away. The following table lists the models:
 
 <table><thead><tr><th width="220">Model</th><th width="160">Type</th><th>What it does</th><th width="200">Languages</th><th width="140">Input limit</th></tr></thead><tbody><tr><td><strong>Kev 0.8B Decision</strong></td><td>Decision model</td><td>Checks a message against a rule in plain language. It answers yes or no, places the message on ordered levels, or scores it against criteria. Use it for decision guardrails and for routing by complexity or task type.</td><td>English, French, German, Spanish, Italian, Portuguese, and Polish</td><td>8,192 tokens</td></tr><tr><td><strong>BERT Small PII Detection</strong></td><td>Token classifier</td><td>Finds personal, financial, and identity details in a message, such as names, emails, payment cards, and government IDs, and says where each one is. Use it for PII redaction and for routing by personal data.</td><td>English</td><td>512 tokens</td></tr></tbody></table>
 
-Because these models run on a remote provider, AI Gateway sends message content to Singularitee Cloud when a rule asks them.
+Because these models run on a remote provider, AI Gateway sends message content to that provider when a rule asks them.
 
 You can add system models of your own alongside these. You can also delete either model, as described in [Delete a system model](system-models.md#delete-a-system-model).
 
@@ -60,6 +60,55 @@ Alternatively, add a system model from the routing rule or guardrail that needs 
 4. Click **Delete**, followed by the model's name.
 
 Deletion is unavailable while a routing strategy or guardrail uses the model. Remove it from those rules first.
+
+## View usage and limits
+
+The remote provider that comes with AI Gateway limits how many requests your organization can send to its models. The **Quota & usage** card shows where you stand against those limits. You need permission to update system models to see the card.
+
+To open the card, follow these steps:
+
+1. Click **Models**.
+2. Click **System models**.
+3. Scroll to the **Where they run** section.
+4. Find the remote provider that comes with AI Gateway, and then click **Edit**.
+5. Scroll to the **Quota & usage** card.
+
+The following table lists what the card shows:
+
+<table>
+    <thead>
+        <tr>
+            <th width="220">Item</th>
+            <th>What it shows</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Tier badge</td>
+            <td>Your plan, such as <strong>Free Tier</strong> or <strong>Paid Tier</strong>.</td>
+        </tr>
+        <tr>
+            <td>Requests used</td>
+            <td>The requests used and remaining in the current period, for example <code>400 / 500 requests used (100 remaining)</code>, with a progress bar and the period's name, such as <strong>Daily quota</strong>. The card also shows when the quota resets.</td>
+        </tr>
+        <tr>
+            <td>Quota badge</td>
+            <td>The percentage of the quota used. The badge turns to a warning at 80% and reads <strong>Quota exhausted</strong> at 100%.</td>
+        </tr>
+        <tr>
+            <td>Burst rate limit</td>
+            <td>The most requests that all your apps together can send in a short period, for example <code>10 req/s (org-wide)</code>.</td>
+        </tr>
+        <tr>
+            <td>Decision and Classify</td>
+            <td>The number of calls that your decision model and your token classifier handled.</td>
+        </tr>
+    </tbody>
+</table>
+
+The card reads the figures from the provider each time you open it. Click **Refresh** to read them again. If the provider can't be reached, the card shows a message in place of the figures.
+
+When a system model doesn't answer a routing rule, the rule doesn't match and the request continues. For more information, see [Define routing strategies](../routing/routing-strategies.md).
 
 ## Verification
 
