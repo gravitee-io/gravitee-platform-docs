@@ -67,8 +67,45 @@ The remote provider that comes with AI Gateway limits how many requests your org
 
 AI Gateway shows your usage in two places:
 
-* **Billing** shows the checks that your organization has used today. Anyone who can use AI Gateway can open it.
+* **Billing** shows your plan, what your organization has used of it, and the checks that it has used today. Anyone who can use AI Gateway can open it.
 * The **Quota & usage** card on the provider shows more detail. You need permission to update system models to see it.
+
+### View your plan on Billing
+
+Click **Billing**. The page covers your whole organization. It counts what the AI Gateways of all its environments have used.
+
+The following table lists what the page shows:
+
+<table>
+    <thead>
+        <tr>
+            <th width="260">Part</th>
+            <th>What it shows</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Plan name</td>
+            <td>Your plan, such as <strong>Free</strong> or <strong>Paid</strong>, with a <strong>Your plan</strong> badge.</td>
+        </tr>
+        <tr>
+            <td><strong>Requests this month</strong></td>
+            <td>The requests that your AI Gateways have handled this month, the plan's monthly limit, the percentage used, and a progress bar. It also shows when the count resets, at 00:00 UTC. It reads <strong>Not counted yet</strong> until your gateways report their first request. A warning icon appears as you near the limit, and a different icon appears when you reach it.</td>
+        </tr>
+        <tr>
+            <td><strong>Plan limits</strong></td>
+            <td>The other limits of your plan, such as <strong>AI Gateways</strong> and <strong>Access keys</strong>, each with the number that you use and the limit. <strong>Request log</strong> shows how long AI Gateway keeps your request log.</td>
+        </tr>
+        <tr>
+            <td><strong>Gravitee-hosted system models</strong></td>
+            <td>The checks that your organization has used today. See the following section.</td>
+        </tr>
+        <tr>
+            <td><strong>Upgrade to paid plan</strong></td>
+            <td>What the paid plan adds, and an <strong>Upgrade</strong> button that opens the pricing page in a new tab. This card appears only when your plan has a plan to move to. If you can't change the plan, the card tells you to ask an organization admin to upgrade.</td>
+        </tr>
+    </tbody>
+</table>
 
 ### View your checks on Billing
 
