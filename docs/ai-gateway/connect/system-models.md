@@ -114,31 +114,9 @@ The following table lists what the page shows:
 
 The section shows the checks used today, such as `212 of 500 checks used today`, with a percentage and a progress bar. It also shows when the checks reset, and the most checks that your organization can use per second. A warning icon appears as you near the limit.
 
-The following table lists the limits for each tier:
+The Free tier allows 10 checks per second and 500 checks per day. Your organization shares these limits across all its AI Gateways.
 
-<table>
-    <thead>
-        <tr>
-            <th width="220">Tier</th>
-            <th>Checks per second</th>
-            <th>Checks per day</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Free</td>
-            <td>10</td>
-            <td>500</td>
-        </tr>
-        <tr>
-            <td>Paid</td>
-            <td>100</td>
-            <td>50,000</td>
-        </tr>
-    </tbody>
-</table>
-
-Gravitee sets the tier of the Gravitee-hosted models for your organization. The tier badge on the **Quota & usage** card shows which limits apply. Your organization shares these limits across all its AI Gateways.
+Gravitee sets the tier of the Gravitee-hosted models for your organization. The tier badge on the **Quota & usage** card shows which tier applies, and this section shows the limits that apply to you.
 
 The daily count resets 24 hours after the first check of the period, not at a fixed time of day. **Billing** shows when it resets.
 
