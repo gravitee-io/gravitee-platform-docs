@@ -66,7 +66,7 @@ Under the **Shared API Keys** header, you can view the API keys that are shared 
 
 <figure><img src="../../.gitbook/assets/1 shared 1.png" alt="The API Keys panel of an application, noting that the keys are shared with all API key subscriptions, listing one active key with its creation date and a Renew button."><figcaption></figcaption></figure>
 
-Click the **x** icon to revoke an API key, or the **Renew** button to renew it. Renewing a shared API key applies the same two-hour grace period described in [API Key plans](manage-subscriptions.md#api-key-plans), and affects every subscription of the application at once.
+Click the **x** icon to revoke an API key, or the **Renew** button to renew it. Renewing a shared API key applies the same grace period described in [API Key plans](manage-subscriptions.md#api-key-plans), and affects every subscription of the application at once.
 
 {% hint style="info" %}
 Manage shared API keys from the application. The subscription-level **Renew**, **Revoke**, and **Expire** actions apply only to applications that use the `EXCLUSIVE` API key mode. For the equivalent API operations, see [Modifying shared API keys](../plans/api-key.md#modifying-shared-api-keys).
@@ -94,13 +94,13 @@ The custom API key follows these rules:
 * A value of a key of another application in the environment, even a revoked or expired one, or the value of the application's current key, is refused with `This API key cannot be used`.
 * A value of an earlier key of the application, even a revoked or expired one, makes that key valid again, whether **Allow custom API Key reuse** is enabled or not. Any other value creates a new key.
 
-Every subscription of the application moves to the new key, and the previous key stays valid for two hours.
+Every subscription of the application moves to the new key, and the previous key stays valid for the configured grace period, two hours by default.
 
 ## API Key plans
 
 Subscriptions to API Key plans include additional security management settings:
 
-*   **Renew:** Generate a new API key or provide a custom API key. The previous key stays valid for a two-hour grace period, measured from the moment the new key is created, so that consumers have time to switch over. It then expires automatically. The grace period is fixed and can't be configured.
+*   **Renew:** Generate a new API key or provide a custom API key. The previous key stays valid for a grace period, measured from the moment the new key is created, so that consumers have time to switch over. It then expires automatically. The grace period is two hours by default. It is set per environment on the Security Plan Types page of the Gamma console, or through the Management API environment settings as `plan.security.apiKeyRenewal.previousKeyExpiry`, an ISO-8601 duration such as `PT72H`.
 
     <figure><img src="../../.gitbook/assets/subscription_api key renew.png" alt="The Renew your API Key dialog, warning that the previous key will no longer be valid in two hours."><figcaption><p>Renew an API key</p></figcaption></figure>
 *   **Revoke:** Immediately invalidate an existing API key. This option is reversible.
