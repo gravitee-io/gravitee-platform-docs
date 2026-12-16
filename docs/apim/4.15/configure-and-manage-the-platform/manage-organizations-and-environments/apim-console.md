@@ -138,6 +138,13 @@ The following endpoint updates this configuration: `POST /management/organizatio
 
 You must provide the complete JSON body shown below to update the configuration. Otherwise, default values are stored.
 
+The `application.defaultApplication.enabled` field is an exception: an update that leaves it out keeps the stored value. When the installation sets `user.login.defaultApplication` to `false`, this field is locked:
+
+* The `GET` endpoint returns `false` for it, and lists `application.defaultApplication.enabled` under `metadata.readonly`.
+* An update that sets it to `true` fails with a `400` status, and nothing in that update is stored.
+
+For more information, see [Turn off default applications](applications.md#turn-off-default-applications).
+
 ```
 {
   "email" : {
@@ -176,6 +183,9 @@ You must provide the complete JSON body shown below to update the configuration.
     "enabled" : false
   },
   "application" : {
+    "defaultApplication" : {
+      "enabled" : true
+    },
     "registration" : {
       "enabled" : true
     },

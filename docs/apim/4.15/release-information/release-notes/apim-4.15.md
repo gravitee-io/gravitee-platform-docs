@@ -21,7 +21,7 @@ APIM 4.15 adds the following features.
 * The switch is on by default, so upgrading changes nothing. Existing default applications are kept, whatever the switch is set to.
 * Setting `user.login.defaultApplication` to `false` still turns creation off for the whole installation, and now also locks the switch in every environment. A value of `true`, which the Helm chart sets by default, leaves the choice to each environment.
 * With the switch off, new consumers who use the New Developer Portal have no application to subscribe with, and they can't create one while subscribing. Turn the switch off only if your consumers can [create an application](../../developer-portal/new-developer-portal/create-an-application.md) first, or get one another way.
-* For more information, see [Default application configuration](../../configure-and-manage-the-platform/manage-organizations-and-environments/applications.md#default-application-configuration).
+* For more information, see [Turn off default applications](../../configure-and-manage-the-platform/manage-organizations-and-environments/applications.md#turn-off-default-applications).
 
 #### **mTLS Certificate Signing Request Upload and Certificate Download**
 
