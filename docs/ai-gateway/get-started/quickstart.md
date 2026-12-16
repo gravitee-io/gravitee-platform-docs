@@ -23,7 +23,7 @@ Before you begin, ensure you have the following:
 
 ## Sign up
 
-1. Go to the AI Gateway sign-up page. The page shows **Create your AI Gateway account**.
+1. Go to the [AI Gateway sign-up page](http://ai.cloud.gravitee.io). The page shows **Create your AI Gateway account**.
 2. Choose how to sign up:
    * To use an account at another service, click **Sign up with Google** or **Sign up with Microsoft**.
    * To use email, enter your address in the **Email** field. Then click **Sign up with email**.
