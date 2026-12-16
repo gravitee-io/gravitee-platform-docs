@@ -6,6 +6,16 @@ description: The API Management 4.14 changelog lists the bug fixes in each patch
 
 # APIM 4.14.x
  
+## Gravitee API Management 4.14.12 - December 16, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.14.10 - December 14, 2026
 <details>
 

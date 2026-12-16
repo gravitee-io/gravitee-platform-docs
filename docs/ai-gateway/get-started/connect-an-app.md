@@ -43,13 +43,13 @@ AI Gateway shows a key only once. Copy it before you close the dialog.
 ## Find the address
 
 1. Click **Overview**.
-2.  In the **Connect an app** card, copy the address in the **Models** row.
+2.  In the **Connect to AI Gateway** card, copy the address in the **Models** row.
 
-    <figure><img src="../.gitbook/assets/connect-an-app-address.png" alt="Connect an app card on the Overview page with the Models address and the Copy request button."><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/connect-an-app-address.png" alt="Connect to AI Gateway card on the Overview page with the Models address and the Copy request button."><figcaption></figcaption></figure>
 
 ## Use the request in your code
 
-1. To copy a `curl` request, click **Copy request** in the **Connect an app** card on the **Overview** page. For Python or JavaScript, use one of the following samples.
+1. To copy a `curl` request, click **Copy request** in the **Connect to AI Gateway** card on the **Overview** page. For Python or JavaScript, use one of the following samples.
 2. Add the request to your app.
 3. Replace `YOUR_KEY` with your AI Gateway API key.
 4. Run your app.
@@ -101,7 +101,7 @@ console.log(answer.choices[0].message.content);
 
 Replace the following placeholders:
 
-* `<AI_GATEWAY_URL>`. This is the address in the **Models** row of the **Connect an app** card. Use it as it is, without adding `/v1`.
+* `<AI_GATEWAY_URL>`. This is the address in the **Models** row of the **Connect to AI Gateway** card. Use it as it is, without adding `/v1`.
 * `YOUR_KEY`. This is your AI Gateway API key, not your provider API key.
 * `<MODEL_NAME>`. This is the name of a model, as it appears on the **Connected models** page.
 

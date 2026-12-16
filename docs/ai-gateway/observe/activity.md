@@ -10,7 +10,7 @@ noIndex: true
 
 The **Activity** page lists calls to models and tools: who made each one, what they asked for, what answered, and how it ended. Use it to confirm that an app is connected, or to determine why a request failed.
 
-<figure><img src="../.gitbook/assets/activity.png" alt="Activity page with a chart of requests over time and a table of two successful calls."><figcaption><p>The page charts requests over time and lists each call.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/activity.png" alt="Activity page with a chart of requests over time and a table of calls, including two that a guardrail blocked."><figcaption><p>The page charts requests over time and lists each call.</p></figcaption></figure>
 
 ## Overview
 
