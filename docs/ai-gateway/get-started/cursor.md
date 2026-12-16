@@ -42,7 +42,7 @@ AI Gateway shows a key only once. Copy it before you close the dialog.
 
 Add the key, the address, and the model, in that order.
 
-Before you start, copy the address. In AI Gateway, click **Overview**, and then copy the address in the **Models** row of the **Connect an app** card.
+Before you start, copy the address. In AI Gateway, click **Overview**, and then copy the address in the **Models** row of the **Connect to AI Gateway** card.
 
 ### Add your key
 
