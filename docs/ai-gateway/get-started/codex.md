@@ -19,7 +19,7 @@ Codex CLI sends its requests through AI Gateway with its own key, without your p
 Before you begin, ensure you have the following:
 
 * [Codex CLI](https://developers.openai.com/codex) installed.
-* An OpenAI model [connected in AI Gateway](../connect/connected-models.md).
+* An OpenAI or Anthropic model [connected in AI Gateway](../connect/connected-models.md).
 * A user in AI Gateway with access to that model.
 
 ## Create a key for Codex
@@ -92,6 +92,8 @@ If Codex shows an error, check the following:
 * **`403 Forbidden: Your access groups do not include this model`.** Check that `model` matches a name that the user can call.
 * **`404 Not Found: The AI Hub serves no call on this method and path: check the URL, and the client's base URL`.** Check `base_url`. Remove any `/v1` that you added to the end.
 {% endhint %}
+
+If you use a model that isn't an OpenAI model, Codex prints `Model metadata for <MODEL_NAME> not found. Defaulting to fallback metadata`. Codex still sends the request, so you can ignore the message.
 
 ## Verification
 
