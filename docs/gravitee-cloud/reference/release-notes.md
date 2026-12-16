@@ -12,45 +12,9 @@ This section contains an overview of the new features in Gravitee Cloud's releas
 
 <summary>2nd December</summary>
 
-**Upgrade Cloud AM from 4.6 to a supported version**
-
-You can now upgrade Cloud Access Management from version 4.6 to a supported version.
-
 **Freeze a forced Gateway upgrade until a date**
 
-You can freeze the forced upgrade of a Gravitee Hosted Gateway until a date you choose. While the freeze is active, the Gateway page shows when automatic upgrades resume.
-
-</details>
-
-## November 2026
-
-<details>
-
-<summary>18th November</summary>
-
-**Self-hosted account creation**
-
-You can now create self-hosted accounts.
-
-**Kafka custom domains on multiple workers**
-
-Kafka custom domains now work on Gateways that run on multiple workers.
-
-**Gamma license tiers**
-
-Gamma license tiers now count as the planet, galaxy, or universe tier they are named after. This applies to capacity, organization setup, and custom reporters.
-
-**Shorter control-plane capacity alerts**
-
-Control-plane capacity alerts are now shorter.
-
-**SSO configuration fix**
-
-A single invalid SSO configuration no longer breaks SSO for other accounts after an Access Management Gateway restart.
-
-**Account-scoped endpoints**
-
-Endpoints that include an account in the path now act only on the members, SSO configurations, tokens, nodes, and Designer models that belong to that account.
+You can ask Gravitee to freeze the forced upgrade of a Gravitee Hosted Gateway until a date you choose. To request a freeze, contact Gravitee. While the freeze is active, the Gateway page shows when automatic upgrades resume.
 
 </details>
 
