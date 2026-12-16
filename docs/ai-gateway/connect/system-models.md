@@ -114,7 +114,33 @@ The following table lists what the page shows:
 
 The section shows the checks used today, such as `212 of 500 checks used today`, with a percentage and a progress bar. It also shows when the checks reset, and the most checks that your organization can use per second. A warning icon appears as you near the limit.
 
-<!-- SME: add the exact limits for the Free and Paid plans here: checks per second and checks per day, and how the daily count resets. -->
+The following table lists the limits for each plan:
+
+<table>
+    <thead>
+        <tr>
+            <th width="220">Plan</th>
+            <th>Checks per second</th>
+            <th>Checks per day</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Free</td>
+            <td>10</td>
+            <td>500</td>
+        </tr>
+        <tr>
+            <td>Paid</td>
+            <td>100</td>
+            <td>50,000</td>
+        </tr>
+    </tbody>
+</table>
+
+Your organization shares these limits across all its AI Gateways.
+
+<!-- SME: confirm when the daily count resets. -->
 
 The section doesn't appear if your AI Gateway doesn't use a model that Gravitee hosts. If AI Gateway can't read your usage, the section reads **Usage of Gravitee-hosted system models can't be read right now.**
 
