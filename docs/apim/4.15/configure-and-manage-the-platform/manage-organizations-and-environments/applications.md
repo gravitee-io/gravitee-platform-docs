@@ -35,7 +35,7 @@ The default simple application enables an API consumer to define the `client_id`
 
 To expedite API consumption, Gravitee creates an application named **Default application** for each user at their first login, in every environment they can access.
 
-To turn this off for one environment, use the **Create a default application on first login** switch in the Gamma console. See [Turn off default applications on first login](https://documentation.gravitee.io/platform-management/configure-client-registration#turn-off-default-applications-on-first-login). The switch is on by default, and a new environment starts with it on. The APIM Console has no control for it.
+To turn this off for one environment, use the **Create a default application on first login** switch in the Gamma console. See [Turn off default applications on first login](https://documentation.gravitee.io/platform-management/environment/system-and-security/configure-client-registration#turn-off-default-applications-on-first-login). The switch is on by default, and a new environment starts with it on. The APIM Console has no control for it.
 
 To turn it off for the whole installation, set `user.login.defaultApplication` to `false` with the tab that matches your deployment method, and then restart the Management API. This also locks the switch in every environment.
 
