@@ -35,6 +35,10 @@ For the **Resource URL**, enter the address that your Azure resource shows under
 
 ## Connect your own endpoint
 
+{% hint style="info" %}
+Connecting a private or self-hosted model is an Enterprise feature. It is not available in the Free tier.
+{% endhint %}
+
 To connect a provider that isn't in the list, select **Other**. Use it for a private or self-hosted model server, or any service with a compatible API.
 
 Enter the **URL** of the endpoint, which is the part before `/chat/completions`. Under **Advanced**, set the following options:
