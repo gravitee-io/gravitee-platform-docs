@@ -1,5 +1,21 @@
 # GKO 4.14.x
 
+## Gravitee Kubernetes Operator 4.14.6 - December 16, 2026
+    
+<details>
+<summary>Bug fixes</summary>
+
+  **GKO**
+
+  * PortalListing fails to find an API deployed before GKO 4.12 [#12168](https://github.com/gravitee-io/issues/issues/12168)
+
+  **Others**
+
+  * GKO admission slows with API count and OOMs on bulk apply [#12174](https://github.com/gravitee-io/issues/issues/12174)
+
+</details>
+
+
 ## Gravitee Kubernetes Operator 4.14.5 - December 8, 2026
 
 There is nothing new in versions 4.14.4 and 4.14.5.
