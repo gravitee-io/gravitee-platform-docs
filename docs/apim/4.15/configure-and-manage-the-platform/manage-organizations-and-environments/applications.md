@@ -32,7 +32,11 @@ The default simple application enables an API consumer to define the `client_id`
 <figure><img src="../../.gitbook/assets/0 app.png" alt="The Client Registration settings, with the Simple default application type highlighted and dynamic client registration switched off."><figcaption></figcaption></figure>
 
 {% hint style="info" %}
-To expedite API consumption, a default application is automatically created for every new user (not including admins). To disable this behavior, use the tab that matches your deployment method.
+To expedite API consumption, Gravitee creates an application named **Default application** for each user at their first login, in every environment they can access.
+
+To turn this off for one environment, use the **Create a default application on first login** switch in the Gamma console. See [Turn off default applications on first login](https://documentation.gravitee.io/platform-management/configure-client-registration#turn-off-default-applications-on-first-login). The switch is on by default, and a new environment starts with it on. The APIM Console has no control for it.
+
+To turn it off for the whole installation, set `user.login.defaultApplication` to `false` with the tab that matches your deployment method, and then restart the Management API. This also locks the switch in every environment.
 
 {% tabs %}
 {% tab title="gravitee.yaml" %}
@@ -41,6 +45,8 @@ To expedite API consumption, a default application is automatically created for 
 user:
     login:
        # Create a default application when user connects to the portal for the very first time (default true)
+       # false turns the creation off in every environment and locks the per-environment setting;
+       # true leaves the creation to each environment's setting.
        defaultApplication: false
 ```
 {% endcode %}
@@ -65,6 +71,13 @@ api:
 ```
 {% endtab %}
 {% endtabs %}
+
+* Only `false` locks the switch. `off`, `no`, and `0` count as `false`. A value of `true`, which the Helm chart sets by default, leaves the choice to each environment.
+* When you remove the value, or set it to `true`, and restart the Management API, each environment returns to its saved choice.
+* Both settings affect future first logins only. Existing default applications are never deleted or changed.
+* Upgrading to 4.15 changes nothing until you change one of these settings.
+
+In the Management API, the per-environment setting is the `application.defaultApplication.enabled` field of `/environments/{envId}/settings`. A save that leaves the field out keeps the stored value. While the installation locks the setting, a save that sets it to `true` fails with a `400` status, and nothing in that save is stored.
 {% endhint %}
 
 ## DCR application configuration
