@@ -114,12 +114,12 @@ The following table lists what the page shows:
 
 The section shows the checks used today, such as `212 of 500 checks used today`, with a percentage and a progress bar. It also shows when the checks reset, and the most checks that your organization can use per second. A warning icon appears as you near the limit.
 
-The following table lists the limits for each plan:
+The following table lists the limits for each tier:
 
 <table>
     <thead>
         <tr>
-            <th width="220">Plan</th>
+            <th width="220">Tier</th>
             <th>Checks per second</th>
             <th>Checks per day</th>
         </tr>
@@ -138,11 +138,11 @@ The following table lists the limits for each plan:
     </tbody>
 </table>
 
-Your organization shares these limits across all its AI Gateways.
+Gravitee sets the tier of the Gravitee-hosted models for your organization. The tier badge on the **Quota & usage** card shows which limits apply. Your organization shares these limits across all its AI Gateways.
 
-<!-- SME: confirm when the daily count resets. -->
+The daily count resets 24 hours after the first check of the period, not at a fixed time of day. **Billing** shows when it resets.
 
-The section doesn't appear if your AI Gateway doesn't use a model that Gravitee hosts. If AI Gateway can't read your usage, the section reads **Usage of Gravitee-hosted system models can't be read right now.**
+The section doesn't appear if your AI Gateway has no remote provider that Gravitee hosts. If AI Gateway can't read your usage, the section reads **Usage of Gravitee-hosted system models can't be read right now.**
 
 ### What happens when the checks are used up
 
@@ -171,7 +171,7 @@ The following table lists what the card shows:
     <tbody>
         <tr>
             <td>Tier badge</td>
-            <td>Your plan, such as <strong>Free Tier</strong> or <strong>Paid Tier</strong>.</td>
+            <td>The tier of the Gravitee-hosted models for your organization, such as <strong>Free Tier</strong> or <strong>Paid Tier</strong>.</td>
         </tr>
         <tr>
             <td>Requests used</td>
@@ -183,7 +183,7 @@ The following table lists what the card shows:
         </tr>
         <tr>
             <td>Burst rate limit</td>
-            <td>The most requests that all your apps together can send in a short period, for example <code>10 req/s (org-wide)</code>.</td>
+            <td>The most checks that your organization can use per second, for example <code>10 req/s (org-wide)</code>.</td>
         </tr>
         <tr>
             <td>Decision and Classify</td>
