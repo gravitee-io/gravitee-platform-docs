@@ -63,9 +63,32 @@ Deletion is unavailable while a routing strategy or guardrail uses the model. Re
 
 ## View usage and limits
 
-The remote provider that comes with AI Gateway limits how many requests your organization can send to its models. The **Quota & usage** card shows where you stand against those limits. You need permission to update system models to see the card.
+The remote provider that comes with AI Gateway limits how many requests your organization can send to its models. Each time a guardrail or a routing rule asks one of these models, it uses one check. All the AI Gateways in your organization share the checks.
 
-To open the card, follow these steps:
+AI Gateway shows your usage in two places:
+
+* **Billing** shows the checks that your organization has used today. Anyone who can use AI Gateway can open it.
+* The **Quota & usage** card on the provider shows more detail. You need permission to update system models to see it.
+
+### View your checks on Billing
+
+1. Click **Billing**.
+2. Find the **Gravitee-hosted system models** section.
+
+The section shows the checks used today, such as `212 of 500 checks used today`, with a percentage and a progress bar. It also shows when the checks reset, and the most checks that your organization can use per second. A warning icon appears as you near the limit.
+
+<!-- SME: add the exact limits for the Free and Paid plans here: checks per second and checks per day, and how the daily count resets. -->
+
+The section doesn't appear if your AI Gateway doesn't use a model that Gravitee hosts. If AI Gateway can't read your usage, the section reads **Usage of Gravitee-hosted system models can't be read right now.**
+
+### What happens when the checks are used up
+
+When all the checks for the day are used, the section shows a **Checks used up** message, and the following happens until the checks reset:
+
+* A guardrail that uses a model that Gravitee hosts refuses calls.
+* A routing rule that asks a model that Gravitee hosts doesn't match, and the request continues. For more information, see [Define routing strategies](../routing/routing-strategies.md).
+
+### View the Quota & usage card
 
 1. Click **Models**.
 2. Click **System models**.
@@ -89,7 +112,7 @@ The following table lists what the card shows:
         </tr>
         <tr>
             <td>Requests used</td>
-            <td>The requests used and remaining in the current period, for example <code>400 / 500 requests used (100 remaining)</code>, with a progress bar and the period's name, such as <strong>Daily quota</strong>. The card also shows when the quota resets.</td>
+            <td>The requests used and remaining in the current period, for example <code>400 / 500 requests used (100 remaining)</code>, with a progress bar and the period's name, such as <strong>Daily quota</strong>. The card also shows when the quota resets. If the provider doesn't report the limit or the count, the card says that it's unknown.</td>
         </tr>
         <tr>
             <td>Quota badge</td>
@@ -107,8 +130,6 @@ The following table lists what the card shows:
 </table>
 
 The card reads the figures from the provider each time you open it. Click **Refresh** to read them again. If the provider can't be reached, the card shows a message in place of the figures.
-
-When a system model doesn't answer a routing rule, the rule doesn't match and the request continues. For more information, see [Define routing strategies](../routing/routing-strategies.md).
 
 ## Verification
 
