@@ -31,7 +31,7 @@ The page holds three cards. The first carries the **Create a default application
 
 Each switch saves on its own, as soon as you change it. The notification `Configuration has been saved.` confirms the save. On a failure, `Failed to save configuration` is shown and the switch returns to its previous value. If the page can't load its settings or its providers, it shows `Could not load client registration.` and a **Try again** button in place of the cards.
 
-Changing a switch requires permission to change the environment's settings. Without it, every switch is read-only. A switch whose value is set in the Management API's own configuration is read-only whatever your permissions, and hovering it shows **Configuration provided by the system**. **Create a default application on first login** is the exception. A configured `true` leaves it editable, and only `false` makes it read-only. See [When the installation turns default applications off](#when-the-installation-turns-default-applications-off).
+Changing a switch requires permission to change the environment's settings. Without it, every switch is read-only. A switch whose value is set in the Management API's own configuration is read-only whatever your permissions, and hovering it shows **Configuration provided by the system**. **Create a default application on first login** is the exception. A configured `true` leaves it editable, and only `false` makes it read-only. See [What locks the switch](#what-locks-the-switch).
 
 ## Turn off default applications on first login
 
@@ -47,20 +47,20 @@ To turn it off, complete the following steps:
 
 The switch affects future first sign-ins only:
 
-* Turning it off doesn't delete or change the Default applications that already exist.
+* Turning it off doesn't delete or change the default applications that already exist.
 * Turning it back on doesn't create one for users who have already signed in.
 
-An environment with **Enable Dynamic Client Registration** on and **Simple** off creates no Default application, even with this switch on, because the Default application is a simple application.
+An environment with **Enable Dynamic Client Registration** on and **Simple** off creates no default application, even with this switch on, because the default application is a simple application.
 
 {% hint style="warning" %}
 With the switch off, new consumers who use the New Developer Portal have no application to subscribe with, and they can't create one while subscribing. Turn the switch off only if your consumers can [create an application](https://documentation.gravitee.io/apim/developer-portal/new-developer-portal/create-an-application) first, or get one another way.
 {% endhint %}
 
-### When the installation turns default applications off
+### What locks the switch
 
-When the Management API's configuration sets `user.login.defaultApplication` to `false`, no environment creates a Default application, whatever each one has saved. The switch is then off and read-only in every environment. Hovering it shows **Configuration provided by the system**, and the text under it reads "Automatic default applications are disabled for this installation."
+When the Management API's configuration sets `user.login.defaultApplication` to `false`, no environment creates a default application, whatever each one has saved. The switch is then off and read-only in every environment. Hovering it shows **Configuration provided by the system**, and the text under it reads "Automatic default applications are disabled for this installation."
 
-Once that value is removed and the Management API restarts, each environment returns to its saved choice. To change the value, see [Default application configuration](https://documentation.gravitee.io/apim/configure-and-manage-the-platform/manage-organizations-and-environments/applications#default-application-configuration).
+Once that value is removed and the Management API restarts, each environment returns to its saved choice. To change the value, see [Turn off default applications](https://documentation.gravitee.io/apim/configure-and-manage-the-platform/manage-organizations-and-environments/applications#turn-off-default-applications).
 
 ## Allow simple applications
 
