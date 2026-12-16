@@ -96,7 +96,7 @@ For an API Product subscription, the **Renew API Key** button sits in the **API 
 
 | Action | Description |
 |:-------|:------------|
-| **Renew API Key** | Generates a new API key and adds it to the subscription. The previous key stays valid for two hours after the new key is created, then expires automatically. |
+| **Renew API Key** | Generates a new API key and adds it to the subscription. The previous key stays valid for the grace period configured for the environment, two hours by default, then expires automatically. |
 
 ### API Access Display
 
