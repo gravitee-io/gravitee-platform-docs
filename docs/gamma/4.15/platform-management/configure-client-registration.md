@@ -25,7 +25,7 @@ To open it, complete the following steps:
 
 The page subtitle reads "Choose whether new users get a default application, which application types this environment accepts, and optionally plug in an OpenID Connect Dynamic Client Registration provider."
 
-<figure><img src=".gitbook/assets/gamma-platform-client-registration.png" alt="The Client Registration page of the Environment section, with the Default application type card holding the Simple switch above the Dynamic Client Registration card, its Enable Dynamic Client Registration switch, the four allowed application types, and the Providers configuration section"><figcaption><p>The Client Registration page carries the application types the environment accepts and the provider that registers OAuth clients for them.</p></figcaption></figure>
+<figure><img src=".gitbook/assets/gamma-platform-client-registration.png" alt="The Client Registration page of the Environment section, with the Create a default application on first login switch turned on in the first card, the Default application type card holding the Simple switch below it, and the top of the Dynamic Client Registration card with its Enable Dynamic Client Registration switch turned off"><figcaption><p>The Client Registration page carries the default application switch, the application types the environment accepts, and the provider that registers OAuth clients for them.</p></figcaption></figure>
 
 The page holds three cards. The first carries the **Create a default application on first login** switch. **Default application type** carries the **Simple** switch. **Dynamic Client Registration (DCR) for applications** carries the DCR switch, the four OAuth application types, and the providers.
 
