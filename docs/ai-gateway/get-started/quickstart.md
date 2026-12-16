@@ -59,6 +59,10 @@ To stop partway, click **Finish later**. Until you click **Create API key**, AI 
 
 ### Connect a custom endpoint
 
+{% hint style="info" %}
+Connecting a private or self-hosted model is an Enterprise feature. It is not available in the Free tier. To get access, [contact Gravitee](https://www.gravitee.io/contact-us).
+{% endhint %}
+
 If you choose **Custom or local** instead of a provider tile, the setup has three steps: **Provider**, **Models**, and **API key**. It has no **Choose default controls** step. To continue, follow these steps:
 
 1. Click the **Custom or local** tile.
