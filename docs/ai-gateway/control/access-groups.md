@@ -2,7 +2,7 @@
 description: >-
   Create AI Gateway access groups to choose the models and tools that users,
   agents, and teams use. Give a group to people, change it, or delete it.
-noIndex: true
+noIndex: false
 ---
 
 # Set up access groups

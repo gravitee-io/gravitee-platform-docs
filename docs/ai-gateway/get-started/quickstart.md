@@ -3,7 +3,7 @@ description: >-
   Configure AI Gateway and send your first model request. Connect a provider,
   choose default controls, copy your API key, and run a sample request from your
   terminal.
-noIndex: true
+noIndex: false
 ---
 
 # Send your first request

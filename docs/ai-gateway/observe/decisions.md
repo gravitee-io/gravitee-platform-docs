@@ -3,7 +3,7 @@ description: >-
   See what AI Gateway guardrails and routing strategies did to your calls, such
   as blocking, redacting, or rerouting them, and why, without storing any
   message.
-noIndex: true
+noIndex: false
 ---
 
 # Review decisions

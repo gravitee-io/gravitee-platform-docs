@@ -3,7 +3,7 @@ description: >-
   Give your apps one model name in AI Gateway that is backed by several
   connected models, so a request moves to the next model when the first one
   fails.
-noIndex: true
+noIndex: false
 ---
 
 # Create virtual models

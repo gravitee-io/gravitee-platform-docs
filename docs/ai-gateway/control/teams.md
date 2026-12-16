@@ -2,7 +2,7 @@
 description: >-
   Group people and agents into AI Gateway teams to give them the same access to
   models and tools, share one budget, and set a spending limit per member.
-noIndex: true
+noIndex: false
 ---
 
 # Organize teams

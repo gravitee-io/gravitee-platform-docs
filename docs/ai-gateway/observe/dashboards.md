@@ -3,7 +3,7 @@ description: >-
   Use the built-in AI Gateway dashboards to see model tokens, spend, speed,
   errors, and prompt cache use, and tool usage, by model, provider, team, and
   caller.
-noIndex: true
+noIndex: false
 ---
 
 # View dashboards
