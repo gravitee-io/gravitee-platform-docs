@@ -4,6 +4,22 @@ description: Every patch release in the Gravitee Kubernetes Operator 4.12 series
 
 # GKO 4.12.x
 
+## Gravitee Kubernetes Operator 4.12.38 - December 16, 2026
+    
+<details>
+<summary>Bug fixes</summary>
+
+  **GKO**
+
+  * PortalListing fails to find an API deployed before GKO 4.12 [#12168](https://github.com/gravitee-io/issues/issues/12168)
+
+  **Others**
+
+  * GKO admission slows with API count and OOMs on bulk apply [#12174](https://github.com/gravitee-io/issues/issues/12174)
+
+</details>
+
+
 ## Gravitee Kubernetes Operator 4.12.37 - December 8, 2026
 
 There is nothing new in versions 4.12.36 and 4.12.37.
