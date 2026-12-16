@@ -75,9 +75,27 @@ If the application still has active mTLS subscriptions and you try to delete its
 
 ## Submit a certificate signing request
 
-If your administrator has enabled the **CSR upload** toggle in **Portal Settings**, you can submit a certificate signing request (CSR) when creating an application instead of providing a client certificate directly. The CSR is validated before the application is created. When the signing service issues the certificate, it's added to the application automatically.
+If your administrator has set `portal.next.csrUpload.enabled` to `true` on the environment, you can submit a certificate signing request (CSR) instead of providing a client certificate directly. The setting is `false` by default. When the signing service issues the certificate, it's added to the application automatically.
+
+You can submit a CSR when you create an application, or later on an existing application.
+
+### Submit a CSR when you create an application
+
+The CSR is validated before the application is created.
 
 The **Certificate Signing Request (optional)** section appears under the **Security** section of the Create Application form. You can upload a `.csr`, `.req`, or `.pem` file, or paste a PEM-encoded request into the text area. Binary (DER) requests can't be pasted. Upload them as a file instead. A certificate isn't needed when you provide a CSR.
+
+### Submit a CSR on an existing application
+
+1. Open the application's settings.
+2. Click **Certificates**.
+3. Click **Submit CSR**.
+4. Click **Choose file (.csr, .req, .pem)** and select a file, or paste a PEM-encoded request into **Certificate signing request (PEM)**.
+5. Click **Submit request**.
+
+Your current certificates stay active, and the new certificate is added to the application once it's issued. A new request replaces the one you sent before.
+
+### Limits
 
 CSR upload isn't available for applications managed by Kubernetes or for archived applications.
 

@@ -91,8 +91,11 @@ The `_validate` operation takes a body with a single `certificate` property and 
 | `404` | `application.certificate.notFound` | `Client certificate [<certId>] cannot be found.` | The certificate doesn't exist, or, on the Portal API, belongs to another application. |
 | `400` | `plan.notSubscribableWithoutClientCertificate` | `You cannot subscribe to a mTLS plan without a client_certificate configured at application level` | A subscription to an mTLS plan is created for an application with no active certificate. |
 | `400` | `plan.otherMtlsSubscribed` | `An other mTLS plan is already subscribed by the same application.` | The application already holds a subscription to an mTLS plan of the same API that isn't rejected or closed. |
-| `403` | `application.certificate.request.disabled` | | Certificate signing request upload is not enabled on the environment, the application is managed by Kubernetes, or the application is archived. |
-| `404` | `application.certificate.noneAvailable` | `The application has no certificate that is not revoked.` | No certificate is available for download for the application. |
+| `403` | | `Certificate signing requests are not enabled on this environment.` | A certificate signing request is submitted while `portal.next.csrUpload.enabled` is `false` on the environment. |
+| `403` | | `Application <applicationId> is managed by Kubernetes: a certificate signing request cannot be submitted on it.` | A certificate signing request is submitted for an application managed by Kubernetes. |
+| `403` | | `Application <applicationId> is archived: a certificate signing request cannot be submitted on it.` | A certificate signing request is submitted for an archived application. |
+| `403` | | `Certificate download is not enabled on this environment.` | A certificate is downloaded while `portal.next.certificateDownload.enabled` is `false` on the environment. |
+| `404` | | `The application has no certificate that is not revoked.` | No certificate is available for download for the application. |
 
 ## Certificates in the application endpoints
 
@@ -107,7 +110,7 @@ The application endpoints predate multiple certificates and keep the single `cli
 
 ## Download a certificate
 
-When certificate download is enabled, a **Download** button appears in the **Certificates** section of an application's settings page.
+When `portal.next.certificateDownload.enabled` is `true` on the environment, a **Download** button appears in the **Certificates** section of an application's settings page, as long as the application has at least one certificate. The setting is `false` by default.
 
 1. Open the application's settings.
 2. Click **Certificates**.
