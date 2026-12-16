@@ -39,16 +39,18 @@ If you already have an account, click **Sign in** instead.
     <figure><img src="../.gitbook/assets/quickstart-start-setup.png" alt="Overview page with the three setup steps and the Start setup button."><figcaption></figcaption></figure>
 2. Click **Start setup**.
 
-To stop partway, click **Finish later**. Until you click **Create API key**, AI Gateway hasn't saved your provider, so you start again when you return.
+The number of setup steps depends on your provider and your workspace. The **Overview** page lists them. The steps below cover the common paths.
+
+To stop partway, click **Finish later**. When you connect a provider from the tiles, AI Gateway doesn't save it until you click **Create API key**, so you start again when you return. A custom endpoint is saved at each step.
 
 ## Connect a provider
 
 1. On the **Connect your first provider** page, click the tile for your provider.
-2.  In the key field, paste your provider API key. For OpenAI, the field is **Your OpenAI API key**. For another provider, the field shows that provider's name.
+2.  In the key field, paste your provider API key. For OpenAI, the field is **Your OpenAI API key**. For another provider, the field shows that provider's name. Amazon Bedrock and Azure OpenAI ask for different details, such as a region or a resource URL.
 
     <figure><img src="../.gitbook/assets/quickstart-connect-provider.png" alt="Connect your first provider page with the OpenAI tile selected and the API key field."><figcaption></figcaption></figure>
 3. Click **Test key**. AI Gateway shows **Key works** when the provider accepts the key.
-4. In the model list, check the models that you want to offer. The latest models start checked. To see more models, click **Show all**.
+4. In the model list, check the models that you want to offer. The latest models start checked. To see more models, click **Show all** followed by the number of models.
 5. Click **Next: Controls**.
 
 {% hint style="info" %}
@@ -73,11 +75,19 @@ If you choose **Custom or local** instead of a provider tile, the setup has thre
 6. In the **Model** field, enter the name of a model that the endpoint serves. To add more, click **Add another**.
 7. Click **Next: access**.
 
+If your workspace already has an access group that allows every model, AI Gateway creates your key and shows **Your API key**. Continue with [Copy your API key](quickstart.md#copy-your-api-key).
+
+Otherwise, AI Gateway shows **Give yourself access**. It creates an access group, adds you to it, and creates your key. To continue, follow these steps:
+
+1. Review the **Access group**, **Your name**, **Your email (optional)**, and key **Name** fields. Change any that you need to.
+2. In the **Expires in** field, choose how long the key lasts.
+3. Click **Create and get my key**.
+
 AI Gateway then shows **Your API key**. Continue with [Copy your API key](quickstart.md#copy-your-api-key).
 
 ## Choose default controls
 
-1. On the **Choose default controls for your gateway** page, review the **Monthly budget**, **Sensitive data**, and **Prompt injection** cards.
+1. On the **Choose default controls for your gateway** page, review the **Monthly budget**, **Sensitive data**, and **Prompt injection** cards. AI Gateway hides a card when your gateways can't run that control.
 2. To change a control, click **Change** on its card. To turn a control off, clear its checkbox.
 3. Click **Create API key**.
 
@@ -98,9 +108,9 @@ This is your AI Gateway API key, not your provider API key. Your apps use the AI
 ## Send a request from your terminal
 
 1. Click **Overview**.
-2.  In the **Connect an app** card, click **Copy request**. The request contains your AI Gateway address and a model name.
+2.  In the **Connect to AI Gateway** card, click **Copy request**. The request contains your AI Gateway address and a model name.
 
-    <figure><img src="../.gitbook/assets/connect-an-app-address.png" alt="Connect an app card on the Overview page with the Models address and the Copy request button."><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/connect-an-app-address.png" alt="Connect to AI Gateway card on the Overview page with the Models address and the Copy request button."><figcaption></figcaption></figure>
 3. Paste the request into your terminal.
 4. Replace `YOUR_KEY` with the key that you copied.
 5. Run the request.
@@ -122,7 +132,7 @@ The console fills in the following values:
 {% hint style="info" %}
 - **`401`** **`Send an API key, or a token from the hub's identity provider`.** The request has no key. Send your AI Gateway key as `Authorization: Bearer`.
 - **`401`** **`Unknown API key`.** AI Gateway has no such key. Check that you copied the whole key, or create a new key.
-- **`401`** **`This hub only accepts API keys`.** The value that you sent doesn't start with `aih_`, so it isn't an AI Gateway key. Send your AI Gateway key, not your provider key.
+- **`401`** **`This hub only accepts API keys`.** The value that you sent doesn't start with `aih_`, so AI Gateway reads it as a sign-in token, and this hub has no identity provider to check it. Send your AI Gateway key, not your provider key.
 - **`401`** **`Your API key has expired`.** The key passed its expiry date. Create a new key on the **Access keys** page.
 - **`401` with your provider's own message, such as `Incorrect API key provided`.** The provider rejected the API key that you saved during setup. Click **Models**, click **Connected models**, click your connection, and then click **Change credential**.
 - **`403`** **`Your access groups do not include this model`.** Use the name of a model that you added during setup.
@@ -135,7 +145,7 @@ A successful response contains the model's answer.
 To verify that your first request worked, follow these steps:
 
 1. Check that your terminal shows an answer from the model. If it shows an error instead, use the notes in [Send a request from your terminal](quickstart.md#send-a-request-from-your-terminal).
-2. In AI Gateway, click **Observability**, and then click **Activity**. Your request appears with your user in the **Who** column and the model in the **Asked for** column. Calls that AI Gateway refuses before it lets the caller in, such as a call with a wrong or expired key, aren't listed.
+2. In AI Gateway, click **Observability**, and then click **Activity**. Your request appears with your user in the **Who** column and the model in the **Asked for** column. Calls that AI Gateway refuses before it lets the caller in, such as a call with a wrong, disabled, or expired key, or a caller with no access group, aren't listed.
 
 ## Next steps
 
