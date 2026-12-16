@@ -15,3 +15,8 @@ kafka-gateway/create-and-configure-kafka-apis/create-kafka-apis.md
 kafka-gateway/troubleshoot-kafka-client-connections.md
 configure-and-manage-the-platform/management-api/mtls-certificate-management-api-reference.md
 developer-portal/new-developer-portal/creating-and-managing-mtls-certificates-application-owner-guide.md
+# Per-environment default application switch (APIM 4.15.0 feature, EXT-229)
+configure-and-manage-the-platform/manage-organizations-and-environments/applications.md
+configure-and-manage-the-platform/manage-organizations-and-environments/user-management.md
+configure-and-manage-the-platform/management-api/settings.md
+prepare-a-production-environment/production-best-practices/authentication.md
