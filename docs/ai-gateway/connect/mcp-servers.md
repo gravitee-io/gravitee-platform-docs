@@ -10,7 +10,7 @@ noIndex: true
 An MCP server is a remote server that offers tools to apps and agents. When you add one, AI Gateway lists its tools, and serves the tools of all your servers from one MCP endpoint. Each caller sees only the tools that their access groups give them.
 
 {% hint style="info" %}
-MCP servers are an Enterprise feature. They are not available in the Free tier. To get access, [contact Gravitee](https://www.gravitee.io/contact-us).
+MCP servers are an Enterprise feature. They are not available in the Free tier. To get access, [see AI Gateway pricing](https://www.gravitee.io/pricing/ai-gateway).
 {% endhint %}
 
 ## Overview
