@@ -13,3 +13,5 @@ release-information/changelog/apim-4.15.x.md
 kafka-gateway/create-and-configure-kafka-apis/configure-kafka-apis/endpoints.md
 kafka-gateway/create-and-configure-kafka-apis/create-kafka-apis.md
 kafka-gateway/troubleshoot-kafka-client-connections.md
+developer-portal/new-developer-portal/configure-authentication/README.md
+developer-portal/new-developer-portal/configure-authentication/configure-authentication-with-sso.md
