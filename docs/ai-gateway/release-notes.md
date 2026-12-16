@@ -11,7 +11,9 @@ This section contains an overview of the new features in AI Gateway's releases. 
 
 ## December 2026
 
-### 16th December
+<details>
+
+<summary>16th December</summary>
 
 AI Gateway launches with the following features.
 
@@ -57,3 +59,5 @@ AI Gateway launches with the following features.
 **Get started**
 
 * **Quickstart**: Send your first request through AI Gateway. See [Send your first request](get-started/quickstart.md).
+
+</details>
