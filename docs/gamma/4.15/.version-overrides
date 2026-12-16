@@ -19,3 +19,6 @@ platform-management/configure-api-logging.md
 api-management/build/configure-your-api-proxy/establish-consumer-access.md
 platform-management/configure-security-plan-types.md
 platform-management/manage-applications.md
+# Per-environment default application switch (4.15 feature, EXT-229)
+platform-management/configure-client-registration.md
+platform-management/environment/system-and-security/README.md

@@ -23,7 +23,7 @@ The **System & Security** group of the **Environment** section holds the **Prima
 * [**Configure API logging**](../../configure-api-logging.md). Cap full logging, audit API logging, show the end user in exported logs, and set the message sampling defaults and limits.
 * [**Configure additional metrics**](../../configure-additional-metrics.md). Label, describe, and hide the additional metrics of the environment, declare one before any request carries it, and delete its record.
 * [**Configure Security Plan Types**](../../configure-security-plan-types.md). Change which plan security types are available to the APIs of the environment.
-* [**Configure client registration**](../../configure-client-registration.md). Allow simple applications, turn on Dynamic Client Registration, choose the allowed application types, and add, edit, or delete a client registration provider.
+* [**Configure client registration**](../../configure-client-registration.md). Turn off default applications on first login, allow simple applications, turn on Dynamic Client Registration, choose the allowed application types, and add, edit, or delete a client registration provider.
 * [**Configure OpenTelemetry tracing and logs**](../../configure-opentelemetry-tracing-and-logs.md). Configure the Gateway to export trace data, the Management API to read it, and an OpenTelemetry Collector between them.
 * [**Save observability dashboards with the Gamma API**](../../save-observability-dashboards.md). List, create, read, update, and delete the dashboards of an environment over the Gamma API.
 * [**Configure OpenAPI viewer**](../../configure-openapi-viewer.md). Choose which viewer the Gamma console and Developer Portal use to render OpenAPI specifications.
