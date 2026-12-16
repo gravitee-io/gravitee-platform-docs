@@ -2,7 +2,7 @@
 description: >-
   Add MCP servers to AI Gateway so that apps and agents get all their tools from
   one endpoint, and control which tools each person can use.
-noIndex: true
+noIndex: false
 ---
 
 # Register MCP servers

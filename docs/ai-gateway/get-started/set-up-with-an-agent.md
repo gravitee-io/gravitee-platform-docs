@@ -2,7 +2,7 @@
 description: >-
   Set up AI Gateway without the console. A script or a coding agent goes from
   nothing to a first model call through the management API, one command per step.
-noIndex: true
+noIndex: false
 ---
 
 # Set up AI Gateway with an agent

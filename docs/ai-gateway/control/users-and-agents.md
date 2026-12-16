@@ -2,7 +2,7 @@
 description: >-
   Add the people, bots, and apps that call AI Gateway, give them access to
   models and tools, and deactivate or delete them when they no longer need it.
-noIndex: true
+noIndex: false
 ---
 
 # Add users and agents
