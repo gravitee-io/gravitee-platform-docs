@@ -23,23 +23,28 @@ Before you begin, ensure you have the following:
 
 ## Sign up
 
-1. Go to the AI Gateway sign-up page. The page shows **Get started with AI Gateway**.
+1. Go to the AI Gateway sign-up page. The page shows **Create your AI Gateway account**.
 2. Choose how to sign up:
-   * To use an account at another service, click **Continue with Google**, **Continue with GitHub**, or **Continue with Microsoft**.
-   * To use email, enter your address in the **Work email** field. Then click **Continue with email**.
+   * To use an account at another service, click **Sign up with Google** or **Sign up with Microsoft**.
+   * To use email, enter your address in the **Email** field. Then click **Sign up with email**.
+3. If you signed up with email, on the **Finish creating your account** page, enter your **First name**, **Last name**, **Password**, and **Confirm password**. Then click **Create account**.
+4. When **Check your email** appears, open the link in the confirmation email.
+5. On the **Welcome to Gravitee** page, check the **Gravitee account name**, which is already filled in. Then click **Create account**.
 
-When you continue, you accept the terms and the privacy policy that the page links to.
+AI Gateway then shows **Setting up your AI Gateway** and opens the **Overview** page when it's ready.
+
+When you continue, you accept the Terms of Use, the Acceptable Use Policy, and the Privacy Policy that the page links to.
 
 If you already have an account, click **Sign in** instead.
 
 ## Start the setup
 
-1.  Open AI Gateway. The **Overview** page shows **Make your first model call**.
+1.  Open AI Gateway if it isn't already open. The **Overview** page shows **Make your first model call**.
 
-    <figure><img src="../.gitbook/assets/quickstart-start-setup.png" alt="Overview page with the three setup steps and the Start setup button."><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/quickstart-start-setup.png" alt="Overview page with the Make your first model call heading and the Start setup button."><figcaption></figcaption></figure>
 2. Click **Start setup**.
 
-The number of setup steps depends on your provider and your workspace. The **Overview** page lists them. The steps below cover the common paths.
+The number of setup steps depends on your provider and your workspace. The steps below cover the common paths.
 
 To stop partway, click **Finish later**. When you connect a provider from the tiles, AI Gateway doesn't save it until you click **Create API key**, so you start again when you return. A custom endpoint is saved at each step.
 
@@ -48,13 +53,14 @@ To stop partway, click **Finish later**. When you connect a provider from the ti
 1. On the **Connect your first provider** page, click the tile for your provider.
 2.  In the key field, paste your provider API key. For OpenAI, the field is **Your OpenAI API key**. For another provider, the field shows that provider's name. Amazon Bedrock and Azure OpenAI ask for different details, such as a region or a resource URL.
 
-    <figure><img src="../.gitbook/assets/quickstart-connect-provider.png" alt="Connect your first provider page with the OpenAI tile selected and the API key field."><figcaption></figcaption></figure>
+    <figure><img src="../.gitbook/assets/quickstart-connect-provider.png" alt="Connect your first provider page with the Anthropic tile selected and the API key field."><figcaption></figcaption></figure>
 3. Click **Test key**. AI Gateway shows **Key works** when the provider accepts the key.
 4. In the model list, check the models that you want to offer. The latest models start checked. To see more models, click **Show all** followed by the number of models.
 5. Click **Next: Controls**.
 
 {% hint style="info" %}
 * **`Pick a provider`.** Click the tile for your provider.
+* **`<Provider> refused this key. Check that you copied all of it.`** Paste the whole key again from your provider, and then click **Test key**.
 * **`Test the key to continue.`** Click **Test key**.
 * **`Pick at least 1 model`.** Check at least one model.
 {% endhint %}
@@ -97,7 +103,7 @@ AI Gateway then shows **Your API key**. Continue with [Copy your API key](quicks
 
     <figure><img src="../.gitbook/assets/quickstart-api-key.png" alt="Your API key dialog with the key name, the key, and the Copy button."><figcaption></figcaption></figure>
 2. Store the key somewhere safe.
-3. To try the key straight away without a terminal, click **Test in Playground**. The Playground opens with your key ready. For what it does, see [Try models in the Playground](../test/playground.md). To send the request from a terminal instead, continue with the next section.
+3. To try the key straight away without a terminal, click **Test in Playground**. It becomes available after you copy the key. The Playground opens with your key ready. For what it does, see [Try models in the Playground](../test/playground.md). To send the request from a terminal instead, continue with the next section.
 
 {% hint style="warning" %}
 Copy it now. It isn't shown again. If you lose it, create a new one on the **Access keys** page.
@@ -145,7 +151,7 @@ A successful response contains the model's answer.
 To verify that your first request worked, follow these steps:
 
 1. Check that your terminal shows an answer from the model. If it shows an error instead, use the notes in [Send a request from your terminal](quickstart.md#send-a-request-from-your-terminal).
-2. In AI Gateway, click **Observability**, and then click **Activity**. Your request appears with your user in the **Who** column and the model in the **Asked for** column. Calls that AI Gateway refuses before it lets the caller in, such as a call with a wrong, disabled, or expired key, or a caller with no access group, aren't listed.
+2. In AI Gateway, click **Observability**, and then click **Activity**. Your request appears with your user in the **Who** column and the model in the **Asked for** column. It can take up to a minute to appear. Calls that AI Gateway refuses before it lets the caller in, such as a call with a wrong, disabled, or expired key, or a caller with no access group, aren't listed.
 
 ## Next steps
 
