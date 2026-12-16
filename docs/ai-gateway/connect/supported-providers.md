@@ -36,7 +36,7 @@ For the **Resource URL**, enter the address that your Azure resource shows under
 ## Connect your own endpoint
 
 {% hint style="info" %}
-Connecting a private or self-hosted model is an Enterprise feature. It is not available in the Free tier. To get access, [contact Gravitee](https://www.gravitee.io/contact-us).
+Connecting a private or self-hosted model is an Enterprise feature. It is not available in the Free tier. To get access, [see AI Gateway pricing](https://www.gravitee.io/pricing/ai-gateway).
 {% endhint %}
 
 To connect a provider that isn't in the list, select **Other**. Use it for a private or self-hosted model server, or any service with a compatible API.
