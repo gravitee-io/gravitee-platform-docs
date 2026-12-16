@@ -1,5 +1,5 @@
 ---
-description: Breaking changes across the 4.x releases, and what to change before you upgrade Access Management 4.14. Browse the ones affecting your version.
+description: Breaking changes across the 4.x releases, and what to change before you upgrade Access Management 4.15. Browse the ones affecting your version.
 metaLinks:
   alternates:
     - >-
@@ -14,11 +14,7 @@ Here are the breaking changes from versions 4.X of Gravitee.
 
 ### 4.15.0
 
-**Client URI fetching blocks non-public addresses**
-
-The AM Gateway no longer fetches `jwks_uri`, `request_uri`, or `sector_identifier_uri` documents that resolve to non-public addresses, such as loopback, private, and link-local addresses. It doesn't follow redirects for these requests. The gateway returns an error without making the request. It returns `invalid_client` on the token endpoint, `invalid_request_uri` on the authorization endpoint, and `invalid_client_metadata` on dynamic client registration. For example, a `private_key_jwt` client whose `jwks_uri` points to an internal Kubernetes service fails with `invalid_client`.
-
-Action Required: If your clients use internal URLs, set `security.oidc.http.client.allowPrivateIpAddress` to `true` in `gravitee.yml`. For `jwks_uri`, you can instead configure the client's keys inline as a JSON Web Key Set (JWKS). See [Configure client URI fetching](../configuration/configure-am-gateway/README.md#configure-client-uri-fetching).
+Check these changes before you upgrade to AM 4.15.0.
 
 **Certificate-based authentication needs a trusted callback host and a CSRF token**
 
@@ -76,6 +72,41 @@ An Automation API PUT request on a domain that doesn't include `allowAllToolScop
 
 Action Required: If you manage domains with the Automation API, for example with Terraform, and a domain must keep the setting on, add `allowAllToolScopes: true` to the `oidc` block.
 
+#### **Prometheus: The Vert.x 3 metric names are removed**
+
+From 4.15.0, the AM Gateway and the AM Management API ignore `services.metrics.prometheus.naming.version: 3.10`. They log the warning `Metric names version 3.10 is no longer supported and is ignored, default metric names are used` at startup, and the Prometheus metrics keep their current names. For example, `vertx_http_server_requestCount_total` becomes `vertx_http_server_requests_total`, and `vertx_http_server_responseTime_seconds` becomes `vertx_http_server_response_time_seconds`. No error is raised, so dashboards and alerts that use the Vert.x 3 names stop receiving data.
+
+Action Required: If you set `naming.version` to `3.10`, update the dashboards and alerts that use the Vert.x 3 names, and then remove the setting before you upgrade. For more information, see [Monitoring](../configuration/configure-monitoring.md).
+
+### 4.14.5
+
+**Silent re-authentication accepts only an ID token issued to the requesting application**
+
+When silent re-authentication is enabled, the AM Gateway accepts an `id_token_hint` only when its `aud` claim contains the `client_id` of the request. If the check fails, AM ignores the hint, and a `prompt=none` request without a session gets the `login_required` error. The CIBA authentication endpoint returns `invalid_request` for an `id_token_hint` issued to another application.
+
+Action Required: If an application sends an ID token issued to another application as `id_token_hint`, change it to send an ID token issued to itself.
+
+### 4.14.2
+
+**SAML 2.0 identity provider checks more of the SAML response**
+
+The SAML 2.0 identity provider checks the status, the destination, the recipient, and the audience of the SAML response. It still checks the signature and the dates. The maximum date validation tolerance is 300 seconds. For the full list of checks, see [Add a SAML 2.0 identity provider](../../guides/identity-providers/enterprise-identity-providers/saml-2.0.md#validation-of-the-saml-response).
+
+Action Required: If a reverse proxy is in front of the AM Gateway, ensure that it forwards the `X-Forwarded-*` headers. The `Recipient` and the `Destination` of the response must match the callback URL that AM resolves from the request. If the proxy drops these headers, SAML logins fail. If you set **Date Validation Tolerance** above 300 seconds, AM uses 300 seconds.
+
+**Groovy policy**
+
+Scripts that read object field with obj["key"] may fail. The fix is to use obj.get("key")
+
+
+### 4.14.1
+
+**Client URI fetching blocks non-public addresses**
+
+The AM Gateway no longer fetches `jwks_uri`, `request_uri`, or `sector_identifier_uri` documents that resolve to non-public addresses, such as loopback, private, and link-local addresses. It doesn't follow redirects for these requests. The gateway returns an error without making the request. It returns `invalid_client` on the token endpoint, `invalid_request_uri` on the authorization endpoint, and `invalid_client_metadata` on dynamic client registration. For example, a `private_key_jwt` client whose `jwks_uri` points to an internal Kubernetes service fails with `invalid_client`.
+
+Action Required: If your clients use internal URLs, set `security.oidc.http.client.allowPrivateIpAddress` to `true` in `gravitee.yml`. For `jwks_uri`, you can instead configure the client's keys inline as a JSON Web Key Set (JWKS). See [Configure client URI fetching](../configuration/configure-am-gateway/README.md#configure-client-uri-fetching).
+
 ### 4.14.0
 
 Check these changes before you upgrade to AM 4.14.0.
@@ -87,6 +118,12 @@ From 4.14.0, the AM Helm chart no longer deploys MongoDB. It drops its `mongodb-
 If your values set `mongodb-replicaset.enabled` to `true`, the upgrade to 4.14.0 removes the StatefulSet and the services that ran this MongoDB. The chart ignores the `mongodb-replicaset` section. While `mongodb-replicaset.enabled` is still `true`, `helm install` and `helm upgrade` print a warning that starts with `WARNING: The MongoDB subchart (mongodb-replicaset) has been removed`.
 
 Action Required: Before you upgrade AM, move your data to a MongoDB that runs outside the chart. For the ways to copy the data, see [Backup Methods for a Self-Managed Deployment](https://www.mongodb.com/docs/manual/core/backups/). Point `mongo.uri`, `mongo.servers`, or `mongo.dbhost` at the new MongoDB, and then remove the `mongodb-replicaset` section from your values. For more information, see [Deploy in Kubernetes](deploy-in-kubernetes.md#mongo).
+
+#### **Prometheus: The Vert.x 3 metric names are deprecated**
+
+`services.metrics.prometheus.naming.version: 3.10` is deprecated. This setting exposes the Prometheus metrics of the AM Gateway and the AM Management API under their Vert.x 3 names. AM 4.15.0 removes it, and the metrics then keep their current names whatever the setting is. For example, `vertx_http_server_requestCount_total` becomes `vertx_http_server_requests_total`, and `vertx_http_server_responseTime_seconds` becomes `vertx_http_server_response_time_seconds`.
+
+Action Required: If you set `naming.version` to `3.10`, update the dashboards and alerts that use the Vert.x 3 names, and then remove the setting before you upgrade to 4.15. For more information, see [Monitoring](../configuration/configure-monitoring.md).
 
 ### 4.13.0
 

@@ -13,3 +13,7 @@ release-information/changelog/apim-4.15.x.md
 kafka-gateway/create-and-configure-kafka-apis/configure-kafka-apis/endpoints.md
 kafka-gateway/create-and-configure-kafka-apis/create-kafka-apis.md
 kafka-gateway/troubleshoot-kafka-client-connections.md
+# 4.15.0 removes the Vert.x 3 metric names: these pages carry 4.15-only content,
+# so copy any later 4.14 edit to them by hand
+release-information/breaking-changes-and-deprecations.md
+analyze-and-monitor-apis/logging/expose-metrics-to-prometheus.md

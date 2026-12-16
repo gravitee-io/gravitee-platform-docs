@@ -21,3 +21,6 @@ getting-started/install-and-upgrade-guides/run-in-docker/docker-compose-install.
 guides/identity-providers/enterprise-identity-providers/saml-2.0.md
 guides/login/silent-reauthentication.md
 guides/mcp-servers/README.md
+# 4.15.0 removes the Vert.x 3 metric names: this page carries 4.15-only content,
+# so copy any later 4.14 edit to it by hand
+getting-started/configuration/configure-monitoring.md
