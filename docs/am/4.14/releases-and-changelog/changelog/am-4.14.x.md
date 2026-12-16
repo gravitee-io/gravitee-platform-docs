@@ -14,6 +14,10 @@ description: >-
 
 <summary>Bug fixes</summary>
 
+**Gateway**
+
+* Resolved issue where a failed SPNEGO authentication caused a redirect loop instead of showing the login form
+
 
 
 
