@@ -7,6 +7,7 @@ description: Release notes for Gravitee API Management 4.15.
 ## Highlights
 
 * An application owner can submit a certificate signing request when creating an application instead of providing a client certificate, and download a certificate from the application's settings.
+* The subscription details card in the Console shows subscription information, including the subscriber, the application, owner details with copy buttons, application domain, and metadata key-value pairs.
 
 ## New Features
 
@@ -16,3 +17,15 @@ description: Release notes for Gravitee API Management 4.15.
 * The Portal API exposes `POST /applications/{applicationId}/certificate-request`, which accepts a PEM-encoded PKCS#10 certificate signing request. A valid request is stored with a status of `PENDING`, and it replaces the previous request. An invalid request preserves the previous one. If a DER-encoded request is submitted, the stored value is converted to PEM. A `403` response is returned when CSR upload isn't enabled on the environment, the application is managed by Kubernetes, or the application is archived.
 * With `portal.next.certificateDownload.enabled` set to `true` on the environment, a **Download** button appears in the **Certificates** section of an application's settings page. The download returns the most recently created active certificate whose end date hasn't passed, or a scheduled certificate when no active certificate exists. If no certificate is available, a `404` response is returned with the message `The application has no certificate that is not revoked.`
 * CSR upload isn't available for applications managed by Kubernetes or for archived applications.
+
+## Improvements
+
+APIM 4.15 adds the following improvements.
+
+#### **Subscription Details Card**
+
+* The subscription details card now shows rows for **Subscribed by**, **Application owner**, **Client ID**, **Application domain**, and **Metadata**, so you can review who subscribed, which application they used, and additional subscription context without leaving the card.
+* The **Plan** row shows a **Shared** badge when the API key mode is shared and the security type is API Key. The **Application owner** and **Client ID** rows each include a copy button, and the owner's email copies to the clipboard when it's present.
+* When the application is archived, the **Application owner** row shows a dash, while the application name and client ID are still displayed.
+* Date rows for **Starting at**, **Paused at**, and **Ending at** are hidden when the subscription status is REJECTED, and **Consumer status**, **Failure cause**, and **Metadata** appear only when a value is present.
+* Rows with no applicable value display a dash.

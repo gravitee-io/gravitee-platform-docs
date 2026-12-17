@@ -31,6 +31,33 @@ Use the eye icon to view subscription details.
 
 <figure><img src="../../.gitbook/assets/1 app sub 3.png" alt="A subscription details panel, listing the identifier, API, plan, accepted status, subscriber, and creation, processing, and starting timestamps."><figcaption></figcaption></figure>
 
+The subscription details card shows the following information:
+
+| Row label | Content |
+|:----------|:--------|
+| **ID** | Subscription ID, with a copy button. |
+| **Plan** | Plan name, security type badge, and a **Shared** badge when the API key mode is shared and the security type is API Key. |
+| **Status** | Subscription status badge. |
+| **Consumer status** | Shown only when a consumer status exists. |
+| **Failure cause** | Shown only when a failure cause is present. |
+| **Subscribed by** | Display name of the subscriber, or a dash. |
+| **Application** | Application name and type (for example, "Checkout, Type: SIMPLE"), with a description line. |
+| **Application owner** | Owner's display name and email, or a dash if no owner exists. When an email is present, a copy button copies it to the clipboard. |
+| **Client ID** | The application's client ID with a copy button, or a dash if absent. |
+| **Publisher message** | Publisher message, or a dash. |
+| **Subscriber message** | Subscriber message, or a dash. |
+| **Created at** | Date. |
+| **Updated at** | Date. |
+| **Processed at** | Date. |
+| **Starting at** | Date. Not shown when the subscription status is REJECTED. |
+| **Paused at** | Date. Not shown when the subscription status is REJECTED. |
+| **Ending at** | Date. Not shown when the subscription status is REJECTED. |
+| **Closed at** | Date. |
+| **Domain** | Application domain, or a dash. |
+| **Metadata** | Key-value pairs, shown only when metadata is present. |
+
+Rows with no applicable value display a dash. When an application is archived, the **Application owner** row shows a dash. The application name and client ID are still displayed.
+
 To filter subscriptions, use the **API** and **API Key** search fields and/or the **Status** drop-down menu. Subscriptions can have a status of accepted, closed, paused, pending, rejected, or resumed.
 
 <figure><img src="../../.gitbook/assets/1 app sub 2.png" alt="The Subscriptions page with the status filter dropdown open, showing Accepted, Paused, and Pending ticked and Closed, Rejected, and Resumed clear."><figcaption></figcaption></figure>
