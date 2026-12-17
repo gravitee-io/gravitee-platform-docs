@@ -6,6 +6,35 @@ description: >-
 
 # AM 4.10.x
 
+## Gravitee Access Management 4.10.38 - December 16, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+**Gateway**
+
+* Resolved issue where a failed SPNEGO authentication caused a redirect loop instead of showing the login form
+
+
+
+
+
+
+
+
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
+
 ## Gravitee Access Management 4.10.36 - December 9, 2026
 
 <details>
