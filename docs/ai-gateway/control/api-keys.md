@@ -2,7 +2,7 @@
 description: >-
   Create AI Gateway API keys for your people and agents. Limit what each key can
   use, set when it expires, and replace or revoke a lost or leaked key.
-noIndex: true
+noIndex: false
 ---
 
 # Issue API keys

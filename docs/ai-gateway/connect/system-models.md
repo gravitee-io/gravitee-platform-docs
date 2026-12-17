@@ -2,7 +2,7 @@
 description: >-
   Add the system models that AI Gateway asks when it routes or checks a request,
   such as detecting personal data or judging how complex a message is.
-noIndex: true
+noIndex: false
 ---
 
 # Add system models

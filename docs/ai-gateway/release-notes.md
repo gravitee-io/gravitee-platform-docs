@@ -2,7 +2,7 @@
 description: >-
   New features in each AI Gateway release, listed newest first by month. Browse
   the release notes for the changes that affect you.
-noIndex: true
+noIndex: false
 ---
 
 # Release Notes
