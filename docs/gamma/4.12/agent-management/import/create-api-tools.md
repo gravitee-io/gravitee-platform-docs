@@ -14,7 +14,7 @@ The conversion path includes the following stages:
 
 1. A REST API is created and governed in **API Management**. See [Create an API proxy](../../api-management/build/create-an-api-proxy.md).
 2. The API is exposed as an **API tool** in the Catalog.
-3. The API tool becomes available as a building block in **MCP Studio** alongside MCP-native tools, resources, prompts, and skills.
+3. The API tool becomes available as a building block in **MCP Studio** alongside MCP-native tools.
 
 This bridge means that the enterprise APIs you've already built and governed—including their security plans, rate limits, and policies—become agent-accessible without redevelopment.
 

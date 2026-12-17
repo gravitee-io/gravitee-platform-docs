@@ -13,6 +13,64 @@ description: Upgrading Access Management 4.14 creates application table indexes 
 **Run scripts on the correct database:** `gravitee` is not always the default database. Run `show dbs` to return your database name.
 {% endhint %}
 
+## 4.15 Upgrade guide
+
+### Before the upgrade
+
+Read the 4.15.0 section of [Breaking Changes for Access Management](breaking-changes-for-access-management.md).
+
+Check that your resource servers accept access tokens with the `at+jwt` type. To keep the `JWT` type, see [Gateway gravitee.yml](#gateway-gravitee.yml).
+
+If a reverse proxy is in front of the AM Gateway, check that it forwards the `X-Forwarded-*` headers. Without them, SAML 2.0 logins fail.
+
+### Configuration to adapt
+
+#### Management API and Gateway gravitee.yml
+
+Set `jwt.secret`, or the `GRAVITEE_JWT_SECRET` environment variable, to a random value of at least 32 bytes. Use the same value on the Management API and the AM Gateway. The Management API and the AM Gateway refuse to start when the value is missing, is the former default value, or is shorter than 32 bytes.
+
+```bash
+openssl rand -hex 32
+```
+
+If your installation used the former default value, all user sessions become invalid after the upgrade, and users must log in again.
+
+#### Gateway gravitee.yml
+
+To keep the `JWT` type on access tokens, set `handlers.oauth2.accessToken.atJwt.enabled` to `false`:
+
+```yaml
+handlers:
+  oauth2:
+    accessToken:
+      atJwt:
+        enabled: false
+```
+
+If a domain uses certificate-based authentication (CBA) and has no virtual host, add the host that users use to reach the AM login page to `auth.cba.trustedCallbackHosts`. Without this setting, every CBA login for that domain fails with `Invalid callback URL`. For more information, see [Certificate Based Authentication](../../guides/login/certificate-based-authentication.md#gateway-settings).
+
+```yaml
+auth:
+  cba:
+    trustedCallbackHosts: auth.example.com
+```
+
+#### Custom templates
+
+If you customized the `cba_login` template on a domain, on an application, or in a theme, add the CSRF token field inside the form. Without this field, the gateway rejects the CBA login.
+
+```html
+<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+```
+
+#### Helm
+
+Set `api.jwt.secret` and `gateway.jwt.secret` to the same random value of at least 32 bytes. If the values are empty, the chart leaves `jwt.secret` out of `gravitee.yml`, so you can set `GRAVITEE_JWT_SECRET` from an environment variable or a secret instead.
+
+### After the upgrade
+
+On the **MCP Servers** page of each domain, check the **Allow applications to grant all tool scopes** setting. The upgrade turns it on for existing domains. Gravitee recommends that you turn it off. For more information, see [MCP Servers](../../guides/mcp-servers/README.md#tool-scope-handling).
+
 ## 4.13 Upgrade guide
 
 ### Before the upgrade

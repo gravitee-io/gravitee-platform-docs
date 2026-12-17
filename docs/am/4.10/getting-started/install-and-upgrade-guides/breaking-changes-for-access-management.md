@@ -8,6 +8,30 @@ description: Breaking changes across the 4.x releases, and what to change before
 
 Here are the breaking changes from versions 4.X of Gravitee.
 
+### 4.10.37
+
+**Silent re-authentication accepts only an ID token issued to the requesting application**
+
+When silent re-authentication is enabled, the AM Gateway accepts an `id_token_hint` only when its `aud` claim contains the `client_id` of the request. If the check fails, AM ignores the hint, and a `prompt=none` request without a session gets the `login_required` error. The CIBA authentication endpoint returns `invalid_request` for an `id_token_hint` issued to another application.
+
+Action Required: If an application sends an ID token issued to another application as `id_token_hint`, change it to send an ID token issued to itself.
+
+### 4.10.35
+
+**SAML 2.0 identity provider checks more of the SAML response**
+
+The SAML 2.0 identity provider checks the status, the destination, the recipient, and the audience of the SAML response. It still checks the signature and the dates. The maximum date validation tolerance is 300 seconds. For the full list of checks, see [Add a SAML 2.0 identity provider](../../guides/identity-providers/enterprise-identity-providers/saml-2.0.md#validation-of-the-saml-response).
+
+Action Required: If a reverse proxy is in front of the AM Gateway, ensure that it forwards the `X-Forwarded-*` headers. The `Recipient` and the `Destination` of the response must match the callback URL that AM resolves from the request. If the proxy drops these headers, SAML logins fail. If you set **Date Validation Tolerance** above 300 seconds, AM uses 300 seconds.
+
+### 4.10.34
+
+**Client URI fetching blocks non-public addresses**
+
+The AM Gateway no longer fetches `jwks_uri`, `request_uri`, or `sector_identifier_uri` documents that resolve to non-public addresses, such as loopback, private, and link-local addresses. It doesn't follow redirects for these requests. The gateway returns an error without making the request. It returns `invalid_client` on the token endpoint, `invalid_request_uri` on the authorization endpoint, and `invalid_client_metadata` on dynamic client registration. For example, a `private_key_jwt` client whose `jwks_uri` points to an internal Kubernetes service fails with `invalid_client`.
+
+Action Required: If your clients use internal URLs, set `security.oidc.http.client.allowPrivateIpAddress` to `true` in `gravitee.yml`. For `jwks_uri`, you can instead configure the client's keys inline as a JSON Web Key Set (JWKS). See [Configure client URI fetching](../configuration/configure-am-gateway/README.md#configure-client-uri-fetching).
+
 ### 4.10.0
 
 #### Optimized Audit Logging for Client Authentication

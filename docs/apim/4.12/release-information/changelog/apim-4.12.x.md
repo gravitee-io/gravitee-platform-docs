@@ -5,6 +5,144 @@ noIndex: false
 
 # APIM 4.12.x
  
+## Gravitee API Management 4.12.44 - December 16, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.12.43 - December 15, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* Nginx portal config difference with IPV4_ONLY (no /next) [#12080](https://github.com/gravitee-io/issues/issues/12080)
+
+**Event Stream Management**
+
+* Webhook entrypoint forwards the Kafka record Host header and overrides the callback URL host [#12144](https://github.com/gravitee-io/issues/issues/12144)
+
+**Other**
+
+* LLM Proxy connector logs NOT_IMPLEMENTED endpoint mismatches (e.g. count_tokens on Bedrock) as ERROR "Unable to connect to LLM" with full stack trace [#11808](https://github.com/gravitee-io/issues/issues/11808)
+* GitLab fetcher can’t fetch files whose path contains a space [#12004](https://github.com/gravitee-io/issues/issues/12004)
+* \[Gateway] Subscriptions of a deleted plan stay in the gateway memory and shared API keys get mapped to them, causing 401 “The subscription has expired” [#12093](https://github.com/gravitee-io/issues/issues/12093)
+* Gateway leaks Netty direct memory when a backend connection is closed while its response is paused (Vert.x 5.0.12, VertxConnection pending queue) [#12156](https://github.com/gravitee-io/issues/issues/12156)
+* JDBC - application Domain, picture and background are emptied when upgrading from 4.8.11 to 4.13.x [#12171](https://github.com/gravitee-io/issues/issues/12171)
+* Rejecting a promotion fails while parsing the API definition version [#12172](https://github.com/gravitee-io/issues/issues/12172)
+* Gateway loses an environment HTTP domain when the CP re-saves the same host; context-path APIs 404 until restart [#12173](https://github.com/gravitee-io/issues/issues/12173)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.12.42 - December 14, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* JS file missing from portal UI container image [#12055](https://github.com/gravitee-io/issues/issues/12055)
+* The New Developer Portal drops the logo and favicon, and the Console theme editor stays blank, when a portal theme sets only the primary color. [#12079](https://github.com/gravitee-io/issues/issues/12079)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.12.41 - December 11, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* API score rulesets UI horizontal scroll bug [#11795](https://github.com/gravitee-io/issues/issues/11795)
+* \[Gateway] Subscriptions of a deleted plan stay in the gateway memory and shared API keys get mapped to them, causing 401 “The subscription has expired” [#12093](https://github.com/gravitee-io/issues/issues/12093)
+* Environment-level documentation import with auto-fetch creates a new copy of all imported pages on every auto-fetch run, leading to Management API OutOfMemoryError [#12117](https://github.com/gravitee-io/issues/issues/12117)
+* Legacy v2 engine logs "Stream reset: 0" and "IllegalStateException: Response head already sent" at ERROR [#12134](https://github.com/gravitee-io/issues/issues/12134)
+* DCR OAuth2 requests not using the configured HTTP proxy in Gravitee APIM Management API [#12157](https://github.com/gravitee-io/issues/issues/12157)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.12.40 - December 10, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* Hide the rollback action in API deployment history for read-only (automation-managed) APIs [#11903](https://github.com/gravitee-io/issues/issues/11903)
+* \[Gamma] 4.13.0-alpha.6: API Management / Platform Management modules never load ("isn't ready yet") — bundled modules 4.13.2 are built on React 18 (ReactCurrentOwner TypeError) [#11978](https://github.com/gravitee-io/issues/issues/11978)
+* SQL Server Hard Limit on Total APIs in an Environment [#12057](https://github.com/gravitee-io/issues/issues/12057)
+* APIM Console / Management API fails with large API definition: Cannot read properties of null (reading 'pagination') [#12123](https://github.com/gravitee-io/issues/issues/12123)
+* Skill upload with an existing name returns HTTP 500 with the raw MongoDB error and leaves an orphaned package [#12131](https://github.com/gravitee-io/issues/issues/12131)
+* v2 API Logs: HTTP Status filter has no 499, and shows empty when opened from Overview with a 499 filter [#12139](https://github.com/gravitee-io/issues/issues/12139)
+* Tracing: a policy without a condition reports another instance's condition and "executed" flag
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.12.39 - December 9, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* \[JDBC] Alerts list causes OutOfMemoryError on the Management API when an alert has a large event history [#11943](https://github.com/gravitee-io/issues/issues/11943)
+* OAS Validation (OAS 3.1) rejects valid multipart/form-data and binary request bodies [#12073](https://github.com/gravitee-io/issues/issues/12073)
+* Logs Plan filter returns only the first 10 plans, so closed plans hide published and deprecated ones. [#12127](https://github.com/gravitee-io/issues/issues/12127)
+* SSE entrypoint blocks the event loop with large multi-line messages since 4.11.32 [#12149](https://github.com/gravitee-io/issues/issues/12149)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.12.38 - December 8, 2026
 <details>
 

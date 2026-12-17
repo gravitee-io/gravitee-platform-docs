@@ -1,16 +1,16 @@
 ---
 hidden: false
 noIndex: false
-description: Compose tools, resources, and prompts from multiple sources into a governed Composite MCP Server. Follow the steps to create one in MCP Studio.
+description: Compose tools from multiple sources into a governed Composite MCP Server. Follow the steps to create one in MCP Studio.
 ---
 
 # Create an MCP Studio
 
-MCP Studio is a **mode** of the MCP Proxy — not a separate product. It's the authoring environment where you compose tools, resources, prompts, and skills from multiple sources into a **Composite MCP Server**: a new, governed MCP server that didn't exist as a single unit upstream.
+MCP Studio is a **mode** of the MCP Proxy — not a separate product. It's the authoring environment where you compose tools from multiple sources into a **Composite MCP Server**: a new, governed MCP server that didn't exist as a single unit upstream.
 
 ## Why Composite MCP Servers matter
 
-Enterprises don't have one MCP server. They have HubSpot's, GitHub's, Jira's, Slack's, the internal data lake's, the legacy mainframe wrapper. They don't want their Customer Success agent talking to all of them. They want a `cs-toolkit` Composite MCP Server with exactly the eleven tools, four resources, and two prompts that agent needs — with PII redaction on contact emails, rate limiting on writes, and fine-grained authorization evaluated on every call.
+Enterprises don't have one MCP server. They have HubSpot's, GitHub's, Jira's, Slack's, the internal data lake's, the legacy mainframe wrapper. They don't want their Customer Success agent talking to all of them. They want a `cs-toolkit` Composite MCP Server with exactly the eleven tools that agent needs — with PII redaction on contact emails, rate limiting on writes, and fine-grained authorization evaluated on every call.
 
 Naming the artifact (Composite MCP Server), registering it in the Catalog with `type=Composite`, and giving it a discoverable transport endpoint means it can be versioned, observed, governed, and referenced — just like any other Catalog entity.
 
@@ -34,7 +34,7 @@ Studio doesn't directly ingest APIs. Instead, REST APIs are first exposed as **A
 3. Select **Create MCP Proxy**, then choose the **Studio mode** to launch the MCP Studio wizard.
 4. **Define**: Provide a Name, Description, and a Context path for the Composite MCP Server.
 5. **Secure**: Configure security for clients connecting to the server (Gravitee AM, External Authorization, or API Key). You can also enable Fine-Grained Authorization (FGA) here.
-6. **Compose**: Select the tools, resources, and prompts from the Catalog palette to include in the server. You can assign aliases to tools to avoid naming collisions.
+6. **Compose**: Select the tools from the Catalog palette to include in the server. You can assign aliases to tools to avoid naming collisions.
 7. **Connect**: Configure upstream authentication for any required source servers that the selected tools depend on.
 8. **Review**: Review the assembled Composite MCP Server configuration and select **Create**.
 

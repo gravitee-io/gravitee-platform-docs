@@ -105,5 +105,5 @@ To verify the versions, follow these steps:
 ## Next steps
 
 * [Create an MCP proxy](../create-an-mcp-proxy.md). Create an MCP Proxy that governs an upstream MCP server.
-* [Create an MCP Studio](../create-an-mcp-studio.md). Compose tools, resources, and prompts from multiple sources into a governed Composite MCP Server.
+* [Create an MCP Studio](../create-an-mcp-studio.md). Compose tools from multiple sources into a governed Composite MCP Server.
 * [Register an MCP server](../../import/register-an-mcp-server.md). Add an MCP server to the Catalog with its tools, resources, and prompts.

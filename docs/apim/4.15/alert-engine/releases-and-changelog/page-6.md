@@ -10,6 +10,17 @@ The changelog provides in-depth overviews of what's new in Gravitee major, minor
 
 ## Alert Engine changelog
 
+### 3.1.1 (2026-12-08)
+
+#### Bug fixes
+
+_**General**_
+
+* fix: keep missing-data buckets in the cluster when the master node changes, whatever their window. After a rolling update from 3.1.0, a missing-data alert can still stay silent until its next event. Save the alert again, or restart the APIM Management API, to start it again
+* fix: stop syncing rate and aggregation buckets whose window is shorter than the sync interval, unless they can fire without any event (a count lower than 1 for example). After a master change, they start again from the next event
+* fix: keep the notification parameters when a new master node notifies from an event without properties
+* fix: keep processing events and notifications after one of them fails
+
 ### 3.1.0 (2026-12-03)
 
 #### Breaking Changes
@@ -22,7 +33,7 @@ _**General**_
 
 _**General**_
 
-* update Hazelcast to 5.7.0 (CVE-2026-107725, CVE-2026-107726) (CJ-5611)
+* update Hazelcast to 5.7.0 (CVE-2026-107725, CVE-2026-107726)
 * update `gravitee-bom` to 8.3.70 and Freemarker to 2.3.35
 * update Guava to 33.8.0 (CVE-2026-102554, CVE-2026-118042) and `org.json` to 20260719 (CVE-2026-59171)
 
@@ -30,28 +41,28 @@ _**General**_
 
 _**General**_
 
-* docker image: rebuild on the latest `graviteeio/java:21` base image to pick up OpenJDK 21.0.13.1 (CVE-2026-114938) (CJ-5575)
-* fix: count events whatever the type of the aggregation property (AE-149)
-* fix: contain trigger evaluation failures to the failing trigger (AE-149)
+* docker image: rebuild on the latest `graviteeio/java:21` base image to pick up OpenJDK 21.0.13.1 (CVE-2026-114938)
+* fix: count events whatever the type of the aggregation property
+* fix: contain trigger evaluation failures to the failing trigger
 * update `gravitee-notifier-api` to 1.4.5
 
 ### 3.0.3 (2026-10-28)
 
 _**General**_
 
-* docker image: rebuild on the latest `graviteeio/java:21` base image to pick up `brotli-libs` 1.2.1-r0 (CVE-2026-111497) (CJ-5443)
+* docker image: rebuild on the latest `graviteeio/java:21` base image to pick up `brotli-libs` 1.2.1-r0 (CVE-2026-111497)
 
 ### 3.0.2 (2026-07-24)
 
 _**General**_
 
-* fix: map Kafka event `request.id` from `_id` (v2 reports) and from `request-id` (v4 reports) (CJ-4980)
+* fix: map Kafka event `request.id` from `_id` (v2 reports) and from `request-id` (v4 reports)
 
 ### 3.0.1 (2026-05-26)
 
 _**General**_
 
-* docker image: change file ownership to `graviteeio:root` for OpenShift compatibility (AE-147)
+* docker image: change file ownership to `graviteeio:root` for OpenShift compatibility
 
 ### 3.0.0 (2026-03-12)
 
