@@ -2,7 +2,7 @@
 description: >-
   See which model providers you can connect to AI Gateway, how AI Gateway sends
   your key to each one, and where each provider's models come from.
-noIndex: true
+noIndex: false
 ---
 
 # Supported model providers

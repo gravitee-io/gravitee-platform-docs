@@ -2,7 +2,7 @@
 description: >-
   AI Gateway is a hosted service that puts your model providers behind one
   endpoint, with a key and a budget for each caller. Learn how it works.
-noIndex: true
+noIndex: false
 ---
 
 # AI Gateway overview

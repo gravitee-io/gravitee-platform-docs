@@ -3,7 +3,7 @@ description: >-
   Chat with your AI Gateway models in the console. Use an access key to call as
   a user or agent, see what the gateway let through and what it cost, and copy
   the call as code.
-noIndex: true
+noIndex: false
 ---
 
 # Try models in the Playground
