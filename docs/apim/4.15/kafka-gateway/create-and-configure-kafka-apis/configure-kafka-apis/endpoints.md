@@ -47,7 +47,7 @@ In addition to [Kafka's](https://kafka.apache.org/documentation/#security_overvi
 * **DELEGATE\_TO\_BROKER**: Authentication is delegated to the Kafka broker.
 
 {% hint style="warning" %}
-When you use `DELEGATE_TO_BROKER`, the supported mechanisms available to the client are `PLAIN`, `AWS_MSK_IAM`, and `OAUTHBEARER`. The `AWS_MSK_IAM` mechanism requires you to host the Kafka Gateway on AWS. Otherwise, authentication fails.
+When you use `DELEGATE_TO_BROKER`, the supported mechanisms available to the client are `PLAIN`, `AWS_MSK_IAM`, `OAUTHBEARER`, `SCRAM-SHA-256`, and `SCRAM-SHA-512`. The `AWS_MSK_IAM` mechanism requires you to host the Kafka Gateway on AWS. Otherwise, authentication fails.
 {% endhint %}
 
 ### OAUTHBEARER with DELEGATE\_TO\_BROKER
@@ -83,7 +83,7 @@ A broker with a custom principal builder can give the client a principal that is
 
 When the broker refuses the token, the client receives `SASL_AUTHENTICATION_FAILED` with the status that the broker returns, for example `invalid_token`.
 
-When the broker sets `connections.max.reauth.ms`, the Gateway relays the client's re-authentication to the broker. The Gateway principal doesn't change on re-authentication.
+When the broker sets `connections.max.reauth.ms`, the Gateway relays the client's re-authentication to the broker. The Gateway principal doesn't change on re-authentication. The Gateway refuses a re-authentication that names another principal, even when the broker accepts it. The client receives `SASL_AUTHENTICATION_FAILED`, and the Gateway closes the connection.
 
 #### Limits
 
