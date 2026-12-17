@@ -541,6 +541,21 @@ handlers:
       strict: true
 ```
 
+### Access token type
+
+The AM Gateway signs access tokens with the `typ` header `at+jwt`, as defined in RFC 9068. To sign access tokens with the `JWT` type, set `atJwt.enabled` to `false`:
+
+```yaml
+handlers:
+  oauth2:
+    accessToken:
+      atJwt:
+        # sign access tokens with the at+jwt typ (default: true)
+        enabled: false
+```
+
+With the `JWT` type, AM can't tell an access token from an ID token. AM then accepts an access token of the same application as an `id_token_hint`.
+
 ### DPoP proof validation
 
 The AM Gateway validates the proofs that clients send to obtain and use [DPoP-bound access tokens](../../../guides/auth-protocols/oauth-2.0/demonstrating-proof-of-possession-dpop.md). The following properties control the validity window of a proof and the replay cache that rejects a proof identifier that has already been used:

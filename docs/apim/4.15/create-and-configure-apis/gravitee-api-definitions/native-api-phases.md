@@ -12,5 +12,3 @@ Connectors declare which phases they support. The Entrypoint Connect mode is ava
 |:----------|:----------------|
 | Native Kafka Entrypoint | `ENTRYPOINT_CONNECT`, `INTERACT`, `PUBLISH`, `SUBSCRIBE` |
 | Native Kafka Endpoint | `INTERACT`, `PUBLISH`, `SUBSCRIBE` |
-| Agent-to-Agent Entrypoint | `ENTRYPOINT_CONNECT`, `SUBSCRIBE`, `PUBLISH` |
-| Agent-to-Agent Endpoint | `SUBSCRIBE`, `PUBLISH` |

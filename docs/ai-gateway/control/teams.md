@@ -2,10 +2,10 @@
 description: >-
   Group people and agents into AI Gateway teams to give them the same access to
   models and tools, share one budget, and set a spending limit per member.
-noIndex: true
+noIndex: false
 ---
 
-# Manage teams
+# Organize teams
 
 A team gives several users and agents the same access at once. It also has one budget that the team shares, and a budget for each member. A user or agent belongs to only one team.
 
@@ -13,7 +13,7 @@ A team gives several users and agents the same access at once. It also has one b
 
 ## Overview
 
-A team gives several users and agents the same access at once. Members share the team's access and budget, and each member also has a budget of their own. Use this page when several users and agents need the same access. To add the members, see [Manage users and agents](users-and-agents.md). To limit spend, see [Set budgets](../spend/budgets.md).
+A team gives several users and agents the same access at once. Members share the team's access and budget, and each member also has a budget of their own. Use this page when several users and agents need the same access. To add the members, see [Add users and agents](users-and-agents.md). To limit spend, see [Set budgets](../spend/budgets.md).
 
 ## Create a team
 

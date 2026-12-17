@@ -6,6 +6,18 @@ description: New features in each Gravitee Cloud release, listed newest first by
 
 This section contains an overview of the new features in Gravitee Cloud's releases. For information about the releases, see the following articles:
 
+## December 2026
+
+<details>
+
+<summary>2nd December</summary>
+
+**Freeze a forced Gateway upgrade until a date**
+
+You can ask Gravitee to freeze the forced upgrade of a Gravitee Hosted Gateway until a date you choose. To request a freeze, contact Gravitee. While the freeze is active, the Gateway page shows when automatic upgrades resume.
+
+</details>
+
 ## October 2026
 
 <details>

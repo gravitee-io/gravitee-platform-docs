@@ -33,6 +33,9 @@ $ curl -L -O https://raw.githubusercontent.com/gravitee-io/graviteeio-access-man
 $ curl -O https://raw.githubusercontent.com/gravitee-io/graviteeio-access-management/master/docker/compose/.env
 $ cd config && { curl -O https://raw.githubusercontent.com/gravitee-io/graviteeio-access-management/master/docker/compose/config/nginx.conf ; cd -; }
 
+# Set the JWT secret, a random value of at least 32 bytes
+$ export GRAVITEE_JWT_SECRET=$(openssl rand -hex 32)
+
 # (Optional step: pull to ensure that you are running latest images)
 $ docker-compose pull
 

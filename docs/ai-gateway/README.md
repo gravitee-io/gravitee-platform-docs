@@ -2,7 +2,7 @@
 description: >-
   AI Gateway is a hosted service that puts your model providers behind one
   endpoint, with a key and a budget for each caller. Learn how it works.
-noIndex: true
+noIndex: false
 ---
 
 # AI Gateway overview
@@ -13,7 +13,7 @@ AI Gateway is a service that Gravitee hosts for you. Your apps and coding agents
 
 Each person and agent calls with their own API key, which lets you control who spends what. Access groups decide which models and tools each caller gets, and budgets limit what AI Gateway as a whole, a team, a person or agent, or a key spends. Guardrails check prompts and responses. One MCP endpoint serves the tools of your Model Context Protocol (MCP) servers.
 
-There's nothing to install. You sign up and bring your own provider API key.
+There's nothing to install. [Sign up for AI Gateway](http://ai.cloud.gravitee.io) and bring your own provider API key.
 
 ## What AI Gateway does
 
@@ -64,5 +64,4 @@ The following table defines the key concepts in AI Gateway:
 
 * [Send your first request](get-started/quickstart.md)
 * [Try models in the Playground](test/playground.md)
-* [Connect an app](get-started/connect-an-app.md)
 * [Set a budget](spend/budgets.md)
