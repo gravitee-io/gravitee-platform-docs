@@ -157,3 +157,6 @@ To verify that your first request worked, follow these steps:
 
 * [Try models in the Playground](../test/playground.md)
 * [Set a budget](../spend/budgets.md)
+* [Route requests by what the message says](../routing/routing-strategies.md)
+* [Set up guardrails](../guardrails/guardrails.md)
+* [System models that come with AI Gateway](../connect/system-models.md#system-models-that-come-with-ai-gateway)
