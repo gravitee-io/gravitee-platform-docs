@@ -35,8 +35,8 @@ A signing service uses these endpoints to read the certificate signing request o
 
 | Method | Path | Description | Permissions |
 |:-------|:-----|:------------|:------------|
-| `GET` | `/certificate-request` | Get the certificate signing request of the application. | `APPLICATION_DEFINITION[READ]` and `ENVIRONMENT_CLIENT_CERTIFICATE[READ]` |
-| `POST` | `/certificates` | Create a certificate for the application. | `APPLICATION_DEFINITION[CREATE]` and `ENVIRONMENT_CLIENT_CERTIFICATE[CREATE]` |
+| `GET` | `/certificate-request` | Get the certificate signing request of the application. | `APPLICATION_DEFINITION[READ]` or `ENVIRONMENT_CLIENT_CERTIFICATE[READ]` |
+| `POST` | `/certificates` | Create a certificate for the application. | `APPLICATION_DEFINITION[CREATE]` or `ENVIRONMENT_CLIENT_CERTIFICATE[CREATE]` |
 
 The `POST` body carries `name` and `certificate`, which are required, and optionally `startsAt` and `endsAt`, which have the same meaning as in [Request properties](#request-properties). It also accepts the `currentCertificateEndsAt` property, which sets the grace period of the certificates that are active on the application. Those certificates keep authenticating subscriptions, along with the new one, until that date. The date can't be in the past, before the `startsAt` of the new certificate, or after the most recently created active certificate expires, unless that certificate has already expired. A certificate that already ends earlier keeps its end date. If you omit `currentCertificateEndsAt`, or if the application has no active certificate, the active certificates are unchanged.
 
