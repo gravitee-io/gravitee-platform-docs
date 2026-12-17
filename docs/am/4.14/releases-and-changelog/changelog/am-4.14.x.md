@@ -8,6 +8,31 @@ description: >-
 
 # AM 4.14.x
 
+## Gravitee Access Management 4.14.6 - December 16, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+**Gateway**
+
+* Resolved issue where a failed SPNEGO authentication caused a redirect loop instead of showing the login form
+
+**Console**
+
+* Console doesn't offer Refresh Token as an allowed actor token type for token exchange [#11967](https://github.com/gravitee-io/issues/issues/11967)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
+
 ## Gravitee Access Management 4.14.5 - December 14, 2026
 
 <details>
@@ -18,10 +43,6 @@ description: >-
 
 * Allow any loopback port in redirect_uri for native clients, USER_EMBEDDED agents and public clients with PKCE (RFC 8252 §7.3) [#12112](https://github.com/gravitee-io/issues/issues/12112)
 * OpenID Connect identity provider with tls_client_auth and a Well-Known Endpoint fails to deploy on the gateway [#12163](https://github.com/gravitee-io/issues/issues/12163)
-
-
-
-
 
 **Other**
 

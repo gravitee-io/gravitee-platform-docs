@@ -5,6 +5,71 @@ noIndex: false
 
 # APIM 4.12.x
  
+## Gravitee API Management 4.12.44 - December 16, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.12.43 - December 15, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* Nginx portal config difference with IPV4_ONLY (no /next) [#12080](https://github.com/gravitee-io/issues/issues/12080)
+
+**Event Stream Management**
+
+* Webhook entrypoint forwards the Kafka record Host header and overrides the callback URL host [#12144](https://github.com/gravitee-io/issues/issues/12144)
+
+**Other**
+
+* LLM Proxy connector logs NOT_IMPLEMENTED endpoint mismatches (e.g. count_tokens on Bedrock) as ERROR "Unable to connect to LLM" with full stack trace [#11808](https://github.com/gravitee-io/issues/issues/11808)
+* GitLab fetcher can’t fetch files whose path contains a space [#12004](https://github.com/gravitee-io/issues/issues/12004)
+* \[Gateway] Subscriptions of a deleted plan stay in the gateway memory and shared API keys get mapped to them, causing 401 “The subscription has expired” [#12093](https://github.com/gravitee-io/issues/issues/12093)
+* Gateway leaks Netty direct memory when a backend connection is closed while its response is paused (Vert.x 5.0.12, VertxConnection pending queue) [#12156](https://github.com/gravitee-io/issues/issues/12156)
+* JDBC - application Domain, picture and background are emptied when upgrading from 4.8.11 to 4.13.x [#12171](https://github.com/gravitee-io/issues/issues/12171)
+* Rejecting a promotion fails while parsing the API definition version [#12172](https://github.com/gravitee-io/issues/issues/12172)
+* Gateway loses an environment HTTP domain when the CP re-saves the same host; context-path APIs 404 until restart [#12173](https://github.com/gravitee-io/issues/issues/12173)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.12.42 - December 14, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* JS file missing from portal UI container image [#12055](https://github.com/gravitee-io/issues/issues/12055)
+* The New Developer Portal drops the logo and favicon, and the Console theme editor stays blank, when a portal theme sets only the primary color. [#12079](https://github.com/gravitee-io/issues/issues/12079)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.12.41 - December 11, 2026
 <details>
 

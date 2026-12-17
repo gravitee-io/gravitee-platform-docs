@@ -47,7 +47,7 @@ Click **Create Guardrail**. The page heading is **Create Guardrail**, and it rea
 
 | Phase | What the page says |
 | --- | --- |
-| **Request** | **Runs before the API's request policies.** |
+| **Request** | Runs after the API's request policies, before the request is sent to the backend. |
 | **Response** | **Runs after the API's response policies, before the response is sent to the client.** |
 
 Under **General**, enter a **Name** and an optional **Description**. The name placeholder is **Credential leakage**. A blank name reads **Name is required.** A name the environment already uses reads **A Guardrail of this environment already carries this name.** Click **Create Guardrail**.

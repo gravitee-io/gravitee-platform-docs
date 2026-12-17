@@ -6,6 +6,37 @@ description: >-
 
 # AM 4.11.x
 
+## Gravitee Access Management 4.11.32 - December 16, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+**Gateway**
+
+* Resolved issue where a failed SPNEGO authentication caused a redirect loop instead of showing the login form
+
+
+
+
+
+**Console**
+
+* Console doesn't offer Refresh Token as an allowed actor token type for token exchange [#11967](https://github.com/gravitee-io/issues/issues/11967)
+
+
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
+
 ## Gravitee Access Management 4.11.30 - December 9, 2026
 
 <details>
@@ -30,6 +61,14 @@ description: >-
 
 
 ## Gravitee Access Management 4.11.29 - December 8, 2026
+
+<details>
+
+<summary>Breaking changes</summary>
+
+* The SAML 2.0 identity provider checks the status, the destination, the recipient, and the audience of the SAML response. The maximum date validation tolerance is 300 seconds. For the required actions, see [Breaking Changes for Access Management](../../getting-started/install-and-upgrade-guides/breaking-changes-for-access-management.md).
+
+</details>
 
 <details>
 
