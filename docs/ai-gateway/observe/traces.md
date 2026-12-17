@@ -3,7 +3,7 @@ description: >-
   Follow each step of an AI Gateway call, from its checks to the model provider
   or tool server and back, to find out where a slow or failed call spent its
   time.
-noIndex: true
+noIndex: false
 ---
 
 # Review traces
