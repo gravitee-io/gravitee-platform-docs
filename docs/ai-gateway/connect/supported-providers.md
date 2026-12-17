@@ -2,14 +2,14 @@
 description: >-
   See which model providers you can connect to AI Gateway, how AI Gateway sends
   your key to each one, and where each provider's models come from.
-noIndex: true
+noIndex: false
 ---
 
 # Supported model providers
 
 AI Gateway connects to the model providers in the following table. A connection is your account at a provider. Each connection offers the models that you choose, and your apps call them by name.
 
-This page lists the providers, how AI Gateway sends your key to each one, and what to know about Amazon Bedrock, Azure OpenAI, and your own endpoint. To add a connection, see [Manage connected models](connected-models.md).
+This page lists the providers, how AI Gateway sends your key to each one, and what to know about Amazon Bedrock, Azure OpenAI, and your own endpoint. To add a connection, see [Connect models](connected-models.md).
 
 ## Supported providers
 
@@ -35,6 +35,10 @@ For the **Resource URL**, enter the address that your Azure resource shows under
 
 ## Connect your own endpoint
 
+{% hint style="info" %}
+Connecting a private or self-hosted model is an Enterprise feature. It is not available in the Free tier. To get access, [see AI Gateway pricing](https://www.gravitee.io/pricing/ai-gateway).
+{% endhint %}
+
 To connect a provider that isn't in the list, select **Other**. Use it for a private or self-hosted model server, or any service with a compatible API.
 
 Enter the **URL** of the endpoint, which is the part before `/chat/completions`. Under **Advanced**, set the following options:
@@ -51,5 +55,5 @@ AI Gateway has no model list for your own endpoint, so add each model yourself.
 
 Continue with one of the following tasks:
 
-* [Manage connected models](connected-models.md)
-* [Manage virtual models](virtual-models.md)
+* [Connect models](connected-models.md)
+* [Create virtual models](virtual-models.md)

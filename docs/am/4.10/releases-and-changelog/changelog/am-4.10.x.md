@@ -6,6 +6,35 @@ description: >-
 
 # AM 4.10.x
 
+## Gravitee Access Management 4.10.38 - December 16, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+**Gateway**
+
+* Resolved issue where a failed SPNEGO authentication caused a redirect loop instead of showing the login form
+
+
+
+
+
+
+
+
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
+
 ## Gravitee Access Management 4.10.36 - December 9, 2026
 
 <details>
@@ -29,6 +58,14 @@ description: >-
 
 
 ## Gravitee Access Management 4.10.35 - December 8, 2026
+
+<details>
+
+<summary>Breaking changes</summary>
+
+* The SAML 2.0 identity provider checks the status, the destination, the recipient, and the audience of the SAML response. The maximum date validation tolerance is 300 seconds. For the required actions, see [Breaking Changes for Access Management](../../getting-started/install-and-upgrade-guides/breaking-changes-for-access-management.md).
+
+</details>
 
 <details>
 

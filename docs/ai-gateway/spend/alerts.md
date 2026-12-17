@@ -2,7 +2,7 @@
 description: >-
   Send AI Gateway budget alerts to Slack or another tool with a webhook, test
   the delivery, and verify that each alert you receive comes from AI Gateway.
-noIndex: true
+noIndex: false
 ---
 
 # Configure budget alerts

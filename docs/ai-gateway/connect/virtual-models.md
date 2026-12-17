@@ -3,16 +3,16 @@ description: >-
   Give your apps one model name in AI Gateway that is backed by several
   connected models, so a request moves to the next model when the first one
   fails.
-noIndex: true
+noIndex: false
 ---
 
-# Manage virtual models
+# Create virtual models
 
 A virtual model is one model name that your apps use, backed by one or more connected models. The first model in the list answers. If it fails, the request moves to the next one. Your apps keep the same name when you change the models.
 
 ## Overview
 
-A virtual model gives you a backup for a model without changing your apps. They keep calling one name, and AI Gateway moves the request to the next connected model when the first one fails. For rules that choose between models, see [Manage routing strategies](../routing/routing-strategies.md). To add the models themselves, see [Manage connected models](connected-models.md).
+A virtual model gives you a backup for a model without changing your apps. They keep calling one name, and AI Gateway moves the request to the next connected model when the first one fails. For rules that choose between models, see [Define routing strategies](../routing/routing-strategies.md). To add the models themselves, see [Connect models](connected-models.md).
 
 ## Prerequisites
 
