@@ -64,6 +64,22 @@ From AM version 3.7, SAML IdP servers may ask you to share the SAML SP Metadata 
 From SAML IdP plugin v1.4.0, encrypted assertion responses can be handled and decrypted. We decided to only publish KeyDescriptor with use="encryption" if the 'wantAssertionsEncrypted' option is enabled.
 {% endhint %}
 
+## Validation of the SAML response
+
+From AM 4.12.19, AM checks the signature and the dates of the SAML response. AM also checks the following items:
+
+* The status is `Success`.
+* If the response has a `Destination`, it matches the AM callback URL.
+* The assertion has a bearer subject confirmation with an expiry, and its `Recipient` is the AM callback URL.
+* If the assertion has an `AudienceRestriction`, it contains the AM SP entity ID.
+* If AM knows the entity ID of the IdP, the issuer of the assertion matches it.
+
+The maximum value of **Date Validation Tolerance** is 300 seconds. If you set a higher value, AM uses 300 seconds.
+
+{% hint style="warning" %}
+AM resolves the callback URL from the request that reaches the AM Gateway. If a reverse proxy is in front of the AM Gateway, configure it to forward the `X-Forwarded-*` headers. If the proxy drops these headers, the callback URL doesn't match, and SAML logins fail.
+{% endhint %}
+
 ## Test the connection
 
 You can test your SAML 2.0 connection using a web application created in AM.

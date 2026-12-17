@@ -12,7 +12,21 @@ metaLinks:
 
 Here are the breaking changes from versions 4.X of Gravitee.
 
+### 4.14.5
+
+**Silent re-authentication accepts only an ID token issued to the requesting application**
+
+When silent re-authentication is enabled, the AM Gateway accepts an `id_token_hint` only when its `aud` claim contains the `client_id` of the request. If the check fails, AM ignores the hint, and a `prompt=none` request without a session gets the `login_required` error. The CIBA authentication endpoint returns `invalid_request` for an `id_token_hint` issued to another application.
+
+Action Required: If an application sends an ID token issued to another application as `id_token_hint`, change it to send an ID token issued to itself.
+
 ### 4.14.2
+
+**SAML 2.0 identity provider checks more of the SAML response**
+
+The SAML 2.0 identity provider checks the status, the destination, the recipient, and the audience of the SAML response. It still checks the signature and the dates. The maximum date validation tolerance is 300 seconds. For the full list of checks, see [Add a SAML 2.0 identity provider](../../guides/identity-providers/enterprise-identity-providers/saml-2.0.md#validation-of-the-saml-response).
+
+Action Required: If a reverse proxy is in front of the AM Gateway, ensure that it forwards the `X-Forwarded-*` headers. The `Recipient` and the `Destination` of the response must match the callback URL that AM resolves from the request. If the proxy drops these headers, SAML logins fail. If you set **Date Validation Tolerance** above 300 seconds, AM uses 300 seconds.
 
 **Groovy policy**
 

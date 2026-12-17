@@ -89,6 +89,17 @@ Examples of OAuth 2.1 scopes include the following:
 * `files:write`
 * `tools:get_weather`
 
+### **Tool scope handling**
+
+From AM 4.11.29, the **Allow applications to grant all tool scopes** domain setting controls how the AM Gateway handles MCP tool scopes. The setting is on the **MCP Servers** page of the domain. In the Management API, the field is `oidc.allowAllToolScopes`.
+
+* When the setting is off, an MCP tool scope follows the scope settings of the application and needs explicit user consent. In a flow without a consent page, a user role can grant the scope if the application enhances scopes with user permissions.
+* When the setting is on, tokens include MCP tool scopes without a check of the application scope settings.
+
+New domains start with the setting off. An upgrade turns the setting on for existing domains, so their behavior doesn't change. Gravitee recommends that you turn the setting off. Tokens and refresh tokens that AM already issued keep their scopes.
+
+AM Console asks for confirmation before it turns the setting on. The toggle is disabled when the domain has no MCP server. A PATCH request that sends `allowAllToolScopes: null` turns the setting off.
+
 ### **OpenFGA permissions**
 
 [OpenFGA](../authorization-engines/openfga.md) defines the user’s permissions, independent of any client application. These are intrinsic, system-defined permissions describing what the user is actually allowed to access. Permissions determine if a user is allowed to perform an action on a resource.

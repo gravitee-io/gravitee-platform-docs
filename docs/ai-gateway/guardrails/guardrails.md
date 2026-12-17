@@ -2,10 +2,10 @@
 description: >-
   Check every prompt or model answer in AI Gateway for personal data, secrets,
   or anything else you define, and block the request or redact what matches.
-noIndex: true
+noIndex: false
 ---
 
-# Manage guardrails
+# Set up guardrails
 
 A guardrail checks the requests that your apps send to models, or the answers that come back, before they move on. It runs a list of checks in order. A check lets the call continue, replaces sensitive text with `[REDACTED]`, or blocks the call.
 
@@ -13,7 +13,7 @@ A guardrail checks the requests that your apps send to models, or the answers th
 
 ## Overview
 
-Use this page when you need to keep personal data, secrets, or other content out of your calls. A guardrail checks prompts or model answers, and blocks or redacts what matches. For the models that some checks use, see [Manage system models](../connect/system-models.md). To see what a guardrail did to a call, see [Review decisions](../observe/decisions.md).
+Use this page when you need to keep personal data, secrets, or other content out of your calls. A guardrail checks prompts or model answers, and blocks or redacts what matches. For the models that some checks use, see [Add system models](../connect/system-models.md). To see what a guardrail did to a call, see [Review decisions](../observe/decisions.md).
 
 ## How guardrails work
 
@@ -27,13 +27,13 @@ The following points describe how guardrails work:
 
 ## Types of checks
 
-<figure><img src="../.gitbook/assets/guardrail-types.png" alt="Guardrails step with the five types of check that you can add."><figcaption><p>The five types of check.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/guardrail-types.png" alt="Checks step with the five types of check that you can add."><figcaption><p>The five types of check.</p></figcaption></figure>
 
 The following table lists the types of checks:
 
 <table><thead><tr><th width="220">Check</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Regex</strong></td><td>Matches an RE2 pattern, such as a recognisable credential format, and blocks the call or redacts the match.</td></tr><tr><td><strong>PII detection (patterns)</strong></td><td>Applies packs of built-in filters, such as personal identifiers or secrets, and redacts what they find or blocks the call. It needs no model.</td></tr><tr><td><strong>PII redaction</strong></td><td>Replaces the personal data that a system model finds, and continues with the redacted text.</td></tr><tr><td><strong>Generic decision</strong></td><td>Asks a system model a question about the call: yes or no, or where the call sits on levels that you name.</td></tr><tr><td><strong>HTTP evaluator</strong></td><td>Sends the prompt or answer to an external HTTP service, whose answer blocks the call or lets it through.</td></tr></tbody></table>
 
-PII redaction and Generic decision need a [system model](../connect/system-models.md).
+PII redaction and Generic decision need a [system model](../connect/system-models.md), and AI Gateway comes with [two that you can use](../connect/system-models.md#system-models-that-come-with-ai-gateway).
 
 {% hint style="warning" %}
 PII redaction, Generic decision, and HTTP evaluator send the content of the call to a system model or an external service. Choose a provider that you trust with that content.
@@ -57,7 +57,7 @@ Complete the following steps:
 4. In the **Name** field, enter a name, such as `Block card numbers`.
 5. Optional: In the **Description (optional)** field, enter a description.
 6. In the **Phase** section, select **Prompt**.
-7. Click **Next: guardrails**.
+7. Click **Next: checks**.
 
 ### Add a pattern check
 
@@ -66,11 +66,11 @@ Complete the following steps:
 1.  Click **Add a pattern**.
 
     <figure><img src="../.gitbook/assets/guardrail-pattern.png" alt="Add a pattern panel with the name, pattern, match mode, flags, and block or redact choice."><figcaption></figcaption></figure>
-2. In the **Guardrail name** field, enter a name, such as `Card number`.
+2. In the **Check name** field, enter a name, such as `Card number`.
 3. In the **Pattern** field, enter `\b(?:\d[ -]?){13,16}\b`. Use RE2 syntax, without slashes around it. Patterns can't refer back to earlier matches.
 4. Optional: In the **Match mode** field, select **Find a match anywhere** or **Match the entire text**. Optional: Select **Flags**, such as **Ignore case**.
 5. In the **On match** section, select **Block**. The caller then gets an error instead of an answer. **Redact** replaces each match with `[REDACTED]` and continues.
-6. Click **Add guardrail**.
+6. Click **Add check**.
 
 The pattern in this example also matches other long numbers.
 
