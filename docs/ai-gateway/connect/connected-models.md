@@ -2,7 +2,7 @@
 description: >-
   Connect model providers to AI Gateway, choose the models that you offer, give
   people access to them, and keep names, prices, and credentials current.
-noIndex: true
+noIndex: false
 ---
 
 # Connect models

@@ -2,7 +2,7 @@
 description: >-
   See which model providers you can connect to AI Gateway, how AI Gateway sends
   your key to each one, and where each provider's models come from.
-noIndex: true
+noIndex: false
 ---
 
 # Supported model providers
@@ -34,6 +34,10 @@ Azure has no model list. Enter the name of your Azure deployment as the model. C
 For the **Resource URL**, enter the address that your Azure resource shows under **Keys and Endpoint**, such as `https://my-resource.openai.azure.com`. AI Gateway calls the OpenAI-compatible address of that resource, which ends in `/openai/v1`.
 
 ## Connect your own endpoint
+
+{% hint style="info" %}
+Connecting a private or self-hosted model is an Enterprise feature. It is not available in the Free tier. To get access, [see AI Gateway pricing](https://www.gravitee.io/pricing/ai-gateway).
+{% endhint %}
 
 To connect a provider that isn't in the list, select **Other**. Use it for a private or self-hosted model server, or any service with a compatible API.
 
