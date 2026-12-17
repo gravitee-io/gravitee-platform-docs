@@ -32,6 +32,14 @@ description: >-
 
 <details>
 
+<summary>Breaking changes</summary>
+
+* The SAML 2.0 identity provider checks the status, the destination, the recipient, and the audience of the SAML response. The maximum date validation tolerance is 300 seconds. For the required actions, see [Breaking Changes for Access Management](../../getting-started/install-and-upgrade-guides/breaking-changes-for-access-management.md).
+
+</details>
+
+<details>
+
 <summary>Bug fixes</summary>
 
 

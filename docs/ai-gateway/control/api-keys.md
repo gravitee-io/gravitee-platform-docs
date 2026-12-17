@@ -2,18 +2,18 @@
 description: >-
   Create AI Gateway API keys for your people and agents. Limit what each key can
   use, set when it expires, and replace or revoke a lost or leaked key.
-noIndex: true
+noIndex: false
 ---
 
-# Manage API keys
+# Issue API keys
 
 Apps and agents call AI Gateway with an API key. Each key belongs to a user or agent, and it can use at most what they can. Your provider API key stays in AI Gateway.
 
-<figure><img src="../.gitbook/assets/api-keys.png" alt="API keys page listing each key with its owner, access, budget, spend, and expiry date."><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/api-keys.png" alt="Access keys page listing each key with its owner, access, budget, spend, and expiry date."><figcaption></figcaption></figure>
 
 ## Overview
 
-An API key is what an app or agent sends to call AI Gateway. Use this page when you connect a new app, or when you replace or revoke a key. To manage the owner of a key, see [Manage users and agents](users-and-agents.md). To limit spend, see [Set budgets](../spend/budgets.md). To use a key in an app, see [Connect an app](../get-started/connect-an-app.md).
+An API key is what an app or agent sends to call AI Gateway. Use this page when you connect a new app, or when you replace or revoke a key. To manage the owner of a key, see [Add users and agents](users-and-agents.md). To limit spend, see [Set budgets](../spend/budgets.md).
 
 ## Prerequisites
 
@@ -137,4 +137,3 @@ To verify that the key works, follow these steps:
 Continue with one of the following tasks:
 
 * [Set a budget](../spend/budgets.md)
-* [Connect an app](../get-started/connect-an-app.md)

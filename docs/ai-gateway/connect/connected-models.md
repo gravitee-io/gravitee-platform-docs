@@ -2,10 +2,10 @@
 description: >-
   Connect model providers to AI Gateway, choose the models that you offer, give
   people access to them, and keep names, prices, and credentials current.
-noIndex: true
+noIndex: false
 ---
 
-# Manage connected models
+# Connect models
 
 A connection is your account at a model provider. Its models join your one AI Gateway endpoint, and callers use them by name. The **Connected models** page lists every model that you offer.
 
@@ -13,7 +13,7 @@ A connection is your account at a model provider. Its models join your one AI Ga
 
 ## Overview
 
-A connection brings a provider's models to your AI Gateway endpoint. Your apps then call those models by the names and prices that you choose. Use this page when you add a model provider or change what a provider offers. To back one model name with several models, see [Manage virtual models](virtual-models.md). For the models that AI Gateway asks itself, see [Manage system models](system-models.md). For the keys that your apps send, see [Manage API keys](../control/api-keys.md). For the providers that you can connect, see [Supported model providers](supported-providers.md).
+A connection brings a provider's models to your AI Gateway endpoint. Your apps then call those models by the names and prices that you choose. Use this page when you add a model provider or change what a provider offers. To back one model name with several models, see [Create virtual models](virtual-models.md). For the models that AI Gateway asks itself, see [Add system models](system-models.md). For the keys that your apps send, see [Issue API keys](../control/api-keys.md). For the providers that you can connect, see [Supported model providers](supported-providers.md).
 
 ## Prerequisites
 
@@ -103,6 +103,25 @@ Your apps keep working, because they call AI Gateway with their access keys.
 
 All its models leave your endpoint immediately.
 
+## Compress tool output
+
+The **Token compression** card, above the list of models, shrinks the tool output that agents send back to a model, such as logs and file listings. It is one setting for your whole AI Gateway, so it applies to every model request, after guardrails run. It is off until you turn it on.
+
+You need permission to update models. Without it, the card is read-only. If the card doesn't appear, your AI Gateway doesn't include the compression policy.
+
+To turn on token compression, follow these steps:
+
+1. Click **Models**.
+2. Click **Connected models**.
+3. In the **Token compression** card, turn on the switch. AI Gateway selects **Remove noise and minor details**, the recommended level.
+4. Optional: To choose another level, select it.
+
+AI Gateway applies the setting from the gateway's next sync. To change the level, select another one. To turn compression off, turn off the switch. AI Gateway keeps your level for the next time.
+
+AI Gateway shows the levels that the compression policy offers. The console describes them as follows:
+
+<table><thead><tr><th width="320">Level</th><th>What it does</th></tr></thead><tbody><tr><td><strong>Remove noise</strong></td><td>Drops what the model never reads, such as progress bars, banners, and lines for tests that passed.</td></tr><tr><td><strong>Remove noise and minor details</strong></td><td>Also drops detail that the model rarely uses, such as sizes and dates in file listings, framework lines in stack traces, and linter messages grouped by rule. The console marks this level as recommended.</td></tr><tr><td><strong>Remove noise and minor details, and shorten content</strong></td><td>Also shortens content that the model sometimes needs, such as long result sets, web pages reduced to their text, and very long output. It saves the most, but the model sometimes misses something.</td></tr></tbody></table>
+
 ## Verification
 
 To verify that the connection works, follow these steps:
@@ -110,7 +129,7 @@ To verify that the connection works, follow these steps:
 1. Click **Models**.
 2. Click **Connected models**.
 3. Check that the model appears with its connection marked **Deployed**.
-4. To test the model, click **Playground**, select the model, and send a message.
+4. To test the model, click the actions button of the model, then click **Try it**. The Playground opens with the model chosen. Paste an access key and send a message. For the steps, see [Try models in the Playground](../test/playground.md).
 
 ## Next steps
 

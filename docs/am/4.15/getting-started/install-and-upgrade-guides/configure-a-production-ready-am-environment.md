@@ -149,13 +149,13 @@ As the secret is used between AM API and AM Gateway, be sure to set the same val
 Perform the following steps on the AM API and Gateway components:
 
 1. Open your `gravitee.yml` file.
-2. In the `jwt` section, update the `secret` value:
+2. In the `jwt` section, set the `secret` value. Use a random value of at least 32 bytes, and the same value on the AM API and the Gateway. For example, run `openssl rand -hex 32` to create a value. The AM API and the Gateway refuse to start when the value is missing, is the former default value, or is shorter than 32 bytes. You can also set the value with the `GRAVITEE_JWT_SECRET` environment variable.
 
 {% code title="gravitee.yml" overflow="wrap" %}
 ```yaml
 # JWT used to generate signed token for management security mechanism (Bearer Token) and to verify emails
 jwt:
-  secret: s3cR3t4grAv1t3310AMS1g1ingDftK3y # jwt secret used to sign JWT tokens (HMAC algorithm)
+  secret: <random value of at least 32 bytes> # jwt secret used to sign JWT tokens (HMAC algorithm)
   #kid: default-gravitee-AM-key # kid (key ID) Header Parameter is a hint indicating which key was used to secure the JWT
   #expire-after: 604800 # the end of validity of the token in seconds (default 604800 = a week)
   #issuer: https://gravitee.am # the principal that issued the JWT (default https://gravitee.am)
@@ -261,7 +261,7 @@ Perform the following steps on the AM API component:
 ```yaml
 # JWT used to generate signed token for management security mechanism (Bearer Token) and to verify emails
 jwt:
-  secret: s3cR3t4grAv1t3310AMS1g1ingDftK3y # jwt secret used to sign JWT tokens (HMAC algorithm)
+  secret: <random value of at least 32 bytes> # jwt secret used to sign JWT tokens (HMAC algorithm)
   #kid: default-gravitee-AM-key # kid (key ID) Header Parameter is a hint indicating which key was used to secure the JWT
   #expire-after: 604800 # the end of validity of the token in seconds (default 604800 = a week)
   #issuer: https://gravitee.am # the principal that issued the JWT (default https://gravitee.am)

@@ -1,4 +1,5 @@
 ---
+hidden: true
 description: >-
   Connect Codex CLI to AI Gateway. Add AI Gateway as a model provider in your
   Codex configuration, and then check your requests in Activity.
@@ -11,7 +12,7 @@ Route Codex CLI through AI Gateway to see what it sends and what it costs, witho
 
 ## Overview
 
-Codex CLI sends its requests through AI Gateway with its own key, without your provider API key. Use this page when you want to see what Codex sends and what it costs. For other apps, see [Connect an app](connect-an-app.md). To limit spend, see [Set budgets](../spend/budgets.md).
+Codex CLI sends its requests through AI Gateway with its own key, without your provider API key. Use this page when you want to see what Codex sends and what it costs. To limit spend, see [Set budgets](../spend/budgets.md).
 
 ## Prerequisites
 
@@ -44,7 +45,7 @@ Add AI Gateway as a model provider, and then give Codex your key.
 ### Add AI Gateway as a provider
 
 1. In AI Gateway, click **Overview**.
-2. In the **Connect an app** card, copy the address in the **Models** row.
+2. In the **Connect to AI Gateway** card, copy the address in the **Models** row.
 3. Open `~/.codex/config.toml`. If the file doesn't exist, create it.
 4.  Add the following settings. Put the first two lines before any section header in square brackets. If the file already sets `model` or `model_provider`, change those lines instead.
 
@@ -87,7 +88,7 @@ If Codex shows an error, check the following:
 * **`` Missing environment variable: `AI_GATEWAY_API_KEY` `` .** Set the variable in the same terminal, and then start Codex again.
 * **`401 Unauthorized: Unknown API key`.** AI Gateway has no such key. Check that you copied the whole key, or create a new key.
 * **`401 Unauthorized: This hub only accepts API keys`.** The value in `AI_GATEWAY_API_KEY` doesn't start with `aih_`, so it isn't an AI Gateway key. Use the key that you created for Codex.
-* **`401 Unauthorized: Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [Manage API keys](../control/api-keys.md).
+* **`401 Unauthorized: Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [Issue API keys](../control/api-keys.md).
 * **`403 Forbidden: Your access groups do not include this model`.** Check that `model` matches a name that the user can call.
 * **`404 Not Found: The AI Hub serves no call on this method and path: check the URL, and the client's base URL`.** Check `base_url`. Remove any `/v1` that you added to the end.
 {% endhint %}

@@ -33,6 +33,35 @@ INFO  i.g.a.g.h.v.VertxSecurityDomainHandler - 	 Authenticator cba-authenticator
 
 `http.ssl.certificateHeader` - Header where the peer certificate is read if there are no sslSession (default is null)
 
+`auth.cba.trustedCallbackHosts` - A comma-separated list of hosts that the gateway accepts as the CBA login callback host. Default is empty. Use the host that users use to reach the AM login page. To match one port only, add the port to the entry, for example `auth.example.com:8443`. Available from AM 4.14.5.
+
+The gateway checks the callback host against the virtual hosts of the domain and the hosts in `auth.cba.trustedCallbackHosts`. If the domain has no virtual host and the list is empty, the gateway accepts the callback and logs a warning that the callback host is not verified. Set `auth.cba.trustedCallbackHosts` for each domain that has no virtual host.
+
+{% tabs %}
+{% tab title="gravitee.yml" %}
+```yaml
+auth:
+  cba:
+    trustedCallbackHosts: auth.example.com,login.example.com
+```
+{% endtab %}
+
+{% tab title="Environment variable" %}
+```bash
+GRAVITEE_AUTH_CBA_TRUSTEDCALLBACKHOSTS=auth.example.com,login.example.com
+```
+{% endtab %}
+
+{% tab title="Helm values" %}
+```yaml
+gateway:
+  auth:
+    cba:
+      trustedCallbackHosts: auth.example.com,login.example.com
+```
+{% endtab %}
+{% endtabs %}
+
 ### Enable CBA
 
 The CBA can be enabled in two places. For all applications in the domain:

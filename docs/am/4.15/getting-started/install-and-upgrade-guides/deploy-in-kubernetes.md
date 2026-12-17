@@ -278,7 +278,7 @@ httpClient:
 | api.ingress.path                                                             | string                                | `"/management"`                                                                                                                                                                                                                                                                                                                                                                        |
 | api.ingress.tls\[0].hosts\[0]                                                | string                                | `"am.example.com"`                                                                                                                                                                                                                                                                                                                                                                     |
 | api.ingress.tls\[0].secretName                                               | string                                | `"api-custom-cert"`                                                                                                                                                                                                                                                                                                                                                                    |
-| api.jwt.secret                                                               | string                                | `"s3cR3t4grAv1t3310AMS1g1ingDftK3y"`                                                                                                                                                                                                                                                                                                                                                   |
+| api.jwt.secret                                                               | string                                | `""`                                                                                                                                                                                                                                                                                                                                                                                   |
 | api.logging.debug                                                            | bool                                  | `false`                                                                                                                                                                                                                                                                                                                                                                                |
 | api.logging.file.enabled                                                     | bool                                  | `true`                                                                                                                                                                                                                                                                                                                                                                                 |
 | api.logging.file.encoderPattern                                              | string                                | `"%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n%n"`                                                                                                                                                                                                                                                                                                                         |
@@ -326,7 +326,7 @@ httpClient:
 | gateway.ingress.path                                                         | string                                | `"/auth"`                                                                                                                                                                                                                                                                                                                                                                              |
 | gateway.ingress.tls\[0].hosts\[0]                                            | string                                | `"am.example.com"`                                                                                                                                                                                                                                                                                                                                                                     |
 | gateway.ingress.tls\[0].secretName                                           | string                                | `"api-custom-cert"`                                                                                                                                                                                                                                                                                                                                                                    |
-| gateway.jwt.secret                                                           | string                                | `"s3cR3t4grAv1t3310AMS1g1ingDftK3y"`                                                                                                                                                                                                                                                                                                                                                   |
+| gateway.jwt.secret                                                           | string                                | `""`                                                                                                                                                                                                                                                                                                                                                                                   |
 | gateway.logging.debug                                                        | bool                                  | `false`                                                                                                                                                                                                                                                                                                                                                                                |
 | gateway.logging.file.enabled                                                 | bool                                  | `true`                                                                                                                                                                                                                                                                                                                                                                                 |
 | gateway.logging.file.encoderPattern                                          | string                                | `"%d{HH:mm:ss.SSS} [%thread] [%X{api}] %-5level %logger{36} - %msg%n"`                                                                                                                                                                                                                                                                                                                 |
@@ -822,12 +822,14 @@ api:
 
 The "Secure" flag instructs a user’s browser to only send the cookie along with requests over HTTPS to in-scope addresses. The recommendation is to set the "Secure" flag to true on AM API and AM Gateway components. In addition, the default JWT secret for both AM API and AM Gateway components needs to be updated to guarantee the integrity of JWT signed by AM for some actions (ex: reset password link).
 
+Set the JWT secret to the same random value of at least 32 bytes on AM API and AM Gateway. For example, run `openssl rand -hex 32` to create a value. The chart fails to render when the value is the former default value or is shorter than 32 bytes. If the value is empty, the chart leaves it out of `gravitee.yml`, so you can set `GRAVITEE_JWT_SECRET` from an environment variable instead.
+
 Update the JWT secret on AM API:
 
 ```yaml
 api:
   jwt:
-    secret: super_secret_JWT_string
+    secret: <random value of at least 32 bytes>
     cookie:
       domain: .yourdomain.com
       secure: true
@@ -838,7 +840,7 @@ Update the JWT secret on AM Gateway:
 ```yaml
 gateway:
   jwt:
-    secret: super_secret_JWT_string
+    secret: <random value of at least 32 bytes>
     cookie:
       domain: .yourdomain.com
       secure: true
@@ -920,7 +922,7 @@ api:
     - name: gravitee_http_logout_allowredirecturls
       value: https://am.console.yourdomain.com/logout/callback
   jwt:
-    secret: super_secret_JWT_string
+    secret: <random value of at least 32 bytes>
     cookie:
       domain: .yourdomain.com
       secure: true
@@ -974,7 +976,7 @@ gateway:
         - "frame-ancestors 'none';"
         - "frame-src 'self' https://www.google.com;"
   jwt:
-    secret: super_secret_JWT_string
+    secret: <random value of at least 32 bytes>
     cookie:
       domain: .yourdomain.com
       secure: true

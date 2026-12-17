@@ -2,10 +2,10 @@
 description: >-
   Send AI Gateway requests to a different model based on who calls, which model
   they ask for, or what the message says, without changing your apps.
-noIndex: true
+noIndex: false
 ---
 
-# Manage routing strategies
+# Define routing strategies
 
 A routing strategy sends requests to a model other than the one your app asks for. You decide which requests it applies to and where they go. Your apps stay as they are.
 
@@ -15,7 +15,7 @@ If you only need a backup when a model fails, create a [virtual model](../connec
 
 ## Overview
 
-Use this page when you want to route requests by who calls, which model they ask for, or what the message says. A strategy sends matching requests to a different model, and your apps keep asking for the model they already use. For a simple backup when a model fails, see [Manage virtual models](../connect/virtual-models.md). For the models that routing by message content uses, see [Manage system models](../connect/system-models.md).
+Use this page when you want to route requests by who calls, which model they ask for, or what the message says. A strategy sends matching requests to a different model, and your apps keep asking for the model they already use. For a simple backup when a model fails, see [Create virtual models](../connect/virtual-models.md). For the models that routing by message content uses, see [Add system models](../connect/system-models.md).
 
 ## How strategies work
 
@@ -86,7 +86,7 @@ AI Gateway then opens the strategy's **Activation** page.
 
 ## Routing rules
 
-Rules read the last user message, in order. The first rule that matches decides where the request goes. Each rule needs a [system model](../connect/system-models.md). The following table lists the criteria and the system model that each one uses:
+Rules read the last user message, in order. The first rule that matches decides where the request goes. Each rule needs a [system model](../connect/system-models.md), and AI Gateway comes with [two that you can use](../connect/system-models.md#system-models-that-come-with-ai-gateway). The following table lists the criteria and the system model that each one uses:
 
 <table><thead><tr><th width="200">Criterion</th><th width="220">System model</th><th>What it checks</th></tr></thead><tbody><tr><td><strong>Personal data</strong></td><td>Token classifier</td><td>Whether personal data is detected.</td></tr><tr><td><strong>Intent</strong></td><td>Decision model</td><td>Which of the intents that you describe fits.</td></tr><tr><td><strong>Complexity</strong></td><td>Decision model</td><td>Whether the message is easy, medium, or hard.</td></tr><tr><td><strong>Task type</strong></td><td>Decision model</td><td>Which of the tasks that you name fits.</td></tr><tr><td><strong>Question</strong></td><td>Decision model</td><td>Whether the answer to your yes or no question is yes.</td></tr><tr><td><strong>Choice</strong></td><td>Decision model</td><td>Which of your answers to a question applies.</td></tr></tbody></table>
 
