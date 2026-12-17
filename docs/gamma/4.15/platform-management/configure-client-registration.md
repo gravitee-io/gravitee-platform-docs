@@ -53,7 +53,7 @@ The switch affects future first sign-ins only:
 An environment with **Enable Dynamic Client Registration** on and **Simple** off creates no default application, even with this switch on, because the default application is a simple application.
 
 {% hint style="warning" %}
-With the switch off, new consumers who use the New Developer Portal have no application to subscribe with, and they can't create one while subscribing. Turn the switch off only if your consumers can [create an application](https://documentation.gravitee.io/apim/developer-portal/new-developer-portal/create-an-application) first, or get one another way.
+When this switch is off, new consumers in the New Developer Portal cannot create an application during subscription, and without one they cannot subscribe. Turn the switch off only if your consumers can [create an application](https://documentation.gravitee.io/apim/developer-portal/new-developer-portal/create-an-application) first, or obtain one some other way.
 {% endhint %}
 
 ### What locks the switch
