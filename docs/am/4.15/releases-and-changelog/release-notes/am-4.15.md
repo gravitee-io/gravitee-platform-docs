@@ -55,6 +55,42 @@ Check these changes before you upgrade to AM 4.15. For the required actions, see
 * Existing installations that rely on the default `admin` user have nothing to do, because the inline provider still exists.
 * The sample `adminadmin` hash in the Helm `values.yaml` is for illustration only. Generate your own password hash, and never keep the sample value in production.
 
+{% code title="gravitee.yml" %}
+```yaml
+security:
+  defaultAdmin: false
+  providers:
+    - type: memory
+      enabled: true
+      password-encoding-algo: BCrypt
+      users:
+        - user:
+          username: <your-admin-username>
+          firstname: <first name>
+          lastname: <last name>
+          password: <BCrypt hash>
+          role: ORGANIZATION_OWNER
+```
+{% endcode %}
+
+{% code title="values.yaml" %}
+```yaml
+api:
+  security:
+    defaultAdmin: false
+    providers:
+      - type: memory
+        enabled: true
+        users:
+          - user:
+            username: <your-admin-username>
+            firstname: <first name>
+            lastname: <last name>
+            password: <BCrypt hash>
+            role: ORGANIZATION_OWNER
+```
+{% endcode %}
+
 ## Improvements
 
 #### **Setting for MCP tool scopes**
