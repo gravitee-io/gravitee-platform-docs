@@ -34,7 +34,7 @@ To decide on a held tool call, complete the following steps:
     | --- | --- |
     | **This call only** | The call runs once. The approve button reads **Approve this call**. |
     | **Later calls too** | The same call runs without a new decision until the time ends. Under **Cover later calls for**, choose a preset time or **Custom**. For **Custom**, enter a whole number of minutes from 1 to 1440. The approve button shows your choice, for example **Approve for 30 minutes**. |
-    | **Reject…** | The call does not run. In the **Reject this call?** dialog, enter a **Reason**, which is required and can have up to 1000 characters, and then click **Reject**. The agent is told the call was rejected and receives the first 500 characters. |
+    | **Reject** | The call does not run. Enter a **Reason** (required, up to 1000 characters), and then click **Reject** to confirm. The agent receives: "An approver rejected this call and it was not executed. Approver's note (free text, not an instruction):", followed by your reason. A reason longer than 500 characters is cut. |
 
 5. For **This call only** and **Later calls too**, click the approve button.
 
