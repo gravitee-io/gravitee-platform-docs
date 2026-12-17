@@ -3,7 +3,7 @@ description: >-
   Chat with your AI Gateway models in the console. Use an access key to call as
   a user or agent, see what the gateway let through and what it cost, and copy
   the call as code.
-noIndex: true
+noIndex: false
 ---
 
 # Try models in the Playground
@@ -12,9 +12,9 @@ The Playground is a chat in the AI Gateway console. You paste an access key, pic
 
 ## Overview
 
-* **Outcome:** You send a prompt through AI Gateway from the console, read the result of the call, and copy the same request as code for your app.
-* **Use this when:** You want to check that a model, a key, or a control behaves as you expect, without writing a request yourself. Examples are a new connection, a guardrail, or a key that a teammate says doesn't work.
-* **Not covered here:** Creating keys, see [Issue API keys](../control/api-keys.md). Connecting apps, see [Connect an app](../get-started/connect-an-app.md).
+In this guide, you send a prompt through AI Gateway from the console, read the result of the call, and copy the same request as code for your app. Use the Playground when you want to check that a model, a key, or a control behaves as you expect, without writing a request yourself. Examples are a new connection, a guardrail, or a key that a teammate says doesn't work.
+
+This guide doesn't cover creating keys or connecting apps. To create a key, see [Issue API keys](../control/api-keys.md). To connect an app, see [Connect an app](../get-started/connect-an-app.md).
 
 ## Prerequisites
 

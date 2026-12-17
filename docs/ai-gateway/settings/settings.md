@@ -2,7 +2,7 @@
 description: >-
   Change the AI Gateway path, refresh the model catalog, set provider timeouts
   and key lifetimes, and turn tracing on or off, from one page of settings.
-noIndex: true
+noIndex: false
 ---
 
 # Configure AI Gateway settings

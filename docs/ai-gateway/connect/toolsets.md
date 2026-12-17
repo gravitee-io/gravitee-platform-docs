@@ -2,12 +2,16 @@
 description: >-
   Group tools from any AI Gateway MCP server into a toolset, give it to several
   access groups at once, and share it at its own MCP address.
-noIndex: true
+noIndex: false
 ---
 
 # Group tools into toolsets
 
 A toolset is a named group of tools, taken from any of your [MCP servers](mcp-servers.md). Give a toolset to several access groups at once, so that you don't pick the same tools for each group. Each toolset also has its own MCP address.
+
+{% hint style="info" %}
+Toolsets are an Enterprise feature. They are not available in the Free tier. To get access, [see AI Gateway pricing](https://www.gravitee.io/pricing/ai-gateway).
+{% endhint %}
 
 ## Overview
 

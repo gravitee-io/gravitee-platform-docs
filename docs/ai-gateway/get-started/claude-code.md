@@ -1,4 +1,5 @@
 ---
+hidden: true
 description: >-
   Route Claude Code through AI Gateway. Add your AI Gateway address, API key,
   and model names to Claude Code, and then check the requests in Activity.
@@ -11,7 +12,7 @@ Route Claude Code through AI Gateway to see what it sends and what it costs, wit
 
 ## Overview
 
-Claude Code sends its requests through AI Gateway with its own key, without your Anthropic API key. Use this page when you want to see what Claude Code sends and what it costs. For other apps, see [Connect an app](connect-an-app.md). To limit spend, see [Set budgets](../spend/budgets.md).
+Claude Code sends its requests through AI Gateway with its own key, without your Anthropic API key. Use this page when you want to see what Claude Code sends and what it costs. To limit spend, see [Set budgets](../spend/budgets.md).
 
 ## Prerequisites
 
@@ -40,7 +41,7 @@ AI Gateway shows a key only once. Copy it before you close the dialog.
 ## Point Claude Code at AI Gateway
 
 1. In AI Gateway, click **Overview**.
-2. In the **Connect an app** card, copy the address in the **Models** row.
+2. In the **Connect to AI Gateway** card, copy the address in the **Models** row.
 3. Open `~/.claude/settings.json`. If the file doesn't exist, create it.
 4.  Add the following values to the `env` object. Keep any settings that the file already has.
 
@@ -86,7 +87,7 @@ To verify that Claude Code uses AI Gateway, follow these steps:
 1. In Claude Code, enter `/status`. The **Status** tab shows your AI Gateway address as the **Anthropic base URL**.
 2. Send a prompt, such as `Say hello`. Claude Code answers. If Claude Code shows an error instead, use the notes in [Point Claude Code at AI Gateway](claude-code.md#point-claude-code-at-ai-gateway).
 3. In AI Gateway, click **Observability**.
-4.  Click **Activity**. Your request appears with your user in the **Who** column and the model in the **Asked for** column. Calls that AI Gateway refuses before it lets the caller in, such as a call with a wrong or expired key, aren't listed.
+4.  Click **Activity**. Your request appears with your user in the **Who** column and the model in the **Asked for** column. Calls that AI Gateway refuses before it lets the caller in, such as a call with a wrong, disabled, or expired key, or a caller with no access group, aren't listed.
 
     <figure><img src="../.gitbook/assets/claude-code-activity.png" alt="Activity page listing three successful requests with the Who, Asked for, Answered by, and Status columns."><figcaption></figcaption></figure>
 
