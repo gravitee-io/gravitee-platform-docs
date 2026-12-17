@@ -18,7 +18,7 @@ This tutorial assumes you are starting a clean installation and have no existing
 Starting with AM 4.15, AM no longer creates a default `admin` / `adminadmin` user. Before you can log in to AM Console, you must define at least one administrator user with the `ORGANIZATION_OWNER` role and a password.
 {% endhint %}
 
-Declare the administrator in an in-memory identity provider in the `security` section of the AM API `gravitee.yml` file (or with the equivalent environment variables or Helm values).
+Declare the administrator in an in-memory identity provider. Add it to the `security` section of the AM API `gravitee.yml` file, or use the equivalent environment variables or Helm values.
 
 ### Local testing
 
