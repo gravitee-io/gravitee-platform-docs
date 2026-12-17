@@ -21,3 +21,4 @@ getting-started/install-and-upgrade-guides/run-in-docker/docker-compose-install.
 guides/identity-providers/enterprise-identity-providers/saml-2.0.md
 guides/login/silent-reauthentication.md
 guides/mcp-servers/README.md
+guides/session-management.md
