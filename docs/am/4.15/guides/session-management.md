@@ -60,7 +60,7 @@ By default, access tokens and refresh tokens are not revoked. You can add the `i
 You can specify the `post_logout_redirect_uri=http://myApp/logoutCallback` or `target_url=http://myApp/logoutCallback` query parameter to redirect the user to your application after logout.
 
 {% hint style="info" %}
-The URL must match one of the **Post logout redirect URIs** registered on the application or, if the application has none, on the security domain. Otherwise, AM rejects the request with `invalid_request`. It prevents some vulnerabilities like being redirected to unsafe websites.
+The URL must match one of the **Post logout redirect URIs** registered on the application or, if the application has none, on the security domain. Otherwise, AM rejects the request with `invalid_request`. This restriction prevents vulnerabilities such as redirects to unsafe websites.
 {% endhint %}
 
 ### Single logout

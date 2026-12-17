@@ -78,15 +78,17 @@ Action Required: If you manage domains with the Automation API, for example with
 
 **Logout redirects only to registered URIs**
 
-The `/logout` and `/logout/callback` endpoints redirect to a `post_logout_redirect_uri` or `target_url` only when it matches a post logout redirect URI registered on the application, or, if the application has none, on the security domain. When neither the application nor the domain has registered URIs, the AM Gateway rejects any value other than the default `/` with `invalid_request`, and the user sees an error page instead of the redirect.
+The `/logout` and `/logout/callback` endpoints redirect to a `post_logout_redirect_uri` or `target_url` only when it matches a registered post logout redirect URI. The URI must be registered on the application or, if the application has none, on the security domain. When neither has registered URIs, the AM Gateway rejects any value other than the default `/` with `invalid_request`. The end user then sees an error page instead of the redirect.
 
 Action Required: Before you upgrade, register the URIs your applications redirect to after logout. Add them to **Post logout redirect URIs** in the application settings, or in the security domain settings. For more information, see [Redirect users after logout](../../guides/session-management.md#redirect-users-after-logout). To restore the previous behavior while you register the URIs, add the following configuration to the AM Gateway `gravitee.yml`:
 
+{% code title="gravitee.yml" %}
 ```yaml
 legacy:
   logout:
     allowUnregisteredRedirectUri: true
 ```
+{% endcode %}
 
 The default value is `false`.
 

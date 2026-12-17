@@ -46,7 +46,7 @@ Check these changes before you upgrade to AM 4.15. For the required actions, see
 
 #### **Logout redirects only to registered URIs**
 
-* The `/logout` and `/logout/callback` endpoints redirect to a `post_logout_redirect_uri` or `target_url` only when it matches a post logout redirect URI registered on the application or, if the application has none, on the security domain. Otherwise, the AM Gateway returns `invalid_request`.
+* The `/logout` and `/logout/callback` endpoints redirect to a `post_logout_redirect_uri` or `target_url` only when it matches a registered post logout redirect URI. The URI must be registered on the application or, if the application has none, on the security domain. Otherwise, the AM Gateway returns `invalid_request`.
 * Register the URIs under **Post logout redirect URIs** in the application or domain settings. To restore the previous behavior while you do, set `legacy.logout.allowUnregisteredRedirectUri` to `true` in the AM Gateway `gravitee.yml`. See [Redirect users after logout](../../guides/session-management.md#redirect-users-after-logout).
 
 ## Improvements
