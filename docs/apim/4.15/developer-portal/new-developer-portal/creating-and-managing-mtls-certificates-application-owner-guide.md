@@ -75,7 +75,9 @@ If the application still has active mTLS subscriptions and you try to delete its
 
 ## Submit a certificate signing request
 
-If your administrator has set `portal.next.csrUpload.enabled` to `true` on the environment, you can submit a certificate signing request (CSR) instead of providing a client certificate directly. The setting is `false` by default. When the signing service issues the certificate, it's added to the application automatically.
+If your administrator has set `portal.next.csrUpload.enabled` to `true` on the environment, you can submit a certificate signing request (CSR) instead of providing a client certificate directly. The setting is `false` by default. For how an administrator turns it on, see [Configure mTLS certificate management (administrator guide)](configuring-mtls-certificate-management-administrator-guide.md#enable-csr-upload-and-certificate-download).
+
+Gravitee doesn't issue the certificate itself. When you submit a CSR, Gravitee triggers the **CSR Upload** application notification. A signing service, which is an external integration, learns about the request from that notification, signs it, and adds the issued certificate to the application through the Management API. For the endpoints the signing service uses, see [Management API v2](../../configure-and-manage-the-platform/management-api/mtls-certificate-management-api-reference.md#management-api-v2).
 
 You can submit a CSR when you create an application, or later on an existing application.
 
@@ -87,17 +89,25 @@ The **Certificate Signing Request (optional)** section appears under the **Secur
 
 ### Submit a CSR on an existing application
 
-1. Open the application's settings.
-2. Click **Certificates**.
-3. Click **Submit CSR**.
-4. Click **Choose file (.csr, .req, .pem)** and select a file, or paste a PEM-encoded request into **Certificate signing request (PEM)**.
-5. Click **Submit request**.
+1. Open the **Certificates** section by following the steps in [Open the Certificates section](#open-the-certificates-section).
+2. Click **Submit CSR**.
+3. Click **Choose file (.csr, .req, .pem)** and select a file, or paste a PEM-encoded request into **Certificate signing request (PEM)**.
+4. Click **Submit request**.
 
-Your current certificates stay active, and the new certificate is added to the application once it's issued. A new request replaces the one you sent before.
+The **Certificates** section shows a **Certificate signing request sent** banner. The request is listed in the **Active certificates** tab with the status **Pending** and its submission date. Your current certificates stay active, and the new certificate is added to the application once the signing service issues it. A new request replaces the one you sent before.
 
 ### Limits
 
 CSR upload isn't available for applications managed by Kubernetes or for archived applications.
+
+## Download a certificate
+
+If your administrator has set `portal.next.certificateDownload.enabled` to `true` on the environment, you can download the latest certificate of an application. The setting is `false` by default. For how an administrator turns it on, see [Configure mTLS certificate management (administrator guide)](configuring-mtls-certificate-management-administrator-guide.md#enable-csr-upload-and-certificate-download).
+
+1. Open the **Certificates** section by following the steps in [Open the Certificates section](#open-the-certificates-section).
+2. Click **Download**. The **Download** button appears only when the application has at least one certificate.
+
+The download returns the most recently created certificate that is active and whose end date hasn't passed. If no certificate is active, it returns a scheduled certificate. For the selection rules and the errors, see [Download a certificate](../../configure-and-manage-the-platform/management-api/mtls-certificate-management-api-reference.md#download-a-certificate) in the API reference.
 
 ## Verification
 

@@ -25,13 +25,28 @@ Base path: `/management/organizations/{orgId}/environments/{envId}/applications/
 | `GET` | `/applications/{applicationId}/certificates/{certId}` | Get a single certificate. | `APPLICATION_DEFINITION[READ]` |
 | `PUT` | `/applications/{applicationId}/certificates/{certId}` | Update the name or the activation window of a certificate. | `APPLICATION_DEFINITION[UPDATE]` |
 | `DELETE` | `/applications/{applicationId}/certificates/{certId}` | Delete a certificate. | `APPLICATION_DEFINITION[DELETE]` |
-| `POST` | `/applications/{applicationId}/certificate-request` | Submit a certificate signing request. The new request replaces the previous one for that application. | `APPLICATION_DEFINITION[UPDATE]` |
+| `GET` | `/applications/{applicationId}/certificate-request` | Get the certificate signing request of the application. The status is `PENDING` until the signing service posts the certificate, then `ISSUED`. | `APPLICATION_DEFINITION[READ]` |
+
+## Management API v2
+
+Base path: `/management/v2/environments/{envId}/applications/{applicationId}`
+
+A signing service uses these endpoints to read the certificate signing request of an application and to post the certificate it issued. The `ENVIRONMENT_CLIENT_CERTIFICATE` permission lets the signing service do so on every application of the environment without being a member of each one.
+
+| Method | Path | Description | Permissions |
+|:-------|:-----|:------------|:------------|
+| `GET` | `/certificate-request` | Get the certificate signing request of the application. | `APPLICATION_DEFINITION[READ]` and `ENVIRONMENT_CLIENT_CERTIFICATE[READ]` |
+| `POST` | `/certificates` | Create a certificate for the application. | `APPLICATION_DEFINITION[CREATE]` and `ENVIRONMENT_CLIENT_CERTIFICATE[CREATE]` |
+
+The `POST` body carries `name` and `certificate`, which are required, and optionally `startsAt` and `endsAt`, which have the same meaning as in [Request properties](#request-properties). It also accepts the `currentCertificateEndsAt` property, which sets the grace period of the certificates that are active on the application. Those certificates keep authenticating subscriptions, along with the new one, until that date. The date can't be in the past, before the `startsAt` of the new certificate, or after the most recently created active certificate expires, unless that certificate has already expired. A certificate that already ends earlier keeps its end date. If you omit `currentCertificateEndsAt`, or if the application has no active certificate, the active certificates are unchanged.
+
+The signing service learns about a new request from the **CSR Upload** application notification. For details, see [Submit a certificate signing request](../../developer-portal/new-developer-portal/creating-and-managing-mtls-certificates-application-owner-guide.md#submit-a-certificate-signing-request).
 
 ## Portal API
 
 Base path: `/portal/environments/{envId}/applications/{applicationId}/certificates`
 
-The Portal API is the one called by the New Developer Portal. It exposes the same operations, but the create, update, and delete operations all check for `APPLICATION_DEFINITION[UPDATE]`. An application owner with `READ` and `UPDATE` on the application can therefore perform every certificate management action through the Developer Portal.
+The Portal API is the one called by the New Developer Portal. It exposes the same certificate operations, but the create, update, and delete operations all check for `APPLICATION_DEFINITION[UPDATE]`. It also exposes the certificate signing request and the certificate download operations. An application owner with `READ` and `UPDATE` on the application can therefore perform every certificate management action through the Developer Portal.
 
 | Method | Path | Description | Permission |
 |:-------|:-----|:------------|:-----------|
@@ -41,6 +56,9 @@ The Portal API is the one called by the New Developer Portal. It exposes the sam
 | `GET` | `/applications/{applicationId}/certificates/{certId}` | Get a single certificate. | `APPLICATION_DEFINITION[READ]` |
 | `PUT` | `/applications/{applicationId}/certificates/{certId}` | Update the name or the activation window of a certificate. | `APPLICATION_DEFINITION[UPDATE]` |
 | `DELETE` | `/applications/{applicationId}/certificates/{certId}` | Delete a certificate. | `APPLICATION_DEFINITION[UPDATE]` |
+| `GET` | `/applications/{applicationId}/certificates/_latest` | Download the latest certificate of the application, PEM content included. See [Download a certificate](#download-a-certificate). | `APPLICATION_DEFINITION[READ]` |
+| `GET` | `/applications/{applicationId}/certificate-request` | Get the certificate signing request of the application. | `APPLICATION_DEFINITION[READ]` |
+| `POST` | `/applications/{applicationId}/certificate-request` | Submit a certificate signing request. The new request replaces the previous one for that application. | `APPLICATION_DEFINITION[UPDATE]` |
 
 On the Portal API, the single-certificate endpoints answer `404` when the certificate belongs to another application.
 
@@ -55,7 +73,7 @@ The `POST` body carries the following properties. The `PUT` body carries `name`,
 | `startsAt` | ISO 8601 date from which the certificate is eligible to authenticate subscriptions. If null, the certificate is active immediately. | `2026-01-15T00:00:00Z` |
 | `endsAt` | ISO 8601 date from which the certificate is revoked by the scheduled job of the Management API. If null, the certificate stays active until you delete it. APIM doesn't revoke a certificate when the expiration date of the certificate itself passes. | `2027-01-15T00:00:00Z` |
 
-The `POST` body for the certificate-request endpoint carries a single `csr` property with a PEM-encoded PKCS#10 certificate signing request. When the CSR is valid, the previous request for that application is deleted and the new one is stored with a status of `PENDING`. When the CSR is invalid, the previous request is preserved. A successful response returns the stored CSR in PEM format and a status of `PENDING`. If a DER-encoded request was submitted, the stored value is converted to PEM with `-----BEGIN CERTIFICATE REQUEST-----` headers.
+The `POST` body for the Portal API certificate-request endpoint carries a single `csr` property with a PEM-encoded PKCS#10 certificate signing request. When the CSR is valid, the previous request for that application is deleted and the new one is stored with a status of `PENDING`. When the CSR is invalid, the previous request is preserved. A successful response has the status `201` and returns the stored CSR in PEM format and a status of `PENDING`. If a DER-encoded request was submitted, the stored value is converted to PEM with `-----BEGIN CERTIFICATE REQUEST-----` headers.
 
 ## Response properties
 
@@ -110,11 +128,7 @@ The application endpoints predate multiple certificates and keep the single `cli
 
 ## Download a certificate
 
-When `portal.next.certificateDownload.enabled` is `true` on the environment, a **Download** button appears in the **Certificates** section of an application's settings page, as long as the application has at least one certificate. The setting is `false` by default.
-
-1. Open the application's settings.
-2. Click **Certificates**.
-3. Click **Download**.
+`GET /applications/{applicationId}/certificates/_latest` on the Portal API returns the latest certificate of the application, with its PEM content. It is refused with a `403` response until `portal.next.certificateDownload.enabled` is `true` on the environment. The setting is `false` by default. For how an administrator turns it on, see [Configure mTLS certificate management (administrator guide)](../../developer-portal/new-developer-portal/configuring-mtls-certificate-management-administrator-guide.md#enable-csr-upload-and-certificate-download). For the steps in the Developer Portal, see [Download a certificate](../../developer-portal/new-developer-portal/creating-and-managing-mtls-certificates-application-owner-guide.md#download-a-certificate).
 
 The download returns the most recently created certificate for the application that meets the following conditions:
 
