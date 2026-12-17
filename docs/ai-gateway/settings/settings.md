@@ -2,7 +2,7 @@
 description: >-
   Change the AI Gateway path, refresh the model catalog, set provider timeouts
   and key lifetimes, and turn tracing on or off, from one page of settings.
-noIndex: true
+noIndex: false
 ---
 
 # Configure AI Gateway settings
@@ -15,7 +15,7 @@ All settings share one **Save** bar. Changes apply when you save. To drop your c
 
 ## Overview
 
-Use this page when you set up AI Gateway or change how it reaches providers. It holds the options that you set once: the path prefix, the model catalog, provider timeouts, key lifetime, and tracing. To see the traces that tracing produces, see [Review traces](../observe/traces.md). To add the providers themselves, see [Manage connected models](../connect/connected-models.md).
+Use this page when you set up AI Gateway or change how it reaches providers. It holds the options that you set once: the path prefix, the model catalog, provider timeouts, key lifetime, and tracing. To see the traces that tracing produces, see [Review traces](../observe/traces.md). To add the providers themselves, see [Connect models](../connect/connected-models.md).
 
 ## Path prefix
 

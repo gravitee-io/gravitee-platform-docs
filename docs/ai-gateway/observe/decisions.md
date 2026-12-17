@@ -3,7 +3,7 @@ description: >-
   See what AI Gateway guardrails and routing strategies did to your calls, such
   as blocking, redacting, or rerouting them, and why, without storing any
   message.
-noIndex: true
+noIndex: false
 ---
 
 # Review decisions
@@ -14,7 +14,7 @@ The **Decisions** page lists what [guardrails](../guardrails/guardrails.md) and 
 
 ## Overview
 
-Use this page when you want to know why a call was blocked or sent to another model. It shows what guardrails and routing strategies did to your calls, and why. To see the calls themselves, see [Review activity](activity.md). To change a guardrail, see [Manage guardrails](../guardrails/guardrails.md).
+Use this page when you want to know why a call was blocked or sent to another model. It shows what guardrails and routing strategies did to your calls, and why. To see the calls themselves, see [Review activity](activity.md). To change a guardrail, see [Set up guardrails](../guardrails/guardrails.md).
 
 ## What each row shows
 

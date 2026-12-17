@@ -1,4 +1,5 @@
 ---
+hidden: true
 description: >-
   Connect Cursor to AI Gateway. Add your AI Gateway API key, address, and model
   to Cursor, and then check your chat and agent requests in Activity.
@@ -11,7 +12,7 @@ Connect Cursor to AI Gateway to see what its chat and agent requests send and wh
 
 ## Overview
 
-Cursor chat and agent requests go through AI Gateway with their own key. Use this page when you want to see what Cursor sends and what it costs. For other apps, see [Connect an app](connect-an-app.md). To limit spend, see [Set budgets](../spend/budgets.md).
+Cursor chat and agent requests go through AI Gateway with their own key. Use this page when you want to see what Cursor sends and what it costs. To limit spend, see [Set budgets](../spend/budgets.md).
 
 ## Prerequisites
 
@@ -41,7 +42,7 @@ AI Gateway shows a key only once. Copy it before you close the dialog.
 
 Add the key, the address, and the model, in that order.
 
-Before you start, copy the address. In AI Gateway, click **Overview**, and then copy the address in the **Models** row of the **Connect an app** card.
+Before you start, copy the address. In AI Gateway, click **Overview**, and then copy the address in the **Models** row of the **Connect to AI Gateway** card.
 
 ### Add your key
 
@@ -52,7 +53,7 @@ Before you start, copy the address. In AI Gateway, click **Overview**, and then 
 {% hint style="info" %}
 * **`401`** **`Unknown API key`.** AI Gateway has no such key. Check that you copied the whole key, or create a new key.
 * **`401`** **`This hub only accepts API keys`.** The value in the **OpenAI API Key** field doesn't start with `aih_`, so it isn't an AI Gateway key. Paste your AI Gateway key, not your provider key.
-* **`401`** **`Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [Manage API keys](../control/api-keys.md).
+* **`401`** **`Your API key has expired`.** The key passed its expiry date. Edit the key's expiry date, or create a new key. See [Issue API keys](../control/api-keys.md).
 * **You can't type in the API key or address fields.** Update Cursor to version 3.15.20 or later.
 {% endhint %}
 

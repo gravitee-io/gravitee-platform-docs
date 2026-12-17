@@ -6,6 +6,38 @@ description: The API Management 4.14 changelog lists the bug fixes in each patch
 
 # APIM 4.14.x
  
+## Gravitee API Management 4.14.12 - December 16, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.14.10 - December 14, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* JS file missing from portal UI container image [#12055](https://github.com/gravitee-io/issues/issues/12055)
+* The New Developer Portal drops the logo and favicon, and the Console theme editor stays blank, when a portal theme sets only the primary color. [#12079](https://github.com/gravitee-io/issues/issues/12079)
+* Developer Portal: Swagger UI "Authorize" fails with TypeError: r is not a function when "Use PKCE with OAuth" is enabled [#12089](https://github.com/gravitee-io/issues/issues/12089)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.14.9 - December 11, 2026
 <details>
 
