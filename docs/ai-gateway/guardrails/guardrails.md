@@ -2,7 +2,7 @@
 description: >-
   Check every prompt or model answer in AI Gateway for personal data, secrets,
   or anything else you define, and block the request or redact what matches.
-noIndex: true
+noIndex: false
 ---
 
 # Set up guardrails

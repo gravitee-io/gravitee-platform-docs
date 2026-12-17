@@ -2,7 +2,7 @@
 description: >-
   Send AI Gateway requests to a different model based on who calls, which model
   they ask for, or what the message says, without changing your apps.
-noIndex: true
+noIndex: false
 ---
 
 # Define routing strategies
