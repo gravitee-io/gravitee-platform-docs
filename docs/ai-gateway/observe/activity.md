@@ -3,7 +3,7 @@ description: >-
   See every model and tool call in AI Gateway, who made it, which model
   answered, and how it ended, and filter the list to find out why a request
   failed.
-noIndex: true
+noIndex: false
 ---
 
 # Review activity
