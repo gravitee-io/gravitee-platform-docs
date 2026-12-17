@@ -28,3 +28,4 @@ getting-started/install-and-upgrade-guides/install-with-.zip.md
 getting-started/install-and-upgrade-guides/run-in-docker/docker-images-install.md
 getting-started/configuration/configure-am-api/README.md
 getting-started/tutorial-getting-started-with-am/login-to-am-console.md
+guides/session-management.md
