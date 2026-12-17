@@ -17,8 +17,9 @@ description: Upgrading Access Management 4.14 creates application table indexes 
 
 ### Before the upgrade
 
-If you are using groovy scripts, scripts that read object field with `obj["key"]` may fail. The fix is to use `obj.get("key")`.
-Maps aere not impacted.
+If you use Groovy scripts, scripts that read an object field with `obj["key"]` may fail. To fix this, use `obj.get("key")`.
+
+Maps are not impacted.
 
 ## 4.13 Upgrade guide
 

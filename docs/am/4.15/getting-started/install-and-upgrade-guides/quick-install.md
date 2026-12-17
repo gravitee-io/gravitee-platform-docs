@@ -20,7 +20,9 @@ Starting with AM 4.15, AM no longer creates a default `admin` / `adminadmin` use
 
 Declare the administrator in an in-memory identity provider in the `security` section of the AM API `gravitee.yml` file (or with the equivalent environment variables or Helm values).
 
-**Local testing:** set `password-encoding-algo` to `none` to use a plain-text password. Never use this setting in production.
+### Local testing
+
+To use a plain-text password, set `password-encoding-algo` to `none`. Never use this setting in production.
 
 ```yaml
 security:
@@ -38,7 +40,9 @@ security:
           role: ORGANIZATION_OWNER
 ```
 
-**Production:** use `BCrypt` and provide a BCrypt hash for the password (`$2a$` prefix only).
+### Production
+
+Use `BCrypt` and provide a BCrypt hash for the password. The hash must use the `$2a$` prefix only.
 
 ```yaml
 security:
