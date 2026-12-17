@@ -15,7 +15,7 @@ Before you begin, ensure you have met the following requirements:
 - **Permissions.** To switch human approval on or off, you need permission to update the API. Without it, the **Enable human approval** switch is disabled.
 - **Policy plugin.** The human-approval policy plugin is installed on the Management API. Without it, enabling human approval returns an error.
 - **Gateway.** The gateway runs MCP proxy reactor 5.1.0 or later. Earlier versions never check calls.
-- **Plan.** The proxy's plan identifies the caller: an API key plan, or an OAuth2 or JWT plan whose token carries a client ID. It does not work with a Keyless plan: calls that a rule matches are not run. In APIM 4.14.9 and earlier, an OAuth2 plan also needs **Require subscription** and a subscribed application.
+- **Plan.** The proxy's plan identifies the caller: an API key plan, or an OAuth2 or JWT plan whose token carries a client ID. A Keyless plan can't identify the caller, so the gateway doesn't run calls that a rule matches. In APIM 4.14.9 and earlier, an OAuth2 plan also needs **Require subscription** and a subscribed application.
 
 If the policy plugin, gateway, or plan requirement is missing, matching calls are not held.
 
@@ -50,7 +50,7 @@ A held call does not fail. The gateway keeps the request open for up to 20 secon
 For example, an agent calls `refund_order` for 500, and a rule holds the call until a finance approver decides. The following list describes what each kind of client does:
 
 - **MCP protocol 2026-07-28 or later.** The client retries by itself, and each attempt waits up to 20 seconds. If nobody has decided after 8 attempts, about 160 seconds, the gateway falls back to the retry logic. It tells the agent to call the tool again with the same arguments. The new call starts another cycle.
-- **Older clients.** Nothing retries automatically. The agent receives this message: "This call needs human approval and has not been executed. Call this tool again with the same arguments to get its result once an approver has decided." The agent or the user must call the tool again, with the same arguments.
+- **Older clients.** The client does not retry by itself. The agent receives this message: "This call needs human approval and has not been executed. Call this tool again with the same arguments to get its result once an approver has decided." The agent must call the tool again with the same arguments.
 
 Once the approver approves, the agent's next attempt runs the call and gets the tool's result.
 
