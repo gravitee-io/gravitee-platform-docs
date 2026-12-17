@@ -46,7 +46,8 @@ To add a connection to a provider in the list, follow these steps:
 AI Gateway saves a pasted key as a credential that is named after the provider, and then opens the new connection. The connection is also named after the provider. To rename it, open the connection's menu, click **Edit connection**, change the **Name**, and then click **Save**.
 
 {% hint style="info" %}
-* **Use your own proxy.** To send calls through a proxy instead of the provider's address, expand **Advanced** and enter a **Base URL (optional)**. AI Gateway tests the key at that address. Amazon Bedrock has no **Advanced** section.* **The provider doesn't answer the test.** If the provider can't be reached or is limiting calls, click **Try again**, or click **Add without testing** to choose the models from the provider's catalog. The first call to the connection then shows whether the key works. Amazon Bedrock has no **Add without testing**.
+* **Use your own proxy.** To send calls through a proxy instead of the provider's address, expand **Advanced** and enter a **Base URL (optional)**. AI Gateway tests the key at that address. Amazon Bedrock has no **Advanced** section.
+* **The provider doesn't answer the test.** If the provider can't be reached or is limiting calls, click **Try again**, or click **Add without testing** to choose the models from the provider's catalog. The first call to the connection then shows whether the key works. Amazon Bedrock has no **Add without testing**.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -56,7 +57,7 @@ Using a **Base URL** is an Enterprise feature. It is not available in the Free t
 ### Add a connection to Azure OpenAI or your own endpoint
 
 {% hint style="info" %}
-Connecting a private or self-hosted model with **Custom or local** is an Enterprise feature. It is not available in the Free tier. To get access, [see AI Gateway pricing](https://www.gravitee.io/pricing/ai-gateway).
+Connecting a private or self-hosted model with **Custom or local** is an Enterprise feature. To get access, [see AI Gateway pricing](https://www.gravitee.io/pricing/ai-gateway).
 {% endhint %}
 
 To add a connection to Azure OpenAI or to an endpoint that isn't in the list, follow these steps:
