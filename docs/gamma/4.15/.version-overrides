@@ -15,3 +15,7 @@ platform-management/SUMMARY.md
 # Gamma release notes
 platform-management/gamma-release-notes.md
 platform-management/configure-api-logging.md
+# Per-environment default application switch (4.15 feature, EXT-229)
+platform-management/configure-client-registration.md
+platform-management/.gitbook/assets/gamma-platform-client-registration.png
+platform-management/environment/system-and-security/README.md

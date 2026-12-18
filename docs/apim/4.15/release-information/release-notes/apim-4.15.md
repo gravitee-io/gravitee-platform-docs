@@ -7,8 +7,19 @@ description: Release notes for Gravitee API Management 4.15.
 ## Highlights
 
 * An application owner can submit a certificate signing request when creating an application instead of providing a client certificate, and download a certificate from the application's settings.
+* Environment admins choose in the Gamma console whether new users get a default application in their environment.
 
 ## New Features
+
+APIM 4.15 adds the following features.
+
+#### **Default application creation per environment**
+
+* The **Create a default application on first login** switch on the **Client Registration** page of the Gamma console turns default application creation on or off for one environment. See [Turn off default applications on first login](https://documentation.gravitee.io/platform-management/environment/system-and-security/configure-client-registration#turn-off-default-applications-on-first-login).
+* The switch is on by default, so upgrading changes nothing. Existing default applications are kept, whatever the switch is set to.
+* Setting `user.login.defaultApplication` to `false` still turns creation off for the whole installation, and now also locks the switch in every environment. A value of `true`, which the Helm chart sets by default, leaves the choice to each environment.
+* When this switch is off, new consumers in the New Developer Portal cannot create an application during subscription, and without one they cannot subscribe. Turn the switch off only if your consumers can [create an application](../../developer-portal/new-developer-portal/create-an-application.md) first, or obtain one some other way.
+* For more information, see [Turn off default applications](../../configure-and-manage-the-platform/manage-organizations-and-environments/applications.md#turn-off-default-applications).
 
 #### **mTLS Certificate Signing Request Upload and Certificate Download**
 

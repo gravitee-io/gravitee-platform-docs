@@ -2,14 +2,14 @@
 hidden: false
 noIndex: false
 description: >-
-  The Client Registration page decides which application types an environment
-  accepts and holds the OpenID Connect provider that registers an OAuth client
-  for each one.
+  The Client Registration page decides whether new users get a default
+  application and which application types an environment accepts. It also holds
+  the OpenID Connect provider that registers an OAuth client for each one.
 ---
 
 # Configure client registration
 
-An environment decides which kinds of application its consumers can register, and whether Gravitee registers an OAuth client for each one against an authorization server. The **Client Registration** page of the Gamma console holds both decisions. It carries the application types the environment accepts, the Dynamic Client Registration (DCR) switch, and the single client registration provider that performs the registration.
+An environment decides which kinds of application its consumers can register, and whether Gravitee registers an OAuth client for each one against an authorization server. The **Client Registration** page of the Gamma console holds both decisions. It carries the application types the environment accepts, the Dynamic Client Registration (DCR) switch, and the single client registration provider that performs the registration. It also carries the switch that gives each new user a default application.
 
 Client registration settings belong to an environment, so the page changes with the environment selected in the console.
 
@@ -23,15 +23,44 @@ To open it, complete the following steps:
 2. Open the **Environment** section.
 3. Under **System & Security**, select **Client Registration**.
 
-The page subtitle reads "Choose which application types this environment accepts, and optionally plug in an OpenID Connect Dynamic Client Registration provider."
+The page subtitle reads "Choose whether new users get a default application, which application types this environment accepts, and optionally plug in an OpenID Connect Dynamic Client Registration provider."
 
-<figure><img src=".gitbook/assets/gamma-platform-client-registration.png" alt="The Client Registration page of the Environment section, with the Default application type card holding the Simple switch above the Dynamic Client Registration card, its Enable Dynamic Client Registration switch, the four allowed application types, and the Providers configuration section"><figcaption><p>The Client Registration page carries the application types the environment accepts and the provider that registers OAuth clients for them.</p></figcaption></figure>
+<figure><img src=".gitbook/assets/gamma-platform-client-registration.png" alt="The Client Registration page of the Environment section, with the Create a default application on first login switch turned on in the first card, the Default application type card holding the Simple switch below it, and the top of the Dynamic Client Registration card with its Enable Dynamic Client Registration switch turned off"><figcaption><p>The Client Registration page carries the default application switch, the application types the environment accepts, and the provider that registers OAuth clients for them.</p></figcaption></figure>
 
-The page holds two cards. **Default application type** carries the **Simple** switch. **Dynamic Client Registration (DCR) for applications** carries the DCR switch, the four OAuth application types, and the providers.
+The page holds three cards. The first carries the **Create a default application on first login** switch. **Default application type** carries the **Simple** switch. **Dynamic Client Registration (DCR) for applications** carries the DCR switch, the four OAuth application types, and the providers.
 
-Each switch saves on its own, as soon as you change it. The notification `Configuration has been saved.` confirms the save. On a failure, `Failed to save configuration` is shown and the switch returns to its previous value. If the page can't load its settings or its providers, it shows `Could not load client registration.` and a **Try again** button in place of both cards.
+Each switch saves on its own, as soon as you change it. The notification `Configuration has been saved.` confirms the save. On a failure, `Failed to save configuration` is shown and the switch returns to its previous value. If the page can't load its settings or its providers, it shows `Could not load client registration.` and a **Try again** button in place of the cards.
 
-Changing a switch requires permission to change the environment's settings. Without it, every switch is read-only. A switch whose value is set in the Management API's own configuration is read-only whatever your permissions, and hovering it shows **Configuration provided by the system**.
+Changing a switch requires permission to change the environment's settings. Without it, every switch is read-only. A switch whose value is set in the Management API's own configuration is read-only whatever your permissions, and hovering it shows **Configuration provided by the system**. **Create a default application on first login** is the exception. A configured `true` leaves it editable, and only `false` makes it read-only. See [What locks the switch](#what-locks-the-switch).
+
+## Turn off default applications on first login
+
+The first time a user signs in, Gravitee creates a simple application named **Default application** for them in each environment they can access. **Create a default application on first login** decides whether that happens in this environment. It applies to every user, administrators included. The switch is on by default, and a new environment starts with it on.
+
+The text under the switch reads "Applies to this environment only. Users who have already signed in are not affected. Existing default applications stay in the environment."
+
+To turn it off, complete the following steps:
+
+1. [Open the Client Registration page](#open-the-client-registration-page).
+2. Turn off **Create a default application on first login**.
+3. Confirm that `Configuration has been saved.` is shown.
+
+The switch affects future first sign-ins only:
+
+* Turning it off doesn't delete or change the default applications that already exist.
+* Turning it back on doesn't create one for users who have already signed in.
+
+An environment with **Enable Dynamic Client Registration** on and **Simple** off creates no default application, even with this switch on, because the default application is a simple application.
+
+{% hint style="warning" %}
+When this switch is off, new consumers in the New Developer Portal cannot create an application during subscription, and without one they cannot subscribe. Turn the switch off only if your consumers can [create an application](https://documentation.gravitee.io/apim/developer-portal/new-developer-portal/create-an-application) first, or obtain one some other way.
+{% endhint %}
+
+### What locks the switch
+
+When the Management API's configuration sets `user.login.defaultApplication` to `false`, no environment creates a default application, whatever each one has saved. The switch is then off and read-only in every environment. Hovering it shows **Configuration provided by the system**, and the text under it reads "Automatic default applications are disabled for this installation."
+
+Once that value is removed and the Management API restarts, each environment returns to its saved choice. To change the value, see [Turn off default applications](https://documentation.gravitee.io/apim/configure-and-manage-the-platform/manage-organizations-and-environments/applications#turn-off-default-applications).
 
 ## Allow simple applications
 
@@ -190,7 +219,13 @@ To verify that client registration is working as expected, follow these steps:
 
 Steps 7 to 9 are the ones that prove registration works. Step 7 alone only shows that the types reach the form, which they do whether a provider exists or not. To see the difference, register an application of one of the four types before you add the provider at step 5. It fails, and the environment offers the types all the same.
 
-Creating, updating, and deleting a provider is recorded in the environment audit log.
+To verify that default applications are off, complete the following steps:
+
+1. Turn off **Create a default application on first login**.
+2. Sign in as a user who has access to the environment and has never signed in before.
+3. Open **Applications**, and confirm that the user has no **Default application** in the environment.
+
+Changing a switch on the page, and creating, updating, or deleting a provider, is recorded in the environment audit log.
 
 ## Next steps
 
