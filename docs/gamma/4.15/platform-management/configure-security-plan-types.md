@@ -1,5 +1,5 @@
 ---
-description: The Security Plan Types page controls which plan security types Gamma APIs can use in an environment, and how long a previous API key stays valid after renewal. Follow the steps to change them.
+description: Configure Security Plan Types to control which plan types Gamma APIs can use and how long a previous API key stays valid. Follow the steps to change them.
 ---
 
 # Configure Security Plan Types
