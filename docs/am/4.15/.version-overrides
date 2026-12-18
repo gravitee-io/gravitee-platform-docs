@@ -21,4 +21,11 @@ getting-started/install-and-upgrade-guides/run-in-docker/docker-compose-install.
 guides/identity-providers/enterprise-identity-providers/saml-2.0.md
 guides/login/silent-reauthentication.md
 guides/mcp-servers/README.md
+getting-started/install-and-upgrade-guides/quick-install.md
+getting-started/install-and-upgrade-guides/install-on-red-hat.md
+getting-started/install-and-upgrade-guides/install-on-amazon.md
+getting-started/install-and-upgrade-guides/install-with-.zip.md
+getting-started/install-and-upgrade-guides/run-in-docker/docker-images-install.md
+getting-started/configuration/configure-am-api/README.md
+getting-started/tutorial-getting-started-with-am/login-to-am-console.md
 guides/session-management.md

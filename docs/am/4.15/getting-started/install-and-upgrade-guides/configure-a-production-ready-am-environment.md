@@ -26,7 +26,7 @@ You can configure AM settings in various ways — the `gravitee.yml` file, t
 # Security section is used to defined organization users available on AM bootstrap
 security:
   # If true create on AM bootstrap an inline identity provider with an admin user (login: admin)
-  # this is the legacy mode
+  # this is the legacy mode. Default is false since AM 4.15
   defaultAdmin: false
   ## authentication providers
   ## currently, only "in memory" provider is supported
@@ -89,7 +89,7 @@ To learn more about the internal APIs, see:
 Some default users are created for you during installation. We recommend you remove any users you do not need.
 
 {% hint style="warning" %}
-We strongly recommend that, regardless of the user management system you put in place, you keep the default **admin** user, so that you can recover AM in case of issues. Remember to change the default administrator password.
+Starting with AM 4.15, AM doesn't create a default **admin** user. Define at least one administrator with the `ORGANIZATION_OWNER` role, so that you can recover AM in case of issues. In production, use a BCrypt hash (`$2a$` prefix only) for the password, and never use the sample `adminadmin` hash.
 {% endhint %}
 
 Perform the following steps on the AM API component:
@@ -101,7 +101,7 @@ Perform the following steps on the AM API component:
 # Security section is used to defined organization users available on AM bootstrap
 security:
   # If true create on AM bootstrap an inline identity provider with an admin user (login: admin)
-  # this is the legacy mode
+  # this is the legacy mode. Default is false since AM 4.15
   defaultAdmin: false
   ## authentication providers
   ## currently, only "in memory" provider is supported
@@ -128,7 +128,7 @@ security:
           role: ORGANIZATION_OWNER
 ```
 
-3. Update the default administrator password:
+3. Replace the sample password hash with the BCrypt hash of your own password:
 
 <figure><img src="../../.gitbook/assets/gs-install-and-upgrade-guides-confi-18.png" alt="Admin password"><figcaption><p>Admin password</p></figcaption></figure>
 
