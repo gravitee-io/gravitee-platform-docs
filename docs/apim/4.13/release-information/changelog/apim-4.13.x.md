@@ -6,6 +6,33 @@ description: The API Management 4.13 changelog lists the bug fixes in each patch
 
 # APIM 4.13.x
  
+## Gravitee API Management 4.13.24 - December 18, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* New Developer Portal: default homepage "Get started" button leads to a 404 (/guides) [#11894](https://github.com/gravitee-io/issues/issues/11894)
+* Category text overhand [#12103](https://github.com/gravitee-io/issues/issues/12103)
+
+**Other**
+
+* Classic Console shows 0 subscribed events for API notifications inherited from a group [#12170](https://github.com/gravitee-io/issues/issues/12170)
+* \[Helm] Gamma console base href not applied [#12178](https://github.com/gravitee-io/issues/issues/12178)
+* \[Gamma] Console fails to start under a sub-path: constants.json requested from host root [#12180](https://github.com/gravitee-io/issues/issues/12180)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.13.22 - December 15, 2026
 <details>
 
