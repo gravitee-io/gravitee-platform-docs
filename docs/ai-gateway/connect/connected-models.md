@@ -73,6 +73,10 @@ To add a connection to Azure OpenAI or to an endpoint that isn't in the list, fo
 10. Click **Add connection**.
 
 {% hint style="info" %}
+Connecting a private or self-hosted model with **Other** is an Enterprise feature. To get access, [see AI Gateway pricing](https://www.gravitee.io/pricing/ai-gateway).
+{% endhint %}
+
+{% hint style="info" %}
 New models can't be called until an access group gives them, unless a group already gives every model.
 {% endhint %}
 

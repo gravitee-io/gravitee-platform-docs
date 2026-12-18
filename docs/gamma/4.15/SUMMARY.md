@@ -374,6 +374,7 @@
   * [Configure resources for your proxies](agent-management/build/configure-resources-for-your-proxies.md)
   * [Monitor proxy and agent activity](agent-management/observe/monitor-proxy-activity.md)
 * [Human In the Lead](agent-management/human-in-the-lead/README.md)
+  * [Create approval rules](agent-management/human-in-the-lead/create-approval-rules.md)
   * [Decide on held tool calls](agent-management/human-in-the-lead/decide-on-held-tool-calls.md)
   * [Require human approval for MCP tool calls](agent-management/govern/require-human-approval-for-mcp-tool-calls.md)
   * [Set up approval notifications](agent-management/human-in-the-lead/set-up-approval-notifications.md)
