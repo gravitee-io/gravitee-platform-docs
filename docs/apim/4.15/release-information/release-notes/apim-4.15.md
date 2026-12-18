@@ -27,3 +27,10 @@ APIM 4.15 adds the following improvements.
 * The subscription details card now includes **Application owner** and **Client ID** rows. You can see who owns the subscribing application and which client ID it uses without leaving the card.
 * The **Application owner** row shows the owner's display name and email. When an email is present, a copy button copies it to the clipboard.
 * The **Client ID** row shows the application's client ID with a copy button. When the application has no client ID, the row shows a dash and no copy button.
+
+#### **Webhook logs: One entry per message**
+
+* Each webhook log entry now describes one message: its own delivery attempts, request timestamp, response time, and last response status. In 4.14 and earlier, the entries of a subscription could share one timeline and show the status or times of another message.
+* Every attempt that doesn't end with a `2xx` response adds a timeline entry, including a final `404` or `401`, which added none before. The retry count is the number of attempts sent minus one.
+* Delivery doesn't change: a message is retried, sent to the DLQ, or stops the subscription as before.
+* For more information, see [Webhook](../../create-and-configure-apis/configure-v4-apis/entrypoints/webhook.md).
