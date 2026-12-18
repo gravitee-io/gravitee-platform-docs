@@ -61,7 +61,7 @@ Select an application from the list to open its detail page, which contains the 
 
 ## Renew the shared API key
 
-Renewing the shared API key moves every subscription of the application to a new key, and the previous key stays valid for two hours. When **Allow custom API Key** is turned on in [Configure Security Plan Types](configure-security-plan-types.md), the **Renew API Key** dialog has a **Custom API Key** field. **Allow custom API Key** is turned off by default. Enter the value of the new key, or leave the field empty to generate a random key.
+When you renew the shared API key, every subscription of the application moves to a new key. The previous key stays valid for the grace period set in [Configure Security Plan Types](configure-security-plan-types.md), two hours by default. When **Allow custom API Key** is turned on there, the **Renew API Key** dialog has a **Custom API Key** field. **Allow custom API Key** is turned off by default. Enter the value of the new key, or leave the field empty to generate a random key.
 
 The **Renew** button shows when you can manage the subscriptions of the application, and not for an archived application.
 

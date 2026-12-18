@@ -15,3 +15,7 @@ platform-management/SUMMARY.md
 # Gamma release notes
 platform-management/gamma-release-notes.md
 platform-management/configure-api-logging.md
+# Configurable previous API key expiry (EXT-237)
+api-management/build/configure-your-api-proxy/establish-consumer-access.md
+platform-management/configure-security-plan-types.md
+platform-management/manage-applications.md

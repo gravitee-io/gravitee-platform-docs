@@ -15,3 +15,6 @@ kafka-gateway/create-and-configure-kafka-apis/create-kafka-apis.md
 kafka-gateway/troubleshoot-kafka-client-connections.md
 configure-and-manage-the-platform/management-api/mtls-certificate-management-api-reference.md
 developer-portal/new-developer-portal/creating-and-managing-mtls-certificates-application-owner-guide.md
+# Configurable previous API key expiry (EXT-237)
+secure-and-expose-apis/subscriptions/manage-subscriptions.md
+developer-portal/new-developer-portal/manage-api-keys-in-the-developer-portal.md
