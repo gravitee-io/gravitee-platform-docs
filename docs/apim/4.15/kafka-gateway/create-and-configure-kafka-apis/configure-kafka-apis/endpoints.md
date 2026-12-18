@@ -79,15 +79,9 @@ If the broker reads its principal from a claim other than `sub`, set **OAUTHBEAR
 A broker with a custom principal builder can give the client a principal that isn't the value of a claim. The Gateway principal then differs from the principal that the broker authorizes.
 {% endhint %}
 
-#### Refused tokens and re-authentication
+#### Refused tokens
 
 When the broker refuses the token, the client receives `SASL_AUTHENTICATION_FAILED` with the status that the broker returns, for example `invalid_token`.
-
-When the broker sets `connections.max.reauth.ms`, the Gateway relays the client's re-authentication to the broker. The Gateway principal doesn't change on re-authentication. The Gateway refuses a re-authentication that names another principal, even when the broker accepts it. The client receives `SASL_AUTHENTICATION_FAILED`, and the Gateway closes the connection.
-
-#### Limits
-
-With `DELEGATE_TO_BROKER`, a Virtual Cluster with several backends supports only `PLAIN`. It refuses any other mechanism, including `OAUTHBEARER`, with `UNSUPPORTED_SASL_MECHANISM`.
 
 #### Example
 
@@ -123,6 +117,25 @@ sasl.jaas.config=org.apache.kafka.common.security.oauthbearer.OAuthBearerLoginMo
 ```
 
 A client that uses the Apache Kafka 4.0 client library or later also needs the token endpoint in the `org.apache.kafka.sasl.oauthbearer.allowed.urls` JVM system property.
+
+### SCRAM-SHA-256 and SCRAM-SHA-512 with DELEGATE\_TO\_BROKER
+
+With `DELEGATE_TO_BROKER`, a client that chooses `SCRAM-SHA-256` or `SCRAM-SHA-512` authenticates against the broker's own SCRAM credentials. The Gateway relays the exchange to the broker.
+
+After the broker accepts the client, the Gateway principal is the SCRAM username. The Gateway sets it only after the broker accepts the client, and never after a refusal. Logs, metrics, analytics, `context.principal` in the [Gravitee Expression Language](../../../gravitee-expression-language.md), and policies such as Kafka ACL all use this principal.
+
+When the broker refuses the client, the client receives the broker's authentication error.
+
+### Re-authentication with DELEGATE\_TO\_BROKER
+
+When the broker sets `connections.max.reauth.ms`, the Gateway relays each re-authentication of the client to the broker. This applies to every mechanism that `DELEGATE_TO_BROKER` supports.
+
+* The Gateway principal doesn't change on re-authentication. The Gateway refuses a re-authentication that names another principal, even when the broker accepts it. The client receives `SASL_AUTHENTICATION_FAILED`, and the Gateway closes the connection.
+* When the broker refuses a re-authentication, for example because the password changed or the user was deleted, the client receives the broker's error and the Gateway closes the connection. This is how a client whose credentials were revoked loses its open connection.
+
+### Limits of DELEGATE\_TO\_BROKER on a Virtual Cluster
+
+With `DELEGATE_TO_BROKER`, every Virtual Cluster supports only `PLAIN`, including a Virtual Cluster with one backend. It refuses any other mechanism, including `AWS_MSK_IAM`, `OAUTHBEARER`, `SCRAM-SHA-256`, and `SCRAM-SHA-512`, with `UNSUPPORTED_SASL_MECHANISM`.
 
 ## Prerequisites
 
@@ -218,9 +231,9 @@ Set a value when the brokers hold many topics and many clients connect to them, 
 
 With a value above `0`, the following also applies:
 
-* A topic that a gateway instance hasn't seen yet is looked up on the brokers the first time a client fetches from it. The lookup uses the security settings of the endpoint group, or the client's own credentials with `DELEGATE_TO_BROKER`. The client's request waits for the lookup, for at most 3 seconds.
+* A topic that a gateway instance hasn't seen yet is looked up on the brokers the first time a client fetches from it. The lookup uses the security settings of the endpoint group. With `DELEGATE_TO_BROKER`, it replays the client's `PLAIN` credentials, otherwise it runs on the client's own connection. The client's request waits for the lookup, for at most 3 seconds.
 * Gateway instances that share a distributed cache, Hazelcast or Redis, share the topics they learn. See [Cache](../../../prepare-a-production-environment/cache.md).
-* With `DELEGATE_TO_BROKER`, the clients of each account share one request. If the clients authenticate with `AWS_MSK_IAM`, the setting only applies when the gateway instances share a distributed cache. This restriction doesn't apply to the other security settings, where the gateway uses the credentials of the endpoint group.
+* With `DELEGATE_TO_BROKER`, the clients of each account share one request. The lookup replays the client's `PLAIN` credentials. For the other mechanisms, it runs on the client's own connection to the broker.
 
 An endpoint that doesn't inherit the configuration of its group uses the value set on its own **Configuration** tab, or the value of its group when it sets none. Deploy the API for a change to take effect.
 

@@ -433,6 +433,18 @@ kafka:
 
 An endpoint group, a Kafka cluster, or a Virtual Cluster that sets its own **Backend metadata max age (seconds)** overrides this default. See [Bound the gateway's own metadata requests](create-and-configure-kafka-apis/configure-kafka-apis/endpoints.md#bound-the-gateways-own-metadata-requests). With the Helm chart, set `gateway.kafka.backendMetadataMaxAge` and `gateway.kafka.mesh.refreshConnectionReuse`.
 
+### Set the delegate handshake timeout
+
+With `DELEGATE_TO_BROKER`, the Gateway relays the client's SASL handshake to the broker. `kafka.delegateHandshakeTimeout` sets, in milliseconds, how long that handshake may take. Past it, the Gateway closes the connection to the client and the connection to the broker. It applies to every delegated mechanism, on a single cluster and on a Virtual Cluster bootstrap.
+
+```yaml
+kafka:
+  # How long, in milliseconds, the SASL handshake relayed to the broker may take. Default is 30000.
+  delegateHandshakeTimeout: 30000
+```
+
+A value of `100` or less, or one that isn't a number, is ignored: the Gateway logs one warning and uses `30000`. With the Helm chart, set `gateway.kafka.delegateHandshakeTimeout`. The chart renders the key only when you set it.
+
 ### Configure the backend login pool
 
 {% hint style="info" %}
@@ -680,6 +692,8 @@ kafka:
   backendMetadataMaxAge: 0 # Seconds (0 to 3600) a gateway instance reuses its own all-topics metadata request to a backend. Default is 0: every new client connection sends it
   mesh:
     refreshConnectionReuse: true # Virtual Cluster metadata refreshes reuse one connection per backend when the max age is above 0. Default is true
+
+  delegateHandshakeTimeout: 30000 # Milliseconds the SASL handshake relayed to the broker may take, with DELEGATE_TO_BROKER. Default is 30000. 100 or less uses the default
 
   # Close the connections whose API key or subscription is withdrawn. See Close connections whose access is withdrawn above.
   credentialRevalidationInterval: 10000 # Milliseconds between two checks of the open connections. Default is 10000. 0 or less turns the check off
