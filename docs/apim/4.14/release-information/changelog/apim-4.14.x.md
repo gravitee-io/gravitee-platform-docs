@@ -6,6 +6,26 @@ description: The API Management 4.14 changelog lists the bug fixes in each patch
 
 # APIM 4.14.x
  
+## Gravitee API Management 4.14.15 - December 18, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* SSL options schema rejects a "None" trust store or key store saved with an empty type [#12199](https://github.com/gravitee-io/issues/issues/12199)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.14.14 - December 18, 2026
 <details>
 
