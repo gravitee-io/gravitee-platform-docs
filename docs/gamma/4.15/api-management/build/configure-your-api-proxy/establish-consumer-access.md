@@ -213,7 +213,7 @@ The following actions are available:
 
 | Action             | Description                                                                                                                                                            |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Renew**          | Generate a new API key for the subscription. The previous key is scheduled to expire after the grace period set on the Security Plan Types page, two hours by default, so consumers have a window to switch. This action is not available in shared key mode. |
+| **Renew**          | Generate a new API key for the subscription. The previous key is scheduled to expire after the grace period set on the **Security Plan Types** page, two hours by default, so consumers have a window to switch. This action is not available in shared key mode. |
 | **Copy key**       | Copy the key value to the clipboard.                                                                                                                                    |
 | **Revoke key**     | Immediately invalidate a specific API key. The subscription itself remains active, and any other keys it holds keep working.                                            |
 | **Set expiry date** | Set a date on which the key is automatically invalidated.                                                                                                              |

@@ -51,15 +51,15 @@ A toggle locked by system configuration keeps its saved value when you save, eve
 
 The **Previous API key expiry** card sets how long a previous API key stays valid after it is renewed, so that consumers have time to roll out the new key. The value applies to every API in the environment.
 
-Enter the duration in hours, from 1 to 720 hours (30 days). When nothing is saved, the value is 2 hours.
+Enter the duration in hours, from 1 to 720 hours, or 30 days. When nothing is saved, the value is 2 hours.
 
 The Management API stores the value as an ISO-8601 duration, such as `PT72H`, and accepts only a whole number of hours in that range. A value like `PT90M` is refused.
 
-The card is displayed only while **API Key plans** is enabled. Turning that toggle off hides the card and keeps the saved value, which is displayed again when the toggle is turned back on. Renewals of existing API Key subscriptions keep using the saved value while the card is hidden.
+The card is displayed only while **API Key plans** is enabled. If you turn that toggle off, the card is hidden and the saved value is kept. The saved value is displayed again when you turn the toggle back on. Renewals of existing API Key subscriptions keep using the saved value while the card is hidden.
 
-Save is blocked with an inline message when the value is empty, is not a whole number, is below 1, or is above 720.
+**Save changes** is blocked with an inline message when the value is empty, is not a whole number, is below 1, or is above 720.
 
-A value fixed in the installation configuration is displayed read-only, with the same system lock as the toggles above. The configuration key is `plan.security.apikey.renewal.previousKeyExpiry`.
+A value fixed in the installation configuration is displayed read-only, with the same system lock as the toggles in [Toggle dependencies](#toggle-dependencies). The configuration key is `plan.security.apikey.renewal.previousKeyExpiry`.
 
 After saving, every renewal in the environment keeps the previous key valid for the new duration, and the renew confirmation dialogs state it.
 
@@ -71,7 +71,7 @@ If the save fails, the notification `Failed to save security plan types.` is sho
 
 If the settings can't be loaded, the page shows `Failed to load settings. Please refresh and try again.` and no toggles or **Save changes** button are rendered.
 
-The **Previous API key expiry** value is saved with the same **Save changes** button and shows the same notifications. **Discard** restores it along with the toggles.
+The **Previous API key expiry** value is saved with the same **Save changes** button, which shows the same notifications. **Discard** restores it along with the toggles.
 
 ## Next steps
 

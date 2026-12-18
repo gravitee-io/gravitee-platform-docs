@@ -100,7 +100,7 @@ Every subscription of the application moves to the new key, and the previous key
 
 Subscriptions to API Key plans include additional security management settings:
 
-*   **Renew:** Generate a new API key or provide a custom API key. The previous key stays valid for a grace period, measured from the moment the new key is created, so that consumers have time to switch over. It then expires automatically. The grace period is two hours by default. It is set per environment on the Security Plan Types page of the Gamma console, or through the Management API environment settings as `plan.security.apiKeyRenewal.previousKeyExpiry`, an ISO-8601 duration such as `PT72H`.
+*   **Renew:** Generate a new API key or provide a custom API key. The previous key stays valid for a grace period, measured from the moment the new key is created, so that consumers have time to switch over. It then expires automatically. The grace period is two hours by default. You set it per environment on the **Security Plan Types** page of the Gamma console. You can also set it through the Management API environment settings as `plan.security.apiKeyRenewal.previousKeyExpiry`, an ISO-8601 duration such as `PT72H`.
 
     <figure><img src="../../.gitbook/assets/subscription_api key renew.png" alt="The Renew your API Key dialog, warning that the previous key will no longer be valid in two hours."><figcaption><p>Renew an API key</p></figcaption></figure>
 *   **Revoke:** Immediately invalidate an existing API key. This option is reversible.
