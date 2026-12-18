@@ -1,5 +1,15 @@
 # APIM 4.11.x
  
+## Gravitee API Management 4.11.52 - December 18, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.11.51 - December 18, 2026
 <details>
 
