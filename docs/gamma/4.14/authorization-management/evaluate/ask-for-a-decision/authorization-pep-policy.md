@@ -92,7 +92,7 @@ The following table lists the configuration fields of the policy:
 | **Context (EL-mapped)** | | Name and expression pairs added to `context` |
 | **HTTP status on deny** | `403` | The status of a denied request, between `400` and `499` |
 | **Body on deny** | | The message of a denied request. A client that accepts JSON, with an `Accept` header of `application/json` or `*/*`, gets `{"message": "<Body on deny>", "http_status_code": <HTTP status on deny>}`, and any other client gets the message as plain text |
-| **Log every decision (SLF4J)** | Off | Writes one log line for each decision |
+| **Log every decision (SLF4J)** | Off | Writes one log line at `INFO` level for each decision. The line gives the request ID, environment, organization, API, subject, action, resource, decision, matched policies, reason, evaluation time in nanoseconds, and agent identity. It ends with `request=` and the full request sent to the PDP, with its properties and context. |
 | **Emit tracing span** | Off | Emits an OpenTelemetry span for each decision. Gateway tracing must be on |
 | **Record subject and resource ids on the span (PII)** | Off | Adds the principal and resource IDs to the span. Applies only when **Emit tracing span** is on |
 | **PDP evaluation timeout (ms)** | `1000` | How long the policy waits for a decision before it ends the request with `503` |
