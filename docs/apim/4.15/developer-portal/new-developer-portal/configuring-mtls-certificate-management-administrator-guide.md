@@ -47,7 +47,7 @@ The **Download** and **Submit CSR** buttons are in the **Certificates** section,
 2. In the response, set `portalNext.csrUpload.enabled` or `portalNext.certificateDownload.enabled` to `true`.
 3. Send the modified settings with `POST /management/organizations/{orgId}/environments/{envId}/settings`.
 
-Enabling CSR upload doesn't issue certificates by itself. A signing service must read the requests and post the issued certificates. For the endpoints and the **CSR Upload** notification, see [mTLS certificate management API reference](../../configure-and-manage-the-platform/management-api/mtls-certificate-management-api-reference.md#management-api-v2).
+Enabling CSR upload doesn't issue certificates by itself. A signing service must read the requests and post the issued certificates. For the endpoints and the **CSR Upload** notification, see [mTLS certificate management API reference](../../configure-and-manage-the-platform/management-api/mtls-certificate-management-api-reference.md#management-api-v2). To subscribe an application to the **CSR Upload**, **Certificate Uploaded**, and **Certificate Expiry** notifications, see [Certificate notifications](../../configure-and-manage-the-platform/gravitee-gateway/notifications.md#certificate-notifications).
 
 ## Disable the feature
 

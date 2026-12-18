@@ -7,7 +7,7 @@ description: Release notes for Gravitee API Management 4.15.
 ## Highlights
 
 * An application owner can submit a certificate signing request when creating an application instead of providing a client certificate, and download a certificate from the application's settings.
-* Administrators can receive webhook notifications for CSR uploads, certificate uploads, and certificate expiry events, and two new environment-scoped parameters extend the mTLS certificate management feature.
+* Application notifications, delivered by email, Developer Portal, and webhook, are available for CSR uploads, certificate uploads, and certificate expiry. Two new environment-scoped parameters extend the mTLS certificate management feature.
 
 ## New Features
 
@@ -18,10 +18,13 @@ description: Release notes for Gravitee API Management 4.15.
 * With `portal.next.certificateDownload.enabled` set to `true` on the environment, a **Download** button appears in the **Certificates** section of an application's settings page. The download returns the most recently created active certificate whose end date hasn't passed, or a scheduled certificate when no active certificate exists. If no certificate is available, a `404` response is returned with the message `The application has no certificate that is not revoked.`
 * CSR upload isn't available for applications managed by Kubernetes or for archived applications.
 
-#### **Certificate Lifecycle Webhook Notifications and Environment-Scoped Parameters**
+#### **Certificate Lifecycle Application Notifications and Environment-Scoped Parameters**
 
-* Three new webhook hooks under the **Certificate** category, **CSR Upload**, **Certificate Uploaded**, and **Certificate Expiry**, let administrators subscribe applications to receive email and Developer Portal notifications whenever a CSR is submitted, a certificate is uploaded, or a certificate is approaching expiration.
-* These webhook hooks aren't included in the default mail subscription for newly created applications, so administrators must manually subscribe applications to them. Each hook sends an email and a Developer Portal notification with details such as the application name, certificate name, and expiration date, though PEM content is omitted from Developer Portal notifications.
-* Webhook payloads include a `clientCertificate` object with the certificate `id`, `name`, `pem`, and `expiresAt` fields, where `pem` is always omitted for certificate expiry events and `expiresAt` is formatted as `yyyy-MM-dd`. If a notification can't be sent, the underlying operation, such as a certificate upload or CSR submission, still succeeds.
-* Two additional environment-scoped parameters extend the mTLS certificate management feature. Both default to disabled and are controlled independently, so enabling one doesn't affect the other. Neither parameter has a toggle in the Management Console, so administrators set them with the Management API.
-* The **Certificate Expiry** notification uses the earlier of the certificate's not-after date and the configured end date as the expiration date, and notifications are silently skipped when certificate data is missing without raising an error.
+* Three new application notification hooks in the **Certificate** category notify subscribers about certificate events. **CSR Upload** fires when a CSR is submitted, **Certificate Uploaded** when a certificate is uploaded, and **Certificate Expiry** when a certificate is approaching expiration. You can deliver them through any notifier: email, Portal, or webhook.
+* These hooks aren't included in the default mail subscription for newly created applications, so you must subscribe applications to them manually.
+* **CSR Upload** includes the application name, the user's display name when available, the application ID, and the CSR PEM in email and webhook notifications. The Portal notification doesn't include the PEM.
+* **Certificate Uploaded** includes the application name and the certificate PEM in email and webhook notifications. The Portal notification doesn't include the PEM.
+* **Certificate Expiry** includes the certificate name, the application name, and the expiration date. It never includes the PEM, on email, Portal, or webhook. The expiration date is the earlier of the certificate's not-after date and its configured end date.
+* Webhook notifications include a `clientCertificate` object. For **CSR Upload**, it contains `id`, which is the CSR request ID, and `pem`. For **Certificate Uploaded**, it contains `id`, which is the certificate ID, `name`, `pem`, and `expiresAt`. For **Certificate Expiry**, it contains `id`, which is the certificate ID, `name`, and `expiresAt`. `expiresAt` is formatted as `yyyy-MM-dd`.
+* If a notification can't be sent, the underlying operation, such as a certificate upload or CSR submission, still succeeds. Notifications are skipped without an error when the certificate data is missing.
+* Two additional environment-scoped parameters extend the mTLS certificate management feature. Both default to disabled and are controlled independently, so enabling one doesn't affect the other. Neither parameter has a toggle in the Management Console, so you set them with the Management API.

@@ -59,6 +59,11 @@ Application notifications relate to a specific application and include the follo
 | Subscription Rejected    | Subscription is rejected      |
 | Subscription Resumed     | Subscription is resumed       |
 | Subscription Transferred | Subscription is transferred   |
+| CSR Upload               | A certificate signing request (CSR) is uploaded for the application |
+| Certificate Uploaded     | A client certificate is added to the application |
+| Certificate Expiry       | A client certificate is about to expire |
+
+The three certificate events are in the **Certificate** category. For more information, see [Certificate notifications](notifications.md#certificate-notifications).
 
 To subscribe to notifications related to a specific application, go to **APIM Console >** **Applications**, select the application, and click **Notification settings**.
 
@@ -91,6 +96,24 @@ To add metadata to an application:
 To edit an entry, click its pencil icon. You can change its name and value, but not its format. To delete an entry, click its trash icon, and then click **Delete**.
 
 You can also manage application metadata with the [Management API](../../management-api-reference.md) or the [Gravitee Kubernetes Operator](../../../../gko/4.13/overview/custom-resource-definitions/application.md). If you created the application with the Gravitee Kubernetes Operator, its metadata is read-only in the Console.
+
+### Certificate notifications
+
+The **CSR Upload**, **Certificate Uploaded**, and **Certificate Expiry** application notification hooks are in the **Certificate** category. They aren't included in the default mail notification of a newly created application. To receive them, edit the application's notification, or add a notification, and select these events. You can deliver them through any notifier: Portal, email, or webhook.
+
+The following table describes the content of each notification by hook:
+
+| Hook | Email | Portal | Webhook `clientCertificate` fields |
+|:-----|:------|:-------|:-----------------------------------|
+| **CSR Upload** | Subject: "CSR uploaded for application [application name]". The body includes the application name, the user's display name when available, the application ID, and the CSR PEM. | Title: "[application name] CSR Uploaded". The message states that a CSR was uploaded for the application. It doesn't include the PEM. | `id`, which is the CSR request ID, and `pem` |
+| **Certificate Uploaded** | Subject: "Certificate uploaded for [application name]". The body includes the application name and the certificate PEM, when available. | Title: "Certificate uploaded". The message states that a client certificate was added to the application. It doesn't include the PEM. | `id`, which is the certificate ID, `name`, `pem`, and `expiresAt` |
+| **Certificate Expiry** | Subject: "Certificate for [application name] expires on [date]". The body includes the certificate name, the application name, and the expiration date. It doesn't include the PEM. | Title: "Certificate expiring". The message includes the certificate name, the application name, and the expiration date. It doesn't include the PEM. | `id`, which is the certificate ID, `name`, and `expiresAt` |
+
+Dates use the `yyyy-MM-dd` format. The **Certificate Expiry** notification uses the earlier of the certificate's not-after date and its configured end date as the expiration date.
+
+For these hooks, the webhook notifier adds a `clientCertificate` object to the JSON body. The object contains only the fields listed in the preceding table for the hook. `expiresAt` is omitted when it has no value.
+
+If a notification can't be sent, the underlying operation still succeeds. A certificate upload or CSR submission isn't canceled because of a notification failure. Notifications are skipped without an error when the certificate data is missing.
 
 ### Notifiers
 
