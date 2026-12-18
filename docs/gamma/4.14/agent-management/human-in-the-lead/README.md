@@ -53,13 +53,7 @@ You need the following:
 
 This page uses the following terms:
 
-| Term | Meaning |
-| --- | --- |
-| MCP Proxy | A Gravitee API that exposes the tools of an MCP server to agents. |
-| MCP Studio | An MCP API that you build in Gravitee from your own tools. |
-| Plan | The access rule of an API. It decides how a client authenticates. |
-| Caller | The application or client that makes the call. Each approval belongs to one caller. |
-| Approver | A person or group you name in a rule. Only approvers can approve or reject its calls. |
+<table><thead><tr><th width="120">Term</th><th>Meaning</th></tr></thead><tbody><tr><td>MCP Proxy</td><td>A Gravitee API that exposes the tools of an MCP server to agents.</td></tr><tr><td>MCP Studio</td><td>An MCP API that you build in Gravitee from your own tools.</td></tr><tr><td>Plan</td><td>The access rule of an API. It decides how a client authenticates.</td></tr><tr><td>Caller</td><td>The application or client that makes the call. Each approval belongs to one caller.</td></tr><tr><td>Approver</td><td>A person or group you name in a rule. Only approvers can approve or reject its calls.</td></tr></tbody></table>
 
 ## Next steps
 
