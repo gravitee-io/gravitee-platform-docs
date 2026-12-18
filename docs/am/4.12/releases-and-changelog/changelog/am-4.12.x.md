@@ -6,6 +6,33 @@ description: >-
 
 # AM 4.12.x
 
+## Gravitee Access Management 4.12.23 - December 18, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+
+
+
+
+
+
+**Other**
+
+* SCIM user creation without externalId fails with 409 after a Management API update clears the externalId of another user [#12186](https://github.com/gravitee-io/issues/issues/12186)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
+
 ## Gravitee Access Management 4.12.22 - December 16, 2026
 
 <details>
