@@ -165,6 +165,35 @@ This plugin allow Gravitee.io to fetch content from an URL. It's primarily used 
 
 <details>
 
+<summary>Agent To Agent</summary>
+
+**Plugin ID**: `gravitee-endpoint-agent-to-agent`
+
+{% hint style="danger" %}
+**No longer supported.** The Agent to Agent entrypoint and endpoint don't work in APIM 4.11 and later. An API that uses them returns `503 Service Unavailable` for every request. Gravitee no longer supports these plugins and removes them from the APIM distribution in 4.15. To expose an agent through the Gateway, use an [A2A Proxy](../ai-agent-management/create-an-a2a-proxy.md) instead.
+{% endhint %}
+
+**Agent to agent endpoint**
+
+\[label label-enterprise]#Enterprise feature#
+
+**Description**
+
+Designed to support Google's Agent-to-Agent (A2A) protocol. It facilitates communication using SSE, HTTP GET, or HTTP POST methods in compliance with evolving A2A specifications.
+
+| Plugin version | APIM version     |
+| -------------- | ---------------- |
+| 2.x            | 4.11.0 to 4.14.x. Not supported. |
+| 1.x            | 4.8.0 to 4.10.x  |
+
+**Configuration**
+
+Currently, the Agent to agent reuses the configuration model from the http-proxy endpoint. This means both the Agent to agent specific settings and any shared configurations are directly inherited from the http-proxy endpoint definitions. For detailed information on available configuration options, refer to the https://github.com/gravitee-io/gravitee-api-management/tree/master/gravitee-apim-plugin/gravitee-apim-plugin-endpoint/gravitee-apim-plugin-endpoint-http-proxy#endpoint-configuration\[HTTP Proxy endpoint configuration documentation].
+
+</details>
+
+<details>
+
 <summary>Azure Service Bus</summary>
 
 → [Full documentation](../create-and-configure-apis/configure-v4-apis/endpoints/azure-service-bus.md)
@@ -1125,6 +1154,41 @@ Bellow you will find a full Solace endpoint configuration example:
 </details>
 
 #### Entrypoint
+
+<details>
+
+<summary>Agent To Agent</summary>
+
+**Plugin ID**: `gravitee-entrypoint-agent-to-agent`
+
+{% hint style="danger" %}
+**No longer supported.** The Agent to Agent entrypoint and endpoint don't work in APIM 4.11 and later. An API that uses them returns `503 Service Unavailable` for every request. Gravitee no longer supports these plugins and removes them from the APIM distribution in 4.15. To expose an agent through the Gateway, use an [A2A Proxy](../ai-agent-management/create-an-a2a-proxy.md) instead.
+{% endhint %}
+
+**Agent to agent entrypoint**
+
+\[label label-enterprise]#Enterprise feature#
+
+**Description**
+
+Designed to support Google's Agent-to-Agent (A2A) protocol. It facilitates communication using SSE, HTTP GET, or HTTP POST methods in compliance with evolving A2A specifications.
+
+| Plugin version | APIM version     |
+| -------------- | ---------------- |
+| 2.x            | 4.11.0 to 4.14.x. Not supported. |
+| 1.x            | 4.8.0 to 4.10.x  |
+
+**Plugin identifier**
+
+In order to use this _Advanced_ version, you only have to declare the following identifier `agent-to-agent` while configuring your API entrypoints.
+
+**Configuration**
+
+| Property              | Default Value | Description                                               |
+| --------------------- | ------------- | --------------------------------------------------------- |
+| heartbeatIntervalInMs | 5000ms        | Define the interval in which heartbeat are sent to client |
+
+</details>
 
 <details>
 
