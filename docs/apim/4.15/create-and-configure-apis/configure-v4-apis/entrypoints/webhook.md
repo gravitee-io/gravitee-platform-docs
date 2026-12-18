@@ -184,7 +184,7 @@ When you create the subscription through the Management API v2, set `validityCon
 }
 ```
 
-**When the condition is checked**
+##### When the condition is checked
 
 The gateway checks the condition at the following points:
 
@@ -194,7 +194,7 @@ The gateway checks the condition at the following points:
 
 A malformed message, whose callback request can't be built, isn't checked. It goes to the Dead Letter Queue or fails, as before.
 
-**Delivery outcomes**
+##### Delivery outcomes
 
 | Outcome | Message acknowledged | Dead Letter Queue | Subscription |
 | ------- | -------------------- | ----------------- | ------------ |
@@ -203,14 +203,15 @@ A malformed message, whose callback request can't be built, isn't checked. It go
 | Failed, with a Dead Letter Queue | Yes, once published to the Dead Letter Queue | Yes | Continues |
 | Failed, without a Dead Letter Queue | No | - | The delivery stream ends in error |
 | Interrupted | No | No | Stops, per **interruptConsumptionOnServerError** or **interruptConsumptionOnException** |
+| Authentication failure | No | No | The delivery stream ends in error. An expired message is discarded before it authenticates |
 
-**What the condition can read**
+##### What the condition can read
 
 As with the dynamic callback path, the condition can read `#message` and the Expression Language functions, such as `#jsonPath`. `#api`, `#properties`, `#dictionaries`, `#context`, `#request`, and the other gateway variables aren't available.
 
 If the condition can't be evaluated, for example because it reads an unknown variable or doesn't return a boolean, the message is treated as valid for that evaluation and the error is logged. Each subscription writes a `WARN` line on its first error, and then at most once a minute and when the subscription stops, with the number of errors and the last message's error.
 
-**Examples**
+##### Examples
 
 * Same business day in Zurich, from a `ValueDate` field of the JSON payload:
 
@@ -234,7 +235,7 @@ If the condition can't be evaluated, for example because it reads an unknown var
 * `isAfter`, `isBefore`, and `compareTo` on `ZonedDateTime` aren't allowed in the Expression Language. Use `ChronoUnit.between` instead.
 {% endhint %}
 
-**Find discarded messages**
+##### Find discarded messages
 
 Discards are visible even when webhook logging is off. Each subscription writes an `INFO` line on its first discard, and then at most once a minute and when the subscription stops:
 
