@@ -246,3 +246,61 @@ Webhook validity condition discarded {count} message(s) in the last {window}s: a
 The logger is `com.graviteesource.entrypoint.webhook.WebhookEntrypointConnector`. A count that keeps growing while the callback receives nothing means that the condition is always `false`.
 
 With webhook logging on, the log entry of a discarded message is marked as discarded and isn't sent to the Dead Letter Queue. Its last timeline entry, `Discarded: validity condition is false`, has a status of `0` and the number of the attempt that wasn't sent, and it isn't counted as a retry.
+
+#### Retry condition
+
+{% hint style="info" %}
+The retry condition needs APIM 4.15 or later.
+{% endhint %}
+
+By default, a `5xx` response is retried, and every other status (`1xx`, `3xx`, and `4xx` other than `401`) is final: the message goes to the Dead Letter Queue, or fails. To choose which responses are worth retrying, set the optional **Retry condition** on the subscription's retry settings. It's a [Gravitee Expression Language](../../../gravitee-expression-language.md) condition: `true` retries the attempt, and `false` makes it final. For example, a callback service that answers `404` while it's being redeployed doesn't lose messages with the following condition:
+
+```
+{#webhookResponse.status >= 500 or #webhookResponse.status == 404}
+```
+
+When you create the subscription through the Management API v2, set `retryCondition` in `retry`, in `consumerConfiguration.entrypointConfiguration`:
+
+```json
+{
+  "consumerConfiguration": {
+    "entrypointId": "webhook",
+    "entrypointConfiguration": {
+      "callbackUrl": "https://myapp.example.com/webhooks",
+      "retry": {
+        "retryOption": "Retry On Fail",
+        "retryStrategy": "EXPONENTIAL",
+        "maxAttempts": 5,
+        "initialDelaySeconds": 5,
+        "maxDelaySeconds": 120,
+        "retryCondition": "{#webhookResponse.status >= 500 or #webhookResponse.status == 404}"
+      }
+    }
+  }
+}
+```
+
+##### When the retry condition is evaluated
+
+* After each attempt that ends with a status other than `2xx` and `401`, after the [validity condition](#validity-condition).
+* It isn't evaluated for connection errors and timeouts, which are always retried, for `401`, or with **No Retry**. The default rule applies.
+* If it's empty, the default rule applies.
+
+##### What the retry condition can read
+
+The condition can read `#message`, `#webhookResponse.status` as an integer, and `#webhookResponse.headers`, which maps each header name to its list of values, with a case-insensitive lookup. For example, `#webhookResponse.headers['Retry-After'][0]`. It can also use the Expression Language functions. The response body isn't available.
+
+If the condition can't be evaluated, or doesn't return a boolean, the default rule applies to that attempt and the error is logged. Each subscription writes a `WARN` line on its first error, and then at most once a minute and when the subscription stops.
+
+##### Outcomes
+
+The outcome depends on the status, not on the condition. When no attempt is left, or the condition is `false`:
+
+* Any status other than `5xx` ends as failed: the message goes to the Dead Letter Queue when one is configured. It never stops the subscription through **interruptConsumptionOnServerError** or **interruptConsumptionOnException**, even when the condition made it retryable.
+* A `5xx` ends as an exhausted `5xx` does without a condition.
+
+{% hint style="warning" %}
+A retry condition that's `false` on a `5xx` stops the subscription when **interruptConsumptionOnServerError** is on, which is the default.
+{% endhint %}
+
+With webhook logging on, the timeline entry of each attempt that the condition decided says `Retried: retry condition is true` or `Not retried: retry condition is false`, or `Retryable, no attempts left` when the condition made the attempt retryable but no attempt was left.
