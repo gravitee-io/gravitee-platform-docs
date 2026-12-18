@@ -7,7 +7,7 @@ description: Release notes for Gravitee API Management 4.15.
 ## Highlights
 
 * An application owner can submit a certificate signing request when creating an application instead of providing a client certificate, and download a certificate from the application's settings.
-* The subscription details card in the Console shows subscription information, including the subscriber, the application, owner details with copy buttons, application domain, and metadata key-value pairs.
+* The subscription details card in the Console now shows the application owner and the application client ID, each with a copy button.
 
 ## New Features
 
@@ -24,8 +24,6 @@ APIM 4.15 adds the following improvements.
 
 #### **Subscription Details Card**
 
-* The subscription details card now shows rows for **Subscribed by**, **Application owner**, **Client ID**, **Application domain**, and **Metadata**, so you can review who subscribed, which application they used, and additional subscription context without leaving the card.
-* The **Plan** row shows a **Shared** badge when the API key mode is shared and the security type is API Key. The **Application owner** and **Client ID** rows each include a copy button, and the owner's email copies to the clipboard when it's present.
-* When the application is archived, the **Application owner** row shows a dash, while the application name and client ID are still displayed.
-* Date rows for **Starting at**, **Paused at**, and **Ending at** are hidden when the subscription status is REJECTED, and **Consumer status**, **Failure cause**, and **Metadata** appear only when a value is present.
-* Rows with no applicable value display a dash.
+* The subscription details card now includes **Application owner** and **Client ID** rows. You can see who owns the subscribing application and which client ID it uses without leaving the card.
+* The **Application owner** row shows the owner's display name and email. When an email is present, a copy button copies it to the clipboard.
+* The **Client ID** row shows the application's client ID with a copy button. When the application has no client ID, the row shows a dash and no copy button.
