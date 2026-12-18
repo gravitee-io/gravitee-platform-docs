@@ -12,6 +12,12 @@ description: Release notes for Gravitee API Management 4.15.
 
 ## New Features
 
+#### **Webhook: Discard messages that are no longer valid**
+
+* A webhook subscription can set a **Validity condition** in its retry settings. The gateway checks it before the first attempt, after each failed attempt, and before each retry. When it's `false`, the message is discarded: it's acknowledged, never sent to the Dead Letter Queue, and it never stops the subscription.
+* Discards are counted in an `INFO` log line per subscription, and the webhook log entry of a discarded message shows the discard in its timeline.
+* For more information, see [Webhook](../../create-and-configure-apis/configure-v4-apis/entrypoints/webhook.md#validity-condition).
+
 #### **mTLS Certificate Signing Request Upload and Certificate Download**
 
 * With `portal.next.csrUpload.enabled` set to `true` on the environment, the **Certificate Signing Request (optional)** section of the Create Application form lets an application owner upload a `.csr`, `.req`, or `.pem` file, or paste a PEM-encoded request. The CSR is validated before the application is created, and a signing service, which is an external integration, adds the certificate to the application when it issues it. A certificate isn't needed when you provide a CSR. On an existing application, the **Submit CSR** button in the **Certificates** section submits a new request that replaces the previous one.
