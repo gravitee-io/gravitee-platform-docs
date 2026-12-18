@@ -7,6 +7,7 @@ description: Release notes for Gravitee API Management 4.15.
 ## Highlights
 
 * An application owner can submit a certificate signing request when creating an application instead of providing a client certificate, and download a certificate from the application's settings.
+* The subscription details card in the Console now shows the application owner and the application client ID, each with a copy button.
 
 ## New Features
 
@@ -18,6 +19,14 @@ description: Release notes for Gravitee API Management 4.15.
 * CSR upload isn't available for applications managed by Kubernetes or for archived applications.
 
 ## Improvements
+
+APIM 4.15 adds the following improvements.
+
+#### **Subscription Details Card**
+
+* The subscription details card now includes **Application owner** and **Client ID** rows. You can see who owns the subscribing application and which client ID it uses without leaving the card.
+* The **Application owner** row shows the owner's display name and email. When an email is present, a copy button copies it to the clipboard.
+* The **Client ID** row shows the application's client ID with a copy button. When the application has no client ID, the row shows a dash and no copy button.
 
 #### **Webhook logs: One entry per message**
 

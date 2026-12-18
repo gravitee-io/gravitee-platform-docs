@@ -32,13 +32,7 @@ Use Human In the Lead when a tool call needs a person's approval before it runs.
 
 The following table shows what happens when an agent calls a tool:
 
-| Step | What happens |
-| --- | --- |
-| 1 | An agent calls a tool through an MCP Proxy or MCP Studio. |
-| 2 | The gateway checks the call against your approval rules. |
-| 3 | If a rule matches, the gateway holds the call. The agent is told the call is waiting and checks back. See [While the call waits](../govern/require-human-approval-for-mcp-tool-calls.md#while-the-call-waits). |
-| 4 | An approver approves or rejects the call in the Inbox. |
-| 5 | If approved, the call runs and the agent gets the tool's result. If rejected or expired, the call does not run and the agent is told why. |
+<table><thead><tr><th width="80">Step</th><th>What happens</th></tr></thead><tbody><tr><td>1</td><td>An agent calls a tool through an MCP Proxy or MCP Studio.</td></tr><tr><td>2</td><td>The gateway checks the call against your approval rules.</td></tr><tr><td>3</td><td>If a rule matches, the gateway holds the call. The agent is told the call is waiting and checks back. See <a href="../govern/require-human-approval-for-mcp-tool-calls.md#while-the-call-waits">While the call waits</a>.</td></tr><tr><td>4</td><td>An approver approves or rejects the call in the Inbox.</td></tr><tr><td>5</td><td>If approved, the call runs and the agent gets the tool's result. If rejected or expired, the call does not run and the agent is told why.</td></tr></tbody></table>
 
 ## Use cases
 
@@ -59,13 +53,7 @@ You need the following:
 
 This page uses the following terms:
 
-| Term | Meaning |
-| --- | --- |
-| MCP Proxy | A Gravitee API that exposes the tools of an MCP server to agents. |
-| MCP Studio | An MCP API that you build in Gravitee from your own tools. |
-| Plan | The access rule of an API. It decides how a client authenticates. |
-| Caller | The application or client that makes the call. Each approval belongs to one caller. |
-| Approver | A person or group you name in a rule. Only approvers can approve or reject its calls. |
+<table><thead><tr><th width="120">Term</th><th>Meaning</th></tr></thead><tbody><tr><td>MCP Proxy</td><td>A Gravitee API that exposes the tools of an MCP server to agents.</td></tr><tr><td>MCP Studio</td><td>An MCP API that you build in Gravitee from your own tools.</td></tr><tr><td>Plan</td><td>The access rule of an API. It decides how a client authenticates.</td></tr><tr><td>Caller</td><td>The application or client that makes the call. Each approval belongs to one caller.</td></tr><tr><td>Approver</td><td>A person or group you name in a rule. Only approvers can approve or reject its calls.</td></tr></tbody></table>
 
 ## Next steps
 
