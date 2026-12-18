@@ -7,7 +7,6 @@ metaLinks:
 
 # Configure Webhook Subscriptions
 
-
 ## Prerequisites
 
 * Enable the New Developer Portal. For more information about enabling the New Developer Portal, see [configure-the-new-portal.md](configure-the-new-portal.md "mention").
@@ -55,3 +54,43 @@ Starting from 4.11, you can use the **#Subscription metadata form** for a richer
 Once you subscribe to an API, the Developer Portal displays the description details. For example:
 
 <figure><img src="../../.gitbook/assets/devportal-new-portal-configure-webh-24.png" alt="A subscription detail page in the developer portal, showing its API, application, timestamps, identifier, plan, and keyless authentication above the channel, callback URL, headers, and retry configuration."><figcaption></figcaption></figure>
+
+## Receive certificate lifecycle notifications
+
+Three webhook hooks are available for certificate events: **CSR Upload**, **Certificate Uploaded**, and **Certificate Expiry**, all under the **Certificate** category. These hooks aren't included in the default mail subscription for newly created applications, so administrators must manually subscribe applications to them.
+
+### CSR Upload
+
+* Email subject: "CSR uploaded for application [application name]"
+* Email body: includes the application name, user display name (when available), application ID, and the full CSR PEM block.
+* Developer Portal title: "[application name] CSR Uploaded"
+* Developer Portal message: "A CSR has been uploaded for application '[application name]'." The Developer Portal notification doesn't include the CSR PEM content.
+
+### Certificate Uploaded
+
+* Email subject: "Certificate uploaded for [application name]"
+* Email body: includes the application name and the full certificate PEM block (when available).
+* Developer Portal title: "Certificate uploaded"
+* Developer Portal message: "A client certificate was added to '[application name]'." The Developer Portal notification doesn't include the certificate PEM content.
+
+### Certificate Expiry
+
+* Email subject: "Certificate for [application name] expires on [date]" (date formatted as `yyyy-MM-dd`)
+* Email body: includes the certificate name, application name, and expiration date.
+* Developer Portal title: "Certificate expiring"
+* Developer Portal message: "The certificate '[certificate name]' on '[application name]' expires on [date]." Neither the email nor the Developer Portal notification includes the certificate PEM content.
+
+### Webhook payload
+
+Webhook notifications for certificate hooks include a `clientCertificate` object with the following fields:
+
+| Field | Type | Description |
+|:------|:-----|:------------|
+| `id` | string | Certificate identifier. |
+| `name` | string | Certificate name. |
+| `pem` | string | PEM content. Omitted when null. Always omitted for certificate expiry events. |
+| `expiresAt` | string | Expiration date in `yyyy-MM-dd` format. Omitted when null. |
+
+### Notification delivery behavior
+
+If a notification can't be sent, the underlying operation still succeeds. A certificate upload or CSR submission isn't canceled because of a notification failure. Notifications are silently skipped when certificate data is missing, and no error is raised. The **Certificate Expiry** notification uses the earlier of the certificate's not-after date and the configured end date as the expiration date.

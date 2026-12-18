@@ -34,7 +34,7 @@ The toggle takes effect immediately for the current environment. Application own
 
 ## Enable CSR upload and certificate download
 
-Two more environment-scoped parameters extend the feature. Both default to disabled, and the Management Console has no toggle for either of them. You set them with the Management API.
+Two more environment-scoped parameters extend the feature. Both default to disabled and are controlled independently, so enabling one doesn't affect the other. The Management Console has no toggle for either of them. You set them with the Management API.
 
 | Parameter | Effect when `true` |
 |:----------|:-------------------|
