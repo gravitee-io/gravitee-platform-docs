@@ -12,11 +12,9 @@ description: >-
 
 <summary>Bug fixes</summary>
 
+**Management API**
 
-
-
-
-
+* Saving a custom form fails with a "not allowed" message when a script contains `[(` inside a JavaScript string, such as a regular expression
 
 **Other**
 
