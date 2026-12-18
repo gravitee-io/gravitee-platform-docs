@@ -8,6 +8,31 @@ description: >-
 
 # AM 4.13.x
 
+## Gravitee Access Management 4.13.17 - December 18, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+
+
+
+
+
+
+
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
+
 ## Gravitee Access Management 4.13.16 - December 17, 2026
 
 <details>

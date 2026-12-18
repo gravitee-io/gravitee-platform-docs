@@ -23,19 +23,54 @@ Before you begin, ensure you have the following:
 
 ## Add a connection
 
+The steps depend on the provider. For a provider in the list, such as OpenAI or Anthropic, you add the connection on one page. For Azure OpenAI and **Custom or local**, you type the models yourself on a second page.
+
+### Add a connection to a listed provider
+
+To add a connection to a provider in the list, follow these steps:
+
 1. Click **Models**.
 2. Click **Connected models**.
 3. Click **Add connection**.
-4.  Select your provider. For a provider that isn't listed, select **Other**.
+4.  Select your provider.
 
-    <figure><img src="../.gitbook/assets/add-connection.png" alt="Add a connection page with the provider list, the name field, and the credential field."><figcaption></figcaption></figure>
-5. Optional: In the **Name** field, enter a name. Callers never see it.
-6. In the **Credential** field, select a saved credential, or click **New credential**. Enter a name and your provider API key, and then click **Create credential**.
-7. For **Azure OpenAI**, enter a **Name** and your **Resource URL**. For **Other**, enter a **Name** and the **URL**, which is the part before `/chat/completions`.
+    <figure><img src="../.gitbook/assets/add-connection.png" alt="Add a connection page with the provider list and the API key field."><figcaption></figcaption></figure>
+5. For Amazon Bedrock only: In the **Name** field, enter a name, and then in the **Region** field, select the AWS region of your models.
+6. Choose how to give AI Gateway the provider key:
+    * To paste a key, enter it in the API key field, such as **Your OpenAI API key**. For Amazon Bedrock, use a long-term key, because a short-term key stops working within 12 hours.
+    * To use a credential that you saved before, click **Use a stored credential**, and then select it in the credential field, such as **Your OpenAI credential**. This choice appears only when your environment holds a credential that the provider accepts.
+7. Click **Test key**. For a stored credential, click **Test credential**.
+8. In the **Choose the models to offer** section, select the models. AI Gateway preselects its suggested models. For Amazon Bedrock, none is preselected.
+9. Click **Add connection**.
+
+AI Gateway saves a pasted key as a credential that is named after the provider, and then opens the new connection. The connection is also named after the provider. To rename it, open the connection's menu, click **Edit connection**, change the **Name**, and then click **Save**.
+
+{% hint style="info" %}
+* **Use your own proxy.** To send calls through a proxy instead of the provider's address, expand **Advanced** and enter a **Base URL (optional)**. AI Gateway tests the key at that address. Amazon Bedrock has no **Advanced** section.* **The provider doesn't answer the test.** If the provider can't be reached or is limiting calls, click **Try again**, or click **Add without testing** to choose the models from the provider's catalog. The first call to the connection then shows whether the key works. Amazon Bedrock has no **Add without testing**.
+{% endhint %}
+
+{% hint style="warning" %}
+Using a **Base URL** is an Enterprise feature. It is not available in the Free tier. To get access, [see AI Gateway pricing](https://www.gravitee.io/pricing/ai-gateway).
+{% endhint %}
+
+### Add a connection to Azure OpenAI or your own endpoint
+
+{% hint style="info" %}
+Connecting a private or self-hosted model with **Custom or local** is an Enterprise feature. It is not available in the Free tier. To get access, [see AI Gateway pricing](https://www.gravitee.io/pricing/ai-gateway).
+{% endhint %}
+
+To add a connection to Azure OpenAI or to an endpoint that isn't in the list, follow these steps:
+
+1. Click **Models**.
+2. Click **Connected models**.
+3. Click **Add connection**.
+4. Select **Azure OpenAI**, or select **Custom or local** for a private or self-hosted model server.
+5. In the **Name** field, enter a name.
+6. For **Azure OpenAI**, enter your **Resource URL**. For **Custom or local**, enter the **URL**, which is the part before `/chat/completions`. For the **Advanced** options of **Custom or local**, see [Connect your own endpoint](supported-providers.md#connect-your-own-endpoint).
+7. In the **Credential** field, select a saved credential, or click **New credential**. Enter a name and your provider API key, and then click **Create credential**.
 8. Click **Next: models**.
-9. Select the models to offer. For Azure OpenAI and other endpoints, enter each model name yourself.
-10. Click **Next: review**.
-11. Click **Add connection**.
+9. Enter each model name yourself.
+10. Click **Add connection**.
 
 {% hint style="info" %}
 Connecting a private or self-hosted model with **Other** is an Enterprise feature. To get access, [see AI Gateway pricing](https://www.gravitee.io/pricing/ai-gateway).
@@ -63,7 +98,7 @@ Click a connection to open it.
 Choose one of the following actions:
 
 * To add a model from the provider's catalog, click **Add from catalog**, select the models, and then click **Add models**.
-* To add a model that isn't in the catalog, click **Add manually**, enter the model's details, and then click **Add model**. On an **Other** or **Azure OpenAI** connection, the button reads **Add a model**.
+* To add a model that isn't in the catalog, click **Add manually**, enter the model's details, and then click **Add model**. On a **Custom or local** or **Azure OpenAI** connection, the button reads **Add a model**.
 * To remove a model, open its menu, click **Remove**, and then click **Save**. In the dialog, click **Save and remove**, followed by the number of models.
 
 AI Gateway shows which access groups and virtual models are affected before you confirm.
