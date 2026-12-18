@@ -13,7 +13,7 @@ This page lists the providers, how AI Gateway sends your key to each one, and wh
 
 ## Supported providers
 
-<table><thead><tr><th width="180">Provider</th><th>How AI Gateway sends your key</th></tr></thead><tbody><tr><td>OpenAI</td><td>As a Bearer token</td></tr><tr><td>Anthropic</td><td>In the <code>x-api-key</code> header</td></tr><tr><td>Amazon Bedrock</td><td>As a Bearer token</td></tr><tr><td>Azure OpenAI</td><td>In the <code>api-key</code> header</td></tr><tr><td>Google Gemini</td><td>In the <code>x-goog-api-key</code> header</td></tr><tr><td>Mistral AI</td><td>As a Bearer token</td></tr><tr><td>DeepSeek</td><td>As a Bearer token</td></tr><tr><td>Groq</td><td>As a Bearer token</td></tr><tr><td>xAI</td><td>As a Bearer token</td></tr><tr><td>Together AI</td><td>As a Bearer token</td></tr><tr><td>Fireworks AI</td><td>As a Bearer token</td></tr><tr><td>Other</td><td>As you choose</td></tr></tbody></table>
+<table><thead><tr><th width="180">Provider</th><th>How AI Gateway sends your key</th></tr></thead><tbody><tr><td>OpenAI</td><td>As a Bearer token</td></tr><tr><td>Anthropic</td><td>In the <code>x-api-key</code> header</td></tr><tr><td>Amazon Bedrock</td><td>As a Bearer token</td></tr><tr><td>Azure OpenAI</td><td>In the <code>api-key</code> header</td></tr><tr><td>Google Gemini</td><td>In the <code>x-goog-api-key</code> header</td></tr><tr><td>Mistral AI</td><td>As a Bearer token</td></tr><tr><td>DeepSeek</td><td>As a Bearer token</td></tr><tr><td>Groq</td><td>As a Bearer token</td></tr><tr><td>xAI</td><td>As a Bearer token</td></tr><tr><td>Together AI</td><td>As a Bearer token</td></tr><tr><td>Fireworks AI</td><td>As a Bearer token</td></tr><tr><td>Custom or local</td><td>As you choose</td></tr></tbody></table>
 
 ## Provider notes
 
@@ -39,7 +39,7 @@ For the **Resource URL**, enter the address that your Azure resource shows under
 Connecting a private or self-hosted model is an Enterprise feature. It is not available in the Free tier. To get access, [see AI Gateway pricing](https://www.gravitee.io/pricing/ai-gateway).
 {% endhint %}
 
-To connect a provider that isn't in the list, select **Other**. Use it for a private or self-hosted model server, or any service with a compatible API.
+To connect a provider that isn't in the list, select **Custom or local**. Use it for a private or self-hosted model server, or any service with a compatible API.
 
 Enter the **URL** of the endpoint, which is the part before `/chat/completions`. Under **Advanced**, set the following options:
 
@@ -48,7 +48,7 @@ Enter the **URL** of the endpoint, which is the part before `/chat/completions`.
 AI Gateway has no model list for your own endpoint, so add each model yourself.
 
 {% hint style="info" %}
-**Other** doesn't offer Google Gemini or Vertex AI as a request format. To use Gemini, connect **Google Gemini** from the provider list.
+**Custom or local** doesn't offer Google Gemini or Vertex AI as a request format. To use Gemini, connect **Google Gemini** from the provider list.
 {% endhint %}
 
 ## Next steps
