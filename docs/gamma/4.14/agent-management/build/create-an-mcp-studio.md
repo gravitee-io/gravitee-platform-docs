@@ -16,6 +16,8 @@ Naming the artifact (Composite MCP Server), registering it in the Catalog with `
 
 ## The tool palette
 
+MCP Studio composes tools only. The **Compose** step doesn't offer prompts, resources, or skills.
+
 Studio provides a palette of building blocks drawn from the Catalog:
 
 | Building block           | Source                                                                                              |
