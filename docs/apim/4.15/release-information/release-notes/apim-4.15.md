@@ -8,6 +8,7 @@ description: Release notes for Gravitee API Management 4.15.
 
 * An application owner can submit a certificate signing request when creating an application instead of providing a client certificate, and download a certificate from the application's settings.
 * Application notifications, delivered by email, Developer Portal, and webhook, are available for CSR uploads, certificate uploads, and certificate expiry. Two new environment-scoped parameters extend the mTLS certificate management feature.
+* The subscription details card in the Console now shows the application owner and the application client ID, each with a copy button.
 
 ## New Features
 
@@ -28,3 +29,13 @@ description: Release notes for Gravitee API Management 4.15.
 * Webhook notifications include a `clientCertificate` object. For **CSR Upload**, it contains `id`, which is the CSR request ID, and `pem`. For **Certificate Uploaded**, it contains `id`, which is the certificate ID, `name`, `pem`, and `expiresAt`. For **Certificate Expiry**, it contains `id`, which is the certificate ID, `name`, and `expiresAt`. `expiresAt` is formatted as `yyyy-MM-dd`.
 * If a notification can't be sent, the underlying operation, such as a certificate upload or CSR submission, still succeeds. Notifications are skipped without an error when the certificate data is missing.
 * Two additional environment-scoped parameters extend the mTLS certificate management feature. Both default to disabled and are controlled independently, so enabling one doesn't affect the other. Neither parameter has a toggle in the Management Console, so you set them with the Management API.
+
+## Improvements
+
+APIM 4.15 adds the following improvements.
+
+#### **Subscription Details Card**
+
+* The subscription details card now includes **Application owner** and **Client ID** rows. You can see who owns the subscribing application and which client ID it uses without leaving the card.
+* The **Application owner** row shows the owner's display name and email. When an email is present, a copy button copies it to the clipboard.
+* The **Client ID** row shows the application's client ID with a copy button. When the application has no client ID, the row shows a dash and no copy button.
