@@ -15,3 +15,4 @@ kafka-gateway/create-and-configure-kafka-apis/create-kafka-apis.md
 kafka-gateway/troubleshoot-kafka-client-connections.md
 developer-portal/new-developer-portal/configure-authentication/README.md
 developer-portal/new-developer-portal/configure-authentication/configure-authentication-with-sso.md
+developer-portal/new-developer-portal/configure-authentication/enforce-user-authentication.md
