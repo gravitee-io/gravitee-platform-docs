@@ -77,7 +77,7 @@ The following rules apply to both settings:
 
 * Only `false` locks the switch. `off`, `no`, and `0` count as `false`. A value of `true`, which the Helm chart sets by default, leaves the choice to each environment.
 * When you remove the value, or set it to `true`, and restart the Management API, each environment returns to its saved choice.
-* A change affects future first logins only. Existing default applications are never deleted or changed.
+* A change affects future first sign-ins only. Existing default applications are never deleted or changed.
 * Upgrading to 4.15 changes nothing until you change one of these settings.
 
 To read or change the per-environment setting with the Management API, see [Environment settings](apim-console.md#environment-settings).
