@@ -1,5 +1,25 @@
 # APIM 4.10.x
  
+## Gravitee API Management 4.10.56 - December 21, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* V2 to V4 migration leaves the API partially migrated when the dynamic properties JOLT transformation is invalid [#12195](https://github.com/gravitee-io/issues/issues/12195)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.10.55 - December 18, 2026
 <details>
 
