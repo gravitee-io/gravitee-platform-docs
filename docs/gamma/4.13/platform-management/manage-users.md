@@ -17,7 +17,7 @@ From the Gamma console sidebar, select **Platform Management**, and then navigat
 The users table displays the following columns:
 
 * **User**. The user's display name and email address. Select the name to open the user's detail page. Badges next to the name mark a **Primary Owner**, a **Service account**, and a user who holds at least one active personal access token.
-* **Status**. Active, Pending, Rejected, or Deletion In Progress.
+* **Status**. Active, Pending, Rejected, Suspended, or Deletion In Progress.
 * **Source**. The identity provider the user comes from, such as Gravitee, Memory, LDAP, or OIDC.
 * **Last Login**. When the user last signed in, or **Never**.
 
@@ -170,6 +170,38 @@ The dialog then shows the token value once, together with a ready-made `curl` ex
 To revoke a token, select the revoke action in the token's row, and confirm in the **Revoke a token** dialog.
 
 <figure><img src=".gitbook/assets/gamma-platform-user-tokens.png" alt="The empty token card, prompting you to generate one for API or CI/CD access."><figcaption><p>The Personal Access Tokens card for a user who holds no token yet. API and application names are obscured in this example.</p></figcaption></figure>
+
+## Suspend or reactivate a user
+
+From 4.13.27, suspend a user to block their access at once without deleting their account. **Suspend** appears on the profile card for an Active user, if you hold the permission to update users. It isn't offered on your own account.
+
+Suspending a user has the following effects:
+
+* The user is signed out, and can't sign in again. The change reaches every Management API node within seconds.
+* The user's personal access tokens are deleted.
+* The accepted subscriptions of the applications that the user is the primary owner of are paused, so the gateway refuses their API keys and tokens. The started APIs that the user is the primary owner of are stopped. This effect is optional.
+* As long as the user is suspended, no subscription can be created, accepted, or resumed for the applications that the user is the primary owner of.
+
+The user keeps their roles, group memberships, APIs, and applications. API Products, and the APIs and applications that a group is the primary owner of, are left as they are.
+
+To suspend a user, complete the following steps:
+
+1. From the users list, select the user's name.
+2. Select **Suspend**.
+3. Optional: to leave the user's subscriptions and APIs running, clear the **Also pause the subscriptions of the applications they own, and stop the APIs they own** checkbox.
+4. In the **Suspend user** dialog, select **Suspend**.
+
+<figure><img src=".gitbook/assets/gamma-platform-user-suspend-dialog.png" alt="The dialog states what the user loses, with the checkbox that halts their subscriptions and APIs selected."><figcaption><p>The Suspend user dialog. Clear the checkbox to leave the user's subscriptions and APIs running.</p></figcaption></figure>
+
+The status changes to Suspended, and a message gives the number of paused subscriptions and stopped APIs. The message also lists what couldn't be revoked or halted. To retry, select **Suspend again**. An API that Kubernetes deploys to the gateway isn't stopped, so stop it from Kubernetes.
+
+To restore the user's access, select **Reactivate** on the profile card, and confirm in the **Reactivate user** dialog.
+
+{% hint style="warning" %}
+Reactivating a user doesn't resume the paused subscriptions, start the stopped APIs, or restore the deleted personal access tokens. Resume the subscriptions and start the APIs that you want to serve again. The user signs in again and creates new tokens.
+{% endhint %}
+
+The organization's audit log records these actions as `USER_SUSPENDED`, `USER_RESOURCES_HALTED`, and `USER_REACTIVATED` events. For more information, see [Review audit logs](review-audit-logs.md).
 
 ## Delete a user
 
