@@ -20,3 +20,9 @@ configure-and-manage-the-platform/gravitee-gateway/notifications.md
 # Configurable previous API key expiry (EXT-237)
 secure-and-expose-apis/subscriptions/manage-subscriptions.md
 developer-portal/new-developer-portal/manage-api-keys-in-the-developer-portal.md
+# Per-environment default application switch (APIM 4.15.0 feature, EXT-229)
+configure-and-manage-the-platform/manage-organizations-and-environments/apim-console.md
+configure-and-manage-the-platform/manage-organizations-and-environments/applications.md
+configure-and-manage-the-platform/manage-organizations-and-environments/user-management.md
+configure-and-manage-the-platform/management-api/settings.md
+prepare-a-production-environment/production-best-practices/authentication.md

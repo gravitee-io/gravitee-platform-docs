@@ -30,7 +30,7 @@ gravitee.analytics.client.timeout=15000
 
 You can configure various user options:
 
-* `user.login.defaultApplication`: `boolean` (default: `true`): Creates a new application for all new users
+* `user.login.defaultApplication`: `boolean` (default: `true`): `false` turns default application creation off in every environment and locks the per-environment setting in the Gamma console. `true` or no value leaves it to each environment's setting. You can't set the per-environment value, `application.defaultApplication.enabled`, with an environment variable. See [Turn off default applications](../manage-organizations-and-environments/applications.md#turn-off-default-applications)
 * `user.creation.token.expire-after`: `number` (default: `86400`): Number of seconds before the user registration token expires
 * `user.reference.secret`: `32 characters` (default: `s3cR3t4grAv1t33.1Ous3D4R3f3r3nc3`): Secret used to generate a unique anonymous reference to a user; **You must change this value**
 * `user.anonymize-on-delete:enabled`: `boolean` (default: `false`): If true, the user's first name, last name, and email are anonymized when a user is deleted
