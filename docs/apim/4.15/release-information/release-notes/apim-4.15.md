@@ -34,6 +34,15 @@ description: Release notes for Gravitee API Management 4.15.
 * If a notification can't be sent, the underlying operation, such as a certificate upload or CSR submission, still succeeds. Notifications are skipped without an error when the certificate data is missing.
 * Two additional environment-scoped parameters extend the mTLS certificate management feature. Both default to disabled and are controlled independently, so enabling one doesn't affect the other. Neither parameter has a toggle in the Management Console, so you set them with the Management API.
 
+#### **Skip Login Display When Single IdP**
+
+* This eliminates a step in the sign-in experience for environments that rely exclusively on SSO with a single provider, sending visitors who click **Sign in** directly to the identity provider instead of showing the login page.
+* On the **Authentication** page in the APIM Console, the **Skip Login display when single IdP** toggle is available when exactly one identity provider is active and allowed for portal authentication. Turn on this toggle to enable the direct redirect.
+* This feature applies to the Developer Portal in Self-Hosted and Hybrid installations of Gravitee APIM.
+* The setting takes effect only when the local login form and self-registration are both turned off.
+* If zero or more than one portal-eligible identity provider is active, the toggle is grayed out, but the value is preserved and takes effect if the provider count returns to one.
+* If **Force authentication to access portal** is also on, visitors are sent to the identity provider as soon as they open a page that requires sign-in.
+
 ## Improvements
 
 APIM 4.15 adds the following improvements.
