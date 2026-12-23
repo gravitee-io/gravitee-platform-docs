@@ -7,6 +7,156 @@ metaLinks:
 
 # Terraform release notes
 
+## 1.3.0
+
+**Terraform Registry:** [gravitee-io/apim](https://registry.terraform.io/providers/gravitee-io/apim/1.3.0)
+
+Version **1.3.0** adds Authorization Management to the Gravitee APIM Terraform provider: PDP gateways, GAPL schemas, entities, and policies, managed as code through the Automation API. It also adds the APIM 4.14 settings of MCP proxies. The provider no longer plans a change after every apply for the defaults APIM saves into plugin configurations, the flags of API properties, and dictionary values APIM reads masked.
+
+### Highlights
+
+- **Four new managed resources** for Authorization Management: `apim_authz_pdp`, `apim_authz_schema`, `apim_authz_entity`, and `apim_authz_policy`. Each resource has a matching data source.
+- **New `apim_mcp_proxy` settings:** fine-grained authorization on a studio's tools with `filter_tools_list`, the caller's own credential forwarded to a studio's servers with `PASSTHROUGH` upstream authentication, and `require_subscription` on OAuth2 MCP plans.
+- **Plugin defaults no longer plan a change:** APIM saves the default of every plugin field that a JSON configuration leaves out. Plugins include an entrypoint, an endpoint, a policy step, and a resource. The provider now compares only the fields the configuration declares.
+- **Encrypted dictionary values hold against masked reads:** from APIM 4.13.3, a read of an `apim_dictionary` returns each encrypted value masked. Terraform keeps the configured values, so an unchanged configuration plans nothing.
+- **API property flags plan cleanly:** the `encrypted` and `dynamic` flags of `apim_apiv4` properties no longer show a change after every apply.
+- **APIM 4.14 or later** serves the Authorization Management endpoints and the new MCP proxy settings.
+- **Two behavior changes, no schema break:** no attribute is removed or renamed, but two omitted values now behave differently: see [Breaking changes](#breaking-changes).
+
+### New resources
+
+| Resource | Description | Reference (Terraform Registry) |
+| --- | --- | --- |
+| `apim_authz_pdp` | A PDP gateway: the engine of a `target_pdp_id`, run on the gateway nodes of a sharding `tag`, with an optional AuthZEN endpoint. It reports the `routing_scope` that the other resources target | [apim_authz_pdp](https://registry.terraform.io/providers/gravitee-io/apim/latest/docs/resources/authz_pdp) |
+| `apim_authz_schema` | The GAPL schema a PDP gateway checks policies and entities against. One schema per PDP gateway | [apim_authz_schema](https://registry.terraform.io/providers/gravitee-io/apim/latest/docs/resources/authz_schema) |
+| `apim_authz_entity` | A principal or a resource that policies name, with its attributes and parents, published to the PDP gateways it targets | [apim_authz_entity](https://registry.terraform.io/providers/gravitee-io/apim/latest/docs/resources/authz_entity) |
+| `apim_authz_policy` | A GAPL policy of `permit` and `forbid` statements, deployed to the PDP gateways it targets | [apim_authz_policy](https://registry.terraform.io/providers/gravitee-io/apim/latest/docs/resources/authz_policy) |
+
+Guide: [Authorization as code](https://registry.terraform.io/providers/gravitee-io/apim/latest/docs/guides/docgen_authorization). Repository mirror: `examples/use-cases/authorization/`.
+
+The Authorization Management resources need APIM 4.14 with the Authorization Management module, and a license that includes it.
+
+APIM refuses to delete a PDP gateway that is the only target of an entity or a policy, and deletes nothing: retarget them, or destroy them in the same run. When you delete an entity, APIM deletes the `RESOURCE` entities that have it as a parent, and detaches the `PRINCIPAL` ones. APIM refuses a delete that would remove or detach more entities than its cascade limit.
+
+### New and changed fields (by resource)
+
+#### `apim_authz_pdp` _(new)_
+
+| Attribute path | Type | Notes |
+| --- | --- | --- |
+| `hrid`, `name` | string | `hrid` requires replacement when changed |
+| `target_pdp_id`, `tag` | string | The engine and the gateway nodes that run it. Both are fixed at creation: another value is refused at plan time |
+| `strict` | bool | Whether the engine checks policies and entities against its schema. Default `false`. Shared by every PDP gateway of one `target_pdp_id`: a change on one PDP gateway changes them all |
+| `endpoint.path` | string | Context path of the AuthZEN endpoint. `well_known_path` reports its discovery path |
+| `routing_scope` | string | Read-only. `target_pdp_id@tag`, or `target_pdp_id` when untagged. Reference it from `target` and `targets` so Terraform creates the PDP gateway first |
+| `environment_id`, `organization_id`, `id` | string | `id` computed |
+
+#### `apim_authz_schema` _(new)_
+
+| Attribute path | Type | Notes |
+| --- | --- | --- |
+| `hrid`, `name` | string | `hrid` requires replacement when changed |
+| `schema` | string | The GAPL schema text, replaced whole on every apply |
+| `target` | string | The routing scope of the PDP gateway, or `default`. A `target` another schema holds is refused. Without a `target`, the schema is stored and enforced nowhere |
+
+#### `apim_authz_entity` _(new)_
+
+| Attribute path | Type | Notes |
+| --- | --- | --- |
+| `hrid` | string | Requires replacement when changed |
+| `kind` | string | `PRINCIPAL` or `RESOURCE`. Fixed at creation |
+| `entity_type`, `entity_id` | string | The entity as policies name it, such as `Group` and `travel-agents`. Fixed at creation |
+| `attributes` | string (JSON) | Replaced whole on every apply |
+| `parents` | list(object) | The entities this one is a member of, each with `entity_type` and `entity_id`. Replaced whole on every apply |
+| `targets` | list(string) | The PDP gateways the entity is published to, by routing scope, `default`, or `*` for every PDP gateway. Default `[]`: the default engine on every gateway |
+| `active` | bool | Whether the entity is published. Default `true` |
+
+#### `apim_authz_policy` _(new)_
+
+| Attribute path | Type | Notes |
+| --- | --- | --- |
+| `hrid`, `name` | string | `hrid` requires replacement when changed |
+| `entity_id` | string | ID of the policy in the engine and in the Console, starting with `policy.`. Fixed at creation |
+| `policy_type` | string | `MCP`, `AGENT`, `MODEL`, `API`, or `CUSTOM`. Fixed at creation |
+| `policy_text` | string | The GAPL text, replaced whole on every apply |
+| `targets` | list(string) | The PDP gateways the policy is deployed to, by routing scope, `default`, or `*` for every PDP gateway. Default `[]`: the default engine on every gateway. An MCP proxy asks the default engine only |
+| `policy_status` | string | Read-only. `DEPLOYED` after every apply, `DISABLED` once the policy is disabled in the Console, until the next apply |
+
+#### `apim_mcp_proxy` / `apim_mcp_proxy` (data source)
+
+| Attribute path | Type | Notes |
+| --- | --- | --- |
+| `studio.filter_tools_list` | bool | Runs the tools list filter on `tools/list`, so each caller sees only the tools they can call. Needs `studio.enable_fga`. When omitted, APIM decides: APIM 4.13 doesn't receive it |
+| `studio.upstream_auth.auth.passthrough` | object | Forwards the caller's own credential to the studio's server. A `PROXY` refuses it |
+| `plans.security.oauth2.require_subscription` | bool | Accepts only tokens of clients that hold an accepted subscription to the plan. Changes in place on the published plan. When omitted, APIM decides: APIM 4.13 doesn't receive it |
+| `tools` | list(object) | Read-only. For a `STUDIO`, the tools it exposes, with the `auth_policy_ref` that an authorization policy names each tool by |
+
+#### `apim_catalog_mcp_server` / `apim_catalog_mcp_server` (data source)
+
+| Attribute path | Type | Notes |
+| --- | --- | --- |
+| `auth_policy_ref`, `tools.auth_policy_ref` | string | Read-only. What an authorization policy names the server and each of its tools by, such as `MCPServer::"github"` |
+
+#### `apim_apiv4`, `apim_shared_policy_group`, `apim_mcp_proxy`, and `apim_subscription`
+
+| Attribute path | Type | Notes |
+| --- | --- | --- |
+| JSON configurations: endpoints, endpoint groups, entrypoints, page sources, plan security, resources, services, policy steps, and subscription entrypoint configurations | string (JSON) | Fields the configuration leaves out are no longer compared, so the defaults APIM saves never show as a change. A declared field is fully compared. If you remove a field, the plan shows nothing: APIM keeps the last value until the configuration sets it again. With APIM 4.14, a WebSocket entrypoint that leaves out `frameType` no longer plans a change after every apply. For more information, see [Breaking changes and deprecations](../release-information/breaking-changes-and-deprecations.md#websocket-entrypoint-set-the-frame-type-in-terraform-configurations) |
+
+#### `apim_apiv4`
+
+| Attribute path | Type | Notes |
+| --- | --- | --- |
+| `properties.encrypted` | bool | Read-only. No longer shows as known after apply on every plan |
+| `properties.dynamic` | bool | Default `false`. A refreshed plan no longer shows `dynamic = false -> null`, and a property inserted ahead of another no longer takes its flag |
+| `properties.encryptable` | bool | Known limitation, unchanged: APIM returns an encryptable property's value encrypted, so it differs from the configured value, and the property plans a change to `value` after every apply |
+| `description` of a policy step in `flows` and `plans.flows` | string | Can be up to 4000 characters, instead of 256. APIM versions that still limit it to 256 refuse a longer one on apply |
+
+#### `apim_dictionary` / `apim_dictionary` (data source)
+
+| Attribute path | Type | Notes |
+| --- | --- | --- |
+| `manual.encrypted_properties` | map(object) | No longer write-only. From APIM 4.13.3, the read lists the secret keys APIM holds, with their values masked, and Terraform keeps the configured values. A secret added outside Terraform plans its removal, and one deleted outside Terraform plans its restore. A value changed outside Terraform is still not detected. The data source lists the secret keys, with their values hidden |
+| `manual.encrypted_properties.value` | string | An empty value is refused at plan time |
+| `dynamic.encryption` | object | When omitted, encrypt-on-fetch is turned off from the first apply. See [Breaking changes](#breaking-changes) |
+
+Guide: [Dictionary Encryption](https://registry.terraform.io/providers/gravitee-io/apim/latest/docs/guides/docgen_dictionary-encryption).
+
+### Upgrade
+
+```hcl
+terraform {
+  required_providers {
+    apim = {
+      source  = "gravitee-io/apim"
+      version = "~> 1.3.0"
+    }
+  }
+}
+```
+
+Then run:
+
+```bash
+terraform init -upgrade
+terraform plan
+```
+
+### Compatibility
+
+| Provider version | APIM version | Capability |
+| --- | --- | --- |
+| **1.3.x** | 4.14.x | **Full**: supports the Authorization Management resources and the new MCP proxy settings. The Authorization Management and MCP resources need a license that includes them. Existing configurations continue to work |
+| **1.3.x** | 4.13.x | **Compatible**: supports everything in 1.2.x, including the New Developer Portal resources, and dictionary encryption from APIM 4.13.2. APIM 4.13.3 or later is recommended: it reads secrets back masked, so an unchanged configuration plans nothing. APIM 4.13 doesn't serve the Authorization Management resources, `PASSTHROUGH` upstream authentication, `filter_tools_list`, or `require_subscription` |
+| **1.3.x** | 4.10.x to 4.12.x | **Compatible**: existing configurations continue to work. These APIM versions don't serve the MCP resources, the new group settings, the New Developer Portal resources, dictionary encryption, or the Authorization Management resources |
+
+### Breaking changes
+
+No resource schema attributes are removed or renamed. The following omitted values now behave differently:
+
+- **`dynamic.encryption` on `apim_dictionary`:** in 1.2.x, omitting it kept the current setting. In 1.3.0, omitting it turns encrypt-on-fetch off from the first apply. Values already encrypted stay encrypted. To keep encrypting fetched values, set `encryption = { encrypt_on_fetch = true }`.
+- **Fields removed from a JSON configuration:** removing a field from the JSON `configuration` of a plugin no longer resets it in APIM. Plugins include an entrypoint, an endpoint, and a policy step. The plan ignores fields the configuration leaves out. To change such a field, set its new value explicitly.
+
 ## 1.2.0
 
 **Terraform Registry:** [gravitee-io/apim](https://registry.terraform.io/providers/gravitee-io/apim/1.2.0)

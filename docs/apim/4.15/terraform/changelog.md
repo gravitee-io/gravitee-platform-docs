@@ -8,6 +8,53 @@ metaLinks:
 
 # Terraform changelog
 <!--INSERT_BELOW-->
+## v1.3.0
+
+### Features
+* feat(apiv4): add portal navigation overlays, tests and guide
+* feat(apiv4,application): add ignore_groups to leave groups to the Console
+* feat(dictionary): hold encrypted values against masked reads
+* feat(documentation): add documentation resource overlays and acceptance tests
+* feat(group): add default_member_roles and ignore_members
+* feat(portal): add portal resource overlays and acceptance tests
+* feat(portal-listing): add portal listing overlays and acceptance tests
+* feat: bring support for MCP proxies
+* feat: manage authorization PDPs
+* feat: manage authorization entities
+* feat: manage authorization policies
+* feat: manage authorization schemas
+* feat: manage the next-gen developer portal
+
+### Bug Fixes
+* fix(GKO-3100): suppress empty response_templates.headers map drift
+* fix(GKO-3219): align portal listing update locations with portal navigation
+* fix(apiv4): keep the override_access APIM stores when it is not configured
+* fix(apiv4): reject a console notification without events at plan time
+* fix(cloud): validate resource scope against cloud token at apply time
+* fix(dictionary): keep encrypted values in state now that APIM reads them masked
+* fix(dictionary): mark HTTP provider header values as sensitive
+* fix(group,apiv4,application): keep plans and imports clean when the platform owns members or groups
+* fix(mcp): rename connection and send authentication write-only
+* fix: add a plan modifier that ignores the JSON fields a configuration leaves out
+* fix: compare JSON numbers exactly and let a left-out type or policy keep the stored JSON
+* fix: ignore the plugin defaults APIM saves into JSON configurations
+* fix: keep the properties the dynamic properties service adds to an API
+* fix: keep the stored MCP proxy flags when anything else changes
+* fix: keep the stored encrypted and dynamic flags of API properties when planning
+* fix: leave the properties the dynamic properties service adds to APIM
+* fix: send X-Gravitee-Set-Hrid on Terraform 1.16 export import
+
+### Other
+* docs(examples): add end-to-end next-gen portal use case
+* docs(guides): name the strings a secret URI stands for
+* docs: describe the fields APIM fills so the text holds on data sources
+* docs: guide and use case for authorization as code
+* docs: list the IgnoreUndeclaredFields plan modifier as hand-written
+* docs: protect an API with Gravitee AM access tokens
+* docs: warn that an encryptable property plans a change after every apply
+* test(apiv4): ignore override_access on import verification
+
+
 ## v1.2.0
 
 ### Features
