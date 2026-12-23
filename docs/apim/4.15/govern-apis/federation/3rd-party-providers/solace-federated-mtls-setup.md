@@ -73,7 +73,7 @@ Gravitee cannot see that a take-over happened. The broker administrator's check 
 
 ### Plans with manual validation
 
-1. When a consumer subscribes, the API owners are notified of the CN and of the Message VPNs that it will reach. In API Management 4.15, the Management API also returns both on the pending subscription. The console's approval screen shows neither.
+1. When a consumer subscribes, the API owners are notified of the CN and of the Message VPNs that it will reach. In API Management 4.15, the APIM Console shows both on the subscription's page and in the approval dialog, with the last known basic authentication setting of each Message VPN and, when the approval is on hold, the reason. The Management API returns the same information on the pending subscription. When Gravitee cannot load part of it, the Console says so and you can still approve.
 2. The API owner passes the CN and the Message VPNs to the broker administrator.
 3. The broker administrator checks each Message VPN for a client username equal to the CN.
 4. The API owner approves the subscription only after the check.
