@@ -93,8 +93,10 @@ To move consumers that already use a client username created by hand, see [Migra
 
 ### Recreate in Solace
 
-Recreate in Solace sends a subscription's CN again, with no approval step and no new notification. In API Management 4.15, it is a Management API action. It sends the CN to the product's Message VPNs as they are at that time, which can include a Message VPN added to the product since the approval. Run the same check before each Recreate in Solace. A client username equal to the CN on one of those Message VPNs is taken over in the same way.
+Recreate in Solace sends a subscription's CN again, with no approval step and no new notification. In API Management 4.15, you start it from the subscription's page in the APIM Console, or with the Management API. The Console asks you to confirm, and shows the CN and the Message VPNs that it could load. When the recreation is on hold, the page shows the reason and the date. It sends the CN to the product's Message VPNs as they are at that time, which can include a Message VPN added to the product since the approval. Run the same check before each Recreate in Solace. A client username equal to the CN on one of those Message VPNs is taken over in the same way.
 
 ## See the Solace side of a subscription in the Console
 
 In API Management 4.15, the subscription list of a Solace API in the APIM Console has a **Solace access** column. It shows the access status in Solace and when Gravitee last read it. Open a subscription to see an explanation of each warning. For an mTLS subscription, the page also shows the application's certificates and whether Solace confirmed the client username. When Gravitee cannot load this information, the Console says so.
+
+When Solace closed a subscription, its page offers **Release**: Gravitee stops watching the access, and the agent deletes it from Solace at its next status sync. Before you close or release an mTLS subscription, or close its plan, the Console says that the broker client username can be deleted. Anything else that uses this username on the same Message VPN then loses access, so check the broker first.
