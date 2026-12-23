@@ -67,6 +67,7 @@ Select a row to open the decision in a side panel. The panel needs the `API_LOG[
 * **Decision**: the **Outcome**, **Enforced**, **Verdict**, **Indeterminate cause**, **Error type**, **Subject**, **Action**, **Resource**, **Caller**, **PDP**, **Engine generation**, **Eval time**, and **Request ID** of the decision. A decision from a batch request also shows **Batch**, for example `2 of 3 (shared request)`.
 * **Reasons**: every reason the PDP gave, numbered. The section is shown only when the decision carries a reason.
 * **Matched policies**: each policy that matched, with its **Policy revision**. When no policy matched, the section says why, for example **No policy matched (Not applicable)**.
+* **Additional metrics**: the **Authz request**, which is the request the PDP evaluated. It holds the subject, action, and resource with their properties, and the context, including the fields the gateway adds, such as `organizationId`, `environmentId`, `caller`, `requestId`, and `apiId`. The section is shown only when the decision carries it.
 * **Raw JSON**: the full decision record.
 
 <figure><img src="../.gitbook/assets/gamma-authz-decision-detail.png" alt="A Forbid decision open in the side panel: the Decision section shows Outcome Deny, Enforced Deny, Verdict Forbid, the subject, action, and resource, Caller AuthZEN endpoint, PDP docbot-orders, Engine generation 1, Eval time 190.4 µs, and the Request ID, with the Reasons, Matched policies, and Raw JSON sections collapsed below it"><figcaption><p>A decision open in the side panel.</p></figcaption></figure>
