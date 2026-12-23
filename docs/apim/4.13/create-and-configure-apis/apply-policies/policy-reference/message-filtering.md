@@ -41,7 +41,7 @@ I can use the following configuration to filter any messages according to subscr
     "enabled": true,
     "policy": "message-filtering",
     "configuration": {
-        "filter": "{#jsonPath(#message.content, '$.productId') == '#subscription.metadata.productId'}"
+        "filter": "{#jsonPath(#message.content, '$.productId') == #subscription.metadata.productId}"
     }
 }
 ```
@@ -128,9 +128,27 @@ The phases checked below are supported by the `message-filtering` policy:
 
 You can configure the `message-filtering` policy with the following options:
 
-<table><thead><tr><th width="116">Property</th><th width="105" data-type="checkbox">Required</th><th width="152">Description</th><th width="100">Type</th><th>Default</th></tr></thead><tbody><tr><td>filter</td><td>true</td><td>The filter's rule</td><td>string</td><td>-</td></tr><tr><td>ackFilteredMessage</td><td>false</td><td>Acknowledge a message when the filter drops it</td><td>boolean</td><td><code>true</code></td></tr><tr><td>filterMessageOnFilteringError</td><td>false</td><td>Drop a message when the filter expression fails to evaluate</td><td>boolean</td><td><code>true</code></td></tr></tbody></table>
+<table><thead><tr><th width="116">Property</th><th width="105" data-type="checkbox">Required</th><th width="152">Description</th><th width="100">Type</th><th>Default</th></tr></thead><tbody><tr><td>filter</td><td>true</td><td>The condition a message must match to be propagated (supports EL). See <a href="#filter-expression">Filter expression</a>.</td><td>string</td><td>-</td></tr><tr><td>ackFilteredMessage</td><td>false</td><td>Acknowledge a message when the filter drops it</td><td>boolean</td><td><code>true</code></td></tr><tr><td>filterMessageOnFilteringError</td><td>false</td><td>Drop a message when the filter expression fails to evaluate</td><td>boolean</td><td><code>true</code></td></tr></tbody></table>
 
 The filter expression is evaluated for each message. When the expression evaluates to `true`, the message is kept. When it evaluates to `false`, the message is dropped, and acknowledged when `ackFilteredMessage` is enabled. When the expression fails to evaluate, the message is dropped when `filterMessageOnFilteringError` is enabled, and kept otherwise.
+
+### Filter expression
+
+The filter, written in the policy configuration or stored in an API property, must be one single expression that returns true or false. Data that an API consumer can write, subscription metadata included, must only be used as a value to compare with inside that expression.
+
+To store the filter from the basic example in an API property, create a property, for example `productFilter`, with the expression as its value:
+
+```
+{#jsonPath(#message.content, '$.productId') == #subscription.metadata.productId}
+```
+
+Then reference the property in the policy configuration. The expression stored in the property is applied to each message:
+
+```json
+{
+    "filter": "{#api.properties['productFilter']}"
+}
+```
 
 ## Changelogs
 
