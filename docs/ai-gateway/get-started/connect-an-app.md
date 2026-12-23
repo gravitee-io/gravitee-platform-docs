@@ -14,7 +14,7 @@ If your code already uses an OpenAI SDK, change only the base URL, the API key, 
 
 ## Overview
 
-Your code needs the following three things to call a model through AI Gateway: the endpoint, an AI Gateway API key, and a model name. Use this page when you have a connected model and want your code to call it. For coding tools, see [Connect Claude Code](claude-code.md) and [Connect Cursor](cursor.md). To manage the key, see [Issue API keys](../control/api-keys.md).
+Your code needs the following three things to call a model through AI Gateway: the endpoint, an AI Gateway API key, and a model name. Use this page when you have a connected model and want your code to call it. For coding tools, see [Connect Claude Code](claude-code.md), [Connect Cursor](cursor.md), and [Connect Codex](codex.md). To manage the key, see [Issue API keys](../control/api-keys.md).
 
 ## Prerequisites
 

@@ -18,7 +18,8 @@ Cursor chat and agent requests go through AI Gateway with their own key. Use thi
 
 Before you begin, ensure you have the following:
 
-* Cursor installed, on a plan that accepts your own API key.
+* Cursor installed. Recent versions, such as 3.34, show the app name as Grok Build. The setting names on this page are the same.
+* A paid Cursor plan. Cursor blocks custom models and your own API key on its free plan, so this setup doesn't work there. Check Cursor's pricing page for the plan that you need.
 * A connected model in AI Gateway. If you don't have one yet, complete [Send your first request](quickstart.md).
 * A user in AI Gateway with access to that model.
 
@@ -49,6 +50,7 @@ Before you start, copy the address. In AI Gateway, click **Overview**, and then 
 1. In Cursor, open **Settings**.
 2. Click **Models**.
 3. In the **OpenAI API Key** field, paste your AI Gateway key.
+4. Turn on **Use OpenAI API Key**.
 
 {% hint style="info" %}
 * **`401`** **`Unknown API key`.** AI Gateway has no such key. Check that you copied the whole key, or create a new key.
@@ -80,7 +82,7 @@ Replace `<MODEL_NAME>` with the name of your model, as it appears on the **Conne
 
 {% hint style="info" %}
 * **`403`** **`Your access groups do not include this model`.** Select a model that the user can call. If you selected a built-in OpenAI model, turn off **Override OpenAI Base URL**.
-* **Cursor says that the model is already available.** Your model has the same name as a built-in Cursor model. In AI Gateway, change the **Name callers use** for the model, and then add that name to Cursor.
+* **Cursor says that the model is already available, or answers without calling AI Gateway.** Your model name is the same as, or starts like, the name of a built-in Cursor model, so Cursor handles it itself. In AI Gateway, change the **Name callers use** for the model to a name that doesn't start with `claude-`, `gpt-`, or `gemini-`, and then add that name to Cursor.
 {% endhint %}
 
 ## Verification
