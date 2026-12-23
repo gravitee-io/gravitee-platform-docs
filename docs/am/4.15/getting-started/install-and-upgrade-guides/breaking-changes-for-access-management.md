@@ -14,6 +14,10 @@ Here are the breaking changes from versions 4.X of Gravitee.
 
 ### 4.15.0
 
+**Groovy policy**
+
+Scripts that read an object field with `obj["key"]` may fail. To fix this, use `obj.get("key")`.
+
 **Client URI fetching blocks non-public addresses**
 
 The AM Gateway no longer fetches `jwks_uri`, `request_uri`, or `sector_identifier_uri` documents that resolve to non-public addresses, such as loopback, private, and link-local addresses. It doesn't follow redirects for these requests. The gateway returns an error without making the request. It returns `invalid_client` on the token endpoint, `invalid_request_uri` on the authorization endpoint, and `invalid_client_metadata` on dynamic client registration. For example, a `private_key_jwt` client whose `jwks_uri` points to an internal Kubernetes service fails with `invalid_client`.
@@ -75,6 +79,51 @@ Action Required: If a reverse proxy is in front of the AM Gateway, ensure that i
 An Automation API PUT request on a domain that doesn't include `allowAllToolScopes` in the `oidc` block turns the setting off. With the setting off, MCP tool scopes follow the scope settings of the application and need user consent. For more information, see [MCP Servers](../../guides/mcp-servers/README.md#tool-scope-handling).
 
 Action Required: If you manage domains with the Automation API, for example with Terraform, and a domain must keep the setting on, add `allowAllToolScopes: true` to the `oidc` block.
+
+**The default administrator account is disabled by default**
+
+Starting with AM 4.15, the built-in `admin` user is no longer created at bootstrap. The management API property `security.defaultAdmin` now defaults to `false` (it was `true`). Fresh installations no longer ship with a well-known `admin` / `adminadmin` login.
+
+To access the Console after a fresh install, declare at least one administrator in an in-memory identity provider, with the `ORGANIZATION_OWNER` role. Use a BCrypt hash (`$2a$` prefix only) for the password.
+
+{% code title="gravitee.yml" %}
+```yaml
+security:
+  defaultAdmin: false
+  providers:
+    - type: memory
+      enabled: true
+      password-encoding-algo: BCrypt
+      users:
+        - user:
+          username: <your-admin-username>
+          firstname: <first name>
+          lastname: <last name>
+          password: <BCrypt hash>
+          role: ORGANIZATION_OWNER
+```
+{% endcode %}
+
+{% code title="values.yaml" %}
+```yaml
+api:
+  security:
+    defaultAdmin: false
+    providers:
+      - type: memory
+        enabled: true
+        users:
+          - user:
+            username: <your-admin-username>
+            firstname: <first name>
+            lastname: <last name>
+            password: <BCrypt hash>
+            role: ORGANIZATION_OWNER
+```
+{% endcode %}
+
+- Existing installations that rely on the default `admin` user have nothing to do, because the inline provider still exists.
+- The sample `adminadmin` hash in the Helm `values.yaml` is for illustration only. Generate your own password hash and never keep the sample value in production.
 
 **Logout redirects only to registered URIs**
 

@@ -44,6 +44,53 @@ Check these changes before you upgrade to AM 4.15. For the required actions, see
 
 * An Automation API PUT request on a domain that doesn't include `allowAllToolScopes` in the `oidc` block turns the setting off. To keep it on, add `allowAllToolScopes: true` to the `oidc` block.
 
+#### **Groovy policy**
+
+* Scripts that read an object field with `obj["key"]` may fail. To fix this, use `obj.get("key")`.
+
+#### **The default administrator account is disabled by default**
+
+* Starting with AM 4.15, the built-in `admin` user is no longer created at bootstrap. The Management API property `security.defaultAdmin` now defaults to `false`, and fresh installations no longer ship with a well-known `admin` / `adminadmin` login.
+* To access the Console after a fresh install, declare at least one administrator with the `ORGANIZATION_OWNER` role in an in-memory identity provider. Use a BCrypt hash (`$2a$` prefix only) for the password. See [Breaking Changes for Access Management](../../getting-started/install-and-upgrade-guides/breaking-changes-for-access-management.md).
+* Existing installations that rely on the default `admin` user have nothing to do, because the inline provider still exists.
+* The sample `adminadmin` hash in the Helm `values.yaml` is for illustration only. Generate your own password hash, and never keep the sample value in production.
+
+{% code title="gravitee.yml" %}
+```yaml
+security:
+  defaultAdmin: false
+  providers:
+    - type: memory
+      enabled: true
+      password-encoding-algo: BCrypt
+      users:
+        - user:
+          username: <your-admin-username>
+          firstname: <first name>
+          lastname: <last name>
+          password: <BCrypt hash>
+          role: ORGANIZATION_OWNER
+```
+{% endcode %}
+
+{% code title="values.yaml" %}
+```yaml
+api:
+  security:
+    defaultAdmin: false
+    providers:
+      - type: memory
+        enabled: true
+        users:
+          - user:
+            username: <your-admin-username>
+            firstname: <first name>
+            lastname: <last name>
+            password: <BCrypt hash>
+            role: ORGANIZATION_OWNER
+```
+{% endcode %}
+
 #### **Logout redirects only to registered URIs**
 
 * The `/logout` and `/logout/callback` endpoints redirect to a `post_logout_redirect_uri` or `target_url` only when it matches a registered post logout redirect URI. The URI must be registered on the application or, if the application has none, on the security domain. Otherwise, the AM Gateway returns `invalid_request`.
