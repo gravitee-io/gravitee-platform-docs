@@ -72,7 +72,7 @@ The gateways that held the document stop using it. The deletion is permanent.
 
 ## Audit trail
 
-Gravitee records the changes you make to a schema document in the audit trail of the environment. To read it, see [Review organization and environment audit logs](../../../platform-management/review-audit-logs.md). The **Target** of an event holds the ID of the document. The event type and type filters of the **Audit** page don't offer these events, so narrow the trail with the time filter instead.
+Gravitee records the changes you make to a schema document in the audit trail of the environment. To read it, see [Review organization and environment audit logs](../../../platform-management/review-audit-logs.md). The **Target** of an event holds the ID of the document. To list only these events, select one of them in the event type filter of the **Audit** page. The events are recorded with the type `ENVIRONMENT`, so the type filter narrows them on the **Organization** page only.
 
 | Change | Event |
 |--------|-------|
