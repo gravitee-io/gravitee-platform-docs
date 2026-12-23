@@ -1,5 +1,5 @@
 ---
-description: Declare the webhook identifier to use the Webhook entrypoint on a v4 API Management 4.14 API. Follow the steps to configure it.
+description: Declare the webhook identifier to use the Webhook entrypoint on a v4 API Management 4.15 API. Follow the steps to configure it.
 metaLinks:
   alternates:
     - webhook.md
@@ -150,3 +150,101 @@ The dynamic callback path follows these rules:
 {% hint style="info" %}
 When you use an expression in the dynamic callback path, configure a [Dead Letter Queue](#dead-letter-queue) so that a message whose expression fails does not stop the subscription.
 {% endhint %}
+
+#### Validity condition
+
+{% hint style="info" %}
+The validity condition needs APIM 4.15 or later.
+{% endhint %}
+
+A message can stop being worth delivering while the gateway retries it, for example a payment instruction that is only valid on its value date. To stop delivering such a message, set the optional **Validity condition** on the subscription's retry settings. It's a [Gravitee Expression Language](../../../gravitee-expression-language.md) condition: while it's `true`, delivery continues as usual. As soon as it's `false`, the message is discarded.
+
+A discarded message is acknowledged and never sent to the Dead Letter Queue, and it never stops the subscription. The subscription moves on to the next message. With QoS **At-Least-Once** or **At-Most-Once**, the next message is released at once, without waiting for the retry delay.
+
+If the condition is empty, every message is delivered as before. The condition applies with every retry option, including **No Retry**.
+
+When you create the subscription through the Management API v2, set `validityCondition` in `retry`, in `consumerConfiguration.entrypointConfiguration`:
+
+```json
+{
+  "consumerConfiguration": {
+    "entrypointId": "webhook",
+    "entrypointConfiguration": {
+      "callbackUrl": "https://myapp.example.com/webhooks",
+      "retry": {
+        "retryOption": "Retry On Fail",
+        "retryStrategy": "LINEAR",
+        "maxAttempts": 10,
+        "initialDelaySeconds": 60,
+        "maxDelaySeconds": 600,
+        "validityCondition": "{T(java.time.temporal.ChronoUnit).MINUTES.between(T(java.time.ZonedDateTime).parse(#jsonPath(#message.content, '$.CreatedAt')), T(java.time.ZonedDateTime).now()) < 1440}"
+      }
+    }
+  }
+}
+```
+
+##### When the condition is checked
+
+The gateway checks the condition at the following points:
+
+1. Before the first attempt, and before authentication. An expired message never requests a token.
+2. Right after an attempt fails, whatever the failure: any non-`2xx` status, including `401`, a connection error, or a timeout.
+3. After the retry delay, right before the next attempt.
+
+A malformed message, whose callback request can't be built, isn't checked. It goes to the Dead Letter Queue or fails, as before.
+
+##### Delivery outcomes
+
+The following table shows what happens to the message and the subscription for each delivery outcome:
+
+| Outcome | Message acknowledged | Dead Letter Queue | Subscription |
+| ------- | -------------------- | ----------------- | ------------ |
+| Delivered | Yes | No | Continues |
+| Discarded | Yes | Never | Continues with the next message, and is never interrupted |
+| Failed, with a Dead Letter Queue | Yes, once published to the Dead Letter Queue | Yes | Continues |
+| Failed, without a Dead Letter Queue | No | - | The delivery stream ends in error |
+| Interrupted | No | No | Stops, per `interruptConsumptionOnServerError` or `interruptConsumptionOnException` |
+| Authentication failure | No | No | The delivery stream ends in error. An expired message is discarded before it authenticates |
+
+##### What the condition can read
+
+As with the dynamic callback path, the condition can read `#message` and the Expression Language functions, such as `#jsonPath`. `#api`, `#properties`, `#dictionaries`, `#context`, `#request`, and the other gateway variables aren't available.
+
+If the condition can't be evaluated, for example because it reads an unknown variable or doesn't return a boolean, the message is treated as valid for that evaluation and the error is logged. Each subscription writes a `WARN` line on its first error, and then at most once a minute and when the subscription stops. The line gives the number of errors and the error of the last message.
+
+##### Examples
+
+* Same business day in Zurich, from a `ValueDate` field of the JSON payload:
+
+    ```text
+    {#jsonPath(#message.content, '$.ValueDate') == T(java.time.LocalDate).now(T(java.time.ZonedDateTime).parse('2000-01-01T00:00+01:00[Europe/Zurich]').getZone()).toString()}
+    ```
+* Less than 24 hours old, from an ISO-8601 timestamp with an offset in the `CreatedAt` field of the payload:
+
+    ```text
+    {T(java.time.temporal.ChronoUnit).MINUTES.between(T(java.time.ZonedDateTime).parse(#jsonPath(#message.content, '$.CreatedAt')), T(java.time.ZonedDateTime).now()) < 1440}
+    ```
+* Less than 24 hours since the message was published. For a Kafka endpoint, `sourceTimestamp` is the record timestamp. For other endpoints, it's the time the gateway received the message:
+
+    ```text
+    {T(System).currentTimeMillis() - #message.metadata['sourceTimestamp'] < 86400000}
+    ```
+
+{% hint style="warning" %}
+* `LocalDate.now()` without a zone uses the gateway's time zone, which is often UTC in containers. Name the zone, as the first example does.
+* A JSON path that doesn't exist returns null. Compared with `==`, as in the first example, null isn't equal, so the condition is `false` and every message is discarded. A discarded message can't be recovered. Passed to a method, as in the second example, null makes the evaluation fail, so the message is treated as valid and the error is logged.
+* `isAfter`, `isBefore`, and `compareTo` on `ZonedDateTime` aren't allowed in the Expression Language. Use `ChronoUnit.between` instead.
+{% endhint %}
+
+##### Find discarded messages
+
+Discards are visible even when webhook logging is off. Each subscription writes an `INFO` line on its first discard, and then at most once a minute and when the subscription stops:
+
+```text
+Webhook validity condition discarded {count} message(s) in the last {window}s: apiId={apiId}, subscriptionId={subscriptionId}
+```
+
+The logger is `com.graviteesource.entrypoint.webhook.WebhookEntrypointConnector`. A count that keeps growing while the callback receives nothing means that the condition is always `false`.
+
+With webhook logging on, the log entry of a discarded message is marked as discarded and isn't sent to the Dead Letter Queue. Its last timeline entry, `Discarded: validity condition is false`, has a status of `0` and the number of the attempt that wasn't sent, and it isn't counted as a retry.
