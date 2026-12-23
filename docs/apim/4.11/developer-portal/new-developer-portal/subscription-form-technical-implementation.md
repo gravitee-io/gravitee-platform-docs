@@ -68,7 +68,7 @@ Checkbox groups enforce two backend checks at submission time:
 
 ### Dynamic options resolution
 
-The Portal UI merges resolved options into the GMD content before rendering, replacing static or fallback options with values resolved from API and environment metadata. In the Console subscription form editor, EL expressions aren't resolved against API metadata — only the fallback values are shown as a preview.
+Starting with APIM 4.11.55, the Developer Portal shows the options resolved for each field with an EL expression instead of its static or fallback options. It doesn't rewrite the GMD content. In the Console subscription form editor, EL expressions aren't resolved against API metadata — only the fallback values are shown as a preview.
 
 ## Restrictions
 
@@ -80,6 +80,7 @@ The Portal UI merges resolved options into the GMD content before rendering, rep
 - Textarea fields: hard maximum length of 1024 characters. User-defined `maxLength` values are clamped to 1024, and 1024 is applied when `maxLength` is omitted.
 - EL expressions in options must include fallback values using syntax `{#expression}:fallback1,fallback2` (missing fallback reports `missingElFallback` error with severity `error`)
 - EL expressions must start with `{#` (expressions starting with `#{` or `{` alone report `invalidElSyntax` error)
+- Starting with APIM 4.11.55, an `options` attribute containing `]>` or `-->` is removed when the form is rendered: write `] >` in the expression instead
 - Subscription forms aren't displayed for Keyless plans — the form only renders when the selected plan requires authentication
 - Disabled forms return 404 from Portal API but remain accessible via Management API
 - Comment field from Classic Portal is removed in the new Portal — subscription form metadata replaces this functionality
