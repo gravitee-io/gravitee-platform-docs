@@ -16,3 +16,10 @@ kafka-gateway/troubleshoot-kafka-client-connections.md
 developer-portal/new-developer-portal/configure-authentication/README.md
 developer-portal/new-developer-portal/configure-authentication/configure-authentication-with-sso.md
 developer-portal/new-developer-portal/configure-authentication/enforce-user-authentication.md
+configure-and-manage-the-platform/management-api/mtls-certificate-management-api-reference.md
+developer-portal/new-developer-portal/creating-and-managing-mtls-certificates-application-owner-guide.md
+developer-portal/new-developer-portal/configuring-mtls-certificate-management-administrator-guide.md
+configure-and-manage-the-platform/gravitee-gateway/notifications.md
+# Configurable previous API key expiry (EXT-237)
+secure-and-expose-apis/subscriptions/manage-subscriptions.md
+developer-portal/new-developer-portal/manage-api-keys-in-the-developer-portal.md

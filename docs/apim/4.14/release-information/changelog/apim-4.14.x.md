@@ -6,6 +6,109 @@ description: The API Management 4.14 changelog lists the bug fixes in each patch
 
 # APIM 4.14.x
  
+## Gravitee API Management 4.14.16 - December 21, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**AI Agent Management**
+
+* \[Gamma] Agent Management - Entrypoint shows the default value instead of the tag entrypoint [#12194](https://github.com/gravitee-io/issues/issues/12194)
+
+**Other**
+
+* LLM Proxy OpenAI / OPEN_AI_COMPATIBLE: only choices\[0] is returned when n > 1 [#12129](https://github.com/gravitee-io/issues/issues/12129)
+* Rolling upgrade from 4.12.x to 4.13.x never completes when rate limiting uses Hazelcast [#12145](https://github.com/gravitee-io/issues/issues/12145)
+* V2 to V4 migration leaves the API partially migrated when the dynamic properties JOLT transformation is invalid [#12195](https://github.com/gravitee-io/issues/issues/12195)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.14.15 - December 18, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* SSL options schema rejects a "None" trust store or key store saved with an empty type [#12199](https://github.com/gravitee-io/issues/issues/12199)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.14.14 - December 18, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* \[Helm] Gamma console base href not applied [#12178](https://github.com/gravitee-io/issues/issues/12178)
+* \[Gamma] Console fails to start under a sub-path: constants.json requested from host root [#12180](https://github.com/gravitee-io/issues/issues/12180)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.14.13 - December 17, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* New Developer Portal: default homepage "Get started" button leads to a 404 (/guides) [#11894](https://github.com/gravitee-io/issues/issues/11894)
+* Category text overhand [#12103](https://github.com/gravitee-io/issues/issues/12103)
+
+**Other**
+
+* Classic Console shows 0 subscribed events for API notifications inherited from a group [#12170](https://github.com/gravitee-io/issues/issues/12170)
+* \[Gamma] Console fails to start under a sub-path: constants.json requested from host root [#12180](https://github.com/gravitee-io/issues/issues/12180)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.14.12 - December 16, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.14.10 - December 14, 2026
 <details>
 

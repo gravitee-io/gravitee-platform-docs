@@ -5,6 +5,66 @@ noIndex: false
 
 # APIM 4.12.x
  
+## Gravitee API Management 4.12.48 - December 22, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**AI Agent Management**
+
+* MCP Proxy wizard: Client ID and Client Secret look optional for an External Authorization Server, but creation fails without them [#12204](https://github.com/gravitee-io/issues/issues/12204)
+* MCP Proxy forwards the client's trailing slash to the upstream MCP server [#12205](https://github.com/gravitee-io/issues/issues/12205)
+
+**Other**
+
+* Gateway: #request.remoteAddress ignores the PROXY protocol source address when metrics are enabled [#12113](https://github.com/gravitee-io/issues/issues/12113)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.12.47 - December 21, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**AI Agent Management**
+
+* \[Gamma] Agent Management - Entrypoint shows the default value instead of the tag entrypoint [#12194](https://github.com/gravitee-io/issues/issues/12194)
+
+**Other**
+
+* Rolling upgrade from 4.12.x to 4.13.x never completes when rate limiting uses Hazelcast [#12145](https://github.com/gravitee-io/issues/issues/12145)
+* V2 to V4 migration leaves the API partially migrated when the dynamic properties JOLT transformation is invalid [#12195](https://github.com/gravitee-io/issues/issues/12195)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.12.44 - December 16, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.12.43 - December 15, 2026
 <details>
 

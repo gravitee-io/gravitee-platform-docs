@@ -3,7 +3,7 @@ description: >-
   Track what AI Gateway model requests cost this month, which teams, people,
   keys, and providers spend the most, and which budgets are close to their
   limit.
-noIndex: true
+noIndex: false
 ---
 
 # Review usage

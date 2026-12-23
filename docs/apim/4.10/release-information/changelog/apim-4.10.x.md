@@ -1,5 +1,79 @@
 # APIM 4.10.x
  
+## Gravitee API Management 4.10.57 - December 22, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.10.56 - December 21, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Other**
+
+* V2 to V4 migration leaves the API partially migrated when the dynamic properties JOLT transformation is invalid [#12195](https://github.com/gravitee-io/issues/issues/12195)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.10.55 - December 18, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.10.54 - December 18, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* New Developer Portal: default homepage "Get started" button leads to a 404 (/guides) [#11894](https://github.com/gravitee-io/issues/issues/11894)
+
+**Other**
+
+* Classic Console shows 0 subscribed events for API notifications inherited from a group [#12170](https://github.com/gravitee-io/issues/issues/12170)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.10.53 - December 16, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.10.52 - December 15, 2026
 <details>
 

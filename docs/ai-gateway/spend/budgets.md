@@ -2,7 +2,7 @@
 description: >-
   Set spending limits in AI Gateway for your whole account, a team, a user, an
   agent, or a single API key, and learn what happens when one runs out.
-noIndex: true
+noIndex: false
 ---
 
 # Set budgets

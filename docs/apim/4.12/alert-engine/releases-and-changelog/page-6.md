@@ -10,6 +10,30 @@ The changelog provides in-depth overviews of what's new in Gravitee major, minor
 
 ## Alert Engine changelog
 
+### 3.1.3 (2026-12-21)
+
+#### Bug fixes
+
+_**Websocket**_
+
+* fix: handle a trigger that the engine cannot run (no condition, or several conditions including a rate, aggregation or missing-data one) as disabled, and skip a message that cannot be read, instead of closing the connection. APIM reconnected and sent all its triggers again in a loop
+
+_**Engine**_
+
+* fix: keep an aggregation, rate or missing-data trigger running after one of its windows fails, instead of stopping it until it is registered again
+
+_**Cluster**_
+
+* fix: keep loading the other triggers when the engine cannot run one, for example because of an invalid regex. A node starting with such a trigger stopped loading triggers and ignored later updates
+
+### 3.1.2 (2026-12-14)
+
+#### Improvements
+
+_**Kafka ingester**_
+
+* take the event organization from a Kafka record header when `ingesters.kafka.organizationHeader` is set
+
 ### 3.1.1 (2026-12-08)
 
 #### Bug fixes

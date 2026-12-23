@@ -2,14 +2,14 @@
 description: >-
   Create AI Gateway API keys for your people and agents. Limit what each key can
   use, set when it expires, and replace or revoke a lost or leaked key.
-noIndex: true
+noIndex: false
 ---
 
 # Issue API keys
 
 Apps and agents call AI Gateway with an API key. Each key belongs to a user or agent, and it can use at most what they can. Your provider API key stays in AI Gateway.
 
-<figure><img src="../.gitbook/assets/api-keys.png" alt="API keys page listing each key with its owner, access, budget, spend, and expiry date."><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/api-keys.png" alt="Access keys page listing each key with its owner, access, budget, spend, and expiry date."><figcaption></figcaption></figure>
 
 ## Overview
 

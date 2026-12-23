@@ -2,7 +2,7 @@
 description: >-
   Group tools from any AI Gateway MCP server into a toolset, give it to several
   access groups at once, and share it at its own MCP address.
-noIndex: true
+noIndex: false
 ---
 
 # Group tools into toolsets
