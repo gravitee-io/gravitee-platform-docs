@@ -6,6 +6,26 @@ description: The API Management 4.13 changelog lists the bug fixes in each patch
 
 # APIM 4.13.x
  
+## Gravitee API Management 4.13.28 - December 23, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Event Stream Management**
+
+* Webhook entrypoint ignores http.readTimeout [#12142](https://github.com/gravitee-io/issues/issues/12142)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.13.26 - December 21, 2026
 <details>
 
