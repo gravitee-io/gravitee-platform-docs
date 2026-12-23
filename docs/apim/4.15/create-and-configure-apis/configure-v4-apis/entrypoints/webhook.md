@@ -253,9 +253,9 @@ With webhook logging on, the log entry of a discarded message is marked as disca
 The retry condition needs APIM 4.15 or later.
 {% endhint %}
 
-By default, a `5xx` response is retried, and every other status (`1xx`, `3xx`, and `4xx` other than `401`) is final: the message goes to the Dead Letter Queue, or fails. To choose which responses are worth retrying, set the optional **Retry condition** on the subscription's retry settings. It's a [Gravitee Expression Language](../../../gravitee-expression-language.md) condition: `true` retries the attempt, and `false` makes it final. For example, a callback service that answers `404` while it's being redeployed doesn't lose messages with the following condition:
+By default, a `5xx` response is retried, and every other status is final, namely `1xx`, `3xx`, and `4xx` other than `401`. With a final status, the message goes to the Dead Letter Queue, or fails. To choose which responses are worth retrying, set the optional **Retry condition** on the subscription's retry settings. It's a [Gravitee Expression Language](../../../gravitee-expression-language.md) condition: `true` retries the attempt, and `false` makes it final. For example, a callback service that answers `404` while it's being redeployed doesn't lose messages with the following condition:
 
-```
+```text
 {#webhookResponse.status >= 500 or #webhookResponse.status == 404}
 ```
 
@@ -282,6 +282,8 @@ When you create the subscription through the Management API v2, set `retryCondit
 
 ##### When the retry condition is evaluated
 
+The retry condition is evaluated according to the following rules:
+
 * After each attempt that ends with a status other than `2xx` and `401`, after the [validity condition](#validity-condition).
 * It isn't evaluated for connection errors and timeouts, which are always retried, for `401`, or with **No Retry**. The default rule applies.
 * If it's empty, the default rule applies.
@@ -294,13 +296,13 @@ If the condition can't be evaluated, or doesn't return a boolean, the default ru
 
 ##### Outcomes
 
-The outcome depends on the status, not on the condition. When no attempt is left, or the condition is `false`:
+The outcome depends on the status, not on the condition. When no attempt is left, or the condition is `false`, the following outcomes apply:
 
-* Any status other than `5xx` ends as failed: the message goes to the Dead Letter Queue when one is configured. It never stops the subscription through **interruptConsumptionOnServerError** or **interruptConsumptionOnException**, even when the condition made it retryable.
+* Any status other than `5xx` ends as failed: the message goes to the Dead Letter Queue when one is configured. It never stops the subscription through `interruptConsumptionOnServerError` or `interruptConsumptionOnException`, even when the condition made it retryable.
 * A `5xx` ends as an exhausted `5xx` does without a condition.
 
 {% hint style="warning" %}
-A retry condition that's `false` on a `5xx` stops the subscription when **interruptConsumptionOnServerError** is on, which is the default.
+A retry condition that's `false` on a `5xx` stops the subscription when `interruptConsumptionOnServerError` is on, which is the default.
 {% endhint %}
 
-With webhook logging on, the timeline entry of each attempt that the condition decided says `Retried: retry condition is true` or `Not retried: retry condition is false`, or `Retryable, no attempts left` when the condition made the attempt retryable but no attempt was left.
+With webhook logging on, the timeline entry of each attempt that the condition decided says `Retried: retry condition is true` or `Not retried: retry condition is false`. It says `Retryable, no attempts left` when the condition made the attempt retryable but no attempt was left.

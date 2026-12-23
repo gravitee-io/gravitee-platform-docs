@@ -19,7 +19,7 @@ description: Release notes for Gravitee API Management 4.15.
 #### **Webhook: Choose which responses are retried**
 
 * A webhook subscription can set a **Retry condition** in its retry settings, for example `{#webhookResponse.status >= 500 or #webhookResponse.status == 404}`, so that a callback service that answers `404` while it's being redeployed doesn't lose messages. The condition can read the response status and headers.
-* Connection errors, timeouts, `401`, and **No Retry** keep the default rule. A `5xx` that the condition doesn't retry ends as an exhausted `5xx` does, which stops the subscription when **interruptConsumptionOnServerError** is on.
+* Connection errors, timeouts, `401`, and **No Retry** keep the default rule. A `5xx` that the condition doesn't retry ends as an exhausted `5xx` does, which stops the subscription when `interruptConsumptionOnServerError` is on.
 * For more information, see [Webhook](../../create-and-configure-apis/configure-v4-apis/entrypoints/webhook.md#retry-condition).
 
 #### **mTLS Certificate Signing Request Upload and Certificate Download**
