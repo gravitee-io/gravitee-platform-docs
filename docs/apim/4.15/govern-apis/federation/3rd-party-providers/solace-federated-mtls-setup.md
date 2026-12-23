@@ -100,3 +100,9 @@ Recreate in Solace sends a subscription's CN again, with no approval step and no
 In API Management 4.15, the subscription list of a Solace API in the APIM Console has a **Solace access** column. It shows the access status in Solace and when Gravitee last read it. Open a subscription to see an explanation of each warning. For an mTLS subscription, the page also shows the application's certificates and whether Solace confirmed the client username. When Gravitee cannot load this information, the Console says so.
 
 When Solace closed a subscription, its page offers **Release**: Gravitee stops watching the access, and the agent deletes it from Solace at its next status sync. Before you close or release an mTLS subscription, or close its plan, the Console says that the broker client username can be deleted. Anything else that uses this username on the same Message VPN then loses access, so check the broker first.
+
+## Read the certificates of an application in the Console
+
+In API Management 4.15, the certificate list of an application in the APIM Console shows two sets of dates. **Active in Gravitee** is the period that you set in Gravitee. **Certificate expiry (X.509)** is the expiry date in the certificate itself. The broker checks only the X.509 expiry.
+
+The broker sees only the CN of a certificate. When you delete a certificate while another active certificate of the application has the same CN, the broker accepts the deleted certificate until its X.509 expiry. If the application has a federated mTLS subscription, the Console then shows a warning. To block the deleted certificate, close the subscription, or revoke the certificate at its CA with OCSP checking on the broker.
