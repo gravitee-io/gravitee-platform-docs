@@ -46,4 +46,4 @@ The following table lists the configuration fields of the policy:
 | **Cold-start HTTP status** | `503` | The status when a single evaluation fails during a cold start. `503` answers with an AuthZEN error, and `200` answers with a `false` decision |
 | **Cold-start retry budget (ms)** | `1500` | How long `RETRY_THEN_DENY` keeps retrying |
 | **Cold-start retry delay (ms)** | `200` | The wait between two retries of `RETRY_THEN_DENY` |
-| **Log every decision (SLF4J)** | Off | Writes one log line for each decision |
+| **Log every decision (SLF4J)** | Off | Writes one log line at `INFO` level for each decision. The line gives the request ID, environment, organization, API, subject, action, resource, decision, matched policies, reason, and evaluation time in nanoseconds. It ends with `request=` and the full request sent to the PDP, with its properties and context. |
