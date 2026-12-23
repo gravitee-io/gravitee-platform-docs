@@ -60,5 +60,5 @@ api:
 ```
 
 {% hint style="warning" %}
-**Known limitation in APIM 4.13:** setting `console.authentication.expose.idToken` to `false` stops users from signing in to the APIM Console and the Gamma console through a provider whose **Scopes** include `openid`. Keep it `true` while users sign in through such a provider.
+**Known limitation in APIM 4.13.0 through 4.13.11:** setting `console.authentication.expose.idToken` to `false` stops users from signing in to the APIM Console and the Gamma console through a provider whose **Scopes** include `openid`. Keep it `true` while users sign in through such a provider. APIM 4.13.12 and 4.14.0 fix this limitation.
 {% endhint %}
