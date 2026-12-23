@@ -272,6 +272,52 @@ To delete a user from your Organization, select the **Delete user** icon from th
 
 A user can only be deleted if they are not the Primary Owner of a Gravitee user group, application, or API. If the user is the Primary Owner of any of these Gravitee objects, the trash can icon does not appear until the object is transferred or deleted.
 
+**Suspend or reactivate a user**
+
+From 4.13.27, you can suspend a user to block their access at once, without deleting their account. You need the **Update** action on the organization-level `USER` permission, and you can't suspend yourself.
+
+Suspending a user has the following effects:
+
+* The user is signed out of the APIM Console and the Developer Portal, and can't sign in again. The change reaches every Management API node within seconds.
+* The user's personal access tokens are deleted.
+* The accepted subscriptions of the applications that the user is the Primary Owner of are paused, so the Gateway refuses their API keys and tokens. The started APIs that the user is the Primary Owner of are stopped. This effect is optional.
+* As long as the user is suspended, no subscription can be created, accepted, or resumed for the applications that the user is the Primary Owner of.
+
+The user keeps their roles, group memberships, APIs, and applications. API Products, and the APIs and applications that a group is the Primary Owner of, are left as they are.
+
+To suspend a user:
+
+1. Log in to your APIM Console
+2. Select **Organization** from the left nav
+3. Select **Users** under **User Management**
+4. Select the user's name, and then click **Suspend**
+5. (Optional) To leave the user's subscriptions and APIs running, clear the **Also pause the accepted subscriptions of the applications it owns, and stop the started APIs it owns** checkbox
+6. Click **Suspend**
+
+<figure><img src="../../.gitbook/assets/user-suspend-dialog.png" alt="The Suspend user dialog, with the checkbox that also pauses the user's subscriptions and stops their APIs selected."><figcaption><p>Suspend a user</p></figcaption></figure>
+
+The user's status changes to **Suspended**, and a message gives the number of paused subscriptions and stopped APIs. The message also lists what couldn't be revoked or halted. To retry, click **Suspend again**. An API that Kubernetes deploys to the Gateway isn't stopped, so stop it from Kubernetes.
+
+To restore the user's access, open the user's page, click **Reactivate**, and then confirm.
+
+{% hint style="warning" %}
+Reactivating a user doesn't resume the paused subscriptions, start the stopped APIs, or restore the deleted personal access tokens. Resume the subscriptions and start the APIs that you want to serve again. The user signs in again and creates new tokens.
+{% endhint %}
+
+You can also suspend and reactivate a user with the Management API:
+
+```bash
+# Suspend a user. To leave the user's subscriptions and APIs running, set haltResources to false. The default is true.
+curl -X POST -H "Authorization: Bearer <your-token>" \
+  "https://<your-gravitee-mapi-host>/management/v2/organizations/DEFAULT/users/<user-id>/_suspend?haltResources=true"
+
+# Reactivate a user
+curl -X POST -H "Authorization: Bearer <your-token>" \
+  "https://<your-gravitee-mapi-host>/management/v2/organizations/DEFAULT/users/<user-id>/_reactivate"
+```
+
+The organization audit log records these actions as `USER_SUSPENDED`, `USER_RESOURCES_HALTED`, and `USER_REACTIVATED` events.
+
 {% hint style="info" %}
 When a user is created in Gravitee, a default application is created for that user.
 {% endhint %}

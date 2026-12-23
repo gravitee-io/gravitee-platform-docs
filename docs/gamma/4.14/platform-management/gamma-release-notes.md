@@ -365,6 +365,7 @@ Platform Management adds the following in 4.14:
 * **Additional metrics**: a **Metrics configuration** page for the values that a policy or the gateway attaches to requests and for the values that the Assign metrics policy writes, which the logs and dashboards of API Management and Agent Management now show.
 * **Credentials**: a **Credentials** page for the credentials that modules reuse, and environment secrets that Gravitee stores encrypted.
 * **Custom plugins**: from 4.14.9, a **Custom plugins** page to upload your own policy and resource plugins to the catalog of the organization.
+* **Users**: from 4.14.17, suspend a user to block their access at once, and reactivate them later.
 
 #### Encrypted dictionary properties
 
@@ -406,3 +407,10 @@ Platform Management adds the following in 4.14:
 * An archive with the plugin ID that the organization already uses installs a new version. The Management API refuses a plugin ID that belongs to an installed plugin.
 * Uploads, replacements, and deletions are recorded in the audit trail of the organization, with the SHA-256 checksum of the archive.
 * See [Manage custom plugins](manage-custom-plugins.md).
+
+#### Suspend and reactivate users
+
+* From 4.14.17, **Suspend** on a user's page signs the user out, refuses new sign-ins, and deletes their personal access tokens. By default, it also pauses the accepted subscriptions of the applications they own and stops the started APIs they own.
+* **Reactivate** lets the user sign in again. It doesn't resume the subscriptions, start the APIs, or restore the tokens.
+* The feature also ships in APIM 4.13.27, 4.12.48, 4.11.54, and 4.10.57. Before 4.13, it's available in the APIM Console and the Management API only.
+* See [Suspend or reactivate a user](manage-users.md#suspend-or-reactivate-a-user).
