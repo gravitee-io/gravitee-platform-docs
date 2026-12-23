@@ -10,6 +10,10 @@ For release and end-of-life dates, see [Support Model](https://documentation.gra
 
 The 4.15 release adds the following capabilities.
 
+### Event Stream Management
+
+* A Cluster connection with `DELEGATE_TO_BROKER` now accepts `OAUTHBEARER`, `SCRAM-SHA-256`, and `SCRAM-SHA-512` clients, in addition to `PLAIN` and `AWS_MSK_IAM`.
+
 ### Platform Management
 
 The end user setting now controls whether the end user can be used in Observability.

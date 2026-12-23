@@ -23,3 +23,4 @@ configure-and-manage-the-platform/gravitee-gateway/notifications.md
 # Configurable previous API key expiry (EXT-237)
 secure-and-expose-apis/subscriptions/manage-subscriptions.md
 developer-portal/new-developer-portal/manage-api-keys-in-the-developer-portal.md
+kafka-gateway/configure-the-kafka-client-and-gateway.md
