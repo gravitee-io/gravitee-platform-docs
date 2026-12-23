@@ -6,6 +6,31 @@ description: The API Management 4.13 changelog lists the bug fixes in each patch
 
 # APIM 4.13.x
  
+## Gravitee API Management 4.13.27 - December 22, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**AI Agent Management**
+
+* MCP Proxy wizard: Client ID and Client Secret look optional for an External Authorization Server, but creation fails without them [#12204](https://github.com/gravitee-io/issues/issues/12204)
+* MCP Proxy forwards the client's trailing slash to the upstream MCP server [#12205](https://github.com/gravitee-io/issues/issues/12205)
+
+**Other**
+
+* Gateway: #request.remoteAddress ignores the PROXY protocol source address when metrics are enabled [#12113](https://github.com/gravitee-io/issues/issues/12113)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.13.26 - December 21, 2026
 <details>
 
