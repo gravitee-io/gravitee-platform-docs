@@ -6,6 +6,10 @@ description: Release notes for Gravitee API Management 4.15.
 
 ## Highlights
 
+* The Kafka Gateway delegates `OAUTHBEARER`, `SCRAM-SHA-256`, and `SCRAM-SHA-512` client authentication to the broker, with `DELEGATE_TO_BROKER`. See [SASL mechanisms](../../kafka-gateway/create-and-configure-kafka-apis/configure-kafka-apis/endpoints.md#sasl-mechanisms).
+* With `DELEGATE_TO_BROKER`, the new `kafka.delegateHandshakeTimeout` Gateway setting bounds how long the SASL handshake relayed to the broker may take. See [Set the delegate handshake timeout](../../kafka-gateway/configure-the-kafka-client-and-gateway.md#set-the-delegate-handshake-timeout).
+* With `DELEGATE_TO_BROKER`, an `AWS_MSK_IAM` client on a Virtual Cluster is now refused at the handshake with `UNSUPPORTED_SASL_MECHANISM`, instead of failing unpredictably.
+* With `DELEGATE_TO_BROKER`, the refusals that the Gateway writes during authentication now use the response type of the request they answer, so clients can decode them.
 * An application owner can submit a certificate signing request when creating an application instead of providing a client certificate, and download a certificate from the application's settings.
 * Application notifications, delivered by email, Developer Portal, and webhook, are available for CSR uploads, certificate uploads, and certificate expiry. Two new environment-scoped parameters extend the mTLS certificate management feature.
 * The subscription details card in the Console now shows the application owner and the application client ID, each with a copy button.
@@ -42,6 +46,15 @@ description: Release notes for Gravitee API Management 4.15.
 * If a notification can't be sent, the underlying operation, such as a certificate upload or CSR submission, still succeeds. Notifications are skipped without an error when the certificate data is missing.
 * Two additional environment-scoped parameters extend the mTLS certificate management feature. Both default to disabled and are controlled independently, so enabling one doesn't affect the other. Neither parameter has a toggle in the Management Console, so you set them with the Management API.
 
+#### **Skip Login Display When Single IdP**
+
+* This eliminates a step in the sign-in experience for environments that rely exclusively on SSO with a single provider, sending visitors who click **Sign in** directly to the identity provider instead of showing the login page.
+* On the **Authentication** page in the APIM Console, the **Skip Login display when single IdP** toggle is available when exactly one identity provider is active and allowed for portal authentication. Turn on this toggle to enable the direct redirect.
+* This feature applies to the Developer Portal in Self-Hosted and Hybrid installations of Gravitee APIM.
+* The setting takes effect only when the local login form and self-registration are both turned off.
+* If zero or more than one portal-eligible identity provider is active, the toggle is grayed out, but the value is preserved and takes effect if the provider count returns to one.
+* If **Force authentication to access portal** is also on, visitors are sent to the identity provider as soon as they open a page that requires sign-in.
+
 ## Improvements
 
 APIM 4.15 adds the following improvements.
@@ -51,3 +64,10 @@ APIM 4.15 adds the following improvements.
 * The subscription details card now includes **Application owner** and **Client ID** rows. You can see who owns the subscribing application and which client ID it uses without leaving the card.
 * The **Application owner** row shows the owner's display name and email. When an email is present, a copy button copies it to the clipboard.
 * The **Client ID** row shows the application's client ID with a copy button. When the application has no client ID, the row shows a dash and no copy button.
+
+#### **Webhook logs: One entry per message**
+
+* Each webhook log entry now describes one message: its own delivery attempts, request timestamp, response time, and last response status. In 4.14 and earlier, the entries of a subscription could share one timeline and show the status or times of another message.
+* Every attempt that doesn't end with a `2xx` response adds a timeline entry, including a final `404` or `401`, which added none before. The retry count is the number of attempts sent minus one.
+* Delivery doesn't change: a message is retried, sent to the Dead Letter Queue, or stops the subscription as before.
+* For more information, see [Webhook](../../create-and-configure-apis/configure-v4-apis/entrypoints/webhook.md).

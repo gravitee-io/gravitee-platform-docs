@@ -4,13 +4,13 @@ description: Require a single sign-on login before users can reach the New Devel
 
 # Configure authentication with SSO
 
-## Overview&#x20;
+## Overview
 
 You can configure authentication for the New Developer Portal, where users must use a SSO login to access your New Developer Portal. This limits access to only authenticated users increases the security of your New Developer Portal.
 
-## Prerequisites&#x20;
+## Prerequisites
 
-* Install Self-Hosted Installation of Gravitee APIM or a Hybrid Installation of Gravitee APIM. For more information about installating Gravitee APIM, see [self-hosted-installation-guides](../../../self-hosted-installation-guides/ "mention") or [hybrid-installation-and-configuration-guides](../../../hybrid-installation-and-configuration-guides/ "mention").&#x20;
+* Install Self-Hosted Installation of Gravitee APIM or a Hybrid Installation of Gravitee APIM. For more information about installating Gravitee APIM, see [self-hosted-installation-guides](../../../self-hosted-installation-guides/ "mention") or [hybrid-installation-and-configuration-guides](../../../hybrid-installation-and-configuration-guides/ "mention").
 * Ensure that your installation of Gravitee APIM  is version 4.10 or later. For more information about upgrading Gravitee APIM, see [upgrade-guides](../../../upgrade-guides/ "mention").
 * Complete the steps in [configure-the-new-portal.md](../configure-the-new-portal.md "mention").
 * Configure one or more of the following identity providers:
@@ -18,6 +18,10 @@ You can configure authentication for the New Developer Portal, where users must 
   * [social-providers.md](../../../configure-and-manage-the-platform/manage-organizations-and-environments/authentication/social-providers.md "mention")
   * [microsoft-entra-id.md](../../../configure-and-manage-the-platform/manage-organizations-and-environments/authentication/microsoft-entra-id.md "mention")
   * [openid-connect.md](../../../configure-and-manage-the-platform/manage-organizations-and-environments/authentication/openid-connect.md "mention")
+* Ensure that your identity provider has the Developer Portal sign-in page registered as a valid OAuth redirect URI for the application. The address is your portal domain followed by the portal's base path and `log-in`:
+  * If you serve the New Developer Portal under `/next/`, which is the default when `DEFAULT_PORTAL` is `classic`, the address is `https://<portal-domain>/next/log-in`.
+  * If you set `DEFAULT_PORTAL=next`, the New Developer Portal is served from the root, and the address is `https://<portal-domain>/log-in`.
+  * If you set a custom `PORTAL_BASE_HREF`, add it before the path.
 
 ## Configure authentication with SSO
 
@@ -102,7 +106,7 @@ helm upgrade gravitee-apim gravitee/apim \
 {% endtab %}
 {% endtabs %}
 
-### Activate an identity provider in the APIM Console&#x20;
+### Activate an identity provider in the APIM Console
 
 The provider must already exist on the **Authentication** page of the organization settings, with **Allow portal authentication to use this identity provider** on. The organization activation controls the Console login page only. The steps below control the Developer Portal.
 
@@ -118,6 +122,9 @@ The provider must already exist on the **Authentication** page of the organizati
 4.  (Optional) To allow SSO login only, turn off **Show login form on portal**, and then click **Save**. You can turn it off only when at least one activated identity provider is allowed for portal authentication.
 
     <figure><img src="../../../.gitbook/assets/portal-settings-authentication-hide-login-form.png" alt="Show login form on portal switched off, with the Discard and Save buttons below it"><figcaption></figcaption></figure>
+5.  (Optional) To send visitors straight to your identity provider, turn on **Skip Login display when single IdP**, and then click **Save**. The toggle is available only when exactly one identity provider is active and allowed for portal authentication. If zero or more than one portal-eligible identity provider is active, the toggle is grayed out. Its saved value is kept and takes effect again if the count returns to one.
+
+    The setting takes effect only when **Show login form on portal** and **Allow User Registration** are both off. Visitors who click **Sign in** go directly to the identity provider. If you also turn on **Force authentication to access portal**, visitors are sent to the identity provider as soon as they open a page that requires sign-in. For more information, see [Enforce User Authentication](enforce-user-authentication.md).
 
 ### Verification
 

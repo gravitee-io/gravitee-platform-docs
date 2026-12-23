@@ -6,7 +6,7 @@ description: >-
 
 # AM 4.10.x
 
-## Gravitee Access Management 4.10.39 - December 18, 2026
+## Gravitee Access Management 4.10.40 - December 22, 2026
 
 <details>
 
@@ -17,6 +17,29 @@ description: >-
 
 
 
+
+
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
+
+## Gravitee Access Management 4.10.39 - December 18, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+**Management API**
+
+* Saving a custom form fails with a "not allowed" message when a script contains `[(` inside a JavaScript string, such as a regular expression
 
 **Other**
 
