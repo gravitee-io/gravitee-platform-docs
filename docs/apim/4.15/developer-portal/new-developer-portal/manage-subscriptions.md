@@ -32,7 +32,7 @@ To subscribe to an API, complete the following steps:
 
 <figure><img src="../../.gitbook/assets/devportal-new-portal-manage-subscri-2.png" alt="Step 1 of the developer portal subscription wizard, offering a default keyless plan, a JWT plan, and a standard API key plan, none selected."><figcaption></figcaption></figure>
 
-4. Select an application
+4. Select an application. An application that already holds a pending or accepted subscription to the selected plan can't be selected. Hover over the information icon of its card to see the reason: **Already subscribed to this plan (pending approval)** for a pending subscription, or **Already subscribed to this plan** for an accepted one.
 
 <figure><img src="../../.gitbook/assets/devportal-new-portal-manage-subscri-3.png" alt="Step 2 of the subscription wizard, showing default, my, and staging application cards, none selected."><figcaption></figcaption></figure>
 
@@ -93,6 +93,14 @@ This page allows you to manage an individual subscription.
 * Close subscription
 
 <figure><img src="../../.gitbook/assets/devportal-new-portal-manage-subscri-9.png" alt="An accepted subscription detail page, showing the active API key and a base URL with a matching curl command, above a Close subscription button."><figcaption></figcaption></figure>
+
+#### Rejected subscription
+
+When a subscription is rejected, the page shows **Subscription rejected**. When the rejection has a reason, the page shows it below, as **Reason:** followed by the text. The reason is the message the API publisher wrote when rejecting the request. For a federated API, it can be the reason the provider's federation agent gave, for example a value of the subscription form that the provider can't use. A subscription to an API Product shows **This subscription request was rejected.** with the reason below.
+
+#### Push plan subscription
+
+For a push plan, the page shows the status of the subscription, and the webhook configuration once the subscription is accepted.
 
 #### Close subscription
 

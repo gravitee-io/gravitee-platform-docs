@@ -39,13 +39,13 @@ GMD supports the following form components:
         </tr>
         <tr>
             <td><code>gmd-select</code></td>
-            <td>Dropdown selection field</td>
-            <td><code>fieldKey</code>, <code>name</code>, <code>label</code>, <code>value</code>, <code>required</code>, <code>options</code>, <code>disabled</code></td>
+            <td>Dropdown selection field. With <code>multiple</code>, <code>searchable</code>, or <code>add-tag</code>, it becomes a combobox that accepts several values, filters the options as the consumer types, or accepts typed values.</td>
+            <td><code>fieldKey</code>, <code>name</code>, <code>label</code>, <code>value</code>, <code>required</code>, <code>options</code>, <code>disabled</code>, <code>multiple</code>, <code>searchable</code>, <code>add-tag</code>, <code>pattern</code></td>
         </tr>
         <tr>
             <td><code>gmd-checkbox</code></td>
             <td>Checkbox field</td>
-            <td><code>fieldKey</code>, <code>name</code>, <code>label</code>, <code>value</code>, <code>required</code>, <code>readonly</code>, <code>disabled</code></td>
+            <td><code>fieldKey</code>, <code>name</code>, <code>label</code>, <code>value</code>, <code>required</code>, <code>readonly</code>, <code>disabled</code>, <code>false-value</code></td>
         </tr>
         <tr>
             <td><code>gmd-radio</code></td>
@@ -81,9 +81,47 @@ All components share these base attributes:
 
 - **`minLength`** — Minimum number of characters required.
 - **`maxLength`** — Maximum number of characters allowed.
-- **`pattern`** — (`gmd-input` only) Regular expression pattern the value is validated against.
+- **`pattern`** — (`gmd-input`, and `gmd-select` with `add-tag`) Regular expression pattern the value is validated against. The whole value must match. On `gmd-select`, only the browser checks it.
 
 Validation errors use the following error codes: `required`, `minLength`, `maxLength`, and `pattern`.
+
+#### Several values, search, and free values in `gmd-select`
+
+`gmd-select` accepts three attributes that turn the dropdown into a combobox:
+
+- **`multiple`** — The consumer can choose several values. The values are shown as tags and sent as one comma-separated string, sorted like `gmd-checkbox-group` values (for example, `"APAC,EMEA"`). The list offers **Select all**, which selects the options that match the search, and **Clear**.
+- **`searchable`** — Typing filters the options, ignoring letter case, so a list of a few hundred values stays usable.
+- **`add-tag`** — The consumer can type a value that isn't in the options, and then add it. A typed value that matches an option except for letter case selects that option. A value can't contain a comma, because the comma separates values.
+
+These are HTML boolean attributes: the bare attribute (`multiple`) or `multiple="true"` turns the behavior on, and `multiple="false"` or no attribute leaves it off. `addTag` is accepted as well as `add-tag`.
+
+With `add-tag`, `pattern` is a regular expression that the typed values must match. A value that doesn't match shows an error while it's typed and can't be added.
+
+- The whole value must match, with or without `^` and `$`.
+- With `multiple`, each value is checked on its own.
+- The listed options are always accepted, even when they don't match.
+- Without `add-tag`, `pattern` has no effect, because only the options are accepted.
+- An invalid regular expression reports an `invalidRegex` configuration error.
+- Inside the attribute, write `"` as `\x22`, and write `>` as `\x3e` when it follows `]` or `--`. Otherwise, the attribute is removed and the typed values aren't checked.
+
+{% hint style="warning" %}
+The `pattern` of a `gmd-select` helps the consumer fill in the form. It isn't a security control: only the browser checks it, so a subscription created by calling the API directly can hold a value that doesn't match.
+{% endhint %}
+
+```html
+<gmd-select fieldKey="region" name="region" label="Regions" multiple searchable add-tag pattern="[A-Z]{4}"
+  options="{#api.metadata['regions']}:EMEA,AMER,APAC"></gmd-select>
+```
+
+#### Unchecked checkbox
+
+By default, an unchecked `gmd-checkbox` sends `"false"`, and a checked one sends `"true"`. Set `false-value=""` to send nothing when the box is unchecked, so that the field stays empty:
+
+```html
+<gmd-checkbox fieldKey="internal" name="internal" label="Internal use only" false-value=""></gmd-checkbox>
+```
+
+`falseValue` is accepted as well as `false-value`.
 
 #### Dynamic options with EL expressions
 
@@ -101,9 +139,11 @@ Invalid EL syntax produces configuration errors that block saving:
 - Expressions that start with `#{`, or with `{` without a following `#`, report an `invalidElSyntax` error.
 - Expressions without a fallback list after the `}:` separator report a `missingElFallback` error.
 
+An `options` attribute that contains `]>` or `-->` is removed when the form is rendered, and the field has no options. Write `] >` in the expression instead.
+
 ### Backend validation
 
-When an API consumer submits a subscription form, Gravitee validates every field on the backend before creating the subscription — not only in the browser. Invalid submissions are rejected with field-level error messages, so form constraints can't be bypassed by a misbehaving client. The same frontend error codes (`required`, `minLength`, `maxLength`, `pattern`) apply, and the backend additionally rejects `gmd-select`, `gmd-radio`, and `gmd-checkbox-group` submissions when the value isn't in the allowed options list.
+When an API consumer submits a subscription form, Gravitee validates every field on the backend before creating the subscription — not only in the browser. Invalid submissions are rejected with field-level error messages, so form constraints can't be bypassed by a misbehaving client. The same frontend error codes (`required`, `minLength`, `maxLength`, `pattern`) apply, and the backend additionally rejects `gmd-select`, `gmd-radio`, and `gmd-checkbox-group` submissions when the value isn't in the allowed options list. For a `gmd-select` with `multiple`, each value must be in the options. For a `gmd-select` with `add-tag`, values outside the options are accepted, and a single value can't contain a comma. The backend doesn't check the `pattern` of a `gmd-select`.
 
 ### Subscription metadata
 
