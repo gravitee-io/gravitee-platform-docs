@@ -76,6 +76,14 @@ To enforce user authentication, complete the following steps:&#x20;
     <figure><img src="../../../.gitbook/assets/portal-settings-authentication-force-login.png" alt="Force authentication to access portal switched on, with the Discard and Save buttons below it"><figcaption></figcaption></figure>
 4.  Click **Save**.
 
+## Send visitors straight to your identity provider
+
+By default, visitors who aren't signed in are sent to the portal sign-in page. If exactly one identity provider is active and allowed for portal authentication, you can skip that page.
+
+To skip the sign-in page, turn on **Skip Login display when single IdP**. Turn off **Show login form on portal** and **Allow User Registration**.
+
+With **Force authentication to access portal** also on, the portal sends visitors to the identity provider as soon as they open a page that requires sign-in. No **Sign in** button is shown first. For more information, see [Configure authentication with SSO](configure-authentication-with-sso.md#activate-an-identity-provider-in-the-apim-console).
+
 ## Show APIs to every signed-in user
 
 With authentication enforced, visitors who aren't signed in are sent to the sign-in page. To show an API to every signed-in user, add it to a folder that doesn't require authentication, keep the **Authentication is required to view selected APIs.** toggle off, and publish it. With the toggle on, only the API's members and the members of applications that subscribe to it see the API, and administrator rights don't change that. For more information, see [Manage Portal Navigation and APIs](../customize-the-navigation.md#api).
