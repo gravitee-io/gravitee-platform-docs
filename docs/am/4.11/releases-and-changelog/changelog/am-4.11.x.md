@@ -6,6 +6,34 @@ description: >-
 
 # AM 4.11.x
 
+## Gravitee Access Management 4.11.33 - December 18, 2026
+
+<details>
+
+<summary>Bug fixes</summary>
+
+
+
+
+
+
+
+**Other**
+
+* SCIM user creation without externalId fails with 409 after a Management API update clears the externalId of another user [#12186](https://github.com/gravitee-io/issues/issues/12186)
+* FranceConnect V2 identity provider fails to deploy on AM 4.11 [#12191](https://github.com/gravitee-io/issues/issues/12191)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
+
 ## Gravitee Access Management 4.11.32 - December 16, 2026
 
 <details>

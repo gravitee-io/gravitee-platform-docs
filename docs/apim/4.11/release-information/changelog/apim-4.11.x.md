@@ -1,5 +1,39 @@
 # APIM 4.11.x
  
+## Gravitee API Management 4.11.52 - December 18, 2026
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
+## Gravitee API Management 4.11.51 - December 18, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Portal**
+
+* New Developer Portal: default homepage "Get started" button leads to a 404 (/guides) [#11894](https://github.com/gravitee-io/issues/issues/11894)
+
+**Other**
+
+* Classic Console shows 0 subscribed events for API notifications inherited from a group [#12170](https://github.com/gravitee-io/issues/issues/12170)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.11.50 - December 16, 2026
 <details>
 

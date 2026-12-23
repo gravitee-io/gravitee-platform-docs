@@ -1,5 +1,5 @@
 ---
-description: Declare the webhook identifier to use the Webhook entrypoint on a v4 API Management 4.14 API. Follow the steps to configure it.
+description: Declare the webhook identifier to use the Webhook entrypoint on a v4 API Management 4.15 API. Follow the steps to configure it.
 metaLinks:
   alternates:
     - webhook.md
@@ -157,7 +157,7 @@ When you use an expression in the dynamic callback path, configure a [Dead Lette
 The validity condition needs APIM 4.15 or later.
 {% endhint %}
 
-A message can stop being worth delivering while the gateway retries it, for example a payment instruction that is only valid on its value date. To stop delivering such a message, set the optional **Validity condition** on the subscription's retry settings. It's a [Gravitee Expression Language](../../../gravitee-expression-language.md) condition: while it's `true`, delivery goes on as usual. As soon as it's `false`, the message is discarded.
+A message can stop being worth delivering while the gateway retries it, for example a payment instruction that is only valid on its value date. To stop delivering such a message, set the optional **Validity condition** on the subscription's retry settings. It's a [Gravitee Expression Language](../../../gravitee-expression-language.md) condition: while it's `true`, delivery continues as usual. As soon as it's `false`, the message is discarded.
 
 A discarded message is acknowledged and never sent to the Dead Letter Queue, and it never stops the subscription. The subscription moves on to the next message. With QoS **At-Least-Once** or **At-Most-Once**, the next message is released at once, without waiting for the retry delay.
 
@@ -196,38 +196,40 @@ A malformed message, whose callback request can't be built, isn't checked. It go
 
 ##### Delivery outcomes
 
+The following table shows what happens to the message and the subscription for each delivery outcome:
+
 | Outcome | Message acknowledged | Dead Letter Queue | Subscription |
 | ------- | -------------------- | ----------------- | ------------ |
 | Delivered | Yes | No | Continues |
 | Discarded | Yes | Never | Continues with the next message, and is never interrupted |
 | Failed, with a Dead Letter Queue | Yes, once published to the Dead Letter Queue | Yes | Continues |
 | Failed, without a Dead Letter Queue | No | - | The delivery stream ends in error |
-| Interrupted | No | No | Stops, per **interruptConsumptionOnServerError** or **interruptConsumptionOnException** |
+| Interrupted | No | No | Stops, per `interruptConsumptionOnServerError` or `interruptConsumptionOnException` |
 | Authentication failure | No | No | The delivery stream ends in error. An expired message is discarded before it authenticates |
 
 ##### What the condition can read
 
 As with the dynamic callback path, the condition can read `#message` and the Expression Language functions, such as `#jsonPath`. `#api`, `#properties`, `#dictionaries`, `#context`, `#request`, and the other gateway variables aren't available.
 
-If the condition can't be evaluated, for example because it reads an unknown variable or doesn't return a boolean, the message is treated as valid for that evaluation and the error is logged. Each subscription writes a `WARN` line on its first error, and then at most once a minute and when the subscription stops, with the number of errors and the last message's error.
+If the condition can't be evaluated, for example because it reads an unknown variable or doesn't return a boolean, the message is treated as valid for that evaluation and the error is logged. Each subscription writes a `WARN` line on its first error, and then at most once a minute and when the subscription stops. The line gives the number of errors and the error of the last message.
 
 ##### Examples
 
 * Same business day in Zurich, from a `ValueDate` field of the JSON payload:
 
-  ```
-  {#jsonPath(#message.content, '$.ValueDate') == T(java.time.LocalDate).now(T(java.time.ZonedDateTime).parse('2000-01-01T00:00+01:00[Europe/Zurich]').getZone()).toString()}
-  ```
-* Less than 24 hours old, from an ISO-8601 timestamp with an offset in the payload (`CreatedAt`):
+    ```text
+    {#jsonPath(#message.content, '$.ValueDate') == T(java.time.LocalDate).now(T(java.time.ZonedDateTime).parse('2000-01-01T00:00+01:00[Europe/Zurich]').getZone()).toString()}
+    ```
+* Less than 24 hours old, from an ISO-8601 timestamp with an offset in the `CreatedAt` field of the payload:
 
-  ```
-  {T(java.time.temporal.ChronoUnit).MINUTES.between(T(java.time.ZonedDateTime).parse(#jsonPath(#message.content, '$.CreatedAt')), T(java.time.ZonedDateTime).now()) < 1440}
-  ```
+    ```text
+    {T(java.time.temporal.ChronoUnit).MINUTES.between(T(java.time.ZonedDateTime).parse(#jsonPath(#message.content, '$.CreatedAt')), T(java.time.ZonedDateTime).now()) < 1440}
+    ```
 * Less than 24 hours since the message was published. For a Kafka endpoint, `sourceTimestamp` is the record timestamp. For other endpoints, it's the time the gateway received the message:
 
-  ```
-  {T(System).currentTimeMillis() - #message.metadata['sourceTimestamp'] < 86400000}
-  ```
+    ```text
+    {T(System).currentTimeMillis() - #message.metadata['sourceTimestamp'] < 86400000}
+    ```
 
 {% hint style="warning" %}
 * `LocalDate.now()` without a zone uses the gateway's time zone, which is often UTC in containers. Name the zone, as the first example does.
@@ -239,7 +241,7 @@ If the condition can't be evaluated, for example because it reads an unknown var
 
 Discards are visible even when webhook logging is off. Each subscription writes an `INFO` line on its first discard, and then at most once a minute and when the subscription stops:
 
-```
+```text
 Webhook validity condition discarded {count} message(s) in the last {window}s: apiId={apiId}, subscriptionId={subscriptionId}
 ```
 

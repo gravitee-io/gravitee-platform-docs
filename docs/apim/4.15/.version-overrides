@@ -16,3 +16,5 @@ kafka-gateway/troubleshoot-kafka-client-connections.md
 configure-and-manage-the-platform/management-api/mtls-certificate-management-api-reference.md
 developer-portal/new-developer-portal/creating-and-managing-mtls-certificates-application-owner-guide.md
 create-and-configure-apis/configure-v4-apis/entrypoints/webhook.md
+developer-portal/new-developer-portal/configuring-mtls-certificate-management-administrator-guide.md
+configure-and-manage-the-platform/gravitee-gateway/notifications.md
