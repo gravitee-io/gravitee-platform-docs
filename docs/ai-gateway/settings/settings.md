@@ -1,21 +1,20 @@
 ---
 description: >-
   Change the AI Gateway path, refresh the model catalog, set provider timeouts
-  and key lifetimes, and turn tracing on or off, from one page of settings.
+  and key lifetimes, and turn tracing and logging on or off, from one page of
+  settings.
 noIndex: false
 ---
 
 # Configure AI Gateway settings
 
-The **Settings** page holds the options that you set once. They cover the path that your apps call, how models stay current, and how AI Gateway reaches providers. They also cover how long keys live and what AI Gateway traces.
+## Overview
+
+Use this page when you set up AI Gateway or change how it reaches providers. The **Settings** page holds the options that you set once: the path prefix, the model catalog, provider timeouts, key lifetime, tracing, and logging. To see the traces that tracing produces, see [Review traces](../observe/traces.md). To add the providers themselves, see [Connect models](../connect/connected-models.md).
 
 <figure><img src="../.gitbook/assets/settings.png" alt="Settings page with the path prefix, model catalog, updates, and provider timeouts."><figcaption><p>The page groups the settings that you set once.</p></figcaption></figure>
 
 All settings share one **Save** bar. Changes apply when you save. To drop your changes, click **Discard**.
-
-## Overview
-
-Use this page when you set up AI Gateway or change how it reaches providers. It holds the options that you set once: the path prefix, the model catalog, provider timeouts, key lifetime, and tracing. To see the traces that tracing produces, see [Review traces](../observe/traces.md). To add the providers themselves, see [Connect models](../connect/connected-models.md).
 
 ## Path prefix
 
@@ -56,6 +55,31 @@ Keys that you made before this policy keep their expiry until you replace their 
 
 Tracing records each step of a call, so that you can follow a slow or failed one. Turn on **Trace AI Gateway's calls** to trace both models and tools. The setting applies once their APIs are redeployed. Turning it off stops new traces, and the traces already recorded stay. To see the traces, click **Open traces**. See [Traces](../observe/traces.md).
 
+## Logging
+
+Logging saves the headers and payloads of calls to models and tools, so that you can inspect what an app sent and what came back. It is off by default. The following switches are on the **Logging** card:
+
+* **Log headers**. Saves the headers of each call.
+* **Log payloads**. Saves the full prompts, completions, and tool calls.
+
+<figure><img src="../.gitbook/assets/settings-logging.png" alt="Logging card with the Log headers and Log payloads switches, both off, and a View activity button."><figcaption><p>The Logging card has one switch for headers and one for payloads.</p></figcaption></figure>
+
+Each switch covers both requests and responses, and applies to both models and tools. AI Gateway logs a call as your app sent it and as AI Gateway answered it. It doesn't log the provider's side. When you save, AI Gateway redeploys both APIs for you, and logging starts once the redeploy is done. Turning a switch off stops new logging, and the logs already recorded stay.
+
+To see the logged calls, click **View activity**. See [Activity](../observe/activity.md).
+
+{% hint style="warning" %}
+Payloads aren't masked. A logged prompt or answer can contain personal data, and anyone who can open **Activity** can read it. Turn on **Log payloads** only when you need it.
+{% endhint %}
+
+### Masked credentials
+
+AI Gateway masks the following credentials in the logged headers, whatever the switches say:
+
+<table><thead><tr><th width="320">Header</th><th>What the log shows</th></tr></thead><tbody><tr><td><strong>Authorization</strong>, <strong>Proxy-Authorization</strong></td><td>The scheme and a mask, such as <code>Bearer aih_****</code> for an AI Gateway key, or <code>Bearer ****</code> for a token.</td></tr><tr><td><strong>x-api-key</strong>, <strong>X-Gravitee-Api-Key</strong>, <strong>api-key</strong>, <strong>x-goog-api-key</strong>, <strong>X-Amz-Security-Token</strong></td><td><code>aih_****</code> for an AI Gateway key, otherwise <code>****</code>.</td></tr><tr><td><strong>Cookie</strong>, and <strong>Set-Cookie</strong> in a response</td><td><code>****</code></td></tr></tbody></table>
+
+AI Gateway doesn't mask a call that it refuses before it checks the caller, such as one that an organization flow stops.
+
 ## Change a setting
 
 1. Click **Settings**.
@@ -85,3 +109,4 @@ Continue with one of the following tasks:
 
 * [Connect a model provider](../connect/connected-models.md)
 * [Review traces](../observe/traces.md)
+* [Review activity](../observe/activity.md)
