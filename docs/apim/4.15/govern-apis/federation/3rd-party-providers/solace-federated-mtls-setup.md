@@ -106,3 +106,14 @@ When Solace closed a subscription, its page offers **Release**: Gravitee stops w
 In API Management 4.15, the certificate list of an application in the APIM Console shows two sets of dates. **Active in Gravitee** is the period that you set in Gravitee. **Certificate expiry (X.509)** is the expiry date in the certificate itself. The broker checks only the X.509 expiry.
 
 The broker sees only the CN of a certificate. When you delete a certificate while another active certificate of the application has the same CN, the broker accepts the deleted certificate until its X.509 expiry. If the application has a federated mTLS subscription, the Console then shows a warning. To block the deleted certificate, close the subscription, or revoke the certificate at its CA with OCSP checking on the broker.
+
+## See what is stuck on a Solace integration in the Console
+
+In API Management 4.15, the page of a Solace integration in the APIM Console has a **Solace state** card. It shows:
+
+* The state of the agent: whether it supports mTLS, whether the integration is on hold and why, sync errors, and the age of the oldest status read.
+* The plans that no longer exist in Solace, the mTLS subscriptions that have been waiting for too long, and the access that is still to be removed from Solace.
+* The certificate-only access of each product on each Message VPN, with the approvals on hold.
+* The CNs reserved in the Solace organization, with the application that holds each one, and the OAuth2 client IDs that begin with the reserved prefix. The Console does not name an application that you cannot see.
+
+When Gravitee cannot load part of this information, the card says so and still shows the rest.
