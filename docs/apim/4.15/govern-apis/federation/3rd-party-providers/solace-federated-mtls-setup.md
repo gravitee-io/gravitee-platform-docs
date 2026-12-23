@@ -1,5 +1,99 @@
 ---
-mcp__plugin_context-mode_context-mode__ctx_search({queries:["/Users/anthony.callaert/workspace/Gravitee/gravitee-platform-docs/.claude/worktrees/esm-479/docs/apim/4.15/govern-apis/federation/3rd-party-providers/solace-federated-mtls-setup.md"], source:"s9hn"}) searches the whole output (8925 B).
+description: Prepare Solace brokers for federated mTLS plans in API Management 4.15, and check broker client usernames before a certificate CN reaches Solace.
+---
+
+# Set up federated mTLS for Solace
+
+## Overview
+
+A federated mTLS plan lets a consumer connect to a Solace broker with a client certificate. When a subscription to the plan is approved, Gravitee sends the Common Name (CN) of the application's client certificate to Solace Event Portal. Event Portal then creates a client username equal to that CN on each Message VPN of the Event API Product, with the product's permissions. The consumer's client presents the certificate, and the broker maps it to that client username.
+
+This page lists what the broker administrator sets up on every Message VPN before you offer a federated mTLS plan. It also describes the check the broker administrator runs before each CN reaches Solace.
+
+## Configure each Message VPN
+
+Apply the following settings on every Message VPN of each Event API Product that offers a federated mTLS plan:
+
+* **Client certificate authentication is enabled.**
+* **The username source is the certificate CN.** Gravitee supports this value only, for the following reasons:
+  * It is the Solace default, on Solace Cloud and on self-hosted brokers.
+  * The only other username source that Solace Cloud offers is the SAN UPN (`user@domain`). It contains `@` and dots, which Event Portal refuses in a credential. Event Portal accepts 8 to 64 characters of letters, digits, underscores (`_`), and hyphens (`-`).
+  * A renewed certificate that keeps the same CN gives the same client username, so a renewal changes nothing in Solace.
+  * The certificate thumbprint changes at every renewal. Solace Cloud does not offer it.
+* **The consumers' certificate authority (CA) is trusted.** The broker's trusted certificate authorities are the only check of who issued a certificate. Gravitee does not check the issuer.
+* **Basic authentication is disabled.** Event Portal generates a password for each credential that Gravitee creates. Gravitee never hands this password out, but while basic authentication is enabled, the broker accepts it. Disabling basic authentication affects every client of the Message VPN, so consider a Message VPN dedicated to certificate consumers.
+
+## Certificate-only access
+
+Gravitee offers a federated mTLS plan only when basic authentication is disabled on every broker of the product.
+
+* **Solace Cloud brokers.** The federation agent reads the basic authentication setting of each Message VPN at connect and at every status sync. It reads the setting from the broker's management endpoint (SEMP over TLS), with the read-only management credential that Solace Cloud returns for the service. It uses this credential for that read only and never stores or logs it. While basic authentication is enabled on one of the product's brokers, or the setting cannot be read, the mTLS plan is hidden from new subscriptions, and mTLS approvals and Recreate in Solace wait until a read finds it disabled. Existing subscriptions are not changed, and the product's API owners are notified.
+* **Self-hosted brokers.** Gravitee cannot read this setting on a self-hosted broker. There, disabling basic authentication is a prerequisite that you confirm and the broker administrator carries out. Until an environment admin can declare a broker self-hosted in Gravitee, a product with a self-hosted broker is held like a product whose broker cannot be read.
+
+### Network access to the broker management port
+
+Open a network flow from the federation agent to the secured management port of each broker of the products that offer a federated mTLS plan. On Solace Cloud, this port is 943 by default. The agent takes the host and port from the service's connection endpoints in Solace Cloud, so a custom management port also works. The agent sends read-only requests on this port only, and never connects to a messaging port.
+
+{% hint style="info" %}
+When the agent can reach the management port, a change to basic authentication made in Broker Manager is seen at the next status sync.
+{% endhint %}
+
+When the agent cannot reach the management port, for example because the broker has a private management endpoint only or a firewall blocks the flow, or when the broker answers with an error, the agent falls back to the value that Solace Mission Control returns. The agent log records the fallback for each broker.
+
+The agent waits at most 5 seconds for each broker's management endpoint before it falls back. To change this bound, set `brokerManagementTimeout`, in milliseconds, in the provider configuration of the agent, next to `authToken` and `url`. A value that is missing or not a positive number keeps 5 seconds, and a value above 10000 is lowered to 10 seconds, with a warning in the agent log.
+
+When a broker's management endpoint cannot be reached or does not answer in time, the agent does not try it again for 30 minutes and uses the Mission Control value in the meantime. A broker that answers with an error is tried again at the next status sync.
+
+* Docker Compose:
+
+    ```yaml
+    - gravitee_integration_providers_0_configuration_brokerManagementTimeout=5000
+    ```
+* Helm, under `providers[].configuration`:
+
+    ```yaml
+    configuration:
+      authToken: [your-solace-token]
+      url: https://apim-production-api.solace.cloud/api/v2/apim
+      brokerManagementTimeout: 5000
+    ```
+
+{% hint style="warning" %}
+Mission Control can take from a few minutes to several hours to follow a change made in Broker Manager, and until it does, Gravitee uses the previous value. Without access to the management port, after you turn basic authentication off, the product stays held until Mission Control shows the new value. After you turn it back on, Gravitee can keep offering the mTLS plan and approving mTLS subscriptions for that time.
+{% endhint %}
+
+## Check client usernames before each CN reaches Solace
+
+Gravitee does not look at the client usernames that already exist on your brokers. When a client username equal to the CN already exists on a Message VPN, created outside Event Portal, Event Portal takes it over when Gravitee sends that CN:
+
+* Its permissions are replaced by the permissions of the Event API Product.
+* It is deleted when the application's last access on that Message VPN is removed, for example when the subscription is closed.
+
+Gravitee cannot see that a take-over happened. The broker administrator's check is the only protection. The broker administrator runs it on every broker, Solace Cloud or self-hosted. On each of the product's Message VPNs, they check that no client username equal to the subscriber's CN exists outside Gravitee. The check comes before each approval, and before the consumer subscribes on a plan with automatic validation.
+
+### Plans with manual validation
+
+1. When a consumer subscribes, the API owners are notified of the CN and of the Message VPNs that it will reach. In API Management 4.15, the Management API also returns both on the pending subscription. The console's approval screen shows neither.
+2. The API owner passes the CN and the Message VPNs to the broker administrator.
+3. The broker administrator checks each Message VPN for a client username equal to the CN.
+4. The API owner approves the subscription only after the check.
+
+### Plans with automatic validation
+
+The subscription is approved as soon as the consumer subscribes, and the CN is sent to Solace at once. Nobody can check a single CN in time. Offer automatic validation only on Message VPNs that meet one of these prerequisites:
+
+* The Message VPN holds no client username created outside Event Portal.
+* You accept that Event Portal takes over a client username equal to a subscriber's CN.
+
+### Message VPNs that hold client usernames created outside Event Portal
+
+Offering a federated mTLS plan on a Message VPN that holds client usernames created outside Event Portal means that you accept the take-over risk. This includes the default `solace-cloud-client` username of a Solace Cloud service, whose name fits the CN format. Any consumer can trigger a take-over, by mistake or on purpose, with a certificate whose CN is the name of such a username. Gravitee records no acceptance of this risk.
+
+To move consumers that already use a client username created by hand, see [Migrate hand-managed certificate access to Solace federated mTLS](solace-migrate-certificate-subscriptions.md).
+
+### Recreate in Solace
+
+Recreate in Solace sends a subscription's CN again, with no approval step and no new notification. In API Management 4.15, it is a Management API action. It sends the CN to the product's Message VPNs as they are at that time, which can include a Message VPN added to the product since the approval. Run the same check before each Recreate in Solace. A client username equal to the CN on one of those Message VPNs is taken over in the same way.
 
 ## See the Solace side of a subscription in the Console
 
