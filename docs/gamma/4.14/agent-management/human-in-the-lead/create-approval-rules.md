@@ -25,7 +25,6 @@ To create a rule, complete the following steps:
 2. Click **Rules**.
 3. Click **Add rule**.
 
-    <!-- TODO: one screenshot per task — see style-guide/05-formatting-and-document-structure/images-and-figures.md -->
     <figure><img src="../.gitbook/assets/gamma-hitl-rule-form.png" alt="The New approval rule form with Name, Description, Tools, Argument conditions, Rule access, Approval ownership, Notifications, Time to decide, Priority, and Enabled"><figcaption></figcaption></figure>
 
 4. Complete the form.
