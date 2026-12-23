@@ -32,6 +32,23 @@ The feature is controlled by a single environment-scoped parameter, `portal.next
 
 The toggle takes effect immediately for the current environment. Application owners with `APPLICATION_DEFINITION[UPDATE]` on an application now see a **Certificates** section inside the edit form on the application's **Settings & Security** tab in the new Developer Portal. Read-only users can't reach the section — the Certificates component is only rendered in the edit view.
 
+## Enable CSR upload and certificate download
+
+Two more environment-scoped parameters extend the feature. Both default to disabled and are controlled independently, so enabling one doesn't affect the other. The Management Console has no toggle for either of them. You set them with the Management API.
+
+| Parameter | Effect when `true` |
+|:----------|:-------------------|
+| `portal.next.csrUpload.enabled` | Application owners can submit a certificate signing request (CSR) from the new Developer Portal. |
+| `portal.next.certificateDownload.enabled` | A **Download** button appears in the **Certificates** section of an application. |
+
+The **Download** and **Submit CSR** buttons are in the **Certificates** section, which is hidden unless **Enable mTLS Certificate Management** is turned on.
+
+1. Send `GET /management/organizations/{orgId}/environments/{envId}/settings` to read the current portal settings.
+2. In the response, set `portalNext.csrUpload.enabled` or `portalNext.certificateDownload.enabled` to `true`.
+3. Send the modified settings with `POST /management/organizations/{orgId}/environments/{envId}/settings`.
+
+Enabling CSR upload doesn't issue certificates by itself. A signing service must read the requests and post the issued certificates. For the endpoints and the **CSR Upload** notification, see [mTLS certificate management API reference](../../configure-and-manage-the-platform/management-api/mtls-certificate-management-api-reference.md#management-api-v2). To subscribe an application to the **CSR Upload**, **Certificate Uploaded**, and **Certificate Expiry** notifications, see [Certificate notifications](../../configure-and-manage-the-platform/gravitee-gateway/notifications.md#certificate-notifications).
+
 ## Disable the feature
 
 Turn off the **Enable mTLS Certificate Management** toggle and click **Save**. Existing certificates aren't deleted. They keep authenticating the existing mTLS subscriptions, and administrators keep managing them from the Console, but application owners can no longer view or manage them from the new Developer Portal. Re-enable the toggle to restore access.

@@ -8,17 +8,12 @@ description: >-
 
 ## Gravitee Access Management 4.7.38 - November 20, 2026
 
+
 <details>
 
-<summary>Bug fixes</summary>
+<summary>Security</summary>
 
-
-
-
-
-
-
-
+* Security Improvements
 
 </details>
 

@@ -81,7 +81,7 @@ To add a step, complete the following steps:
 3. Search the list and select a policy to add it, or select **Browse full catalog** to open the **Add Policy** catalog. In the catalog, filter by category, select a policy to read its documentation, and select **Add to flow**.
 4. Complete the policy's configuration form in the panel that opens.
 
-The catalog lists the policies that run on the phase you're adding to for any API type, together with the policies that don't declare which phases they support. Policies that only run on native Kafka phases aren't listed.
+The catalog lists the policies that run on the phase you're adding to for any API type, together with the policies that don't declare which phases they support. Policies that only run on native Kafka phases aren't listed. The organization's [custom plugins](manage-custom-plugins.md) appear in the catalog next to the installed policies.
 
 Work on an existing step from the canvas:
 
@@ -125,4 +125,5 @@ The console confirms with `Platform policies successfully updated!`. When the sa
 ## Next steps
 
 * [Manage entrypoints and sharding tags](manage-entrypoints-and-sharding-tags.md). Create the sharding tags that restrict a platform flow to a group of gateways.
+* [Manage custom plugins](manage-custom-plugins.md). Add your own policies to the catalog of the Policy Studio.
 * [Control how policy flows are matched to requests](../api-management/build/configure-your-api-proxy/configure-flow-execution.md). Set the execution mode of the flows of a single API proxy.

@@ -16,3 +16,7 @@ platform-management/SUMMARY.md
 platform-management/gamma-release-notes.md
 platform-management/configure-api-logging.md
 event-stream-management/kafka-infrastructure/clusters/register-your-kafka-clusters.md
+# Configurable previous API key expiry (EXT-237)
+api-management/build/configure-your-api-proxy/establish-consumer-access.md
+platform-management/configure-security-plan-types.md
+platform-management/manage-applications.md

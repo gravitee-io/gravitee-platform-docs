@@ -6,6 +6,16 @@ description: >-
 
 # AM 4.0.x
 
+## Gravitee Access Management 4.0.24 - August 5, 2024
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
+
+</details>
+
 ## Gravitee Access Management 4.0.23 - July 19, 2024
 
 <details>
@@ -425,6 +435,17 @@ description: >-
 * Allow the bypass of MongoDB indices creation [#9232](https://github.com/gravitee-io/issues/issues/9232)
 * Map of claims unusable in EL [#9240](https://github.com/gravitee-io/issues/issues/9240)
 * Alerts Dashboard is not retaining the alert channel selection/deselection [#9253](https://github.com/gravitee-io/issues/issues/9253)
+
+</details>
+
+
+## Gravitee Access Management 4.0.1 - Agust 3, 2023
+
+<details>
+
+<summary>Security</summary>
+
+* Security Improvements
 
 </details>
 

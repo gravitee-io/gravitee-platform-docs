@@ -10,7 +10,7 @@ description: Export an MCP Proxy or an MCP Studio as a Gravitee definition, and 
 
 An MCP Proxy exports as a Gravitee API definition, and a Gravitee API definition creates or updates an MCP Proxy. Both modes travel this way: a proxy in front of an upstream MCP server, and an MCP Studio that composes catalog tools. Together the two directions move a proxy between environments and rebuild a proxy without retyping its configuration.
 
-The exported file is a standard Gravitee export with one extra `gamma` block that records the proxy's mode. For a proxy, the block carries the upstream MCP server. For an MCP Studio, it names each tool, prompt, and resource by its name in the catalog. The import looks for the same names in the catalog of the environment you import into. A proxy created outside Agent Management, such as in the APIM Console, exports without the block.
+The exported file is a standard Gravitee export with one extra `gamma` block that records the proxy's mode. For a proxy, the block carries the upstream MCP server. For an MCP Studio, it names each tool, prompt, and resource by its name in the catalog. A studio you create in the console holds tools only, so it has no prompts or resources to name. The import looks for the same names in the catalog of the environment you import into. A proxy created outside Agent Management, such as in the APIM Console, exports without the block.
 
 ## Prerequisites
 

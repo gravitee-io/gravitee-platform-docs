@@ -15,7 +15,7 @@ For release and end-of-life dates, see [Support Model](https://documentation.gra
 * **Authorization Management**: Manage PDP gateways, schema documents, entities, and policies as code, through the Automation API, as Kubernetes resources, and with Terraform. Turn on strict mode on a PDP gateway to refuse the policies, entities, and synced principals that don't match its schema. Add the Authorization list filter policy to hide the list entries that a caller may not use, such as MCP tools, prompts, and resources, and LLM models.
 * **Edge Management**: Choose how Edge Daemons authenticate to the Edge Reactor, apply OAuth2 plans to intercepted routes, edit gateway addresses after the guided setup, and install the Edge Daemon on Windows devices.
 * **Event Stream Management**: Use registered Clusters in Message APIs, bound the metadata requests that the gateway sends to its brokers, disable broker hostname verification over SSL, and encrypt the dynamic properties of Kafka Services and Message APIs.
-* **Platform Management**: Encrypt the sensitive values of environment dictionaries, renew the shared API key of an application with a value you choose, label, describe, and hide the additional and custom metrics of an environment, and manage reusable credentials and encrypted environment secrets.
+* **Platform Management**: Encrypt the sensitive values of environment dictionaries, renew the shared API key of an application with a value you choose, label, describe, and hide the additional and custom metrics of an environment, and manage reusable credentials and encrypted environment secrets. From 4.14.9, upload your own policy and resource plugins as custom plugins.
 
 ## Breaking changes and deprecations
 
@@ -364,6 +364,7 @@ Platform Management adds the following in 4.14:
 * **Applications**: a **Shared API Keys** page, which renews the shared API key of an application with a value you choose.
 * **Additional metrics**: a **Metrics configuration** page for the values that a policy or the gateway attaches to requests and for the values that the Assign metrics policy writes, which the logs and dashboards of API Management and Agent Management now show.
 * **Credentials**: a **Credentials** page for the credentials that modules reuse, and environment secrets that Gravitee stores encrypted.
+* **Custom plugins**: from 4.14.9, a **Custom plugins** page to upload your own policy and resource plugins to the catalog of the organization.
 
 #### Encrypted dictionary properties
 
@@ -397,3 +398,11 @@ Platform Management adds the following in 4.14:
 * Existing installations grant **SECRET** to the **ADMIN** role only.
 * The Gateway reads these secrets through the new `gravitee` secret provider. A hybrid Gateway reads them through the bridge.
 * See [Manage credentials](manage-credentials.md), [Manage environment secrets](manage-environment-secrets.md), and [Configure the Gravitee secret provider](configure-the-gravitee-secret-provider.md).
+
+#### Custom policy and resource plugins
+
+* From 4.14.9, a new **Custom plugins** page, in the **Design** group of the **Organization** section, uploads a policy or resource plugin archive. A custom policy appears in the Policy Studio, and a custom resource appears in the resources of the organization's APIs.
+* The Management API never loads the code of the plugin. It reads only its manifest, schemas, documentation, and icon, so you install the same archive on your gateways.
+* An archive with the plugin ID that the organization already uses installs a new version. The Management API refuses a plugin ID that belongs to an installed plugin.
+* Uploads, replacements, and deletions are recorded in the audit trail of the organization, with the SHA-256 checksum of the archive.
+* See [Manage custom plugins](manage-custom-plugins.md).

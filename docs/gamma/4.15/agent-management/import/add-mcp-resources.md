@@ -6,7 +6,7 @@ description: MCP resources are read-only data items agents use as context, disco
 
 # Add MCP resources
 
-Resources in the Catalog are read-only data items that agents use as context. Cataloging resources makes them governable — you can reference them in authorization policies, include them in Composite MCP Servers, and track which agents access which resources.
+Resources in the Catalog are read-only data items that agents use as context. Cataloging resources makes them governable — you can reference them in authorization policies and track which agents access which resources.
 
 ## How MCP resources are discovered
 
@@ -27,8 +27,4 @@ To review cataloged resources:
 ## Add external knowledge
 
 If you want to manually upload structured documentation, files, or reference material that is not exposed by an MCP server, you should create a **Knowledge Source** instead. See [Add a knowledge source](add-knowledge-source.md).
-
-## Next steps
-
-* **Compose into a Studio** — Include cataloged resources as context in a Composite MCP Server. See [Create an MCP Studio](../build/create-an-mcp-studio.md).
 
