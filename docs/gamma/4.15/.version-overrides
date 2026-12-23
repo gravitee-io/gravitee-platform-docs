@@ -20,3 +20,5 @@ event-stream-management/kafka-infrastructure/clusters/register-your-kafka-cluste
 api-management/build/configure-your-api-proxy/establish-consumer-access.md
 platform-management/configure-security-plan-types.md
 platform-management/manage-applications.md
+event-stream-management/kafka-infrastructure/clusters/manage-a-cluster.md
+event-stream-management/apis/kafka-services/configure-endpoints.md
