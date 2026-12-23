@@ -5,6 +5,26 @@ noIndex: false
 
 # APIM 4.12.x
  
+## Gravitee API Management 4.12.49 - December 23, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**Event Stream Management**
+
+* Webhook entrypoint ignores http.readTimeout [#12142](https://github.com/gravitee-io/issues/issues/12142)
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.12.48 - December 22, 2026
 <details>
 
