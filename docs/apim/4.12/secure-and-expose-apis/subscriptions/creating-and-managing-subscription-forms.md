@@ -151,7 +151,7 @@ Disables the subscription form for API consumers.
 
 #### GET `/apis/{apiId}/subscription-form`
 
-Retrieves the subscription form for a specific API, including resolved dynamic options. Only returns the form when it exists and is enabled — returns 404 otherwise. The response includes the GMD content and a `resolvedOptions` map containing the effective option lists for fields with EL expressions. The Portal UI merges resolved options into the GMD content before rendering, replacing static or fallback options with values resolved from API and environment metadata.
+Retrieves the subscription form for a specific API, including resolved dynamic options. Only returns the form when it exists and is enabled — returns 404 otherwise. The response includes the GMD content and a `resolvedOptions` map containing the effective option lists for fields with EL expressions. Starting with APIM 4.12.49, the Developer Portal shows the options resolved for each field with an EL expression instead of its static or fallback options. It doesn't rewrite the GMD content.
 
 When an EL expression's API metadata key is missing, the fallback list is used instead. In the Console subscription form editor, EL expressions aren't resolved — only the fallback values are shown as a preview during form design.
 

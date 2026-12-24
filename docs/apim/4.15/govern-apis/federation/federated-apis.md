@@ -75,6 +75,13 @@ By default, the plan state is set to published and the subscription validation p
 
 Before publishing your federated API to the Developer Portal, make sure that your plan is published. Otherwise, there will be no way for API consumers to subscribe to your federated API.
 
+### Subscriptions to federated APIs
+
+* **Subscription form values**: the metadata of a new subscription can only hold the fields of the API's subscription form. A field named after a key that the federated API provider uses is rejected with a `400` error. When the provider accepts the subscription, the values the consumer entered are kept, and the values the provider returns are added to them.
+* **Rejection reason**: when you approve a subscription and the federation agent refuses it, the Console shows the reason the agent gave. The consumer sees the same reason on the subscription details page in the Developer Portal.
+* **Updates**: updating the configuration of an accepted or paused subscription doesn't send it back for approval. After a subscription is accepted, the API publisher can change its metadata through the Management API, except the keys reserved for the provider. The change isn't sent to the provider.
+* **Re-ingestion**: when a re-ingestion no longer finds a plan in the provider, Gravitee closes and deletes the subscriptions of that plan, but it doesn't revoke the access granted in the provider. Revoke that access in the provider when it must end. Closing a subscription from the Console, the Developer Portal, or the Management API, and deleting the ingested APIs of an integration, still revoke the access in the provider. For Solace, the plan and its subscriptions are kept, and the plan is marked. For more information, see [Federate APIs from Solace](3rd-party-providers/solace.md#a-plan-that-a-re-ingestion-no-longer-finds).
+
 ## Federated API documentation
 
 Federation enables a centralized location where API consumers can discover unified API documentation for diverse API gateways and event brokers. While an integration is syncing, available assets (e.g., OAS/AsyncAPI definitions or Markdown files) are automatically imported from the 3rd-party provider to form the basis of the API's documentation published to the Developer Portal. New documentation pages and assets can also be created directly within Gravitee.

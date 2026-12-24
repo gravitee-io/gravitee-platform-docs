@@ -79,9 +79,11 @@ The Classic Developer Portal doesn't display subscription forms. When the form a
 
 ## Subscription metadata
 
-When an API consumer submits a subscription form, the form field values are stored as key-value pairs in the subscription's `metadata` property. Checkbox group selections are serialized as comma-separated strings (for example, `"Authentication,Analytics"`). Empty values (null, empty strings, whitespace-only) are filtered before storage.
+When an API consumer submits a subscription form, the form field values are stored as key-value pairs in the subscription's `metadata` property. Checkbox group selections, and the values of a `gmd-select` with `multiple`, are serialized as comma-separated strings (for example, `"Authentication,Analytics"`). Empty values (null, empty strings, whitespace-only) are filtered before storage.
 
-Every submitted subscription form is validated on the backend before the subscription is created, not only in the browser, so the constraints defined on the form (`required`, `minLength`, `maxLength`, `pattern`, and allowed options for `gmd-select`, `gmd-radio`, and `gmd-checkbox-group`) can't be bypassed by a misbehaving client. Invalid submissions are rejected with field-level error messages.
+Every submitted subscription form is validated on the backend before the subscription is created, not only in the browser. A misbehaving client can't bypass the constraints defined on the form: `required`, `minLength`, `maxLength`, the `pattern` of `gmd-input`, and allowed options for `gmd-select`, `gmd-radio`, and `gmd-checkbox-group`. Invalid submissions are rejected with field-level error messages. A `gmd-select` with `add-tag` accepts values outside its options. Its `pattern` is checked in the browser only, so a subscription created by calling the API directly can hold a value that doesn't match.
+
+For a federated API, the metadata of a new subscription can only hold the fields of the API's subscription form, and a field can't be named after a key that the federated API provider uses. Other keys are rejected with a `400` error. For more information, see [Subscriptions to federated APIs](../../govern-apis/federation/federated-apis.md#subscriptions-to-federated-apis).
 
 Subscription metadata is displayed in the subscription details pages (both API subscriptions and application subscriptions) using a read-only viewer.
 
@@ -91,8 +93,8 @@ Use the following GMD components to build subscription forms:
 
 - **`gmd-input`**: Single-line text input. Supports `minLength`, `maxLength`, and `pattern` validation.
 - **`gmd-textarea`**: Multi-line text input. Supports `minLength`, `maxLength`, and configurable `rows`.
-- **`gmd-select`**: Dropdown selection. Define choices with the `options` attribute.
-- **`gmd-checkbox`**: Checkbox field.
+- **`gmd-select`**: Dropdown selection. Define choices with the `options` attribute. Add `multiple` to accept several values, `searchable` to filter a long list as the consumer types, and `add-tag` to accept typed values that aren't in the options. With `add-tag`, `pattern` sets the format of the typed values.
+- **`gmd-checkbox`**: Checkbox field. An unchecked box sends `"false"`. Set `false-value=""` to send nothing instead.
 - **`gmd-checkbox-group`**: Checkbox group field. Define choices with the `options` attribute using either a comma-separated list (for example, `"Authentication,Rate Limiting,Analytics"`) or an EL expression with a fallback list (for example, `"{#api.metadata['features']}:Authentication,Rate Limiting"`). Set `required="true"` to require at least one selection.
 - **`gmd-radio`**: Radio button selection. Define choices with the `options` attribute.
 
@@ -190,7 +192,7 @@ Hides the subscription form from API consumers.
 
 #### GET `/apis/{apiId}/subscription-form`
 
-Retrieves the subscription form assigned to an API, including resolved dynamic options. It returns `404` when no form is assigned to the API or when the assigned form is hidden. The response includes the GMD content and a `resolvedOptions` map containing the effective option lists for fields with EL expressions. The New Developer Portal merges resolved options into the GMD content before rendering, replacing static or fallback options with values resolved from API and environment metadata.
+Retrieves the subscription form assigned to an API, including resolved dynamic options. It returns `404` when no form is assigned to the API or when the assigned form is hidden. The response includes the GMD content and a `resolvedOptions` map containing the effective option lists for fields with EL expressions. The Developer Portal shows the options resolved for each field with an EL expression instead of its static or fallback options. It doesn't rewrite the GMD content.
 
 When an EL expression's API metadata key is missing, the fallback list is used instead. In the Console subscription form editor, EL expressions aren't resolved, and only the fallback values are shown as a preview during form design.
 

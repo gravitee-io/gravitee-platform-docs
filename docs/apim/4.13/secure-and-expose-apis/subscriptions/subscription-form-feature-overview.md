@@ -101,6 +101,8 @@ Invalid EL syntax produces configuration errors that block saving:
 - Expressions that start with `#{`, or with `{` without a following `#`, report an `invalidElSyntax` error.
 - Expressions without a fallback list after the `}:` separator report a `missingElFallback` error.
 
+Starting with APIM 4.13.28, an `options` attribute that contains `]>` or `-->` is removed when the form is rendered, and the field has no options. Write `] >` in the expression instead.
+
 ### Backend validation
 
 When an API consumer submits a subscription form, Gravitee validates every field on the backend before creating the subscription — not only in the browser. Invalid submissions are rejected with field-level error messages, so form constraints can't be bypassed by a misbehaving client. The same frontend error codes (`required`, `minLength`, `maxLength`, `pattern`) apply, and the backend additionally rejects `gmd-select`, `gmd-radio`, and `gmd-checkbox-group` submissions when the value isn't in the allowed options list.

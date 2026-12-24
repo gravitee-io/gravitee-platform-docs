@@ -16,3 +16,8 @@ kafka-gateway/troubleshoot-kafka-client-connections.md
 govern-apis/federation/3rd-party-providers/solace.md
 govern-apis/federation/3rd-party-providers/solace-migrate-certificate-subscriptions.md
 govern-apis/federation/3rd-party-providers/solace-federated-mtls-setup.md
+govern-apis/federation/federated-apis.md
+secure-and-expose-apis/subscriptions/creating-and-managing-subscription-forms.md
+secure-and-expose-apis/subscriptions/subscription-form-feature-overview.md
+developer-portal/new-developer-portal/subscription-form-technical-implementation.md
+developer-portal/new-developer-portal/manage-subscriptions.md
