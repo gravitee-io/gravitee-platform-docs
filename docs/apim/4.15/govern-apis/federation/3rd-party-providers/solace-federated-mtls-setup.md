@@ -144,4 +144,16 @@ When the action ends, the Console shows what remains until you dismiss it: the a
 
 You can delete a plan that no longer exists in Solace from the plan list of the API, after all of its subscriptions have ended. Its subscriptions are deleted with it.
 
-If Solace cannot confirm that a subscription is closed, the action is refused and the Console shows the reason.
+If Solace cannot confirm that a subscription is closed, the action is refused and the Console shows the reason. When you archive an application or delete the APIs of an integration, the Console then offers **Close in Gravitee only** to users who have the permission described in the next section.
+
+### Close in Gravitee only
+
+In API Management 4.15, you can close a federated subscription in Gravitee when the provider cannot confirm the close. This action requires the update right on the `FEDERATED_SUBSCRIPTION` environment permission, in addition to the update right on the subscriptions of the API. Organization and environment administrators have it by default. To give it to other users, add it to an environment role.
+
+1. Open the subscription, and then select **Close in Gravitee only**. Gravitee checks that this close is allowed. If it is not, the Console shows the reason and nothing changes.
+2. Read the warning and the access requests to remove in the provider, and then select **Close in Gravitee only** to confirm.
+3. Remove the listed access requests in the provider. The list stays on the page until you select **Dismiss list**.
+
+{% hint style="warning" %}
+Gravitee does not remove the access in the provider. The application can keep using it until you remove it there.
+{% endhint %}
