@@ -101,6 +101,8 @@ In API Management 4.15, the subscription list of a Solace API in the APIM Consol
 
 When the end date of a subscription passes, Gravitee closes it only after Solace confirms that the access is removed. If the close is refused, for example because the agent is stopped, the subscription stays accepted and its page shows **Expired: Solace access still live** with the reason. The API owner and the application owner are notified once. Gravitee tries again after each status sync. If Solace reports the access as not found, Gravitee does not close the subscription by itself.
 
+If Solace had already rejected or revoked an access before you upgraded to 4.15, the subscription shows **Rejected or revoked in Solace before upgrade**. Gravitee does not close it by itself. After you check it, select **Dismiss flag** and enter a reason, which is kept in the audit log. The subscription keeps its status.
+
 When Solace closed a subscription, its page offers **Release**: Gravitee stops watching the access, and the agent deletes it from Solace at its next status sync. Before you close or release an mTLS subscription, or close its plan, the Console says that the broker client username can be deleted. Anything else that uses this username on the same Message VPN then loses access, so check the broker first.
 
 ## Read the certificates of an application in the Console
@@ -113,9 +115,9 @@ The broker sees only the CN of a certificate. When you delete a certificate whil
 
 In API Management 4.15, the page of a Solace integration in the APIM Console has a **Solace state** card. It shows:
 
-* The state of the agent: whether it supports mTLS, whether the integration is on hold and why, sync errors, and the age of the oldest status read.
+* The state of the agent: whether it supports mTLS, whether the integration is on hold and why, sync errors, and the age of the oldest status read. **Token refused** means that Solace does not accept the agent's token. Give the agent a valid token. The message goes away when Solace accepts a call of the agent again.
 * The plans that no longer exist in Solace, the mTLS subscriptions that have been waiting for too long, and the access that is still to be removed from Solace.
-* The access requests that only a person can remove, with their last state in Solace. They belong to subscriptions that were closed without a confirmation from Solace, for example with an agent older than 4.15. Remove them in Event Portal. Gravitee stops listing an access request when Solace no longer has it, or reports it as rejected or revoked.
+* The access requests that only a person can remove, with their last state in Solace. They belong to subscriptions that were closed without a confirmation from Solace, for example with an agent older than 4.15. Remove them in Event Portal. Gravitee stops listing an access request when Solace no longer has it, or reports it as rejected or revoked. When Gravitee could not confirm that an access request belongs to the subscription, an environment administrator who can update integrations can select **Dismiss** to stop watching it. Nothing is removed in Solace.
 * The number of expired subscriptions whose access has still been live in Solace for more than one hour.
 * The certificate-only access of each product on each Message VPN, with the approvals on hold.
 * The CNs reserved in the Solace organization, with the application that holds each one, and the OAuth2 client IDs that begin with the reserved prefix. The Console does not name an application that you cannot see.
