@@ -117,3 +117,7 @@ In API Management 4.15, the page of a Solace integration in the APIM Console has
 * The CNs reserved in the Solace organization, with the application that holds each one, and the OAuth2 client IDs that begin with the reserved prefix. The Console does not name an application that you cannot see.
 
 When Gravitee cannot load part of this information, the card says so and still shows the rest.
+
+### Release a CN
+
+A CN stays reserved for its application after the subscription is closed. To let another application use it, select **Release CN** next to the CN. The action is available to environment administrators who can update integrations. The confirmation shows the CN, its holder, and the latest expiry date of its certificates. A certificate with this CN that is still valid gets the broker permissions of the next application that uses the CN, so check the expiry date first.
