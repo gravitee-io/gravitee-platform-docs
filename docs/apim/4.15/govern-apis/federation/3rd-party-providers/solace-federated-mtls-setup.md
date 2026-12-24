@@ -121,3 +121,13 @@ When Gravitee cannot load part of this information, the card says so and still s
 ### Release a CN
 
 A CN stays reserved for its application after the subscription is closed. To let another application use it, select **Release CN** next to the CN. The action is available to environment administrators who can update integrations. The confirmation shows the CN, its holder, and the latest expiry date of its certificates. A certificate with this CN that is still valid gets the broker permissions of the next application that uses the CN, so check the expiry date first.
+
+## Archive or delete when access may remain in Solace
+
+In API Management 4.15, you can archive an application, or delete a Solace API, a plan, or the APIs of an integration from the APIM Console even when access may remain in Solace. After you confirm the action, the Console shows a second dialog with a warning and the access to remove in Solace. Select **Continue anyway** to run the action. If you cancel, nothing changes.
+
+When the action ends, the Console shows what remains until you dismiss it: the access requests to remove in Solace, and the Message VPNs where a client username may be deleted. For the APIs of an integration, it also lists the APIs that were not deleted, with the reason.
+
+You can delete a plan that no longer exists in Solace from the plan list of the API, after all of its subscriptions have ended. Its subscriptions are deleted with it.
+
+If Solace cannot confirm that a subscription is closed, the action is refused and the Console shows the reason.
