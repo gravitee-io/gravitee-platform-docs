@@ -28,7 +28,7 @@ Apply the following settings on every Message VPN of each Event API Product that
 Gravitee offers a federated mTLS plan only when basic authentication is disabled on every broker of the product.
 
 * **Solace Cloud brokers.** The federation agent reads the basic authentication setting of each Message VPN at connect and at every status sync. It reads the setting from the broker's management endpoint (SEMP over TLS), with the read-only management credential that Solace Cloud returns for the service. It uses this credential for that read only and never stores or logs it. While basic authentication is enabled on one of the product's brokers, or the setting cannot be read, the mTLS plan is hidden from new subscriptions, and mTLS approvals and Recreate in Solace wait until a read finds it disabled. Existing subscriptions are not changed, and the product's API owners are notified.
-* **Self-hosted brokers.** Gravitee cannot read this setting on a self-hosted broker. There, disabling basic authentication is a prerequisite that you confirm and the broker administrator carries out. Until an environment admin can declare a broker self-hosted in Gravitee, a product with a self-hosted broker is held like a product whose broker cannot be read.
+* **Self-hosted brokers.** Gravitee cannot read this setting on a self-hosted broker. There, disabling basic authentication is a prerequisite that you confirm and the broker administrator carries out. Until an environment admin [declares the broker self-hosted](#declare-a-self-hosted-broker), a product with a self-hosted broker is held like a product whose broker cannot be read.
 
 ### Network access to the broker management port
 
@@ -121,6 +121,14 @@ When Gravitee cannot load part of this information, the card says so and still s
 ### Release a CN
 
 A CN stays reserved for its application after the subscription is closed. To let another application use it, select **Release CN** next to the CN. The action is available to environment administrators who can update integrations. The confirmation shows the CN, its holder, and the latest expiry date of its certificates. A certificate with this CN that is still valid gets the broker permissions of the next application that uses the CN, so check the expiry date first.
+
+### Declare a self-hosted broker
+
+Solace Cloud does not know a self-hosted broker, so Gravitee cannot check certificate-only access on it, and the mTLS approvals of its products stay on hold. To lift the hold, select **Declare self-hosted** next to the broker. The action is available to environment administrators who can update integrations.
+
+Before you declare a broker, disable basic authentication on its Message VPN: Gravitee does not check it. The form asks for a written acceptance of this risk, which is stored as you type it.
+
+The card then lists each declaration with its author, date, and acceptance, and counts the products declared self-hosted. To check the broker again, select **Withdraw**. Gravitee drops a declaration when the broker resolves in Solace Cloud. The page of an mTLS plan says when certificate-only access is not checked on all of its brokers.
 
 ## Archive or delete when access may remain in Solace
 
