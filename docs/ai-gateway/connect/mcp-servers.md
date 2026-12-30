@@ -32,7 +32,7 @@ Before you begin, ensure you have the following:
 4. In the **Name** field, enter a name, such as `GitHub`.
 5. In the **Server URL** field, enter the server's address.
 6. In the **Authentication** field, select how AI Gateway signs in to the server.
-7.  Select a credential, or create one. The credential field's label depends on the authentication that you selected.
+7.  If you selected **None**, skip the credential field. Otherwise, select or create a credential if prompted.
 
     <figure><img src="../.gitbook/assets/mcp-add-server.png" alt="Add an MCP server panel with the name, server URL, authentication, and tool name prefix."><figcaption></figcaption></figure>
 8. Optional: Turn off **Prefix its tool names with the server name**. When it's enabled, callers see `github_create_issue` instead of `create_issue`.
@@ -103,6 +103,12 @@ To verify that the server works, follow these steps:
 3. Check that the server appears with the number of tools that it serves.
 4. Connect a client to the address in the **MCP endpoint** card, with an AI Gateway key in the `Authorization` header. The **Tools** row of the **Connect an app** card on **Overview** shows the same address.
 5. Check that the client lists the tools that its access groups give it.
+
+### Verify a server that needs no credentials
+
+For example, add [Bitpont's hosted MCP server](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) with `https://www.bitpont.com/api/v1/mcp` as the **Server URL** and **None** as the **Authentication** option. **None** applies only to the connection from AI Gateway to the server. Your client still needs its AI Gateway key.
+
+Give a test access group only the `bitpont_getToolSchema` tool. From a client with that group, call the tool by the name under **Callers see**, including any prefix, with `{"name":"liquidity-v4.pool"}`. The response describes the pool inputs, including `token0`, `token1`, and `fee`, without querying a pool.
 
 ## Next steps
 
