@@ -5,6 +5,27 @@ noIndex: false
 
 # APIM 4.12.x
  
+## Gravitee API Management 4.12.50 - December 31, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**AI Agent Management**
+
+* Gamma Agent Management "Models" view out of sync [#12201](https://github.com/gravitee-io/issues/issues/12201)
+* LLM Proxy: round robin stops alternating when "Force next endpoint on failure" is enabled
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.12.49 - December 23, 2026
 <details>
 
