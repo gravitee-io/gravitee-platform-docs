@@ -1,5 +1,25 @@
 # APIM 4.11.x
  
+## Gravitee API Management 4.11.56 - December 31, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**AI Agent Management**
+
+* LLM Proxy: round robin stops alternating when "Force next endpoint on failure" is enabled
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.11.55 - December 23, 2026
 <details>
 
