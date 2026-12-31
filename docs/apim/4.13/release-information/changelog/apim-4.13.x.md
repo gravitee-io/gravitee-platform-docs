@@ -6,6 +6,27 @@ description: The API Management 4.13 changelog lists the bug fixes in each patch
 
 # APIM 4.13.x
  
+## Gravitee API Management 4.13.29 - December 31, 2026
+<details>
+
+<summary>Bug Fixes</summary>
+
+**AI Agent Management**
+
+* Gamma Agent Management "Models" view out of sync [#12201](https://github.com/gravitee-io/issues/issues/12201)
+* LLM Proxy: round robin stops alternating when "Force next endpoint on failure" is enabled
+
+</details>
+
+<details>
+
+<summary>Security</summary>
+
+* Security improvements
+</details>
+
+
+ 
 ## Gravitee API Management 4.13.28 - December 23, 2026
 <details>
 
